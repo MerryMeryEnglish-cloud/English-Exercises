@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Mery English — WH- Questions Masterclass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --teal: #008f8f;
+      --teal-dark: #006e6e;
+      --teal-light: #e6f6f6;
+      --mint-soft: #d1fae5;
+      --navy: #0f172a;
+      --slate: #475569;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #f4f7f8;
+      --card: #ffffff;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --green: #059669;
+      --red: #dc2626;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--navy);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .logo-img {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--teal);
+      background: var(--teal-light);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .brand-title span {
+      color: var(--teal);
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .voice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .voice-pill select {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .hdr-btn:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .hdr-btn.primary {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .hdr-btn.primary:hover {
+      background: #1e293b;
+    }
+
+    /* Tabs Navigation */
+    .tabs-nav {
+      position: sticky;
+      top: 71px;
+      z-index: 90;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabs-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 16px;
+      border: none;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--slate);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--navy);
+      background: #f8fafc;
+    }
+
+    .tab-btn.active {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+      background: #f0fafa;
+    }
+
+    .tab-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--slate);
+    }
+
+    .tab-btn.active .tab-badge {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    /* Main Layout */
+    .main-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: linear-gradient(135deg, #007a7a 0%, #00545c 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: #fbbf24;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.5vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      margin: 0 0 20px;
+      font-size: 15px;
+      color: #e0f2fe;
+      max-width: 780px;
+    }
+
+    .audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .audio-btn.play {
+      background: #ffffff;
+      color: var(--navy);
+    }
+
+    .audio-btn.play:hover {
+      background: #f0fdfa;
+    }
+
+    .audio-btn.stop {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .audio-status {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(0, 0, 0, 0.25);
+      color: #f0fdfa;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Section Card */
+    .surface-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .sec-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      margin-bottom: 8px;
+    }
+
+    .sec-kicker.amber {
+      background: var(--amber-light);
+      color: #92400e;
+    }
+
+    .sec-title {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .sec-sub {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--slate);
+    }
+
+    /* Grammar Cards Grid */
+    .wh-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .wh-info-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .wh-info-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .wh-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .wh-num-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #d1fae5;
+      color: #047857;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wh-audio-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      transition: all 0.15s ease;
+    }
+
+    .wh-audio-circle:hover {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .wh-card-heading {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .wh-code-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      color: #008f8f;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .wh-card-desc {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--slate);
+      line-height: 1.5;
+    }
+
+    .wh-example-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-style: italic;
+      color: #334155;
+    }
+
+    .wh-example-box strong {
+      color: #008f8f;
+      font-weight: 800;
+    }
+
+    /* Structure Grid */
+    .structure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+      margin-top: 14px;
+    }
+
+    .formula-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      background: #fafcfd;
+    }
+
+    .formula-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .formula-pill {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .formula-pill.amber {
+      background: var(--amber);
+    }
+
+    .slots-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .slot-tile {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+    }
+
+    .slot-tile small {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .slot-tile strong {
+      font-size: 12.5px;
+      color: var(--navy);
+    }
+
+    .example-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .example-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .mini-audio-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid #cce7e7;
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .mini-audio-btn:hover {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .note-banner {
+      margin-top: 18px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .note-banner i {
+      color: var(--amber);
+      font-size: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Sticky Word Bank (Drag & Drop) */
+    .sticky-bank {
+      position: sticky;
+      top: 122px;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--teal);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 22px;
+    }
+
+    .sticky-bank-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .wh-chip {
+      padding: 7px 15px;
+      border-radius: 10px;
+      border: 1.5px solid var(--teal);
+      background: var(--teal-light);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: grab;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .wh-chip:hover:not(.used) {
+      background: var(--teal);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .wh-chip.used {
+      text-decoration: line-through;
+      opacity: 0.38;
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #64748b;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* Exercise Cards */
+    .items-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      transition: all 0.2s ease;
+    }
+
+    .q-card.solved {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .q-card.error-flash {
+      border-color: var(--red);
+      background: #fef2f2;
+      animation: shake 0.32s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .q-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .small-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .small-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .small-btn.amber-soft {
+      background: var(--amber-light);
+      border-color: #fcd34d;
+      color: #78350f;
+    }
+
+    .q-sentence-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .drop-target {
+      min-width: 104px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 2px dashed #008f8f;
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .drop-target.armed {
+      background: var(--amber-light);
+      border-color: var(--amber);
+      color: #92400e;
+    }
+
+    .drop-target.filled {
+      border-style: solid;
+      border-color: var(--green);
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .hint-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: var(--amber-light);
+      border: 1px solid #fde68a;
+      color: #78350f;
+      font-size: 12.5px;
+    }
+
+    .hint-box.visible {
+      display: block;
+    }
+
+    /* Order Exercise */
+    .context-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--amber-light);
+      color: #92400e;
+    }
+
+    .built-slot {
+      min-height: 54px;
+      padding: 10px 12px;
+      margin: 10px 0 12px;
+      border-radius: 12px;
+      border: 2px dashed #cbd5e1;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .built-slot.done {
+      border-style: solid;
+      border-color: #34d399;
+      background: #ecfdf5;
+    }
+
+    .placed-word {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .built-slot.done .placed-word {
+      background: var(--green);
+      cursor: default;
+    }
+
+    .tile-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .word-tile {
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .word-tile:hover:not(:disabled) {
+      border-color: var(--amber);
+      background: #fffbeb;
+    }
+
+    .word-tile:disabled {
+      opacity: 0.32;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    /* Listening Exercise */
+    .listen-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .listen-input:focus {
+      border-color: var(--teal);
+    }
+
+    .listen-input.solved-input {
+      border-color: var(--green);
+      background: #dcfce7;
+      color: #064e3b;
+    }
+
+    /* Bottom Footer Nav inside Tabs */
+    .panel-footer {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .action-btn.secondary {
+      background: #e2e8f0;
+      color: var(--navy);
+    }
+
+    .action-btn.secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .action-btn.teal {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .action-btn.teal:hover {
+      background: var(--teal-dark);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .close-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5f9;
+      color: var(--slate);
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 250;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 22px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-box" onclick="switchTab('overview')">
+        <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.src='https://placehold.co/100x100/008f8f/ffffff?text=MME'" />
+        <div>
+          <h1 class="brand-title">Merry Mery <span>English</span></h1>
+          <p class="brand-sub">Interactive Learning • WH- Questions</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="voice-pill">
+          <i class="fa-solid fa-volume-high" style="color: var(--teal);"></i>
+          <select id="voice-selector" onchange="onVoiceChange()" aria-label="Voice selector">
+            <option value="uk-female">🇬🇧 British Female</option>
+            <option value="uk-male">🇬🇧 British Male</option>
+            <option value="us-female">🇺🇸 American Female</option>
+            <option value="us-male">🇺🇸 American Male</option>
+          </select>
+        </div>
+
+        <button type="button" class="hdr-btn" onclick="openModal('dict-modal')">
+          <i class="fa-solid fa-book" style="color: var(--teal);"></i>
+          <span>Dictionary</span>
+        </button>
+
+        <button type="button" class="hdr-btn" onclick="openModal('help-modal')">
+          <i class="fa-solid fa-circle-question" style="color: var(--amber);"></i>
+          <span>Help</span>
+        </button>
+
+        <a href="index.html" class="hdr-btn primary">
+          <i class="fa-solid fa-house"></i>
+          <span>Home</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tabs Bar -->
+  <nav class="tabs-nav" aria-label="Activity tabs">
+    <div class="tabs-inner">
+      <button type="button" class="tab-btn active" id="tab-btn-overview" onclick="switchTab('overview')">
+        <i class="fa-solid fa-book-open"></i>
+        <span>1. Grammar Summary</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-btn-dragdrop" onclick="switchTab('dragdrop')">
+        <i class="fa-solid fa-hand-pointer"></i>
+        <span>2. Fill in the Gaps</span>
+        <span class="tab-badge" id="badge-dragdrop">0/12</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-btn-order" onclick="switchTab('order')">
+        <i class="fa-solid fa-list-ol"></i>
+        <span>3. Order the Question</span>
+        <span class="tab-badge" id="badge-order">0/12</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-btn-listen" onclick="switchTab('listen')">
+        <i class="fa-solid fa-headphones"></i>
+        <span>4. Listening Practice</span>
+        <span class="tab-badge" id="badge-listen">0/12</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+
+    <!-- TAB 1: SUMMARY & STRUCTURE -->
+    <section class="tab-panel active" id="tab-panel-overview">
+      <div class="hero-card">
+        <span class="hero-tag">Present Simple &amp; Present Continuous</span>
+        <h2 class="hero-title">WH- Questions: Usage &amp; Question Structure</h2>
+        <p class="hero-desc">
+          WH- questions ask for specific information rather than a simple yes or no. There are <strong>6 core WH- question words</strong> — explicitly including <strong>How</strong> — used here with the <strong>Present Simple</strong> and <strong>Present Continuous</strong>.
+        </p>
+        <div class="audio-bar">
+          <button type="button" class="audio-btn play" id="summary-play-btn" onclick="toggleSummaryAudio()">
+            <i class="fa-solid fa-play" style="color: var(--teal);"></i>
+            <span>Listen</span>
+          </button>
+          <button type="button" class="audio-btn stop" onclick="stopSummaryAudio()">
+            <i class="fa-solid fa-stop"></i>
+            <span>Stop</span>
+          </button>
+          <span class="audio-status" id="summary-audio-status">Ready to play</span>
+        </div>
+      </div>
+
+      <!-- 6 WH Cards Grid -->
+      <div class="surface-card">
+        <span class="sec-kicker">Part 1 • The 6 WH- Question Words</span>
+        <h3 class="sec-title">Core Uses &amp; Examples (Including How)</h3>
+        <p class="sec-sub">
+          Review each of the 6 WH- question words below — <strong>Who</strong>, <strong>What</strong>, <strong>Where</strong>, <strong>When</strong>, <strong>Why</strong>, and <strong>How</strong> — with its use and a present-tense example.
+        </p>
+
+        <div class="wh-cards-grid" id="six-wh-grid"></div>
+      </div>
+
+      <!-- Question Structure -->
+      <div class="surface-card">
+        <span class="sec-kicker amber">Part 2 • Question Structure</span>
+        <h3 class="sec-title">Word Order in Present Simple &amp; Present Continuous</h3>
+        <p class="sec-sub">
+          Place the WH- word first, followed by the auxiliary/verb <strong>before</strong> the subject pronoun (<em>I, you, he, she, it, we, they</em>).
+        </p>
+
+        <div class="structure-grid">
+          <!-- Verb To Be & Present Continuous -->
+          <div class="formula-box">
+            <div class="formula-header">
+              <span class="formula-pill">To Be &amp; Present Continuous</span>
+              <span style="font-size:12px; color:var(--muted); font-weight:600;">States, Origin &amp; Actions Now</span>
+            </div>
+            <div class="slots-row">
+              <div class="slot-tile"><small>1. WH- Word</small><strong>Where / Why</strong></div>
+              <div class="slot-tile"><small>2. Am / Is / Are</small><strong>are / is</strong></div>
+              <div class="slot-tile"><small>3. Pronoun</small><strong>you / she</strong></div>
+              <div class="slot-tile"><small>4. Complement / -ing</small><strong>from? / wearing?</strong></div>
+            </div>
+            <ul class="example-list">
+              <li class="example-item">
+                <span><strong>Where are</strong> you from? <em>(Country / Nationality)</em></span>
+                <button type="button" class="mini-audio-btn" onclick="speakText('Where are you from?')"><i class="fa-solid fa-volume-high"></i></button>
+              </li>
+              <li class="example-item">
+                <span><strong>Why is</strong> she feeling so excited today? <em>(Mood / Now)</em></span>
+                <button type="button" class="mini-audio-btn" onclick="speakText('Why is she feeling so excited today?')"><i class="fa-solid fa-volume-high"></i></button>
+              </li>
+              <li class="example-item">
+                <span><strong>What are</strong> they wearing to the match? <em>(Clothes / Now)</em></span>
+                <button type="button" class="mini-audio-btn" onclick="speakText('What are they wearing to the match?')"><i class="fa-solid fa-volume-high"></i></button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Do / Does Present Simple -->
+          <div class="formula-box">
+            <div class="formula-header">
+              <span class="formula-pill amber">Do / Does • Present Simple</span>
+              <span style="font-size:12px; color:var(--muted); font-weight:600;">Routines, Work, Hobbies &amp; Frequency</span>
+            </div>
+            <div class="slots-row">
+              <div class="slot-tile"><small>1. WH- Word</small><strong>What / How</strong></div>
+              <div class="slot-tile"><small>2. Do / Does</small><strong>do / does</strong></div>
+              <div class="slot-tile"><small>3. Pronoun</small><strong>he / they</strong></div>
+              <div class="slot-tile"><small>4. Base Verb</small><strong>work? / play?</strong></div>
+            </div>
+            <ul class="example-list">
+              <li class="example-item">
+                <span><strong>What does</strong> your colleague do for a living? <em>(Profession)</em></span>
+                <button type="button" class="mini-audio-btn" onclick="speakText('What does your colleague do for a living?')"><i class="fa-solid fa-volume-high"></i></button>
+              </li>
+              <li class="example-item">
+                <span><strong>How often do</strong> we play tennis with our boss? <em>(Frequency)</em></span>
+                <button type="button" class="mini-audio-btn" onclick="speakText('How often do we play tennis with our boss?')"><i class="fa-solid fa-volume-high"></i></button>
+              </li>
+              <li class="example-item">
+                <span><strong>When does</strong> he listen to rock music? <em>(Free Time)</em></span>
+                <button type="button" class="mini-audio-btn" onclick="speakText('When does he listen to rock music?')"><i class="fa-solid fa-volume-high"></i></button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note-banner">
+          <i class="fa-solid fa-circle-info"></i>
+          <div>
+            <strong>Subject Questions with Who:</strong> When <em>Who</em> asks directly about the person doing the action (no separate subject before the verb), we use the verb directly without <em>do/does</em>: <em>"<strong>Who manages</strong> the team?"</em> or <em>"<strong>Who is calling</strong> you right now?"</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-footer" style="justify-content: flex-end;">
+        <button type="button" class="action-btn teal" onclick="switchTab('dragdrop')">
+          <span>Next: Fill in the Gaps (Drag &amp; Drop)</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: FILL IN THE GAPS (DRAG & DROP) -->
+    <section class="tab-panel" id="tab-panel-dragdrop">
+      <div class="surface-card">
+        <div class="q-top" style="margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border);">
+          <div>
+            <span class="sec-kicker">Exercise 1 • Drag &amp; Drop</span>
+            <h2 class="sec-title">Fill in the Gaps with WH- Words</h2>
+            <p class="sec-sub" style="margin-bottom:0;">Drag a word from the sticky bank into a blank (or click a blank and tap a chip). Each used chip is crossed out individually.</p>
+          </div>
+          <div style="background:#f1f5f9; border:1px solid var(--border); padding:8px 14px; border-radius:12px; font-weight:800; font-size:13px;">
+            Progress: <span style="color:var(--teal);" id="dd-score-text">0 / 12</span>
+          </div>
+        </div>
+
+        <div class="sticky-bank">
+          <div class="sticky-bank-top">
+            <span><i class="fa-solid fa-grip-lines"></i> Sticky Word Bank (Drag or Click)</span>
+            <span style="font-size:11px; color:var(--muted);">Repeated words appear as separate chips</span>
+          </div>
+          <div class="chips-wrap" id="dd-bank"></div>
+        </div>
+
+        <div class="items-stack" id="dd-list"></div>
+
+        <div class="panel-footer">
+          <button type="button" class="action-btn secondary" onclick="resetDragDrop(true)">
+            <i class="fa-solid fa-rotate"></i>
+            <span>Reset &amp; Shuffle</span>
+          </button>
+          <button type="button" class="action-btn teal" onclick="switchTab('order')">
+            <span>Next Exercise: Order the Question</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ORDER THE QUESTION -->
+    <section class="tab-panel" id="tab-panel-order">
+      <div class="surface-card">
+        <div class="q-top" style="margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border);">
+          <div>
+            <span class="sec-kicker amber">Exercise 2 • Question Word Order</span>
+            <h2 class="sec-title">Order the Question</h2>
+            <p class="sec-sub" style="margin-bottom:0;">Tap the words in the right order to build Present Simple and Present Continuous questions across different subject pronouns.</p>
+          </div>
+          <div style="background:#f1f5f9; border:1px solid var(--border); padding:8px 14px; border-radius:12px; font-weight:800; font-size:13px;">
+            Progress: <span style="color:var(--amber);" id="ord-score-text">0 / 12</span>
+          </div>
+        </div>
+
+        <div class="items-stack" id="ord-list"></div>
+
+        <div class="panel-footer">
+          <button type="button" class="action-btn secondary" onclick="resetOrder(true)">
+            <i class="fa-solid fa-rotate"></i>
+            <span>Reset &amp; Shuffle</span>
+          </button>
+          <button type="button" class="action-btn teal" onclick="switchTab('listen')">
+            <span>Next Exercise: Listening Practice</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LISTENING PRACTICE -->
+    <section class="tab-panel" id="tab-panel-listen">
+      <div class="surface-card">
+        <div class="q-top" style="margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border);">
+          <div>
+            <span class="sec-kicker">Exercise 3 • Listening Dictation</span>
+            <h2 class="sec-title">Listen &amp; Type the Question</h2>
+            <p class="sec-sub" style="margin-bottom:0;">Press <strong>Listen</strong> and type the question you hear. Use <strong>Hint</strong> or <strong>+1 Letter</strong> whenever needed.</p>
+          </div>
+          <div style="background:#f1f5f9; border:1px solid var(--border); padding:8px 14px; border-radius:12px; font-weight:800; font-size:13px;">
+            Progress: <span style="color:var(--teal);" id="ls-score-text">0 / 12</span>
+          </div>
+        </div>
+
+        <div class="items-stack" id="ls-list"></div>
+
+        <div class="panel-footer">
+          <button type="button" class="action-btn secondary" onclick="resetListen(true)">
+            <i class="fa-solid fa-rotate"></i>
+            <span>Reset &amp; Shuffle</span>
+          </button>
+          <button type="button" class="action-btn teal" onclick="switchTab('overview')">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Back to Grammar Summary</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Dictionary Modal -->
+  <div class="modal-backdrop" id="dict-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3><i class="fa-solid fa-book" style="color:var(--teal); margin-right:8px;"></i>Cambridge Dictionary</h3>
+        <button type="button" class="close-x" onclick="closeModal('dict-modal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p style="font-size:13.5px; color:var(--slate); margin-top:0;">Look up any English term on Cambridge Dictionary:</p>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="dict-input" class="listen-input" onkeydown="if(event.key==='Enter') lookupCambridge()" placeholder="e.g. colleague, exhausted, jacket..." />
+        <button type="button" class="action-btn teal" onclick="lookupCambridge()">Search</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div class="modal-backdrop" id="help-modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3><i class="fa-solid fa-circle-question" style="color:var(--amber); margin-right:8px;"></i>How to Use This Page</h3>
+        <button type="button" class="close-x" onclick="closeModal('help-modal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <ul style="margin:0; padding-left:18px; font-size:13.5px; color:var(--slate); display:flex; flex-direction:column; gap:8px;">
+        <li><strong>Tabs 1–4:</strong> Click any tab at the top to switch between the Grammar Summary and the three exercises.</li>
+        <li><strong>Drag &amp; Drop:</strong> Drag a WH- chip into a slot (or click a slot and tap a chip). Each used chip is crossed out individually.</li>
+        <li><strong>Instant Check:</strong> Answers check automatically as you drop, tap, or type—no Check button needed.</li>
+        <li><strong>Voice Selector:</strong> Pick British or American English (Female or Male) in the top header.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Celebration Modal -->
+  <div class="modal-backdrop" id="celebration-modal">
+    <div class="modal-box" style="text-align:center;">
+      <div style="width:68px; height:68px; border-radius:18px; background:var(--amber-light); color:var(--amber); display:flex; align-items:center; justify-content:center; font-size:30px; margin:0 auto 14px;">
+        <i class="fa-solid fa-trophy"></i>
+      </div>
+      <h3 id="cel-title" style="margin:0 0 8px; font-size:22px; font-weight:800;">Great Job!</h3>
+      <p id="cel-msg" style="margin:0 0 20px; font-size:14px; color:var(--slate);"></p>
+      <button type="button" class="action-btn teal" id="cel-next-btn" onclick="continueFromCelebration()">Continue</button>
+    </div>
+  </div>
+
+  <div class="toast-box" id="toast-box"></div>
+
+  <footer class="site-footer">
+    Merry Mery English • Interactive WH- Questions Practice (Present Simple &amp; Present Continuous)
+  </footer>
+
+  <script>
+    // --- AUDIO & VOICE ---
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    let voicesCache = [];
+    let summaryPlaying = false;
+    let summaryPaused = false;
+    let nextTabAfterCelebration = 'overview';
+
+    function loadVoicesList() {
+      if ('speechSynthesis' in window) {
+        voicesCache = window.speechSynthesis.getVoices();
+      }
+    }
+    if ('speechSynthesis' in window) {
+      loadVoicesList();
+      window.speechSynthesis.onvoiceschanged = loadVoicesList;
+    }
+
+    function playTone(kind) {
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (kind === 'success') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.16);
+        gain.gain.setValueAtTime(0.16, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.28);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.28);
+      } else if (kind === 'error') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(210, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(150, audioCtx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.25);
+      } else {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(640, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.05);
+      }
+    }
+
+    function buildUtterance(text) {
+      const u = new SpeechSynthesisUtterance(text);
+      const val = document.getElementById('voice-selector').value;
+      const isUK = val.startsWith('uk');
+      const isFemale = val.endsWith('female');
+      u.lang = isUK ? 'en-GB' : 'en-US';
+      u.rate = 0.92;
+      u.pitch = isFemale ? 1.08 : 0.88;
+
+      if (voicesCache.length > 0) {
+        const prefix = isUK ? 'en-GB' : 'en-US';
+        const pool = voicesCache.filter(v => v.lang.replace('_', '-').startsWith(prefix));
+        const hints = isFemale
+          ? ['female', 'libby', 'sonia', 'hazel', 'susan', 'kate', 'serena', 'samantha', 'victoria', 'zira', 'jenny']
+          : ['male', 'ryan', 'george', 'daniel', 'arthur', 'oliver', 'david', 'mark', 'guy', 'alex'];
+        const match = pool.find(v => hints.some(h => v.name.toLowerCase().includes(h))) || pool[0];
+        if (match) u.voice = match;
+      }
+      return u;
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      summaryPlaying = false;
+      summaryPaused = false;
+      setSummaryAudioLabel('Ready to play', 'Listen', 'fa-play');
+      window.speechSynthesis.speak(buildUtterance(text));
+    }
+
+    function onVoiceChange() {
+      playTone('click');
+      const opt = document.getElementById('voice-selector').selectedOptions[0].text;
+      showToast('Voice set to ' + opt);
+    }
+
+    function toggleSummaryAudio() {
+      if (!('speechSynthesis' in window)) return;
+      if (summaryPlaying && !summaryPaused) {
+        window.speechSynthesis.pause();
+        summaryPaused = true;
+        setSummaryAudioLabel('Paused', 'Resume', 'fa-play');
+      } else if (summaryPlaying && summaryPaused) {
+        window.speechSynthesis.resume();
+        summaryPaused = false;
+        setSummaryAudioLabel('Playing...', 'Pause', 'fa-pause');
+      } else {
+        window.speechSynthesis.cancel();
+        const script = 'The six WH- question words in English are Who, What, Where, When, Why, and How. Remember that How is included among the WH- question words even though it starts with H. Use Who for people, What for things, professions, or contact details, Where for places, When for time, Why for reasons or moods, and How for method or frequency.';
+        const u = buildUtterance(script);
+        u.onend = () => {
+          summaryPlaying = false;
+          summaryPaused = false;
+          setSummaryAudioLabel('Ready to play', 'Listen', 'fa-play');
+        };
+        summaryPlaying = true;
+        summaryPaused = false;
+        setSummaryAudioLabel('Playing...', 'Pause', 'fa-pause');
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function stopSummaryAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      summaryPlaying = false;
+      summaryPaused = false;
+      setSummaryAudioLabel('Ready to play', 'Listen', 'fa-play');
+    }
+
+    function setSummaryAudioLabel(status, btnText, iconClass) {
+      document.getElementById('summary-audio-status').textContent = status;
+      document.getElementById('summary-play-btn').innerHTML = `<i class="fa-solid ${iconClass}" style="color:var(--teal);"></i><span>${btnText}</span>`;
+    }
+
+    // --- 6 WH CARDS DATA (WH- word as main title, usage pill below) ---
+    const sixWhCards = [
+      {
+        num: 1,
+        title: 'WHO',
+        pill: 'People',
+        desc: 'Used to ask about a person, family member, colleague, boss, or partner.',
+        exampleHtml: '"<strong>Who</strong> is the new designer talking to our boss right now?"',
+        audio: 'Who. Used to ask about people. Who is the new designer talking to our boss right now?'
+      },
+      {
+        num: 2,
+        title: 'WHAT',
+        pill: 'Things & Professions',
+        desc: 'Used to ask about a thing, profession, clothes, belongings, or contact details.',
+        exampleHtml: '"<strong>What</strong> is your email address and phone number?"',
+        audio: 'What. Used to ask about things and professions. What is your email address and phone number?'
+      },
+      {
+        num: 3,
+        title: 'WHERE',
+        pill: 'Places & Origin',
+        desc: 'Used to ask about a place, country, city, or nationality origin.',
+        exampleHtml: '"<strong>Where</strong> does your Brazilian colleague live?"',
+        audio: 'Where. Used to ask about places and origin. Where does your Brazilian colleague live?'
+      },
+      {
+        num: 4,
+        title: 'WHEN',
+        pill: 'Time & Schedules',
+        desc: 'Used to ask about a time, day, or free-time routine.',
+        exampleHtml: '"<strong>When</strong> does she practise tennis at the sports club?"',
+        audio: 'When. Used to ask about time and schedules. When does she practise tennis at the sports club?'
+      },
+      {
+        num: 5,
+        title: 'WHY',
+        pill: 'Reasons & Moods',
+        desc: 'Used to ask about a reason or mood, such as feeling busy, tired, or excited.',
+        exampleHtml: '"<strong>Why</strong> are you feeling so excited about the concert tonight?"',
+        audio: 'Why. Used to ask about reasons and moods. Why are you feeling so excited about the concert tonight?'
+      },
+      {
+        num: 6,
+        title: 'HOW',
+        pill: 'Method & Frequency (included in the 6 WH- words)',
+        desc: 'Used to ask about a method, state, or frequency (how often) for hobbies, sports, and culture.',
+        exampleHtml: '"<strong>How often</strong> do you visit art museums or live concerts?"',
+        audio: 'How, included in the six WH- words. Used to ask about method and frequency. How often do you visit art museums or live concerts?'
+      }
+    ];
+
+    function renderSixWhCards() {
+      const grid = document.getElementById('six-wh-grid');
+      grid.innerHTML = sixWhCards.map(c => `
+        <article class="wh-info-card">
+          <div>
+            <div class="wh-card-top">
+              <span class="wh-num-badge">${c.num}</span>
+              <button type="button" class="wh-audio-circle" onclick="speakText('${c.audio.replace(/'/g, "\'")}')" title="Listen">
+                <i class="fa-solid fa-volume-high"></i>
+              </button>
+            </div>
+            <h4 class="wh-card-heading">${c.title}</h4>
+            <span class="wh-code-pill">${c.pill}</span>
+            <p class="wh-card-desc">${c.desc}</p>
+          </div>
+          <div class="wh-example-box">${c.exampleHtml}</div>
+        </article>
+      `).join('');
+    }
+
+    // --- TAB SWITCHING ---
+    function switchTab(tabId) {
+      playTone('click');
+      stopSummaryAudio();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+      const panel = document.getElementById('tab-panel-' + tabId);
+      const btn = document.getElementById('tab-btn-' + tabId);
+      if (panel) panel.classList.add('active');
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- SHUFFLE UTILITY ---
+    function shuffleInPlace(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // --- EXERCISE 1: FILL IN THE GAPS (DRAG & DROP WITH INDIVIDUAL CROSSED-OUT CHIPS) ---
+    const ddSource = [
+      { id: 'dd1', ans: 'What', after: 'is your email address and phone number for the team list?', hint: 'Ask about contact details.' },
+      { id: 'dd2', ans: 'Where', after: 'does your Brazilian colleague live in São Paulo?', hint: 'Ask about the city or place where someone lives.' },
+      { id: 'dd3', ans: 'Who', after: 'is the new manager talking to our boss right now?', hint: 'Ask about a person at work.' },
+      { id: 'dd4', ans: 'Why', after: 'are you looking so tired and busy this morning?', hint: 'Ask for the reason behind a mood.' },
+      { id: 'dd5', ans: 'How', after: 'often do you and your partner play tennis at weekends?', hint: 'Use How + often to ask about frequency in a sport.' },
+      { id: 'dd6', ans: 'When', after: 'does your sister go to her music class?', hint: 'Ask about the time or day of a hobby.' },
+      { id: 'dd7', ans: 'What', after: 'does your cousin do as a profession in Canada?', hint: 'Ask about a job or profession.' },
+      { id: 'dd8', ans: 'Why', after: 'is your niece feeling so excited about the concert tonight?', hint: 'Ask why she feels excited right now.' },
+      { id: 'dd9', ans: 'Where', after: 'are your parents staying during their trip to Spain?', hint: 'Ask about a place or country.' },
+      { id: 'dd10', ans: 'Who', after: 'is wearing that bright jacket near the reception?', hint: 'Ask about the person wearing clothes.' },
+      { id: 'dd11', ans: 'How', after: 'do you keep your personal keys and bag safe when travelling?', hint: 'Ask about the method or way to do something.' },
+      { id: 'dd12', ans: 'When', after: 'are they visiting the art museum with their family?', hint: 'Ask about time for a cultural activity.' }
+    ];
+
+    let ddQuestions = [];
+    let ddChips = [];
+    let ddSolved = {};
+    let ddSelectedSlot = null;
+    let ddErrors = 0;
+    let ddDoneModalShown = false;
+
+    function resetDragDrop(notify = false) {
+      if (notify) playTone('click');
+      ddErrors = 0;
+      ddDoneModalShown = false;
+      ddSolved = {};
+      ddSelectedSlot = null;
+      ddQuestions = shuffleInPlace(JSON.parse(JSON.stringify(ddSource)));
+
+      ddChips = shuffleInPlace(
+        ddQuestions.map((q, idx) => ({
+          chipId: 'ddchip-' + idx + '-' + q.ans.toLowerCase(),
+          word: q.ans,
+          usedBy: null
+        }))
+      );
+
+      renderDragDrop();
+      refreshBadges();
+      if (notify) showToast('Fill in the Gaps shuffled and reset');
+    }
+
+    function renderDragDrop() {
+      const bank = document.getElementById('dd-bank');
+      bank.innerHTML = ddChips.map(ch => {
+        const isUsed = ch.usedBy !== null;
+        return `
+          <button
+            type="button"
+            id="${ch.chipId}"
+            class="wh-chip ${isUsed ? 'used' : ''}"
+            draggable="${!isUsed}"
+            ondragstart="onDdDragStart(event, '${ch.chipId}')"
+            onclick="onDdChipClick('${ch.chipId}')"
+          >${ch.word}</button>
+        `;
+      }).join('');
+
+      const list = document.getElementById('dd-list');
+      list.innerHTML = ddQuestions.map((q, idx) => {
+        const solvedChip = ddSolved[q.id];
+        const isSolved = Boolean(solvedChip);
+        const isArmed = ddSelectedSlot === q.id && !isSolved;
+        const spoken = `${q.ans} ${q.after}`;
+
+        return `
+          <div class="q-card ${isSolved ? 'solved' : ''}" id="dd-card-${q.id}">
+            <div class="q-top">
+              <span class="q-num">Question ${idx + 1} of ${ddQuestions.length}</span>
+              <div class="q-actions">
+                <button type="button" class="small-btn" onclick="toggleHintBox('dd-hint-${q.id}')">
+                  <i class="fa-solid fa-lightbulb" style="color:var(--amber);"></i> Hint
+                </button>
+                <button type="button" class="small-btn" onclick="speakText('${spoken.replace(/'/g, "\'")}')">
+                  <i class="fa-solid fa-volume-high" style="color:var(--teal);"></i> Listen
+                </button>
+              </div>
+            </div>
+            <div class="q-sentence-row">
+              <span
+                class="drop-target ${isSolved ? 'filled' : (isArmed ? 'armed' : '')}"
+                id="dd-slot-${q.id}"
+                ondragover="event.preventDefault()"
+                ondrop="onDdDrop(event, '${q.id}')"
+                onclick="armDdSlot('${q.id}')"
+              >${isSolved ? q.ans : (isArmed ? 'Tap a word...' : 'Drop / Tap')}</span>
+              <span>${q.after}</span>
+              ${isSolved ? '<i class="fa-solid fa-circle-check" style="color:var(--green); font-size:18px;"></i>' : ''}
+            </div>
+            <div class="hint-box" id="dd-hint-${q.id}"><strong>Hint:</strong> ${q.hint}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function armDdSlot(qId) {
+      if (ddSolved[qId]) return;
+      playTone('click');
+      ddSelectedSlot = ddSelectedSlot === qId ? null : qId;
+      renderDragDrop();
+    }
+
+    function onDdDragStart(ev, chipId) {
+      ev.dataTransfer.setData('text/plain', chipId);
+    }
+
+    function onDdDrop(ev, qId) {
+      ev.preventDefault();
+      const chipId = ev.dataTransfer.getData('text/plain');
+      if (chipId) tryPlaceDdChip(qId, chipId);
+    }
+
+    function onDdChipClick(chipId) {
+      const chip = ddChips.find(c => c.chipId === chipId);
+      if (!chip || chip.usedBy !== null) return;
+      let targetId = ddSelectedSlot;
+      if (!targetId || ddSolved[targetId]) {
+        const nextQ = ddQuestions.find(q => !ddSolved[q.id]);
+        if (!nextQ) return;
+        targetId = nextQ.id;
+      }
+      tryPlaceDdChip(targetId, chipId);
+    }
+
+    function tryPlaceDdChip(qId, chipId) {
+      if (ddSolved[qId]) return;
+      const q = ddQuestions.find(item => item.id === qId);
+      const chip = ddChips.find(c => c.chipId === chipId);
+      if (!q || !chip || chip.usedBy !== null) return;
+
+      if (chip.word.toLowerCase() === q.ans.toLowerCase()) {
+        playTone('success');
+        chip.usedBy = qId;
+        ddSolved[qId] = chipId;
+        ddSelectedSlot = null;
+        renderDragDrop();
+        refreshBadges();
+
+        if (Object.keys(ddSolved).length === ddQuestions.length && !ddDoneModalShown) {
+          ddDoneModalShown = true;
+          showCelebration('Fill in the Gaps', ddQuestions.length, ddErrors, 'order');
+        }
+      } else {
+        playTone('error');
+        ddErrors++;
+        const card = document.getElementById('dd-card-' + qId);
+        if (card) {
+          card.classList.add('error-flash');
+          setTimeout(() => card.classList.remove('error-flash'), 400);
+        }
+      }
+    }
+
+    // --- EXERCISE 2: ORDER THE QUESTION ---
+    const ordSource = [
+      { id: 'o1', ctx: 'Pronoun: I • Present Simple (Contact)', words: ['What', 'do', 'I', 'write', 'in', 'the', 'contact', 'form?'], correct: 'What do I write in the contact form?', hint: 'What + do + I + base verb.' },
+      { id: 'o2', ctx: 'Pronoun: You • Present Continuous (Mood)', words: ['Why', 'are', 'you', 'feeling', 'so', 'excited', 'today?'], correct: 'Why are you feeling so excited today?', hint: 'Why + are + you + feeling.' },
+      { id: 'o3', ctx: 'Pronoun: He • Present Simple (Nationality)', words: ['Where', 'does', 'he', 'come', 'from', 'originally?'], correct: 'Where does he come from originally?', hint: 'Where + does + he + come from.' },
+      { id: 'o4', ctx: 'Pronoun: She • Present Continuous (Clothes)', words: ['What', 'is', 'she', 'wearing', 'for', 'the', 'meeting?'], correct: 'What is she wearing for the meeting?', hint: 'What + is + she + wearing.' },
+      { id: 'o5', ctx: 'Pronoun: It • Present Simple (Schedule)', words: ['When', 'does', 'it', 'start', 'on', 'Monday', 'mornings?'], correct: 'When does it start on Monday mornings?', hint: 'When + does + it + start.' },
+      { id: 'o6', ctx: 'Pronoun: We • Present Continuous (Sport)', words: ['Where', 'are', 'we', 'playing', 'football', 'this', 'evening?'], correct: 'Where are we playing football this evening?', hint: 'Where + are + we + playing.' },
+      { id: 'o7', ctx: 'Pronoun: They • Present Simple (Frequency)', words: ['How', 'often', 'do', 'they', 'watch', 'films', 'together?'], correct: 'How often do they watch films together?', hint: 'How often + do + they + watch.' },
+      { id: 'o8', ctx: 'Pronoun: She • Present Simple (Profession)', words: ['What', 'does', 'she', 'do', 'for', 'a', 'living?'], correct: 'What does she do for a living?', hint: 'What + does + she + do.' },
+      { id: 'o9', ctx: 'Pronoun: He • Present Continuous (Workplace)', words: ['Who', 'is', 'he', 'helping', 'with', 'the', 'report', 'now?'], correct: 'Who is he helping with the report now?', hint: 'Who + is + he + helping.' },
+      { id: 'o10', ctx: 'Pronoun: You • Present Simple (Belongings)', words: ['Where', 'do', 'you', 'keep', 'your', 'laptop', 'and', 'keys?'], correct: 'Where do you keep your laptop and keys?', hint: 'Where + do + you + keep.' },
+      { id: 'o11', ctx: 'Pronoun: They • Present Continuous (Mood: Busy)', words: ['Why', 'are', 'they', 'so', 'busy', 'this', 'week?'], correct: 'Why are they so busy this week?', hint: 'Why + are + they + adjective.' },
+      { id: 'o12', ctx: 'Pronoun: We • Present Simple (Culture)', words: ['How', 'often', 'do', 'we', 'visit', 'the', 'bookshop?'], correct: 'How often do we visit the bookshop?', hint: 'How often + do + we + visit.' }
+    ];
+
+    let ordQuestions = [];
+    let ordState = {};
+    let ordErrors = 0;
+    let ordDoneModalShown = false;
+
+    function resetOrder(notify = false) {
+      if (notify) playTone('click');
+      ordErrors = 0;
+      ordDoneModalShown = false;
+      ordState = {};
+      ordQuestions = shuffleInPlace(JSON.parse(JSON.stringify(ordSource))).map(q => {
+        q.tiles = shuffleInPlace([...q.words]);
+        if (q.tiles.join(' ') === q.words.join(' ')) q.tiles.reverse();
+        return q;
+      });
+      renderOrder();
+      refreshBadges();
+      if (notify) showToast('Order the Question shuffled and reset');
+    }
+
+    function renderOrder() {
+      const list = document.getElementById('ord-list');
+      list.innerHTML = ordQuestions.map((q, idx) => {
+        const st = ordState[q.id] || { built: [], solved: false };
+        const usedMap = {};
+        st.built.forEach(w => { usedMap[w] = (usedMap[w] || 0) + 1; });
+
+        const tilesHtml = q.tiles.map(w => {
+          let isUsed = false;
+          if (usedMap[w] && usedMap[w] > 0) {
+            usedMap[w]--;
+            isUsed = true;
+          }
+          return `
+            <button
+              type="button"
+              class="word-tile"
+              ${isUsed || st.solved ? 'disabled' : ''}
+              onclick="pickOrdTile('${q.id}', '${w.replace(/'/g, "\'")}')"
+            >${w}</button>
+          `;
+        }).join('');
+
+        return `
+          <div class="q-card ${st.solved ? 'solved' : ''}" id="ord-card-${q.id}">
+            <div class="q-top">
+              <span class="q-num">Question ${idx + 1} of ${ordQuestions.length}</span>
+              <span class="context-pill">${q.ctx}</span>
+            </div>
+
+            <div class="built-slot ${st.solved ? 'done' : ''}">
+              ${
+                st.built.length === 0
+                  ? '<span style="font-size:13px; color:var(--muted); font-style:italic;">Click words below in order...</span>'
+                  : st.built.map((w, bIdx) => `
+                      <span class="placed-word" onclick="${st.solved ? '' : `removeOrdTile('${q.id}', ${bIdx})`}">
+                        <span>${w}</span>
+                        ${!st.solved ? '<i class="fa-solid fa-xmark" style="font-size:10px;"></i>' : ''}
+                      </span>
+                    `).join('')
+              }
+              ${st.solved ? '<i class="fa-solid fa-circle-check" style="color:var(--green); font-size:18px; margin-left:auto;"></i>' : ''}
+            </div>
+
+            ${!st.solved ? `<div class="tile-pool">${tilesHtml}</div>` : ''}
+
+            <div class="q-top" style="margin-bottom:0; margin-top:8px;">
+              <div class="q-actions">
+                ${!st.solved ? `<button type="button" class="small-btn" onclick="clearOrd('${q.id}')">Clear</button>` : ''}
+                <button type="button" class="small-btn" onclick="toggleHintBox('ord-hint-${q.id}')">
+                  <i class="fa-solid fa-lightbulb" style="color:var(--amber);"></i> Hint
+                </button>
+              </div>
+              <button type="button" class="small-btn" onclick="speakText('${q.correct.replace(/'/g, "\'")}')">
+                <i class="fa-solid fa-volume-high" style="color:var(--teal);"></i> Listen
+              </button>
+            </div>
+            <div class="hint-box" id="ord-hint-${q.id}"><strong>Hint:</strong> ${q.hint}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pickOrdTile(qId, word) {
+      const q = ordQuestions.find(item => item.id === qId);
+      if (!ordState[qId]) ordState[qId] = { built: [], solved: false };
+      const st = ordState[qId];
+      if (st.solved) return;
+
+      const expected = q.words[st.built.length];
+      if (word === expected) {
+        playTone('success');
+        st.built.push(word);
+        if (st.built.length === q.words.length) {
+          st.solved = true;
+          refreshBadges();
+          const count = Object.values(ordState).filter(s => s.solved).length;
+          if (count === ordQuestions.length && !ordDoneModalShown) {
+            ordDoneModalShown = true;
+            showCelebration('Order the Question', ordQuestions.length, ordErrors, 'listen');
+          }
+        }
+        renderOrder();
+      } else {
+        playTone('error');
+        ordErrors++;
+        const card = document.getElementById('ord-card-' + qId);
+        if (card) {
+          card.classList.add('error-flash');
+          setTimeout(() => card.classList.remove('error-flash'), 400);
+        }
+      }
+    }
+
+    function removeOrdTile(qId, idx) {
+      playTone('click');
+      if (ordState[qId] && !ordState[qId].solved) {
+        ordState[qId].built.splice(idx, 1);
+        renderOrder();
+      }
+    }
+
+    function clearOrd(qId) {
+      playTone('click');
+      if (ordState[qId] && !ordState[qId].solved) {
+        ordState[qId].built = [];
+        renderOrder();
+      }
+    }
+
+    // --- EXERCISE 3: LISTENING PRACTICE ---
+    const lsSource = [
+      { id: 'l1', sentence: 'Where does your Italian colleague work?', hint: 'Starts with Where + does + nationality + work.' },
+      { id: 'l2', sentence: 'What is your partner wearing today?', hint: 'Present Continuous question about clothes.' },
+      { id: 'l3', sentence: 'Why are they so tired this evening?', hint: 'Asks for a reason with mood "tired".' },
+      { id: 'l4', sentence: 'How often does she play tennis?', hint: 'Frequency question about a sport.' },
+      { id: 'l5', sentence: 'When do you call your family?', hint: 'Time question with pronoun "you".' },
+      { id: 'l6', sentence: 'Who is your boss in this office?', hint: 'Question about a person at work.' },
+      { id: 'l7', sentence: 'What is her phone number?', hint: 'Question about a contact detail.' },
+      { id: 'l8', sentence: 'Why is he looking so busy right now?', hint: 'Present Continuous question with mood "busy".' },
+      { id: 'l9', sentence: 'Where are we meeting for coffee?', hint: 'Present Continuous question with pronoun "we".' },
+      { id: 'l10', sentence: 'How do you travel to work every day?', hint: 'Method question in Present Simple.' },
+      { id: 'l11', sentence: 'When are they visiting the art gallery?', hint: 'Present Continuous question about culture.' },
+      { id: 'l12', sentence: 'What does your brother do in his free time?', hint: 'Hobby question with pronoun "your brother".' }
+    ];
+
+    let lsQuestions = [];
+    let lsState = {};
+    let lsErrors = 0;
+    let lsDoneModalShown = false;
+
+    function resetListen(notify = false) {
+      if (notify) playTone('click');
+      lsErrors = 0;
+      lsDoneModalShown = false;
+      lsState = {};
+      lsQuestions = shuffleInPlace(JSON.parse(JSON.stringify(lsSource)));
+      renderListen();
+      refreshBadges();
+      if (notify) showToast('Listening Practice shuffled and reset');
+    }
+
+    function normSentence(s) {
+      return s.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    function renderListen() {
+      const list = document.getElementById('ls-list');
+      list.innerHTML = lsQuestions.map((q, idx) => {
+        const st = lsState[q.id] || { val: '', letters: 0, solved: false };
+        return `
+          <div class="q-card ${st.solved ? 'solved' : ''}">
+            <div class="q-top">
+              <span class="q-num">Sentence ${idx + 1} of ${lsQuestions.length}</span>
+              ${st.solved ? '<span style="font-size:12px; font-weight:800; color:var(--green);"><i class="fa-solid fa-check"></i> Completed</span>' : ''}
+            </div>
+
+            <div class="q-actions" style="margin-bottom:10px; flex-wrap:wrap;">
+              <button type="button" class="small-btn" onclick="speakText('${q.sentence.replace(/'/g, "\'")}')">
+                <i class="fa-solid fa-volume-high" style="color:var(--teal);"></i> Listen
+              </button>
+              <button type="button" class="small-btn" onclick="toggleHintBox('ls-hint-${q.id}')">
+                <i class="fa-solid fa-lightbulb" style="color:var(--amber);"></i> Hint
+              </button>
+              ${!st.solved ? `
+                <button type="button" class="small-btn amber-soft" onclick="addOneLetter('${q.id}')">
+                  +1 Letter
+                </button>
+              ` : ''}
+            </div>
+
+            <input
+              type="text"
+              id="ls-input-${q.id}"
+              class="listen-input ${st.solved ? 'solved-input' : ''}"
+              value="${st.val.replace(/"/g, '&quot;')}"
+              ${st.solved ? 'disabled' : ''}
+              oninput="onLsInput('${q.id}', this.value)"
+              onblur="onLsBlur('${q.id}')"
+              placeholder="Type what you hear..."
+            />
+
+            <div class="hint-box" id="ls-hint-${q.id}"><strong>Hint:</strong> ${q.hint}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function onLsInput(qId, val) {
+      if (!lsState[qId]) lsState[qId] = { val: '', letters: 0, solved: false };
+      const st = lsState[qId];
+      if (st.solved) return;
+      st.val = val;
+
+      const q = lsQuestions.find(item => item.id === qId);
+      if (normSentence(val) === normSentence(q.sentence)) {
+        st.val = q.sentence;
+        st.solved = true;
+        playTone('success');
+        renderListen();
+        refreshBadges();
+
+        const count = Object.values(lsState).filter(s => s.solved).length;
+        if (count === lsQuestions.length && !lsDoneModalShown) {
+          lsDoneModalShown = true;
+          showCelebration('Listening Practice', lsQuestions.length, lsErrors, 'overview');
+        }
+      }
+    }
+
+    function onLsBlur(qId) {
+      const st = lsState[qId];
+      if (!st || st.solved || !st.val.trim()) return;
+      const q = lsQuestions.find(item => item.id === qId);
+      if (normSentence(st.val) !== normSentence(q.sentence)) {
+        lsErrors++;
+        playTone('error');
+        const inp = document.getElementById('ls-input-' + qId);
+        if (inp) {
+          inp.classList.add('error-flash');
+          setTimeout(() => inp.classList.remove('error-flash'), 400);
+        }
+      }
+    }
+
+    function addOneLetter(qId) {
+      const q = lsQuestions.find(item => item.id === qId);
+      if (!lsState[qId]) lsState[qId] = { val: '', letters: 0, solved: false };
+      const st = lsState[qId];
+      if (st.solved) return;
+
+      playTone('click');
+      let prefix = 0;
+      while (
+        prefix < st.val.length &&
+        prefix < q.sentence.length &&
+        st.val[prefix].toLowerCase() === q.sentence[prefix].toLowerCase()
+      ) {
+        prefix++;
+      }
+      const nextLen = Math.min(q.sentence.length, Math.max(prefix, st.letters) + 1);
+      st.letters = nextLen;
+      const updated = q.sentence.slice(0, nextLen);
+      st.val = updated;
+
+      renderListen();
+      const inp = document.getElementById('ls-input-' + qId);
+      if (inp) {
+        inp.focus();
+        inp.setSelectionRange(updated.length, updated.length);
+      }
+      onLsInput(qId, updated);
+    }
+
+    // --- BADGES, HINTS, MODALS & CELEBRATION ---
+    function refreshBadges() {
+      const ddCount = Object.keys(ddSolved).length;
+      const ordCount = Object.values(ordState).filter(s => s.solved).length;
+      const lsCount = Object.values(lsState).filter(s => s.solved).length;
+
+      document.getElementById('badge-dragdrop').textContent = `${ddCount}/12`;
+      document.getElementById('dd-score-text').textContent = `${ddCount} / 12`;
+
+      document.getElementById('badge-order').textContent = `${ordCount}/12`;
+      document.getElementById('ord-score-text').textContent = `${ordCount} / 12`;
+
+      document.getElementById('badge-listen').textContent = `${lsCount}/12`;
+      document.getElementById('ls-score-text').textContent = `${lsCount} / 12`;
+    }
+
+    function toggleHintBox(id) {
+      playTone('click');
+      const box = document.getElementById(id);
+      if (box) box.classList.toggle('visible');
+    }
+
+    function openModal(id) {
+      playTone('click');
+      document.getElementById(id).classList.add('open');
+      if (id === 'dict-modal') {
+        setTimeout(() => document.getElementById('dict-input').focus(), 40);
+      }
+    }
+
+    function closeModal(id) {
+      playTone('click');
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function lookupCambridge() {
+      const q = document.getElementById('dict-input').value.trim();
+      const base = 'https://dictionary.cambridge.org/dictionary/english-spanish/';
+      const url = q ? base + encodeURIComponent(q.toLowerCase()) : base;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function showCelebration(title, total, errors, nextTab) {
+      nextTabAfterCelebration = nextTab;
+      const acc = Math.max(0, Math.round((total / (total + errors)) * 100));
+      document.getElementById('cel-title').textContent =
+        errors === 0 ? '🎉 100% Flawless First Try!' : '🌟 Exercise Completed!';
+      document.getElementById('cel-msg').textContent =
+        `You finished ${title} with ${acc}% accuracy (${errors} error${errors === 1 ? '' : 's'}).`;
+      document.getElementById('cel-next-btn').textContent =
+        nextTab === 'overview' ? 'Back to Summary ➔' : 'Next Exercise ➔';
+      document.getElementById('celebration-modal').classList.add('open');
+
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 140, spread: 80, origin: { y: 0.6 } });
+      }
+    }
+
+    function continueFromCelebration() {
+      playTone('click');
+      document.getElementById('celebration-modal').classList.remove('open');
+      switchTab(nextTabAfterCelebration);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-box');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    window.onload = function() {
+      renderSixWhCards();
+      resetDragDrop(false);
+      resetOrder(false);
+      resetListen(false);
+    };
+  </script>
+</body>
+</html>
