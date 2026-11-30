@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Mery English – B2 Christmas Reading &amp; Past Tenses</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f3f7f8;
+      color: #1e293b;
+    }
+    .font-serif-reading {
+      font-family: 'Lora', Georgia, serif;
+    }
+    .header-bg {
+      background-color: #104552;
+    }
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      border: 2.5px solid #ffffff;
+      object-fit: cover;
+      background-color: #ffffff;
+    }
+    .header-pill-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 8px 14px;
+      font-size: 0.875rem;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .header-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+    .tab-btn {
+      transition: all 0.2s ease;
+      border-bottom: 3px solid transparent;
+    }
+    .tab-btn.active {
+      color: #104552;
+      border-bottom-color: #104552;
+      background-color: #ffffff;
+      font-weight: 700;
+    }
+    .vocab-highlight {
+      background-color: #e6f4f1;
+      color: #0f4c5c;
+      border-bottom: 2px dashed #1b7a8c;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .vocab-highlight:hover {
+      background-color: #bce6de;
+      color: #09323d;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .shake {
+      animation: shake 0.3s ease-in-out;
+    }
+    .gap-input {
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-weight: 600;
+      color: #0f172a;
+      background-color: #ffffff;
+      transition: all 0.2s ease;
+      outline: none;
+      min-width: 170px;
+      text-align: center;
+    }
+    .gap-input:focus {
+      border-color: #104552;
+      box-shadow: 0 0 0 3px rgba(16, 69, 82, 0.15);
+    }
+    .gap-input.correct {
+      border-color: #16a34a;
+      background-color: #dcfce7;
+      color: #15803d;
+    }
+    .gap-input.incorrect {
+      border-color: #dc2626;
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+    .dict-input.correct {
+      border-color: #16a34a;
+      background-color: #dcfce7;
+      color: #15803d;
+    }
+    .dict-input.incorrect {
+      border-color: #dc2626;
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50 hidden"></canvas>
+
+  <!-- HEADER -->
+  <header class="header-bg text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Left Brand -->
+      <div class="flex items-center gap-3.5">
+        <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23104552%22/><text x=%2250%22 y=%2260%22 font-size=%2238%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>MM</text></svg>';">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">Merry Mery English</h1>
+          <p class="text-xs sm:text-sm text-white/80 font-medium">Interactive B2 Reading, Grammar &amp; Listening • Last Christmas</p>
+        </div>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex flex-wrap items-center gap-2.5 lg:ml-auto justify-end">
+        <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.22); border-radius: 12px; padding: 6px 10px;" class="flex items-center gap-2">
+          <label for="voice-select" class="text-xs sm:text-sm font-semibold text-white whitespace-nowrap">🎙️ Voice:</label>
+          <select id="voice-select" class="bg-white text-slate-900 text-xs sm:text-sm font-semibold rounded-lg px-2.5 py-1 outline-none cursor-pointer">
+            <option value="uk-female">British Female (UK)</option>
+            <option value="uk-male">British Male (UK)</option>
+            <option value="us-female">American Female (US)</option>
+            <option value="us-male">American Male (US)</option>
+          </select>
+        </div>
+
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="header-pill-btn">
+          📖 Dictionary
+        </a>
+
+        <button onclick="openHelpModal()" class="header-pill-btn">
+          ❓ Help
+        </button>
+
+        <a href="index.html" class="header-pill-btn">
+          🏠 Home
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="bg-slate-100 border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex overflow-x-auto no-scrollbar">
+      <button id="tab-btn-reading" onclick="switchTab('reading')" class="tab-btn active px-5 py-3.5 text-sm sm:text-base whitespace-nowrap text-slate-600 hover:text-slate-900">
+        1. Reading &amp; Vocabulary Pop-ups
+      </button>
+      <button id="tab-btn-comprehension" onclick="switchTab('comprehension')" class="tab-btn px-5 py-3.5 text-sm sm:text-base whitespace-nowrap text-slate-600 hover:text-slate-900">
+        2. Reading Comprehension
+      </button>
+      <button id="tab-btn-verbs" onclick="switchTab('verbs')" class="tab-btn px-5 py-3.5 text-sm sm:text-base whitespace-nowrap text-slate-600 hover:text-slate-900">
+        3. Past Tenses: Type to Complete
+      </button>
+      <button id="tab-btn-dictation" onclick="switchTab('dictation')" class="tab-btn px-5 py-3.5 text-sm sm:text-base whitespace-nowrap text-slate-600 hover:text-slate-900">
+        4. Listening Dictation
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- ==================== TAB 1: READING & VOCABULARY POP-UPS ==================== -->
+    <section id="tab-reading" class="tab-panel space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100">
+          <div>
+            <span class="inline-block bg-amber-50 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">B2 Narrative • ~500 Words</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">The Christmas the Power Went Out</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              💡 Click any <span class="vocab-highlight text-xs">highlighted word or phrase</span> inside the story to open its interactive pop-up with phonetic transcription, B2 definition, example, and audio.
+            </p>
+          </div>
+
+          <!-- Audio Controls -->
+          <div class="flex flex-wrap items-center gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200 shrink-0">
+            <button id="reading-play-btn" onclick="toggleReadingAudio()" class="bg-[#104552] hover:bg-[#0b333d] text-white font-bold px-4 py-2 rounded-lg text-sm transition cursor-pointer">
+              Listen
+            </button>
+            <button onclick="stopReadingAudio()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3.5 py-2 rounded-lg text-sm transition cursor-pointer">
+              Stop
+            </button>
+            <span id="reading-status" class="text-xs font-semibold text-slate-600 px-2">Ready to play</span>
+          </div>
+        </div>
+
+        <div id="reading-passage" class="font-serif-reading text-slate-800 text-base sm:text-lg leading-relaxed space-y-5">
+          <p>
+            Last December, I was looking forward to what I thought would be the most traditional holiday of my life. For weeks, my sister Clara and I had been planning a massive family <span class="vocab-highlight" onclick="openVocabPopup('gathering')">gathering</span> at our parents’ countryside <span class="vocab-highlight" onclick="openVocabPopup('cottage')">cottage</span>. By the time Christmas Eve arrived, the entire house was <span class="vocab-highlight" onclick="openVocabPopup('bursting')">bursting</span> with festive spirit. While my mother was preparing the chestnut <span class="vocab-highlight" onclick="openVocabPopup('stuffing')">stuffing</span> in the kitchen, my father and I were <span class="vocab-highlight" onclick="openVocabPopup('untangling')">untangling</span> endless strings of fairy lights to <span class="vocab-highlight" onclick="openVocabPopup('drape over')">drape over</span> the mantelpiece. Outside, heavy snow was falling steadily, <span class="vocab-highlight" onclick="openVocabPopup('blanketing')">blanketing</span> the garden in white and making the scenery look like something <span class="vocab-highlight" onclick="openVocabPopup('straight out')">straight out</span> of a vintage postcard.
+          </p>
+          <p>
+            Around six o'clock, everyone was sitting around the fireplace, <span class="vocab-highlight" onclick="openVocabPopup('sipping')">sipping</span> warm <span class="vocab-highlight" onclick="openVocabPopup('mulled wine')">mulled wine</span> and listening to classic carols. I was carefully placing the last <span class="vocab-highlight" onclick="openVocabPopup('batch')">batch</span> of freshly baked gingerbread cookies onto a <span class="vocab-highlight" onclick="openVocabPopup('platter')">platter</span> when, suddenly, the room plunged into complete darkness. At first, nobody panicked. Did someone accidentally trip over a cable? Or had the old fuse box finally given up under the pressure of the oven and the Christmas tree decorations?
+          </p>
+          <p>
+            My father grabbed a flashlight and headed toward the basement while the rest of us waited in the living room, illuminated only by the <span class="vocab-highlight" onclick="openVocabPopup('flickering')">flickering</span> flames of the <span class="vocab-highlight" onclick="openVocabPopup('hearth')">hearth</span>. Ten minutes later, he returned with bad news: a fallen pine tree had snapped the main power lines down the road. The electricity company estimated that repairs wouldn't finish until the following afternoon. Suddenly, our meticulously planned feast was in <span class="vocab-highlight" onclick="openVocabPopup('jeopardy')">jeopardy</span>. Without an electric oven, how were we supposed to roast the turkey the next morning? And what were we going to do all evening without music or heating?
+          </p>
+          <p>
+            Instead of letting disappointment ruin the night, my mother took charge. While Clara and I were gathering every single candle, lantern, and thick <span class="vocab-highlight" onclick="openVocabPopup('blanket')">blanket</span> we could find in the <span class="vocab-highlight" onclick="openVocabPopup('attic')">attic</span>, my dad was clearing the snow away from the outdoor brick barbecue. By nine o'clock, the living room was glowing with dozens of <span class="vocab-highlight" onclick="openVocabPopup('scented')">scented</span> candles that cast warm shadows across the <span class="vocab-highlight" onclick="openVocabPopup('tinsel')">tinsel</span> and <span class="vocab-highlight" onclick="openVocabPopup('mistletoe')">mistletoe</span> hanging from the <span class="vocab-highlight" onclick="openVocabPopup('ceiling')">ceiling</span>.
+          </p>
+          <p>
+            On Christmas Day, we didn't have our usual formal <span class="vocab-highlight" onclick="openVocabPopup('sit-down dinner')">sit-down dinner</span>. Instead, we spent the morning unwrapping presents wrapped in shiny paper while wearing three layers of sweaters. Later, while the snow was still glittering under a pale winter sun, my father grilled the turkey outside, and we ate sandwiches by the fire. Was it the luxurious, <span class="vocab-highlight" onclick="openVocabPopup('effortless')">effortless</span> holiday we had envisioned? Definitely not. Yet, as we were sharing old stories and laughing at our makeshift meal, I realized that losing power was the best thing that could have happened to us. Without screens or strict schedules, we finally connected in a way we hadn't done for years.
+          </p>
+        </div>
+
+        <!-- Quick Glossary Pill Bar for Review -->
+        <div class="mt-8 pt-6 border-t border-slate-100">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">Quick Glossary Index (23 Terms – Click any pill to inspect):</p>
+          <div id="glossary-pills" class="flex flex-wrap gap-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button onclick="switchTab('comprehension')" class="bg-[#104552] hover:bg-[#0b333d] text-white font-bold px-6 py-3 rounded-xl shadow transition flex items-center gap-2 cursor-pointer">
+          Next: Reading Comprehension ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: READING COMPREHENSION ==================== -->
+    <section id="tab-comprehension" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block bg-teal-50 text-teal-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-1">B2 Inference &amp; Detail Check</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Reading Comprehension Quiz</h2>
+            <p class="text-sm text-slate-600">Read carefully! Two options in each question are very close—choose the most accurate answer based on the text.</p>
+          </div>
+          <div class="text-sm font-bold text-[#104552] bg-teal-50 px-4 py-2 rounded-xl shrink-0">
+            Score: <span id="mc-score">0</span> / 5
+          </div>
+        </div>
+
+        <div id="mc-container" class="space-y-6">
+          <!-- Populated via JS -->
+        </div>
+
+        <!-- Footer Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100">
+          <button onclick="resetMCQuiz(true)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-2.5 rounded-xl transition cursor-pointer">
+            🔄 Reset &amp; Shuffle
+          </button>
+          <button onclick="switchTab('verbs')" class="bg-[#104552] hover:bg-[#0b333d] text-white font-bold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">
+            Next: Past Tenses Type to Complete ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PAST TENSES FILL IN THE GAPS (TYPING ONLY, NEW SCENARIOS) ==================== -->
+    <section id="tab-verbs" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block bg-indigo-50 text-indigo-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">Active Grammar Production • Past Simple vs. Past Continuous</span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Text Verbs in New Scenarios: Type to Complete</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">
+            Put the verbs from the story into practice in <strong>brand-new situations</strong> with different subjects and pronouns. Type the correct <strong>Past Simple</strong> or <strong>Past Continuous</strong> form directly into each gap. Use <strong>💡 Hint</strong> or <strong>+1 Letter</strong> if you get stuck!
+          </p>
+        </div>
+        <div class="text-sm font-bold text-[#104552] bg-teal-50 px-4 py-2 rounded-xl shrink-0">
+          Completed: <span id="verbs-progress">0</span> / 12
+        </div>
+      </div>
+
+      <!-- Verb Sentences List -->
+      <div id="verbs-container" class="space-y-4">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Footer Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4">
+        <button onclick="resetVerbsExercise(true)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-2.5 rounded-xl transition cursor-pointer">
+          🔄 Reset &amp; Shuffle
+        </button>
+        <button onclick="switchTab('dictation')" class="bg-[#104552] hover:bg-[#0b333d] text-white font-bold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">
+          Next: Listening Dictation ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DICTATION PRACTICE (NEW SCENARIOS) ==================== -->
+    <section id="tab-dictation" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block bg-emerald-50 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">Active Recall &amp; Listening • New Contexts</span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Dictation Practice</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">
+            Listen to 8 <strong>new sentences</strong> that reuse the story's verbs and B2 vocabulary across different contexts, subjects, and questions. Type exactly what you hear, or use <strong>💡 Hint</strong> and <strong>+1 Letter</strong>.
+          </p>
+        </div>
+        <div class="text-sm font-bold text-[#104552] bg-teal-50 px-4 py-2 rounded-xl shrink-0">
+          Completed: <span id="dict-progress">0</span> / 8
+        </div>
+      </div>
+
+      <div id="dictation-container" class="space-y-5">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Footer Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4">
+        <button onclick="resetDictation(true)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-2.5 rounded-xl transition cursor-pointer">
+          🔄 Reset &amp; Shuffle
+        </button>
+        <button onclick="switchTab('reading')" class="bg-[#104552] hover:bg-[#0b333d] text-white font-bold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">
+          Back to Reading ↺
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- VOCABULARY POP-UP MODAL -->
+  <div id="vocab-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center z-40 p-4" onclick="closeVocabPopup(event)">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4 relative" onclick="event.stopPropagation()">
+      <button onclick="closeVocabPopup()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">✕</button>
+      <div class="flex items-center gap-3">
+        <span id="modal-pos" class="bg-teal-50 text-[#104552] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">noun</span>
+        <span id="modal-phonetic" class="text-xs font-mono text-slate-500">/ˈkɒt.ɪdʒ/</span>
+      </div>
+      <div class="flex items-center justify-between gap-3">
+        <h3 id="modal-term" class="text-2xl font-extrabold text-slate-900">cottage</h3>
+        <button id="modal-audio-btn" class="bg-[#104552] hover:bg-[#0b333d] text-white w-10 h-10 rounded-full flex items-center justify-center shadow transition cursor-pointer" title="Listen pronunciation">
+          🔊
+        </button>
+      </div>
+      <p id="modal-def" class="text-slate-700 text-sm sm:text-base leading-relaxed"></p>
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+        <span class="block text-xs font-bold uppercase text-slate-400 mb-1">Context Example</span>
+        <p id="modal-example" class="italic text-slate-800 text-sm"></p>
+      </div>
+      <div class="pt-1 flex justify-end">
+        <button id="modal-listen-all" class="w-full bg-teal-50 hover:bg-teal-100 text-[#104552] font-bold py-2.5 rounded-xl text-sm transition cursor-pointer">
+          🔊 Listen Word &amp; Example
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HELP MODAL -->
+  <div id="help-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center z-40 p-4" onclick="closeHelpModal(event)">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4 relative" onclick="event.stopPropagation()">
+      <button onclick="closeHelpModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">✕</button>
+      <h3 class="text-xl font-extrabold text-[#104552]">How to Use This Lesson</h3>
+      <ul class="space-y-2.5 text-sm text-slate-700 list-disc pl-5">
+        <li><strong>Voice Selector (Top Right):</strong> Choose between British (UK) and American (US) female or male voices. All reading, vocabulary, and dictation audios automatically use your selected voice.</li>
+        <li><strong>Tab 1 – Reading &amp; Vocabulary Pop-ups:</strong> Read or listen to <em>"The Christmas the Power Went Out"</em>. Click any highlighted term inside the story to open its pop-up card with phonetics, definition, example, and audio.</li>
+        <li><strong>Tab 2 – Reading Comprehension:</strong> Answer 5 B2-level inference and detail questions with close distractors and instant explanations.</li>
+        <li><strong>Tab 3 – Past Tenses (Type to Complete):</strong> Conjugate the verbs from the story in <strong>new scenarios</strong> with different pronouns and subjects. Type directly into each box (no word bank!), or use <em>Hint</em> and <em>+1 Letter</em>.</li>
+        <li><strong>Tab 4 – Listening Dictation:</strong> Listen to 8 brand-new sentences using the lesson's verbs and vocabulary in different contexts. Type what you hear, or use <em>Hint</em> and <em>+1 Letter</em>.</li>
+      </ul>
+      <div class="pt-2 text-right">
+        <button onclick="closeHelpModal()" class="bg-[#104552] text-white font-bold px-5 py-2 rounded-xl text-sm cursor-pointer">Got it!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONGRATULATIONS MODAL -->
+  <div id="congrats-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs hidden items-center justify-center z-50 p-4" onclick="closeCongratsModal(event)">
+    <div class="bg-white rounded-2xl max-w-md w-full p-7 shadow-2xl border border-teal-200 text-center space-y-4 relative" onclick="event.stopPropagation()">
+      <div class="text-5xl">🎉</div>
+      <h3 id="congrats-title" class="text-2xl font-extrabold text-[#104552]">Section Completed!</h3>
+      <p id="congrats-message" class="text-slate-700 text-sm sm:text-base leading-relaxed"></p>
+      <div class="pt-2 flex justify-center gap-3">
+        <button onclick="closeCongratsModal()" class="bg-[#104552] hover:bg-[#0b333d] text-white font-bold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">
+          Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DATA ====================
+    const VOCAB_DATA = [{"term": "effortless", "pos": "adjective", "phonetic": "/ˈef.ət.ləs/", "def": "Seeming natural, easy, and requiring very little physical or mental effort.", "example": "Was it the luxurious, effortless holiday we had envisioned?"}, {"term": "sit-down dinner", "pos": "noun", "phonetic": "/ˌsɪt.daʊn ˈdɪn.ər/", "def": "A formal meal where all guests are seated at a table and served courses, rather than eating casually.", "example": "On Christmas Day, we didn't have our usual formal sit-down dinner."}, {"term": "blanket", "pos": "noun", "phonetic": "/ˈblæŋ.kɪt/", "def": "A large piece of thick, warm woollen or woven fabric used as a bed covering or for warmth.", "example": "Clara and I were gathering every single candle, lantern, and thick blanket we could find."}, {"term": "attic", "pos": "noun", "phonetic": "/ˈæt.ɪk/", "def": "A space or room directly under the roof of a house, often used for storing old items.", "example": "We searched for extra blankets and lanterns up in the dusty attic."}, {"term": "scented", "pos": "adjective", "phonetic": "/ˈsen.tɪd/", "def": "Having a pleasant smell because perfume or fragrant oils have been added.", "example": "The living room was glowing with dozens of scented candles."}, {"term": "tinsel", "pos": "noun", "phonetic": "/ˈtɪn.səl/", "def": "Long strips of shiny, metallic foil attached to thread, used as festive decoration.", "example": "The candles cast warm shadows across the tinsel hanging from the ceiling."}, {"term": "mistletoe", "pos": "noun", "phonetic": "/ˈmɪs.əl.təʊ/", "def": "An evergreen plant with white berries traditionally hung at Christmas under which people kiss.", "example": "We hung a bunch of fresh mistletoe above the living room doorway."}, {"term": "ceiling", "pos": "noun", "phonetic": "/ˈsiː.lɪŋ/", "def": "The upper interior surface of a room.", "example": "Decorations were suspended from the wooden ceiling beams."}, {"term": "flickering", "pos": "adjective / verb", "phonetic": "/ˈflɪk.ər.ɪŋ/", "def": "Shining or burning unsteadily with rapid changes in brightness.", "example": "The room was illuminated only by the flickering flames of the hearth."}, {"term": "hearth", "pos": "noun", "phonetic": "/hɑːθ/", "def": "The floor of a fireplace, often symbolizing the warmth and comfort of a home.", "example": "Everyone gathered close to the warm stone hearth during the blackout."}, {"term": "jeopardy", "pos": "noun", "phonetic": "/ˈdʒep.ə.di/", "def": "Danger of loss, harm, or failure (commonly used in the phrase 'in jeopardy').", "example": "Suddenly, our meticulously planned Christmas feast was in jeopardy."}, {"term": "sipping", "pos": "verb (-ing)", "phonetic": "/ˈsɪp.ɪŋ/", "def": "Drinking something slowly by taking very small mouthfuls.", "example": "Everyone was sitting around the fireplace, sipping warm mulled wine."}, {"term": "mulled wine", "pos": "noun", "phonetic": "/ˌmʌld ˈwaɪn/", "def": "Red wine heated with spices such as cinnamon, cloves, and nutmeg, drunk in winter.", "example": "The aroma of warm mulled wine filled the cottage on Christmas Eve."}, {"term": "batch", "pos": "noun", "phonetic": "/bætʃ/", "def": "A quantity of food or goods produced or baked at one single time.", "example": "I was carefully placing the last batch of freshly baked gingerbread cookies onto a platter."}, {"term": "platter", "pos": "noun", "phonetic": "/ˈplæt.ər/", "def": "A large flat dish or plate used for serving food to guests.", "example": "She arranged the festive biscuits neatly on a ceramic platter."}, {"term": "gathering", "pos": "noun", "phonetic": "/ˈɡæð.ər.ɪŋ/", "def": "An assembly or meeting of people, especially for a social or family occasion.", "example": "My sister and I had been planning a massive family gathering at our parents' cottage."}, {"term": "bursting", "pos": "verb / adjective", "phonetic": "/ˈbɜː.stɪŋ/", "def": "So full of an emotion, energy, or things that it seems ready to break open ('bursting with').", "example": "By the time Christmas Eve arrived, the entire house was bursting with festive spirit."}, {"term": "cottage", "pos": "noun", "phonetic": "/ˈkɒt.ɪdʒ/", "def": "A small, traditional, cozy house, typically located in the countryside.", "example": "We spent the winter holidays at our parents' countryside cottage."}, {"term": "stuffing", "pos": "noun", "phonetic": "/ˈstʌf.ɪŋ/", "def": "A seasoned mixture of breadcrumbs, herbs, chestnuts, or vegetables placed inside poultry before roasting.", "example": "My mother was preparing the chestnut stuffing in the kitchen."}, {"term": "untangling", "pos": "verb (-ing)", "phonetic": "/ʌnˈtæŋ.ɡlɪŋ/", "def": "Freeing threads, wires, or strings from a twisted or knotted mass.", "example": "My father and I were untangling endless strings of fairy lights."}, {"term": "drape over", "pos": "phrasal verb", "phonetic": "/dreɪp ˈəʊ.vər/", "def": "To hang or arrange cloth, lights, or decorations loosely over something.", "example": "We untangled the fairy lights to drape over the wooden mantelpiece."}, {"term": "blanketing", "pos": "verb (-ing)", "phonetic": "/ˈblæŋ.kɪt.ɪŋ/", "def": "Covering something completely with a thick layer, such as snow or fog.", "example": "Heavy snow was falling steadily, blanketing the garden in white."}, {"term": "straight out", "pos": "adverbial phrase", "phonetic": "/streɪt aʊt/", "def": "Directly from or immediately resembling a specific source ('straight out of a postcard').", "example": "The snowy scenery looked like something straight out of a vintage postcard."}];
+
+    const MC_QUESTIONS = [
+      {
+        id: 1,
+        question: "What was the narrator doing at the exact moment the electricity failed?",
+        options: [
+          "Decorating the mantelpiece with his father.",
+          "Arranging homemade biscuits on a serving dish.",
+          "Preparing the ingredients for the turkey stuffing.",
+          "Drinking mulled wine with the rest of the family."
+        ],
+        correct: 1,
+        explanation: "The text states: 'I was carefully placing the last batch of freshly baked gingerbread cookies onto a platter when, suddenly, the room plunged into complete darkness.' Although everyone was sipping mulled wine around that time, placing the cookies on the platter was the exact interrupted action."
+      },
+      {
+        id: 2,
+        question: "Why did the narrator's father go down to the basement?",
+        options: [
+          "To check if the household electrical system had overloaded.",
+          "To look for scented candles and lanterns for the living room.",
+          "To verify whether a pine tree had damaged the house's wiring.",
+          "To turn off the electric oven so it wouldn't break down."
+        ],
+        correct: 0,
+        explanation: "Right before he goes down, the narrator wonders if 'the old fuse box finally given up under the pressure of the oven and the Christmas tree decorations.' The fallen tree down the road was only discovered afterwards."
+      },
+      {
+        id: 3,
+        question: "How did the family handle the lack of electricity on Christmas Day?",
+        options: [
+          "They felt immediately relieved because they didn't have to cook a formal meal.",
+          "They adapted their traditions and cooked the main dish outdoors.",
+          "They decided to postpone opening their gifts until the power returned.",
+          "They spent most of the morning complaining about the freezing cottage."
+        ],
+        correct: 1,
+        explanation: "Instead of their formal sit-down dinner, 'my father grilled the turkey outside, and we ate sandwiches by the fire.' They did not feel relieved initially—they felt their feast was in jeopardy."
+      },
+      {
+        id: 4,
+        question: "What does the narrator imply about their previous Christmas celebrations?",
+        options: [
+          "They were usually ruined by heavy snowstorms in the countryside.",
+          "They lacked genuine interaction due to modern distractions and routines.",
+          "They were far more stressful because nobody ever helped his mother.",
+          "They always took place in restaurants rather than at home."
+        ],
+        correct: 1,
+        explanation: "The final sentence notes: 'Without screens or strict schedules, we finally connected in a way we hadn't done for years,' implying technology and rigid routines usually limited their connection."
+      },
+      {
+        id: 5,
+        question: "Which of the following best summarizes the main message of the story?",
+        options: [
+          "Proper emergency preparation is essential when spending winter in the countryside.",
+          "Unexpected setbacks can sometimes create far more meaningful memories.",
+          "Traditional family gatherings are becoming too complicated to organize.",
+          "Relatives often lose their patience when holiday plans go wrong."
+        ],
+        correct: 1,
+        explanation: "The narrator concludes that 'losing power was the best thing that could have happened to us' because the unexpected disruption brought the family closer together."
+      }
+    ];
+
+    // Verbs from the text applied to NEW scenarios, subjects, pronouns & question/negative forms
+    const VERB_ITEMS = [
+      {
+        id: "v1",
+        before: "While the chef",
+        answer: "was preparing",
+        infinitive: "prepare",
+        after: "the main course for the wedding reception, the waiters were setting the tables.",
+        hint: "Past Continuous (singular subject 'the chef' + -ing) for an ongoing background action."
+      },
+      {
+        id: "v2",
+        before: "Why",
+        answer: "were you untangling",
+        infinitive: "you / untangle",
+        after: "those old fishing nets on the dock when I called you yesterday?",
+        hint: "Past Continuous question with 'you': were + subject + verb-ing."
+      },
+      {
+        id: "v3",
+        before: "The hikers didn't notice the steep cliff because thick fog",
+        answer: "was blanketing",
+        infinitive: "blanket",
+        after: "the entire mountain trail.",
+        hint: "Past Continuous (uncountable singular 'thick fog' + was + blanketing)."
+      },
+      {
+        id: "v4",
+        before: "They",
+        answer: "were sipping",
+        infinitive: "sip",
+        after: "iced tea on the terrace when a sudden summer storm forced them inside.",
+        hint: "Past Continuous ('They' + were + double 'p' in sipping) interrupted by a past event."
+      },
+      {
+        id: "v5",
+        before: "As soon as the submarine",
+        answer: "plunged",
+        infinitive: "plunge",
+        after: "beneath the icy waves, the sonar screen lit up.",
+        hint: "Past Simple of 'plunge' for a quick, completed action."
+      },
+      {
+        id: "v6",
+        before: "She",
+        answer: "grabbed",
+        infinitive: "grab",
+        after: "her passport off the counter and sprinted toward the boarding gate.",
+        hint: "Past Simple of 'grab' (double 'b' before -ed) in a sequence of completed actions."
+      },
+      {
+        id: "v7",
+        before: "While you",
+        answer: "were gathering",
+        infinitive: "gather",
+        after: "wood for the campfire, we pitched the tents near the river.",
+        hint: "Past Continuous ('you' + were + gathering) for an action in progress."
+      },
+      {
+        id: "v8",
+        before: "The volunteers",
+        answer: "were clearing",
+        infinitive: "clear",
+        after: "fallen branches from the highway all morning after the hurricane.",
+        hint: "Past Continuous (plural 'The volunteers' + were + clearing) emphasizing duration."
+      },
+      {
+        id: "v9",
+        before: "Luckily, the heavy storm",
+        answer: "didn't ruin",
+        infinitive: "not / ruin",
+        after: "our outdoor concert because the organizers moved the stage under a marquee.",
+        hint: "Past Simple negative: didn't + base verb."
+      },
+      {
+        id: "v10",
+        before: "Where",
+        answer: "did he drape",
+        infinitive: "he / drape",
+        after: "the wet raincoat after coming in from the storm?",
+        hint: "Past Simple question: did + subject + base verb ('drape')."
+      },
+      {
+        id: "v11",
+        before: "Although the streetlights went out, the harbour",
+        answer: "was still glittering",
+        infinitive: "still / glitter",
+        after: "with the reflections of the anchored boats.",
+        hint: "Past Continuous ('the harbour' + was) with 'still' placed before 'glittering'."
+      },
+      {
+        id: "v12",
+        before: "We",
+        answer: "envisioned",
+        infinitive: "envision",
+        after: "a quiet weekend at the cabin, not a surprise visit from twelve cousins!",
+        hint: "Past Simple of 'envision' for a past expectation/state."
+      }
+    ];
+
+    // Dictation sentences reusing text verbs & vocabulary in NEW contexts & pronouns
+    const DICTATION_ITEMS = [
+      {
+        id: "d1",
+        text: "She was sipping herbal tea on the balcony while snow was blanketing the valley.",
+        hint: "New scenario with 'She': Past Continuous ('was sipping' + 'was blanketing') and 'blanketing'."
+      },
+      {
+        id: "d2",
+        text: "Why were they untangling those cables in the dusty attic all afternoon?",
+        hint: "Past Continuous question with 'they' ('Why were they untangling...') + 'attic'."
+      },
+      {
+        id: "d3",
+        text: "When the streetlights flickered and went out, the entire neighbourhood plunged into darkness.",
+        hint: "Two Past Simple verbs ('flickered' and 'plunged') describing a sudden blackout."
+      },
+      {
+        id: "d4",
+        text: "Did you wrap a thick blanket around your shoulders by the stone hearth?",
+        hint: "Past Simple question with 'you' ('Did you wrap...') + 'blanket' and 'hearth'."
+      },
+      {
+        id: "d5",
+        text: "He placed a fresh batch of warm croissants onto a silver platter.",
+        hint: "Past Simple ('placed') with 'He' + vocabulary 'batch' and 'platter'."
+      },
+      {
+        id: "d6",
+        text: "The whole museum was bursting with visitors during the winter gathering.",
+        hint: "Past Continuous ('was bursting') + 'bursting with' and 'gathering'."
+      },
+      {
+        id: "d7",
+        text: "Their reckless decision put the entire expedition in serious jeopardy.",
+        hint: "Past Simple ('put') with pronoun 'Their' + B2 phrase 'in serious jeopardy'."
+      },
+      {
+        id: "d8",
+        text: "We didn't expect an effortless journey through the mountain cottage road.",
+        hint: "Past Simple negative with 'We' ('didn't expect') + 'effortless' and 'cottage'."
+      }
+    ];
+
+    // ==================== STATE ====================
+    let mcMistakes = 0;
+    let mcAnswered = 0;
+    let mcCompletedFlag = false;
+
+    let verbMistakes = 0;
+    let verbSolved = 0;
+    let verbCompletedFlag = false;
+    let currentVerbOrder = [];
+
+    let dictMistakes = 0;
+    let dictSolved = 0;
+    let dictCompletedFlag = false;
+    let currentDictOrder = [];
+
+    // ==================== AUDIO & VOICE ENGINE ====================
+    let availableVoices = [];
+    function loadVoices() {
+      availableVoices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+    }
+    if (window.speechSynthesis) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function getSelectedVoiceConfig() {
+      const val = document.getElementById('voice-select').value;
+      const isUK = val.startsWith('uk');
+      const isFemale = val.endsWith('female');
+      const targetLang = isUK ? 'en-GB' : 'en-US';
+
+      let chosen = null;
+      if (availableVoices.length > 0) {
+        const langVoices = availableVoices.filter(v => v.lang && v.lang.toLowerCase().includes(targetLang.toLowerCase()));
+        const femaleKeywords = ['female', 'zira', 'hazel', 'susan', 'libby', 'sonia', 'samantha', 'victoria', 'kate', 'serena', 'aria', 'jenny'];
+        const maleKeywords = ['male', 'david', 'george', 'ryan', 'daniel', 'arthur', 'guy', 'mark', 'alex', 'thomas'];
+        const keywords = isFemale ? femaleKeywords : maleKeywords;
+
+        chosen = langVoices.find(v => keywords.some(k => v.name.toLowerCase().includes(k)));
+        if (!chosen && langVoices.length > 0) {
+          chosen = isFemale ? langVoices[0] : (langVoices[1] || langVoices[0]);
+        }
+        if (!chosen) {
+          chosen = availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+        }
+      }
+      return {
+        voice: chosen,
+        lang: targetLang,
+        pitch: isFemale ? 1.08 : 0.92,
+        rate: 0.96
+      };
+    }
+
+    function speakText(text, onEndCallback = null) {
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const cfg = getSelectedVoiceConfig();
+      if (cfg.voice) utter.voice = cfg.voice;
+      utter.lang = cfg.lang;
+      utter.pitch = cfg.pitch;
+      utter.rate = cfg.rate;
+      if (onEndCallback) {
+        utter.onend = onEndCallback;
+        utter.onerror = onEndCallback;
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    function playSound(type) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.35);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.setValueAtTime(180, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.3);
+        }
+      } catch (e) {}
+    }
+
+    // ==================== READING PLAYER ====================
+    let isReadingPlaying = false;
+    let isReadingPaused = false;
+
+    function toggleReadingAudio() {
+      if (!window.speechSynthesis) return;
+      const btn = document.getElementById('reading-play-btn');
+      const status = document.getElementById('reading-status');
+
+      if (!isReadingPlaying) {
+        const text = document.getElementById('reading-passage').innerText;
+        isReadingPlaying = true;
+        isReadingPaused = false;
+        btn.textContent = 'Pause';
+        status.textContent = 'Reading passage aloud...';
+        speakText(text, () => {
+          isReadingPlaying = false;
+          isReadingPaused = false;
+          btn.textContent = 'Listen';
+          status.textContent = 'Ready to play';
+        });
+      } else if (!isReadingPaused) {
+        window.speechSynthesis.pause();
+        isReadingPaused = true;
+        btn.textContent = 'Resume';
+        status.textContent = 'Paused';
+      } else {
+        window.speechSynthesis.resume();
+        isReadingPaused = false;
+        btn.textContent = 'Pause';
+        status.textContent = 'Reading passage aloud...';
+      }
+    }
+
+    function stopReadingAudio() {
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      isReadingPlaying = false;
+      isReadingPaused = false;
+      document.getElementById('reading-play-btn').textContent = 'Listen';
+      document.getElementById('reading-status').textContent = 'Ready to play';
+    }
+
+    // ==================== TABS ====================
+    function switchTab(tabId) {
+      stopReadingAudio();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      document.getElementById('tab-btn-' + tabId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== GLOSSARY PILLS & POP-UPS ====================
+    function renderGlossaryPills() {
+      const container = document.getElementById('glossary-pills');
+      container.innerHTML = VOCAB_DATA.map(item => `
+        <button type="button"
+                onclick="openVocabPopup('${item.term.replace(/'/g, "\\'")}')"
+                class="text-xs font-semibold bg-teal-50 hover:bg-[#104552] text-[#104552] hover:text-white border border-teal-200 px-3 py-1.5 rounded-full transition cursor-pointer">
+          ${item.term}
+        </button>
+      `).join('');
+    }
+
+    function openVocabPopup(termName) {
+      const item = VOCAB_DATA.find(v => v.term.toLowerCase() === termName.toLowerCase());
+      if (!item) return;
+      document.getElementById('modal-pos').textContent = item.pos;
+      document.getElementById('modal-phonetic').textContent = item.phonetic;
+      document.getElementById('modal-term').textContent = item.term;
+      document.getElementById('modal-def').textContent = item.def;
+      document.getElementById('modal-example').textContent = '"' + item.example + '"';
+
+      document.getElementById('modal-audio-btn').onclick = () => speakText(item.term);
+      document.getElementById('modal-listen-all').onclick = () => speakText(item.term + ". " + item.example);
+
+      const modal = document.getElementById('vocab-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVocabPopup(e) {
+      if (e && e.target !== document.getElementById('vocab-modal')) return;
+      const modal = document.getElementById('vocab-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== TAB 2: MULTIPLE CHOICE ====================
+    function renderMCQuiz() {
+      const container = document.getElementById('mc-container');
+      const letters = ['A', 'B', 'C', 'D'];
+      container.innerHTML = MC_QUESTIONS.map((q, qIndex) => `
+        <div id="mc-card-${q.id}" class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#104552] bg-teal-100/70 px-3 py-1 rounded-full">Question ${qIndex + 1} of ${MC_QUESTIONS.length}</span>
+          </div>
+          <p class="font-bold text-slate-900 text-base sm:text-lg">${q.question}</p>
+          <div class="grid grid-cols-1 gap-2.5 pt-1">
+            ${q.options.map((opt, oIndex) => `
+              <button type="button"
+                      id="mc-opt-${q.id}-${oIndex}"
+                      onclick="handleMCSelect(${q.id}, ${oIndex})"
+                      class="mc-opt-btn-${q.id} text-left p-3.5 rounded-xl border border-slate-300 bg-white hover:border-[#104552] hover:bg-teal-50/40 transition flex items-start gap-3 cursor-pointer">
+                <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[oIndex]}</span>
+                <span class="text-sm sm:text-base text-slate-800 font-medium">${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="mc-feedback-${q.id}" class="hidden text-sm p-3.5 rounded-xl border"></div>
+        </div>
+      `).join('');
+    }
+
+    function handleMCSelect(qId, optIndex) {
+      const q = MC_QUESTIONS.find(item => item.id === qId);
+      const card = document.getElementById('mc-card-' + qId);
+      if (card.dataset.solved === 'true') return;
+
+      const btn = document.getElementById(`mc-opt-${qId}-${optIndex}`);
+      const fb = document.getElementById(`mc-feedback-${qId}`);
+
+      if (optIndex === q.correct) {
+        card.dataset.solved = 'true';
+        mcAnswered++;
+        document.getElementById('mc-score').textContent = mcAnswered;
+        playSound('success');
+
+        document.querySelectorAll(`.mc-opt-btn-${qId}`).forEach(b => {
+          b.disabled = true;
+          b.classList.add('opacity-60', 'cursor-not-allowed');
+        });
+        btn.classList.remove('opacity-60', 'bg-white', 'border-slate-300');
+        btn.classList.add('bg-green-50', 'border-green-500', 'ring-2', 'ring-green-200');
+
+        fb.className = 'text-sm p-3.5 rounded-xl border bg-green-50 border-green-300 text-green-900 mt-2';
+        fb.innerHTML = `<strong>✅ Correct!</strong> ${q.explanation}`;
+        fb.classList.remove('hidden');
+
+        if (mcAnswered === MC_QUESTIONS.length && !mcCompletedFlag) {
+          mcCompletedFlag = true;
+          triggerCongrats('Reading Comprehension Complete!', MC_QUESTIONS.length, mcMistakes);
+        }
+      } else {
+        mcMistakes++;
+        playSound('error');
+        btn.classList.remove('bg-white', 'border-slate-300');
+        btn.classList.add('bg-red-50', 'border-red-400', 'shake');
+        setTimeout(() => btn.classList.remove('shake'), 350);
+
+        fb.className = 'text-sm p-3.5 rounded-xl border bg-red-50 border-red-200 text-red-800 mt-2';
+        fb.innerHTML = `<strong>❌ Not quite!</strong> That distractor is very close, but re-read the exact wording in the passage and try again.`;
+        fb.classList.remove('hidden');
+      }
+    }
+
+    function resetMCQuiz(shuffle = false) {
+      mcMistakes = 0;
+      mcAnswered = 0;
+      mcCompletedFlag = false;
+      document.getElementById('mc-score').textContent = '0';
+      if (shuffle) {
+        MC_QUESTIONS.sort(() => Math.random() - 0.5);
+      }
+      renderMCQuiz();
+    }
+
+    // ==================== TAB 3: VERBS FILL IN THE GAPS (TYPING ONLY) ====================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderVerbsExercise() {
+      const container = document.getElementById('verbs-container');
+
+      container.innerHTML = currentVerbOrder.map((item, index) => {
+        const fullSentence = `${item.before} ${item.answer} ${item.after}`.replace(/'/g, "\\'");
+        return `
+          <div id="verb-card-${item.id}" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#104552] bg-teal-50 px-3 py-1 rounded-full">Sentence ${index + 1} of ${currentVerbOrder.length}</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleVerbHint('${item.id}')" class="text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-3 py-1 rounded-lg transition cursor-pointer">
+                  💡 Hint
+                </button>
+                <button type="button" id="verb-plus-${item.id}" onclick="revealVerbNextLetter('${item.id}')" class="text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 px-3 py-1 rounded-lg transition cursor-pointer">
+                  +1 Letter
+                </button>
+                <button type="button" id="verb-listen-${item.id}" onclick="speakText('${fullSentence}')" class="hidden text-xs font-bold bg-[#104552] hover:bg-[#0b333d] text-white px-3 py-1 rounded-lg transition cursor-pointer">
+                  🔊 Listen
+                </button>
+              </div>
+            </div>
+
+            <div class="text-slate-800 text-base sm:text-lg leading-relaxed">
+              <span>${item.before}</span>
+              <input type="text"
+                     id="gap-${item.id}"
+                     data-answer="${item.answer}"
+                     placeholder="(${item.infinitive})"
+                     oninput="validateVerbInput('${item.id}', false)"
+                     onblur="validateVerbInput('${item.id}', true)"
+                     class="gap-input mx-1.5 my-1" />
+              <span>${item.after}</span>
+            </div>
+
+            <div id="verb-hint-${item.id}" class="hidden text-xs sm:text-sm bg-amber-50/80 text-amber-900 border border-amber-200 rounded-xl p-3">
+              💡 <strong>Grammar Tip:</strong> ${item.hint}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleVerbHint(id) {
+      const el = document.getElementById('verb-hint-' + id);
+      el.classList.toggle('hidden');
+    }
+
+    function revealVerbNextLetter(id) {
+      const input = document.getElementById('gap-' + id);
+      if (input.disabled) return;
+      const target = input.dataset.answer;
+      const current = input.value;
+
+      let matchLen = 0;
+      while (
+        matchLen < current.length &&
+        matchLen < target.length &&
+        current[matchLen].toLowerCase() === target[matchLen].toLowerCase()
+      ) {
+        matchLen++;
+      }
+
+      if (matchLen < target.length) {
+        let nextSlice = target.slice(0, matchLen + 1);
+        if (target[matchLen] === ' ' && matchLen + 1 < target.length) {
+          nextSlice = target.slice(0, matchLen + 2);
+        }
+        input.value = nextSlice;
+        input.focus();
+        validateVerbInput(id, false);
+      }
+    }
+
+    function normalizeText(str) {
+      return str.trim().toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ');
+    }
+
+    function validateVerbInput(itemId, isFinalCheck) {
+      const input = document.getElementById('gap-' + itemId);
+      if (input.disabled) return;
+
+      const userVal = normalizeText(input.value);
+      const expected = normalizeText(input.dataset.answer);
+
+      if (!userVal) {
+        input.classList.remove('incorrect', 'correct');
+        return;
+      }
+
+      if (userVal === expected) {
+        input.disabled = true;
+        input.value = input.dataset.answer;
+        input.classList.remove('incorrect');
+        input.classList.add('correct');
+        const plusBtn = document.getElementById('verb-plus-' + itemId);
+        if (plusBtn) plusBtn.disabled = true;
+        playSound('success');
+
+        // Reveal Listen button ONLY after solved
+        const listenBtn = document.getElementById('verb-listen-' + itemId);
+        if (listenBtn) listenBtn.classList.remove('hidden');
+
+        verbSolved++;
+        document.getElementById('verbs-progress').textContent = verbSolved;
+
+        if (verbSolved === currentVerbOrder.length && !verbCompletedFlag) {
+          verbCompletedFlag = true;
+          triggerCongrats('Past Tenses Exercise Complete!', currentVerbOrder.length, verbMistakes);
+        }
+      } else if (isFinalCheck) {
+        verbMistakes++;
+        input.classList.add('incorrect', 'shake');
+        playSound('error');
+        setTimeout(() => input.classList.remove('shake'), 350);
+      }
+    }
+
+    function resetVerbsExercise(shuffle = false) {
+      verbMistakes = 0;
+      verbSolved = 0;
+      verbCompletedFlag = false;
+      document.getElementById('verbs-progress').textContent = '0';
+      if (shuffle) {
+        currentVerbOrder = shuffleArray(VERB_ITEMS);
+      }
+      renderVerbsExercise();
+    }
+
+    // ==================== TAB 4: DICTATION PRACTICE ====================
+    function renderDictation() {
+      const container = document.getElementById('dictation-container');
+      container.innerHTML = currentDictOrder.map((item, idx) => `
+        <div id="dict-card-${item.id}" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#104552] bg-teal-50 px-3 py-1 rounded-full">Sentence ${idx + 1} of ${currentDictOrder.length}</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="speakText('${item.text.replace(/'/g, "\\'")}')"
+                      class="bg-[#104552] hover:bg-[#0b333d] text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-lg shadow-2xs transition cursor-pointer">
+                🔊 Listen
+              </button>
+              <button type="button" onclick="toggleDictHint('${item.id}')"
+                      class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
+                💡 Hint
+              </button>
+              <button type="button" id="dict-plus-${item.id}" onclick="revealNextLetter('${item.id}')"
+                      class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
+                +1 Letter
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <input type="text"
+                   id="dict-input-${item.id}"
+                   data-target="${item.text}"
+                   placeholder="Type what you hear..."
+                   oninput="checkDictation('${item.id}', false)"
+                   onblur="checkDictation('${item.id}', true)"
+                   class="dict-input w-full border-2 border-slate-300 rounded-xl px-4 py-3 text-base font-medium text-slate-900 focus:outline-none focus:border-[#104552] transition" />
+          </div>
+
+          <div id="dict-hint-${item.id}" class="hidden text-xs sm:text-sm bg-amber-50 text-amber-900 border border-amber-200 rounded-xl p-3">
+            💡 <strong>Clue:</strong> ${item.hint}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleDictHint(id) {
+      document.getElementById('dict-hint-' + id).classList.toggle('hidden');
+    }
+
+    function revealNextLetter(id) {
+      const input = document.getElementById('dict-input-' + id);
+      if (input.disabled) return;
+      const target = input.dataset.target;
+      const current = input.value;
+
+      let matchLen = 0;
+      while (
+        matchLen < current.length &&
+        matchLen < target.length &&
+        current[matchLen].toLowerCase() === target[matchLen].toLowerCase()
+      ) {
+        matchLen++;
+      }
+
+      if (matchLen < target.length) {
+        let nextSlice = target.slice(0, matchLen + 1);
+        if (target[matchLen] === ' ' && matchLen + 1 < target.length) {
+          nextSlice = target.slice(0, matchLen + 2);
+        }
+        input.value = nextSlice;
+        input.focus();
+        checkDictation(id, false);
+      }
+    }
+
+    function normalizeDictation(str) {
+      return str
+        .toLowerCase()
+        .replace(/’/g, "'")
+        .replace(/[.,?!;:"()]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function checkDictation(id, isBlur) {
+      const input = document.getElementById('dict-input-' + id);
+      if (input.disabled) return;
+
+      const userClean = normalizeDictation(input.value);
+      const targetClean = normalizeDictation(input.dataset.target);
+
+      if (!userClean) {
+        input.classList.remove('incorrect', 'correct');
+        return;
+      }
+
+      if (userClean === targetClean) {
+        input.disabled = true;
+        input.value = input.dataset.target;
+        input.classList.remove('incorrect');
+        input.classList.add('correct');
+        const plusBtn = document.getElementById('dict-plus-' + id);
+        if (plusBtn) plusBtn.disabled = true;
+        playSound('success');
+
+        dictSolved++;
+        document.getElementById('dict-progress').textContent = dictSolved;
+
+        if (dictSolved === currentDictOrder.length && !dictCompletedFlag) {
+          dictCompletedFlag = true;
+          triggerCongrats('Listening Dictation Complete!', currentDictOrder.length, dictMistakes);
+        }
+      } else if (isBlur) {
+        dictMistakes++;
+        input.classList.add('incorrect', 'shake');
+        playSound('error');
+        setTimeout(() => input.classList.remove('shake'), 350);
+      }
+    }
+
+    function resetDictation(shuffle = false) {
+      dictMistakes = 0;
+      dictSolved = 0;
+      dictCompletedFlag = false;
+      document.getElementById('dict-progress').textContent = '0';
+      if (shuffle) {
+        currentDictOrder = shuffleArray(DICTATION_ITEMS);
+      }
+      renderDictation();
+    }
+
+    // ==================== HELP & CONGRATS MODALS + CONFETTI ====================
+    function openHelpModal() {
+      const m = document.getElementById('help-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeHelpModal(e) {
+      if (e && e.target !== document.getElementById('help-modal')) return;
+      const m = document.getElementById('help-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function triggerCongrats(title, totalItems, mistakes) {
+      const totalAttempts = totalItems + mistakes;
+      const accuracy = Math.max(0, Math.round((totalItems / totalAttempts) * 100));
+      let feedbackLine = '';
+      if (mistakes === 0) {
+        feedbackLine = `100% Flawless First Try! You completed all ${totalItems} items with zero errors.`;
+      } else {
+        feedbackLine = `You achieved ${accuracy}% accuracy (${totalItems}/${totalItems} completed with ${mistakes} correction${mistakes === 1 ? '' : 's'}). Great persistence!`;
+      }
+
+      document.getElementById('congrats-title').textContent = title;
+      document.getElementById('congrats-message').textContent = feedbackLine;
+      const m = document.getElementById('congrats-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      launchConfetti();
+    }
+
+    function closeCongratsModal(e) {
+      if (e && e.target !== document.getElementById('congrats-modal')) return;
+      const m = document.getElementById('congrats-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      canvas.classList.remove('hidden');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#104552', '#16a34a', '#f59e0b', '#dc2626', '#0ea5e9', '#ec4899'];
+      const particles = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: Math.random() * 6 + 4,
+        d: Math.random() * 4 + 2,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        tilt: Math.random() * 10 - 5
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          ctx.beginPath();
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.r, p.r * 0.6);
+          p.y += p.d;
+          p.x += Math.sin(frames * 0.05 + p.tilt);
+        });
+        frames++;
+        if (frames < 150) {
+          requestAnimationFrame(draw);
+        } else {
+          canvas.classList.add('hidden');
+        }
+      }
+      draw();
+    }
+
+    // ==================== INIT ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      currentVerbOrder = [...VERB_ITEMS];
+      currentDictOrder = [...DICTATION_ITEMS];
+      renderGlossaryPills();
+      renderMCQuiz();
+      renderVerbsExercise();
+      renderDictation();
+    });
+  </script>
+</body>
+</html>
