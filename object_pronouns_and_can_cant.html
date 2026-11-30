@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Mery English – Object Pronouns & Modal Verb Can / Can't</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal-dark: #104552;
+      --teal-mid: #175c6d;
+      --teal-soft: #e6f4f1;
+      --teal-border: #b8dfd8;
+      --mint-badge: #d1fae5;
+      --mint-text: #065f46;
+      --bg-page: #f5f8f9;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Header */
+    .mme-header {
+      background-color: var(--teal-dark);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 69, 82, 0.18);
+    }
+
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      border: 2.5px solid #ffffff;
+      object-fit: cover;
+      background-color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .voice-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 6px 10px;
+    }
+
+    .header-btn {
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 8px 14px;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .header-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    /* Navigation Tabs */
+    .tab-btn {
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #475569;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--teal-mid);
+      color: var(--teal-dark);
+      background: #f0f9fa;
+    }
+
+    .tab-btn.active {
+      background: var(--teal-dark);
+      color: #ffffff;
+      border-color: var(--teal-dark);
+      box-shadow: 0 4px 10px rgba(16, 69, 82, 0.2);
+    }
+
+    /* Sticky Word Bank */
+    .sticky-bank {
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--teal-border);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(16, 69, 82, 0.12);
+    }
+
+    .word-chip {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border: 1.5px solid #88c9be;
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: grab;
+      user-select: none;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .word-chip:hover:not(.used) {
+      background: var(--teal-dark);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .word-chip:active:not(.used) {
+      cursor: grabbing;
+    }
+
+    .word-chip.used {
+      text-decoration: line-through;
+      opacity: 0.42;
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #64748b;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* Gap Inputs */
+    .gap-input {
+      border: none;
+      border-bottom: 2.5px solid #94a3b8;
+      background: #f8fafc;
+      border-radius: 6px 6px 0 0;
+      padding: 2px 10px;
+      min-width: 115px;
+      max-width: 165px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--teal-dark);
+      font-size: 0.98rem;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .gap-input:focus {
+      border-bottom-color: var(--teal-dark);
+      background: #e6f4f1;
+    }
+
+    .gap-input.drag-over {
+      background: #ccfbf1;
+      border-bottom-color: #0d9488;
+      transform: scale(1.04);
+    }
+
+    .gap-input.correct {
+      background: #dcfce7;
+      border-bottom-color: #16a34a;
+      color: #15803d;
+      cursor: default;
+    }
+
+    .gap-input.incorrect {
+      background: #fee2e2;
+      border-bottom-color: #dc2626;
+      color: #b91c1c;
+      animation: shake 0.35s ease;
+    }
+
+    /* Dictation Input */
+    .dictation-input {
+      width: 100%;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .dictation-input:focus {
+      border-color: var(--teal-dark);
+      box-shadow: 0 0 0 3px rgba(16, 69, 82, 0.12);
+    }
+
+    .dictation-input.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .dictation-input.incorrect {
+      background: #fef2f2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    .shake-card {
+      animation: shake 0.35s ease;
+    }
+
+    /* Audio button */
+    .audio-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border: 1px solid var(--teal-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .audio-circle-btn:hover {
+      background: var(--teal-dark);
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Header -->
+  <header class="mme-header py-4 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <!-- Left: Logo & Title -->
+      <div class="flex items-center gap-4">
+        <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';">
+        <div id="logo-fallback" style="display:none;" class="w-14 h-14 rounded-full bg-white text-[#104552] font-extrabold text-xl items-center justify-center border-2 border-white flex-shrink-0">MME</div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-tight">Merry Mery English</h1>
+          <p class="text-xs sm:text-sm text-white/80 font-medium mt-0.5">Interactive Grammar &amp; Listening &bull; Object Pronouns &amp; Modal Verb Can / Can't</p>
+        </div>
+      </div>
+
+      <!-- Right: Voice Selector & Action Buttons -->
+      <div class="flex flex-wrap items-center gap-2.5 lg:ml-auto justify-end">
+        <div class="voice-box flex items-center gap-2">
+          <label for="voice-select" class="text-white text-xs sm:text-sm font-semibold whitespace-nowrap">🎙️ Voice:</label>
+          <select id="voice-select" class="bg-white text-slate-800 text-xs sm:text-sm font-semibold rounded-lg px-2.5 py-1.5 outline-none cursor-pointer">
+            <option value="uk-female">British Female (UK)</option>
+            <option value="uk-male">British Male (UK)</option>
+            <option value="us-female">American Female (US)</option>
+            <option value="us-male">American Male (US)</option>
+          </select>
+        </div>
+
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="header-btn">
+          📖 Dictionary
+        </a>
+
+        <button type="button" onclick="openHelpModal()" class="header-btn">
+          ❓ Help
+        </button>
+
+        <a href="index.html" class="header-btn">
+          🏠 Home
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-7">
+
+    <!-- Tabs Bar -->
+    <nav class="flex flex-wrap gap-2.5 mb-7" aria-label="Lesson Sections">
+      <button type="button" class="tab-btn active" data-tab="tab-guide" onclick="switchTab('tab-guide')">
+        <span>📘</span> 1. Grammar Guide
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-drag" onclick="switchTab('tab-drag')">
+        <span>🧩</span> 2. Drag &amp; Drop Practice
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-quiz" onclick="switchTab('tab-quiz')">
+        <span>🎯</span> 3. Everyday &amp; Workplace Quiz
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-dictation" onclick="switchTab('tab-dictation')">
+        <span>🎧</span> 4. Dictation Practice
+      </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: GRAMMAR GUIDE                                                  -->
+    <!-- ===================================================================== -->
+    <section id="tab-guide" class="tab-panel space-y-8">
+      <!-- Intro Banner -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#e6f4f1] text-[#104552] mb-2">Grammar &amp; Usage Reference</span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Object Pronouns &amp; Modal Verb Can / Can't</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">Study how object pronouns follow transitive verbs and prepositions, and how <strong>can / can't</strong> expresses work skills, polite requests, and permission.</p>
+        </div>
+      </div>
+
+      <!-- Part A: Object Pronouns -->
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-8 h-8 rounded-lg bg-[#104552] text-white font-bold flex items-center justify-center text-sm">A</span>
+          <h3 class="text-xl font-extrabold text-slate-800">Object Pronouns (me, you, him, her, it, us, them)</h3>
+        </div>
+        <div id="grammar-cards-pronouns" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- Part B: Modal Verb Can / Can't -->
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-8 h-8 rounded-lg bg-[#104552] text-white font-bold flex items-center justify-center text-sm">B</span>
+          <h3 class="text-xl font-extrabold text-slate-800">Modal Verb Can / Can't (Abilities, Requests &amp; Permission)</h3>
+        </div>
+        <div id="grammar-cards-can" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="pt-4 flex justify-end">
+        <button type="button" onclick="switchTab('tab-drag')" class="px-6 py-3 rounded-xl bg-[#104552] hover:bg-[#175c6d] text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2 cursor-pointer">
+          Next: Drag &amp; Drop Practice ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: DRAG & DROP PRACTICE                                           -->
+    <!-- ===================================================================== -->
+    <section id="tab-drag" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Drag &amp; Drop: Pronouns &amp; Can / Can't in Context</h2>
+            <p class="text-slate-600 text-sm mt-1">Drag a word from the sticky bank into each blank, or click an empty field and tap a word chip. Each sentence is checked automatically, unlocking its audio button once solved.</p>
+          </div>
+          <div class="text-sm font-bold text-[#104552] bg-[#e6f4f1] px-4 py-2 rounded-xl border border-[#b8dfd8] whitespace-nowrap">
+            Completed: <span id="drag-progress">0 / 12</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Word Bank -->
+      <div class="sticky-bank p-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#104552]">📦 Word Bank (Drag or Click to Insert)</span>
+          <span class="text-xs text-slate-500">Repeated words have individual tiles</span>
+        </div>
+        <div id="word-bank-container" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Sentences List -->
+      <div id="drag-sentences-container" class="space-y-4"></div>
+
+      <!-- Bottom Controls -->
+      <div class="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200">
+        <button type="button" onclick="resetAndShuffleDrag()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-sm shadow-sm transition cursor-pointer">
+          🔄 Reset &amp; Shuffle
+        </button>
+        <button type="button" onclick="switchTab('tab-quiz')" class="px-6 py-3 rounded-xl bg-[#104552] hover:bg-[#175c6d] text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2 cursor-pointer">
+          Next: Everyday &amp; Workplace Quiz ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: EVERYDAY & WORKPLACE QUIZ (MULTIPLE CHOICE)                    -->
+    <!-- ===================================================================== -->
+    <section id="tab-quiz" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Everyday Favours, Restaurant Orders &amp; Work Skills</h2>
+          <p class="text-slate-600 text-sm mt-1">Select the most accurate option for each situation. Feedback is instant, and the audio player unlocks as soon as you answer correctly.</p>
+        </div>
+        <div class="text-sm font-bold text-[#104552] bg-[#e6f4f1] px-4 py-2 rounded-xl border border-[#b8dfd8] whitespace-nowrap">
+          Completed: <span id="quiz-progress">0 / 10</span>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <!-- Bottom Controls -->
+      <div class="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200">
+        <button type="button" onclick="resetAndShuffleQuiz()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-sm shadow-sm transition cursor-pointer">
+          🔄 Reset &amp; Shuffle
+        </button>
+        <button type="button" onclick="switchTab('tab-dictation')" class="px-6 py-3 rounded-xl bg-[#104552] hover:bg-[#175c6d] text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2 cursor-pointer">
+          Next: Dictation Practice ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: DICTATION PRACTICE (ACTIVE RECALL)                             -->
+    <!-- ===================================================================== -->
+    <section id="tab-dictation" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dictation Practice: Active Listening &amp; Recall</h2>
+          <p class="text-slate-600 text-sm mt-1">Press <strong>🔊 Listen</strong> on each card and type the complete sentence you hear. Use <strong>💡 Hint</strong> for a grammar clue or <strong>+1 Letter</strong> if you need a nudge.</p>
+        </div>
+        <div class="text-sm font-bold text-[#104552] bg-[#e6f4f1] px-4 py-2 rounded-xl border border-[#b8dfd8] whitespace-nowrap">
+          Completed: <span id="dictation-progress">0 / 10</span>
+        </div>
+      </div>
+
+      <div id="dictation-container" class="space-y-4"></div>
+
+      <!-- Bottom Controls -->
+      <div class="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200">
+        <button type="button" onclick="resetAndShuffleDictation()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-sm shadow-sm transition cursor-pointer">
+          🔄 Reset &amp; Shuffle
+        </button>
+        <button type="button" onclick="switchTab('tab-guide')" class="px-6 py-3 rounded-xl bg-[#104552] hover:bg-[#175c6d] text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2 cursor-pointer">
+          Back to Grammar Guide ➔
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Help Modal -->
+  <div id="help-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <h3 class="text-xl font-extrabold text-[#104552]">❓ How to Use This Interactive Lesson</h3>
+        <button type="button" onclick="closeHelpModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold leading-none cursor-pointer">&times;</button>
+      </div>
+      <div class="mt-4 space-y-3 text-sm text-slate-700 leading-relaxed">
+        <p><strong>🎙️ Multi-Accent Voice Selector:</strong> Choose between British (UK) and American (US) female or male voices in the top bar. Every audio button across the lesson adapts to your selection.</p>
+        <p><strong>📘 1. Grammar Guide:</strong> Review structured cards for <em>Object Pronouns</em> (after transitive verbs and prepositions) and <em>Can / Can't</em> (work abilities, restaurant requests, and permission). Click <strong>🔊</strong> to hear the rule and example.</p>
+        <p><strong>🧩 2. Drag &amp; Drop Practice:</strong> Drag word tiles into the blanks or click a field and tap a tile. Validation is instant—no check button required. Once solved, the <strong>🔊 Listen</strong> button appears so you can hear the full sentence.</p>
+        <p><strong>🎯 3. Everyday &amp; Workplace Quiz:</strong> Choose the best option for real-world dialogues involving favours, gifts, office skills, and restaurant orders.</p>
+        <p><strong>🎧 4. Dictation Practice:</strong> Listen carefully and type each sentence from scratch. Use <strong>💡 Hint</strong> for a clue or <strong>+1 Letter</strong> to reveal the next character.</p>
+      </div>
+      <div class="mt-6 flex justify-end">
+        <button type="button" onclick="closeHelpModal()" class="px-5 py-2.5 rounded-xl bg-[#104552] text-white font-bold text-sm hover:bg-[#175c6d] cursor-pointer">Got it!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Congratulations Modal -->
+  <div id="congrats-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 text-center shadow-2xl border-2 border-[#b8dfd8]">
+      <div class="w-16 h-16 rounded-full bg-[#d1fae5] text-[#065f46] text-3xl flex items-center justify-center mx-auto mb-4 shadow-inner">
+        🏆
+      </div>
+      <h3 class="text-2xl font-extrabold text-slate-900">Outstanding Work!</h3>
+      <p id="congrats-subtitle" class="text-sm font-semibold text-[#104552] mt-1">Section Completed</p>
+      <div id="congrats-stats" class="mt-4 bg-[#f0f9fa] border border-[#b8dfd8] rounded-2xl p-4 text-sm text-slate-700"></div>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <button type="button" onclick="closeCongratsModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm cursor-pointer">
+          Review Answers
+        </button>
+        <button type="button" id="congrats-next-btn" class="px-5 py-2.5 rounded-xl bg-[#104552] hover:bg-[#175c6d] text-white font-bold text-sm shadow-md cursor-pointer">
+          Continue ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. AUDIO & SPEECH SYNTHESIS ENGINE (SYNCHRONOUS USER-GESTURE SAFE)
+    // =========================================================================
+    let availableVoices = [];
+    let currentUtterance = null;
+    const speechRegistry = {};
+    let speechSeq = 0;
+
+    function registerSpeech(text) {
+      const key = 'sp_' + (++speechSeq);
+      speechRegistry[key] = text;
+      return key;
+    }
+
+    function speakByKey(key) {
+      const text = speechRegistry[key];
+      if (text) speakText(text);
+    }
+
+    function loadVoices() {
+      if ('speechSynthesis' in window) {
+        const v = window.speechSynthesis.getVoices();
+        if (v && v.length > 0) {
+          availableVoices = v;
+        }
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function pickBestVoice(isUK, isFemale) {
+      if (availableVoices.length === 0) loadVoices();
+      if (availableVoices.length === 0) return null;
+
+      const targetLang = isUK ? 'en-gb' : 'en-us';
+      const normalized = availableVoices.map(v => ({
+        voice: v,
+        lang: (v.lang || '').toLowerCase().replace('_', '-'),
+        name: (v.name || '').toLowerCase()
+      }));
+
+      let pool = normalized.filter(item => item.lang.startsWith(targetLang));
+      if (pool.length === 0) {
+        pool = normalized.filter(item => item.lang.startsWith('en'));
+      }
+      if (pool.length === 0) return null;
+
+      const femaleHints = [
+        'female', 'hazel', 'libby', 'sonia', 'maisie', 'kate', 'serena', 'susan',
+        'zira', 'aria', 'jenny', 'michelle', 'ana', 'samantha', 'victoria', 'karen', 'moira'
+      ];
+      const maleHints = [
+        'male', 'daniel', 'george', 'ryan', 'arthur', 'oliver', 'alfie', 'thomas',
+        'david', 'mark', 'guy', 'christopher', 'eric', 'steffan', 'alex', 'fred'
+      ];
+
+      const primaryHints = isFemale ? femaleHints : maleHints;
+      const oppositeHints = isFemale ? maleHints : femaleHints;
+
+      let match = pool.find(item => primaryHints.some(h => item.name.includes(h)));
+      if (match) return match.voice;
+
+      match = pool.find(item => !oppositeHints.some(h => item.name.includes(h)));
+      if (match) return match.voice;
+
+      return pool[0].voice;
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+
+      const synth = window.speechSynthesis;
+      if (synth.speaking || synth.pending) {
+        synth.cancel();
+      }
+      if (synth.paused) {
+        synth.resume();
+      }
+
+      const modeEl = document.getElementById('voice-select');
+      const mode = modeEl ? modeEl.value : 'uk-female';
+      const isUK = mode.startsWith('uk');
+      const isFemale = mode.endsWith('female');
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      currentUtterance = utterance;
+
+      utterance.lang = isUK ? 'en-GB' : 'en-US';
+      const chosenVoice = pickBestVoice(isUK, isFemale);
+      if (chosenVoice) {
+        utterance.voice = chosenVoice;
+      }
+
+      utterance.volume = 1;
+      utterance.rate = 0.94;
+      utterance.pitch = isFemale ? 1.06 : 0.90;
+
+      utterance.onend = () => { currentUtterance = null; };
+      utterance.onerror = () => { currentUtterance = null; };
+
+      // Speak synchronously inside the user click event so browsers never block audio
+      synth.speak(utterance);
+      if (synth.paused) {
+        synth.resume();
+      }
+    }
+
+    // Web Audio API Sound Effects
+    let audioCtx = null;
+
+    function playSound(type) {
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.29);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(165, now + 0.18);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }
+      } catch (e) {
+        // Ignore audio context restrictions if any
+      }
+    }
+
+    // =========================================================================
+    // 2. DATA SETS (ALL APOSTROPHES SAFELY ESCAPED)
+    // =========================================================================
+    const pronounGrammarCards = [
+      {
+        num: 1,
+        title: 'Subject vs. Object Position',
+        pill: 'Subject + Verb + Object Pronoun',
+        explanation: 'Subject pronouns (I, he, she, we, they) perform the action before the verb. Object pronouns receive the action right after a transitive verb.',
+        exampleHtml: 'She always helps <strong class="text-[#104552]">me</strong> with my spreadsheets, so I gladly help <strong class="text-[#104552]">her</strong>.',
+        spoken: 'Subject versus Object Position. Subject pronouns perform the action before the verb. Object pronouns receive the action right after a transitive verb. Example: She always helps me with my spreadsheets, so I gladly help her.'
+      },
+      {
+        num: 2,
+        title: 'Everyday Transitive Verbs',
+        pill: 'help / call / send / meet / invite + Object',
+        explanation: 'Common everyday verbs require an object pronoun directly after the verb—never a subject pronoun.',
+        exampleHtml: 'We are meeting <strong class="text-[#104552]">them</strong> at the station, and I will call <strong class="text-[#104552]">you</strong> when we arrive.',
+        spoken: 'Everyday Transitive Verbs. Common everyday verbs require an object pronoun directly after the verb, never a subject pronoun. Example: We are meeting them at the station, and I will call you when we arrive.'
+      },
+      {
+        num: 3,
+        title: 'Objects & Singular Things',
+        pill: 'it (replaces a singular thing or idea)',
+        explanation: 'Use "it" after verbs or prepositions when referring to a single object, gift, document, or favour.',
+        exampleHtml: 'That parcel is for Daniel; please put <strong class="text-[#104552]">it</strong> on his desk.',
+        spoken: 'Objects and Singular Things. Use it after verbs or prepositions when referring to a single object, gift, document, or favour. Example: That parcel is for Daniel; please put it on his desk.'
+      },
+      {
+        num: 4,
+        title: 'After Prepositions (Gifts & Favours)',
+        pill: 'for / to / with / from + Object Pronoun',
+        explanation: 'Always use an object pronoun after prepositions when talking about gifts, messages, or favours.',
+        exampleHtml: 'I bought a lovely birthday gift for <strong class="text-[#104552]">him</strong> and sent the receipt to <strong class="text-[#104552]">us</strong>.',
+        spoken: 'After Prepositions for Gifts and Favours. Always use an object pronoun after prepositions when talking about gifts, messages, or favours. Example: I bought a lovely birthday gift for him and sent the receipt to us.'
+      },
+      {
+        num: 5,
+        title: 'Plural Recipients (Us & Them)',
+        pill: 'us (we as object) / them (they as object)',
+        explanation: 'Use "us" when the speaker is included in the group receiving the action, and "them" for other people or plural gifts.',
+        exampleHtml: 'Our neighbours invited <strong class="text-[#104552]">us</strong> for dinner, so we brought flowers for <strong class="text-[#104552]">them</strong>.',
+        spoken: 'Plural Recipients: Us and Them. Use us when the speaker is included in the group receiving the action, and them for other people or plural gifts. Example: Our neighbours invited us for dinner, so we brought flowers for them.'
+      }
+    ];
+
+    const canGrammarCards = [
+      {
+        num: 1,
+        title: 'Workplace Skills & Abilities',
+        pill: 'Subject + can / can\'t + base verb',
+        explanation: 'Use "can" to describe professional skills and abilities, and "can\'t" for things you are unable to do. Never add -s or "to".',
+        exampleHtml: 'Laura <strong class="text-[#104552]">can</strong> speak three languages and use Excel, but she <strong class="text-[#104552]">can\'t</strong> drive a manual car.',
+        spoken: 'Workplace Skills and Abilities. Use can to describe professional skills and abilities, and can\'t for things you are unable to do. Never add S or to. Example: Laura can speak three languages and use Excel, but she can\'t drive a manual car.'
+      },
+      {
+        num: 2,
+        title: 'Asking About Abilities',
+        pill: 'Can + Subject + base verb...?',
+        explanation: 'Invert "can" and the subject to ask about someone\'s qualifications or practical skills. Short answers use "Yes, I can" or "No, I can\'t".',
+        exampleHtml: '<strong class="text-[#104552]">Can</strong> you prepare financial reports in Excel? — Yes, I <strong class="text-[#104552]">can</strong>.',
+        spoken: 'Asking About Abilities. Invert can and the subject to ask about someone\'s qualifications or practical skills. Example: Can you prepare financial reports in Excel? Yes, I can.'
+      },
+      {
+        num: 3,
+        title: 'Polite Requests in Restaurants',
+        pill: 'Can I have...? / Can you bring us...?',
+        explanation: 'In cafés and restaurants, "Can I have...?" and "Can you bring...?" are natural, polite ways to order food or ask for the bill.',
+        exampleHtml: '<strong class="text-[#104552]">Can</strong> I have a glass of sparkling water, and <strong class="text-[#104552]">can</strong> you bring <strong class="text-[#104552]">us</strong> the menu, please?',
+        spoken: 'Polite Requests in Restaurants. In cafés and restaurants, Can I have and Can you bring are natural, polite ways to order food or ask for the bill. Example: Can I have a glass of sparkling water, and can you bring us the menu, please?'
+      },
+      {
+        num: 4,
+        title: 'Asking & Giving Permission',
+        pill: 'Can I / we + verb...? (Permission)',
+        explanation: 'Use "Can I...?" or "Can we...?" to ask for permission in everyday or office situations, and "You can / can\'t" to grant or refuse it.',
+        exampleHtml: '<strong class="text-[#104552]">Can</strong> I leave thirty minutes early today? — Yes, you <strong class="text-[#104552]">can</strong>, as long as you send <strong class="text-[#104552]">me</strong> the file first.',
+        spoken: 'Asking and Giving Permission. Use Can I or Can we to ask for permission in everyday or office situations, and You can or can\'t to grant or refuse it. Example: Can I leave thirty minutes early today? Yes, you can, as long as you send me the file first.'
+      }
+    ];
+
+    const dragItemsMaster = [
+      {
+        id: 'd1',
+        before: 'My sister is moving to a new flat on Saturday, so I am going to help',
+        answer: 'her',
+        after: 'pack the boxes.',
+        hint: 'Object pronoun referring to "my sister" (female singular) after the verb "help".'
+      },
+      {
+        id: 'd2',
+        before: 'Our manager needs the quarterly figures today; please send',
+        answer: 'them',
+        after: 'by email before noon.',
+        hint: 'Plural object pronoun replacing "the quarterly figures".'
+      },
+      {
+        id: 'd3',
+        before: 'David',
+        answer: 'can',
+        after: 'use Excel for complex budgets, so the finance team often asks him for advice.',
+        hint: 'Affirmative modal verb expressing a strong workplace skill.'
+      },
+      {
+        id: 'd4',
+        before: 'Excuse me, waiter—',
+        answer: 'can',
+        after: 'you bring us two coffees and the dessert menu, please?',
+        hint: 'Modal verb used at the start of a polite restaurant request.'
+      },
+      {
+        id: 'd5',
+        before: 'I bought a silk scarf for my mother and wrapped',
+        answer: 'it',
+        after: 'in silver paper.',
+        hint: 'Singular object pronoun replacing "a silk scarf".'
+      },
+      {
+        id: 'd6',
+        before: 'Sorry, I',
+        answer: 'can\'t',
+        after: 'drive you to the airport tomorrow because my car is at the garage.',
+        hint: 'Negative modal verb showing inability to do a favour.'
+      },
+      {
+        id: 'd7',
+        before: 'Mr Jenkins is waiting in reception; could you call',
+        answer: 'him',
+        after: 'into the meeting room?',
+        hint: 'Object pronoun referring to Mr Jenkins (male singular).'
+      },
+      {
+        id: 'd8',
+        before: 'Thank you for inviting',
+        answer: 'us',
+        after: 'to your anniversary dinner; we would love to come!',
+        hint: 'Object pronoun referring to "we" (the speaker and partner/family).'
+      },
+      {
+        id: 'd9',
+        before: 'You',
+        answer: 'can\'t',
+        after: 'park in front of the loading bay; that space is reserved for delivery vans.',
+        hint: 'Negative modal verb expressing prohibition / lack of permission.'
+      },
+      {
+        id: 'd10',
+        before: 'Are you free around five o\'clock? I would really like to meet',
+        answer: 'you',
+        after: 'for a quick tea.',
+        hint: 'Object pronoun referring directly to the person you are speaking to.'
+      },
+      {
+        id: 'd11',
+        before: 'I left my umbrella at the café, so the barista kept',
+        answer: 'it',
+        after: 'behind the counter for me.',
+        hint: 'Singular object pronoun referring to "my umbrella".'
+      },
+      {
+        id: 'd12',
+        before: 'Could you please do',
+        answer: 'me',
+        after: 'a small favour and check this client proposal?',
+        hint: 'First-person singular object pronoun ("for me / do me a favour").'
+      }
+    ];
+
+    const quizItemsMaster = [
+      {
+        id: 'q1',
+        question: 'Sophie doesn\'t understand the new accounting software. Let\'s help ___ with the setup.',
+        options: ['she', 'her', 'hers'],
+        correct: 1,
+        explanation: 'After the transitive verb "help", use the object pronoun "her".'
+      },
+      {
+        id: 'q2',
+        question: 'Which sentence is the most natural way to order in a restaurant?',
+        options: ['Can I have the grilled salmon, please?', 'Can I to have the grilled salmon, please?', 'I can having the grilled salmon, please?'],
+        correct: 0,
+        explanation: 'Use "Can I have + noun, please?" without "to" or "-ing" after a modal verb.'
+      },
+      {
+        id: 'q3',
+        question: 'Mark and Claire are arriving at 7:30 PM. We are going to meet ___ at the main entrance.',
+        options: ['they', 'their', 'them'],
+        correct: 2,
+        explanation: '"Them" is the object pronoun for plural people after the verb "meet".'
+      },
+      {
+        id: 'q4',
+        question: 'My colleague ___ speak fluent German and French, so she handles all our European clients.',
+        options: ['cans', 'can', 'can to'],
+        correct: 1,
+        explanation: 'Modal verbs like "can" never take an -s in the third person singular.'
+      },
+      {
+        id: 'q5',
+        question: 'We got a lovely wedding gift from Aunt Clara, and we wrote a thank-you card to ___.',
+        options: ['her', 'she', 'him'],
+        correct: 0,
+        explanation: 'After the preposition "to", use the object pronoun "her".'
+      },
+      {
+        id: 'q6',
+        question: 'A: "___ I use your charger for ten minutes?"  B: "Of course, go ahead!"',
+        options: ['Can', 'Do can', 'Am can'],
+        correct: 0,
+        explanation: 'Use "Can I + base verb?" to ask for permission politely.'
+      },
+      {
+        id: 'q7',
+        question: 'I can\'t find my keys anywhere. Did you see ___ on the kitchen table?',
+        options: ['it', 'they', 'them'],
+        correct: 2,
+        explanation: '"Keys" is plural, so the matching object pronoun is "them".'
+      },
+      {
+        id: 'q8',
+        question: 'Tom wants to apply for the logistics job, but he ___ drive yet.',
+        options: ['can\'t', 'not can', 'doesn\'t can'],
+        correct: 0,
+        explanation: 'The negative form of "can" is "can\'t" (cannot), without "doesn\'t".'
+      },
+      {
+        id: 'q9',
+        question: 'Our friends are hosting a barbecue on Sunday, and they invited ___ to join.',
+        options: ['we', 'us', 'our'],
+        correct: 1,
+        explanation: 'After the transitive verb "invited", use the object pronoun "us".'
+      },
+      {
+        id: 'q10',
+        question: 'Excuse me, ___ we sit at the table by the window, or is it reserved?',
+        options: ['can', 'cans', 'are can'],
+        correct: 0,
+        explanation: '"Can we sit...?" is the standard polite structure to ask for permission in a restaurant.'
+      }
+    ];
+
+    const dictationItemsMaster = [
+      {
+        id: 'dic1',
+        sentence: 'Can you help me carry these bags?',
+        hint: 'Polite request for a favour + first-person object pronoun (7 words).'
+      },
+      {
+        id: 'dic2',
+        sentence: 'She can speak English and use Excel very well.',
+        hint: 'Affirmative modal verb describing two workplace skills (9 words).'
+      },
+      {
+        id: 'dic3',
+        sentence: 'Please send him the contract before Friday.',
+        hint: 'Imperative + transitive verb "send" + male object pronoun (7 words).'
+      },
+      {
+        id: 'dic4',
+        sentence: 'Can I have the bill, please?',
+        hint: 'Common restaurant request with 6 words.'
+      },
+      {
+        id: 'dic5',
+        sentence: 'We bought a birthday present for her.',
+        hint: 'Past simple "bought" + preposition "for" + female object pronoun (7 words).'
+      },
+      {
+        id: 'dic6',
+        sentence: 'Sorry, I can\'t drive to the office today.',
+        hint: 'Negative modal contraction (can\'t) + workplace commute (8 words).'
+      },
+      {
+        id: 'dic7',
+        sentence: 'They invited us to dinner last weekend.',
+        hint: 'Transitive verb "invited" + plural object pronoun "us" (7 words).'
+      },
+      {
+        id: 'dic8',
+        sentence: 'Can we open the window in this room?',
+        hint: 'Question asking for permission starting with "Can we" (8 words).'
+      },
+      {
+        id: 'dic9',
+        sentence: 'I will call them tomorrow morning.',
+        hint: 'Future "will call" + plural object pronoun "them" (6 words).'
+      },
+      {
+        id: 'dic10',
+        sentence: 'Can you bring us two glasses of water?',
+        hint: 'Restaurant request with "bring" + object pronoun "us" (8 words).'
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE & TRACKING
+    // =========================================================================
+    let dragItems = [];
+    let dragStats = { solved: 0, errors: 0 };
+    let activeInputId = null;
+
+    let quizItems = [];
+    let quizStats = { solved: 0, errors: 0 };
+
+    let dictationItems = [];
+    let dictationStats = { solved: 0, errors: 0 };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // =========================================================================
+    // 4. RENDER GRAMMAR GUIDE
+    // =========================================================================
+    function renderGrammarCards(containerId, items) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map(item => `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-lg bg-[#d1fae5] text-[#065f46] font-extrabold text-sm flex items-center justify-center">
+                ${item.num}
+              </span>
+              <button type="button" class="audio-circle-btn" title="Listen rule & example" onclick="speakByKey('${registerSpeech(item.spoken)}')">
+                🔊
+              </button>
+            </div>
+            <h4 class="text-lg font-extrabold text-slate-900 mb-2">${item.title}</h4>
+            <div class="mb-3">
+              <span class="inline-block font-mono-code text-xs font-semibold px-3 py-1 rounded-full bg-[#e6f4f1] text-[#104552] border border-[#b8dfd8]">
+                ${item.pill}
+              </span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              ${item.explanation}
+            </p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-3.5 text-sm italic text-slate-700">
+            "${item.exampleHtml}"
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5. RENDER & LOGIC: DRAG & DROP PRACTICE
+    // =========================================================================
+    function initDragExercise() {
+      dragItems = shuffleArray(dragItemsMaster);
+      dragStats = { solved: 0, errors: 0 };
+      activeInputId = dragItems[0].id;
+      updateDragProgress();
+
+      // Build shuffled word chips (one chip per item so repeated words cross out individually)
+      const chipsData = shuffleArray(dragItems.map((item, idx) => ({
+        chipId: 'chip-' + item.id + '-' + idx,
+        word: item.answer
+      })));
+
+      const bankContainer = document.getElementById('word-bank-container');
+      bankContainer.innerHTML = chipsData.map(chip => `
+        <div
+          id="${chip.chipId}"
+          class="word-chip"
+          draggable="true"
+          data-word="${chip.word.replace(/"/g, '&quot;')}"
+          ondragstart="handleDragStart(event)"
+          onclick="handleChipClick('${chip.chipId}')"
+        >${chip.word}</div>
+      `).join('');
+
+      const sentencesContainer = document.getElementById('drag-sentences-container');
+      sentencesContainer.innerHTML = dragItems.map((item, idx) => {
+        const fullSentence = `${item.before} ${item.answer} ${item.after}`;
+        return `
+          <div id="card-${item.id}" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#e6f4f1] text-[#104552]">
+                Sentence ${idx + 1} of ${dragItems.length}
+              </span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleHint('hint-${item.id}')" class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer">
+                  💡 Hint
+                </button>
+                <button type="button" id="listen-${item.id}" onclick="speakByKey('${registerSpeech(fullSentence)}')" class="hidden px-3 py-1 rounded-lg text-xs font-bold bg-[#104552] hover:bg-[#175c6d] text-white transition cursor-pointer items-center gap-1">
+                  🔊 Listen
+                </button>
+              </div>
+            </div>
+
+            <div class="text-base sm:text-lg text-slate-800 font-medium leading-loose">
+              <span>${item.before}</span>
+              <input
+                type="text"
+                id="input-${item.id}"
+                class="gap-input mx-1"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Blank for sentence ${idx + 1}"
+                onfocus="activeInputId='${item.id}'"
+                ondragover="handleDragOver(event)"
+                ondragleave="handleDragLeave(event)"
+                ondrop="handleDrop(event, '${item.id}')"
+                oninput="validateDragInput('${item.id}', false)"
+                onblur="validateDragInput('${item.id}', true)"
+              />
+              <span>${item.after}</span>
+            </div>
+
+            <div id="hint-${item.id}" class="hidden mt-3 text-xs sm:text-sm bg-amber-50/80 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2">
+              <strong>Clue:</strong> ${item.hint}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleDragStart(e) {
+      e.dataTransfer.setData('text/plain', e.target.id);
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      if (!e.target.disabled) {
+        e.target.classList.add('drag-over');
+      }
+    }
+
+    function handleDragLeave(e) {
+      e.target.classList.remove('drag-over');
+    }
+
+    function handleDrop(e, itemId) {
+      e.preventDefault();
+      const inputEl = document.getElementById('input-' + itemId);
+      inputEl.classList.remove('drag-over');
+      if (inputEl.disabled) return;
+
+      const chipId = e.dataTransfer.getData('text/plain');
+      const chipEl = document.getElementById(chipId);
+      if (!chipEl || chipEl.classList.contains('used')) return;
+
+      inputEl.value = chipEl.dataset.word;
+      validateDragInput(itemId, true, chipId);
+    }
+
+    function handleChipClick(chipId) {
+      const chipEl = document.getElementById(chipId);
+      if (!chipEl || chipEl.classList.contains('used')) return;
+
+      let targetId = activeInputId;
+      let targetInput = targetId ? document.getElementById('input-' + targetId) : null;
+
+      if (!targetInput || targetInput.disabled) {
+        const nextOpen = dragItems.find(it => !document.getElementById('input-' + it.id).disabled);
+        if (!nextOpen) return;
+        targetId = nextOpen.id;
+        targetInput = document.getElementById('input-' + targetId);
+      }
+
+      targetInput.value = chipEl.dataset.word;
+      validateDragInput(targetId, true, chipId);
+    }
+
+    function normalizeApostrophe(str) {
+      return str.trim().toLowerCase().replace(/[’‘]/g, "'");
+    }
+
+    function validateDragInput(itemId, isFinalAttempt, specificChipId = null) {
+      const item = dragItems.find(i => i.id === itemId);
+      const inputEl = document.getElementById('input-' + itemId);
+      if (!item || !inputEl || inputEl.disabled) return;
+
+      const userVal = normalizeApostrophe(inputEl.value);
+      const expected = normalizeApostrophe(item.answer);
+
+      if (userVal === '') {
+        inputEl.classList.remove('incorrect');
+        return;
+      }
+
+      if (userVal === expected) {
+        inputEl.value = item.answer;
+        inputEl.disabled = true;
+        inputEl.classList.remove('incorrect');
+        inputEl.classList.add('correct');
+
+        // Cross out a single matching unused chip
+        let chipToMark = specificChipId ? document.getElementById(specificChipId) : null;
+        if (!chipToMark || chipToMark.classList.contains('used')) {
+          const allChips = Array.from(document.querySelectorAll('.word-chip:not(.used)'));
+          chipToMark = allChips.find(c => normalizeApostrophe(c.dataset.word) === expected);
+        }
+        if (chipToMark) {
+          chipToMark.classList.add('used');
+        }
+
+        // Reveal Listen button ONLY after solved
+        const listenBtn = document.getElementById('listen-' + itemId);
+        if (listenBtn) {
+          listenBtn.classList.remove('hidden');
+          listenBtn.classList.add('inline-flex');
+        }
+
+        playSound('success');
+        dragStats.solved++;
+        updateDragProgress();
+
+        // Advance focus to next unsolved input
+        const nextUnsolved = dragItems.find(it => !document.getElementById('input-' + it.id).disabled);
+        if (nextUnsolved) {
+          activeInputId = nextUnsolved.id;
+        }
+
+        if (dragStats.solved === dragItems.length) {
+          setTimeout(() => {
+            showCongratsModal('Drag & Drop Practice', dragItems.length, dragStats.errors, 'tab-quiz', 'Next: Everyday & Workplace Quiz ➔');
+          }, 350);
+        }
+      } else if (isFinalAttempt || userVal.length >= expected.length) {
+        if (!inputEl.classList.contains('incorrect')) {
+          dragStats.errors++;
+        }
+        inputEl.classList.remove('incorrect');
+        void inputEl.offsetWidth;
+        inputEl.classList.add('incorrect');
+        playSound('error');
+      }
+    }
+
+    function updateDragProgress() {
+      document.getElementById('drag-progress').textContent = `${dragStats.solved} / ${dragItems.length}`;
+    }
+
+    function resetAndShuffleDrag() {
+      initDragExercise();
+    }
+
+    // =========================================================================
+    // 6. RENDER & LOGIC: MULTIPLE CHOICE QUIZ
+    // =========================================================================
+    function initQuizExercise() {
+      quizItems = shuffleArray(quizItemsMaster);
+      quizStats = { solved: 0, errors: 0 };
+      updateQuizProgress();
+
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = quizItems.map((item, idx) => {
+        const correctOptionText = item.options[item.correct];
+        const spokenSentence = item.question.includes('___')
+          ? item.question.replace('___', correctOptionText)
+          : correctOptionText;
+
+        return `
+          <div id="qcard-${item.id}" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#e6f4f1] text-[#104552]">
+                  Question ${idx + 1} of ${quizItems.length}
+                </span>
+                <button type="button" id="qlisten-${item.id}" onclick="speakByKey('${registerSpeech(spokenSentence)}')" class="hidden px-3 py-1 rounded-lg text-xs font-bold bg-[#104552] hover:bg-[#175c6d] text-white transition cursor-pointer items-center gap-1">
+                  🔊 Listen
+                </button>
+              </div>
+              <p class="text-base font-bold text-slate-900 mb-4 leading-snug">${item.question}</p>
+              <div class="space-y-2" id="qopts-${item.id}">
+                ${item.options.map((opt, oIdx) => `
+                  <button
+                    type="button"
+                    id="qbtn-${item.id}-${oIdx}"
+                    onclick="selectQuizOption('${item.id}', ${oIdx})"
+                    class="w-full text-left px-4 py-2.5 rounded-xl border border-slate-200 hover:border-[#104552] hover:bg-[#f0f9fa] text-sm font-semibold text-slate-700 transition cursor-pointer"
+                  >
+                    <span class="inline-block w-6 font-extrabold text-[#104552]">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <div id="qexp-${item.id}" class="hidden mt-4 text-xs sm:text-sm bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl px-3.5 py-2.5">
+              <strong>✓ Well done:</strong> ${item.explanation}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectQuizOption(itemId, chosenIdx) {
+      const item = quizItems.find(q => q.id === itemId);
+      const cardEl = document.getElementById('qcard-' + itemId);
+      if (!item || cardEl.dataset.solved === 'true') return;
+
+      const btnEl = document.getElementById(`qbtn-${itemId}-${chosenIdx}`);
+      if (chosenIdx === item.correct) {
+        cardEl.dataset.solved = 'true';
+        btnEl.className = 'w-full text-left px-4 py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-sm font-bold text-emerald-900 cursor-default';
+
+        // Disable remaining options
+        item.options.forEach((_, idx) => {
+          const b = document.getElementById(`qbtn-${itemId}-${idx}`);
+          b.disabled = true;
+          if (idx !== chosenIdx) {
+            b.classList.add('opacity-50', 'cursor-default');
+          }
+        });
+
+        // Show explanation & unlock Listen button
+        document.getElementById('qexp-' + itemId).classList.remove('hidden');
+        const qListen = document.getElementById('qlisten-' + itemId);
+        qListen.classList.remove('hidden');
+        qListen.classList.add('inline-flex');
+
+        playSound('success');
+        quizStats.solved++;
+        updateQuizProgress();
+
+        if (quizStats.solved === quizItems.length) {
+          setTimeout(() => {
+            showCongratsModal('Everyday & Workplace Quiz', quizItems.length, quizStats.errors, 'tab-dictation', 'Next: Dictation Practice ➔');
+          }, 350);
+        }
+      } else {
+        if (!btnEl.dataset.wrong) {
+          btnEl.dataset.wrong = 'true';
+          quizStats.errors++;
+        }
+        btnEl.className = 'w-full text-left px-4 py-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-sm font-semibold text-rose-800 shake-card cursor-pointer';
+        playSound('error');
+      }
+    }
+
+    function updateQuizProgress() {
+      document.getElementById('quiz-progress').textContent = `${quizStats.solved} / ${quizItems.length}`;
+    }
+
+    function resetAndShuffleQuiz() {
+      initQuizExercise();
+    }
+
+    // =========================================================================
+    // 7. RENDER & LOGIC: DICTATION PRACTICE
+    // =========================================================================
+    function initDictationExercise() {
+      dictationItems = shuffleArray(dictationItemsMaster);
+      dictationStats = { solved: 0, errors: 0 };
+      updateDictationProgress();
+
+      const container = document.getElementById('dictation-container');
+      container.innerHTML = dictationItems.map((item, idx) => `
+        <div id="diccard-${item.id}" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#e6f4f1] text-[#104552]">
+              Sentence ${idx + 1} of ${dictationItems.length}
+            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="speakByKey('${registerSpeech(item.sentence)}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#104552] hover:bg-[#175c6d] text-white transition cursor-pointer flex items-center gap-1.5 shadow-sm">
+                🔊 Listen
+              </button>
+              <button type="button" onclick="toggleHint('dichint-${item.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer">
+                💡 Hint
+              </button>
+              <button type="button" id="plus1-${item.id}" onclick="revealNextLetter('${item.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer">
+                +1 Letter
+              </button>
+            </div>
+          </div>
+
+          <input
+            type="text"
+            id="dicinput-${item.id}"
+            class="dictation-input"
+            placeholder="Type what you hear..."
+            autocomplete="off"
+            spellcheck="false"
+            oninput="validateDictation('${item.id}', false)"
+            onblur="validateDictation('${item.id}', true)"
+          />
+
+          <div id="dichint-${item.id}" class="hidden mt-3 text-xs sm:text-sm bg-amber-50/80 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2">
+            <strong>Clue:</strong> ${item.hint}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function cleanDictationText(str) {
+      return str
+        .toLowerCase()
+        .replace(/[’‘]/g, "'")
+        .replace(/[.,?!]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function revealNextLetter(itemId) {
+      const item = dictationItems.find(d => d.id === itemId);
+      const inputEl = document.getElementById('dicinput-' + itemId);
+      if (!item || !inputEl || inputEl.disabled) return;
+
+      const target = item.sentence;
+      const current = inputEl.value;
+      let matchLen = 0;
+
+      while (
+        matchLen < current.length &&
+        matchLen < target.length &&
+        normalizeApostrophe(current[matchLen]) === normalizeApostrophe(target[matchLen])
+      ) {
+        matchLen++;
+      }
+
+      if (matchLen < target.length) {
+        inputEl.value = target.slice(0, matchLen + 1);
+        inputEl.focus();
+        validateDictation(itemId, false);
+      }
+    }
+
+    function validateDictation(itemId, isBlur) {
+      const item = dictationItems.find(d => d.id === itemId);
+      const inputEl = document.getElementById('dicinput-' + itemId);
+      if (!item || !inputEl || inputEl.disabled) return;
+
+      const userClean = cleanDictationText(inputEl.value);
+      const targetClean = cleanDictationText(item.sentence);
+
+      if (userClean === '') {
+        inputEl.classList.remove('incorrect');
+        return;
+      }
+
+      if (userClean === targetClean) {
+        inputEl.value = item.sentence;
+        inputEl.disabled = true;
+        inputEl.classList.remove('incorrect');
+        inputEl.classList.add('correct');
+
+        const plusBtn = document.getElementById('plus1-' + itemId);
+        if (plusBtn) plusBtn.disabled = true;
+
+        playSound('success');
+        dictationStats.solved++;
+        updateDictationProgress();
+
+        if (dictationStats.solved === dictationItems.length) {
+          setTimeout(() => {
+            showCongratsModal('Dictation Practice', dictationItems.length, dictationStats.errors, 'tab-guide', 'Back to Grammar Guide ➔');
+          }, 350);
+        }
+      } else if (isBlur) {
+        if (!inputEl.classList.contains('incorrect')) {
+          dictationStats.errors++;
+        }
+        inputEl.classList.remove('incorrect');
+        void inputEl.offsetWidth;
+        inputEl.classList.add('incorrect');
+        playSound('error');
+      }
+    }
+
+    function updateDictationProgress() {
+      document.getElementById('dictation-progress').textContent = `${dictationStats.solved} / ${dictationItems.length}`;
+    }
+
+    function resetAndShuffleDictation() {
+      initDictationExercise();
+    }
+
+    // =========================================================================
+    // 8. NAVIGATION, MODALS & CONFETTI
+    // =========================================================================
+    function switchTab(tabId) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      const targetPanel = document.getElementById(tabId);
+      if (targetPanel) targetPanel.classList.remove('hidden');
+
+      const activeBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleHint(hintId) {
+      const el = document.getElementById(hintId);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function openHelpModal() {
+      const modal = document.getElementById('help-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeHelpModal() {
+      const modal = document.getElementById('help-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showCongratsModal(sectionName, totalItems, errorsCount, nextTabId, nextBtnLabel) {
+      const totalAttempts = totalItems + errorsCount;
+      const accuracy = Math.max(1, Math.round((totalItems / totalAttempts) * 100));
+
+      document.getElementById('congrats-subtitle').textContent = `${sectionName} — 100% Completed`;
+      const feedbackLine = errorsCount === 0
+        ? '100% Flawless First Try! Every single item was solved without an error.'
+        : `Accuracy: <strong>${accuracy}%</strong> (${totalItems} items completed with ${errorsCount} ${errorsCount === 1 ? 'correction' : 'corrections'}).`;
+
+      document.getElementById('congrats-stats').innerHTML = `
+        <p class="font-semibold text-slate-800">${feedbackLine}</p>
+      `;
+
+      const nextBtn = document.getElementById('congrats-next-btn');
+      nextBtn.textContent = nextBtnLabel;
+      nextBtn.onclick = () => {
+        closeCongratsModal();
+        switchTab(nextTabId);
+      };
+
+      const modal = document.getElementById('congrats-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      launchConfetti();
+    }
+
+    function closeCongratsModal() {
+      const modal = document.getElementById('congrats-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Canvas Confetti Animation
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#104552', '#10b981', '#f59e0b', '#3b82f6', '#ec4899', '#14b8a6'];
+      const particles = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: Math.random() * 6 + 4,
+        d: Math.random() * 40 + 10,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        tilt: Math.random() * 10 - 10,
+        tiltAngleIncremental: Math.random() * 0.07 + 0.05,
+        tiltAngle: 0
+      }));
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, i) => {
+          p.tiltAngle += p.tiltAngleIncremental;
+          p.y += (Math.cos(p.d) + 3 + p.r / 2) * 0.9;
+          p.x += Math.sin(p.d);
+          p.tilt = Math.sin(p.tiltAngle) * 12;
+
+          ctx.beginPath();
+          ctx.lineWidth = p.r;
+          ctx.strokeStyle = p.color;
+          ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+          ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+          ctx.stroke();
+
+          if (p.y > canvas.height && frame < 120) {
+            particles[i].x = Math.random() * canvas.width;
+            particles[i].y = -10;
+          }
+        });
+
+        frame++;
+        if (frame < 165) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderGrammarCards('grammar-cards-pronouns', pronounGrammarCards);
+      renderGrammarCards('grammar-cards-can', canGrammarCards);
+      initDragExercise();
+      initQuizExercise();
+      initDictationExercise();
+    });
+  </script>
+</body>
+</html>
