@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Mery English • Reading & Writing: A Week in My Life</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal-dark: #104552;
+      --teal-mid: #1a6475;
+      --mint-bg: #e6f4f1;
+      --mint-border: #b8dfd8;
+      --slate-bg: #f4f7f8;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--slate-bg);
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+    .reading-prose {
+      font-family: 'Lora', Georgia, serif;
+      line-height: 1.9;
+      font-size: 1.08rem;
+      color: #1e293b;
+    }
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      border: 2.5px solid #ffffff;
+      object-fit: cover;
+      background-color: #ffffff;
+      flex-shrink: 0;
+    }
+    .header-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 8px 14px;
+      font-size: 0.875rem;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .header-pill:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+    .voice-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 6px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn {
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn.active {
+      background-color: var(--teal-dark);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(16, 69, 82, 0.2);
+    }
+    .tab-btn.inactive {
+      background-color: #ffffff;
+      color: #334155;
+      border-color: #e2e8f0;
+    }
+    .tab-btn.inactive:hover {
+      border-color: var(--teal-mid);
+      color: var(--teal-dark);
+    }
+    .vocab-term {
+      background-color: #e6f4f1;
+      color: #0f4c5c;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border-bottom: 2px dashed #2a9d8f;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline;
+    }
+    .vocab-term:hover, .vocab-term.active-term {
+      background-color: #104552;
+      color: #ffffff;
+      border-bottom-color: #104552;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      background-color: #ffffff;
+      font-weight: 500;
+      color: #1e293b;
+      transition: all 0.18s ease;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #1a6475;
+      background-color: #f8fafc;
+    }
+    .option-btn.correct {
+      border-color: #10b981;
+      background-color: #ecfdf5;
+      color: #065f46;
+      font-weight: 700;
+    }
+    .option-btn.incorrect {
+      border-color: #ef4444;
+      background-color: #fef2f2;
+      color: #991b1b;
+      animation: shake 0.32s ease;
+    }
+    .idea-chip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background-color: #ffffff;
+      border: 1px solid #99d5c9;
+      color: #104552;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .idea-chip:hover {
+      background-color: #104552;
+      color: #ffffff;
+      border-color: #104552;
+      transform: translateY(-1px);
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease forwards;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header style="background-color: #104552;" class="text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      
+      <!-- Left: Logo + Brand -->
+      <div class="flex items-center gap-3.5">
+        <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23ffffff%22/><text x=%2250%22 y=%2262%22 font-size=%2240%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22%23104552%22 text-anchor=%22middle%22>MM</text></svg>';">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight text-white">Merry Mery English</h1>
+          <p class="text-xs sm:text-sm text-teal-100/85 font-medium">Interactive Reading &amp; Writing • A Week in My Life</p>
+        </div>
+      </div>
+
+      <!-- Right: Controls in one clean row pushed right -->
+      <div class="flex flex-wrap items-center gap-2.5 lg:ml-auto justify-start lg:justify-end">
+        <div class="voice-box">
+          <span class="text-xs sm:text-sm font-bold text-white whitespace-nowrap">🎙️ Voice:</span>
+          <select id="voiceSelect" aria-label="Select English Accent and Voice" class="bg-white text-slate-800 text-xs sm:text-sm font-semibold rounded-lg px-2.5 py-1.5 outline-none cursor-pointer border-0">
+            <option value="uk-female">British Female (UK)</option>
+            <option value="uk-male" selected>British Male (UK)</option>
+            <option value="us-female">American Female (US)</option>
+            <option value="us-male">American Male (US)</option>
+          </select>
+        </div>
+
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="header-pill">
+          <span>📖</span>
+          <span>Dictionary</span>
+        </a>
+
+        <button type="button" onclick="openHelpModal()" class="header-pill">
+          <span>❓</span>
+          <span>Help</span>
+        </button>
+
+        <a href="index.html" class="header-pill">
+          <span>🏠</span>
+          <span>Home</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1">
+
+    <!-- TABS NAVIGATION -->
+    <nav class="flex flex-wrap gap-2.5 mb-6" aria-label="Activity Sections">
+      <button type="button" id="tab-btn-reading" onclick="switchTab('reading')" class="tab-btn active">
+        <span>📘</span>
+        <span>1. Reading &amp; Vocabulary</span>
+      </button>
+      <button type="button" id="tab-btn-quiz" onclick="switchTab('quiz')" class="tab-btn inactive">
+        <span>✅</span>
+        <span>2. Comprehension Quiz</span>
+      </button>
+      <button type="button" id="tab-btn-writing" onclick="switchTab('writing')" class="tab-btn inactive">
+        <span>✍️</span>
+        <span>3. Writing: My Week</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: READING & INTERACTIVE VOCABULARY                   -->
+    <!-- ========================================================= -->
+    <section id="tab-reading" class="space-y-6">
+      
+      <!-- Audio & Instruction Banner -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 mb-2">
+            Guided Reading &amp; Interactive Glossary
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">A Week in My Life</h2>
+          <p class="text-sm text-slate-600 mt-1">Read Gareth’s story carefully. Click any <span class="vocab-term text-xs">highlighted word or phrase</span> to open its definition, Spanish translation, and audio pronunciation.</p>
+        </div>
+
+        <!-- Audio Controls -->
+        <div class="flex flex-wrap items-center gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200 shrink-0">
+          <button type="button" id="btnReadPlay" onclick="toggleReadingAudio()" class="px-4 py-2.5 rounded-xl font-bold text-sm text-white shadow-sm transition flex items-center gap-2 cursor-pointer" style="background-color: #104552;">
+            <span id="readPlayIcon">▶️</span>
+            <span id="readPlayLabel">Listen</span>
+          </button>
+          <button type="button" onclick="stopReadingAudio()" class="px-3.5 py-2.5 rounded-xl font-bold text-sm bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition flex items-center gap-1.5 cursor-pointer">
+            <span>⏹️</span>
+            <span>Stop</span>
+          </button>
+          <span id="readingAudioStatus" class="text-xs font-semibold text-slate-500 px-2">Ready to play</span>
+        </div>
+      </div>
+
+      <!-- Two-Column Layout: Reading Text + Sticky Vocabulary Pop-Up Inspector -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Reading Passage Card -->
+        <article id="readingPassageCard" class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5 reading-prose">
+          <p>
+            Hello! My name is Gareth, and I am forty-two years old. I am <span class="vocab-term" data-vocab="welsh" onclick="selectVocab('welsh', this)">Welsh</span>, but I live in Ituzaingó, Argentina. I am an accountant. My wife, Lucía, is Argentinian, and she is a teacher. We have two children. Our eldest son, Tom, is twelve, and our daughter, Emma, is eight. They are very <span class="vocab-term" data-vocab="cheerful" onclick="selectVocab('cheerful', this)">cheerful</span>.
+          </p>
+          <p>
+            Our house is near a small square. There are three bedrooms and a garden. There is a big table in the kitchen, and there are some school things on it: an <span class="vocab-term" data-vocab="eraser" onclick="selectVocab('eraser', this)">eraser</span>, two notebooks and an old dictionary. Those books are Emma’s. These boots under the chair are Tom’s. That bag next to the door is my <span class="vocab-term" data-vocab="kit bag" onclick="selectVocab('kit bag', this)">kit bag</span>. My <span class="vocab-term" data-vocab="shin pads" onclick="selectVocab('shin pads', this)">shin pads</span> are in it.
+          </p>
+          <p>
+            On weekdays, I usually get up at seven o’clock. Lucía makes breakfast, and I help her. Then I <span class="vocab-term" data-vocab="drop off" onclick="selectVocab('drop off', this)">drop off</span> the children at school. The kids’ school is between a bank and a supermarket. I start work at nine. My office is small, but it is comfortable. Lucía finishes work at four, and she <span class="vocab-term" data-vocab="picks up" onclick="selectVocab('picks up', this)">picks up</span> the children. Tom often studies in his room, while Emma plays with her friends. She loves them!
+          </p>
+          <p>
+            I play rugby for a local club. We train on Tuesdays and Thursdays at eight in the evening. My teammate Martín always drives me to the pitch. His car is old, but we love it. There are two <span class="vocab-term" data-vocab="pitches" onclick="selectVocab('pitches', this)">pitches</span> and a <span class="vocab-term" data-vocab="clubhouse" onclick="selectVocab('clubhouse', this)">clubhouse</span> at the club. Our coach is Irish. He speaks slowly to us, and we listen to him carefully. After practice, I am usually exhausted, but I am also <span class="vocab-term" data-vocab="pumped" onclick="selectVocab('pumped', this)">pumped</span>.
+          </p>
+          <p>
+            On Fridays, my teammates and I often meet at a pub or a restaurant. There is a nice pub next to the station. My British friend David sometimes comes with us. He doesn’t play rugby, but he likes music. I always text him and say, “We want you with us!” His wife, Sarah, rarely comes because she works at night.
+          </p>
+          <p>
+            Life in Argentina is different from life in Wales. In Wales, people often drink tea. Here, my friends drink mate and share it. Do I like it? Yes, I do! Lucía doesn’t drink it with sugar, and I don’t either. Argentinians usually have dinner late. My parents don’t understand this because they eat at six.
+          </p>
+          <p>
+            What do we do at weekends? On Saturdays, I play a match, and my family watches me. My children are always very <span class="vocab-term" data-vocab="noisy" onclick="selectVocab('noisy', this)">noisy</span>! On Sundays, we invite our neighbours to our house. We have an asado in the garden. Martín’s children play with our kids, and I cook for them. Their mother makes great salads, and everybody thanks her. After lunch, the adults sit under a tree and talk about work, school and sport. The children don’t sit with us. There is a ball in the garden, and they play with it all afternoon. At night, everybody is tired but happy.
+          </p>
+          <p>
+            Does my family miss Wales? I miss my parents, and we call them every Sunday. <span class="vocab-term" data-vocab="however" onclick="selectVocab('however', this)">However</span>, we are very happy here. Our friends are like a second family to us.
+          </p>
+          <div class="bg-teal-50/75 border-l-4 border-teal-700 p-4 rounded-r-xl text-slate-800 italic">
+            What about you? Where do you live? What do you do in your free time? Who do you spend your weekends with?
+          </div>
+        </article>
+
+        <!-- Sticky Vocabulary & Phrases Pop-Up Card -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+          <div id="vocabInspector" class="bg-white rounded-2xl shadow-md border-2 border-teal-700/20 p-5 sm:p-6 transition-all">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200">
+                💡 Vocabulary &amp; Phrases
+              </span>
+              <button type="button" id="btnVocabSpeak" onclick="speakCurrentVocab()" class="w-10 h-10 rounded-full flex items-center justify-center text-white shadow-sm hover:opacity-90 transition cursor-pointer" style="background-color: #104552;" title="Listen to pronunciation and example">
+                🔊
+              </button>
+            </div>
+
+            <div id="vocabEmptyState" class="py-4 text-center space-y-2">
+              <p class="text-sm font-semibold text-slate-700">Click any highlighted word in the text</p>
+              <p class="text-xs text-slate-500">Explore meanings, Spanish equivalents, and natural example sentences.</p>
+            </div>
+
+            <div id="vocabDetailContent" class="hidden space-y-3 animate-pop">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 id="vocabWordTitle" class="text-2xl font-extrabold text-slate-900">Welsh</h3>
+                  <span id="vocabPosBadge" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">adjective</span>
+                </div>
+                <p id="vocabSpanish" class="text-sm font-bold text-teal-700 mt-1">🇪🇸 Galés / galesa</p>
+              </div>
+
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Meaning in English</p>
+                <p id="vocabDefinition" class="text-sm text-slate-700 leading-relaxed"></p>
+              </div>
+
+              <div class="bg-teal-50/60 rounded-xl p-3.5 border border-teal-100">
+                <p class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">Example Sentence</p>
+                <p id="vocabExample" class="text-sm italic text-slate-800 leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- Quick Vocabulary Chips Selector -->
+            <div class="mt-5 pt-4 border-t border-slate-100">
+              <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5">Key Words &amp; Phrases (12)</p>
+              <div id="vocabChipList" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+        <button type="button" onclick="switchTab('quiz')" class="px-6 py-3 rounded-xl font-bold text-white shadow-md hover:opacity-95 transition flex items-center gap-2 cursor-pointer" style="background-color: #104552;">
+          <span>Next: Comprehension Quiz</span>
+          <span>➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: COMPREHENSION MULTIPLE CHOICE QUIZ                 -->
+    <!-- ========================================================= -->
+    <section id="tab-quiz" class="hidden space-y-6">
+      
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 mb-2">
+            Reading Comprehension &amp; Grammar Accuracy
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Multiple Choice</h2>
+          <p class="text-sm text-slate-600 mt-1">Read the text again and choose the correct option. Both the <strong>information</strong> and the <strong>grammar and vocabulary</strong> must be correct.</p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-center shrink-0">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Progress</p>
+          <p id="quizProgressBadge" class="text-xl font-extrabold text-teal-800 mt-0.5">0 / 5 Solved</p>
+        </div>
+      </div>
+
+      <!-- Quiz Questions Container -->
+      <div id="quizContainer" class="space-y-5"></div>
+
+      <!-- Footer Navigation (Reset & Shuffle + Next Exercise) -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" onclick="resetAndShuffleQuiz()" class="px-5 py-3 rounded-xl font-bold text-sm bg-white text-slate-700 border-2 border-slate-300 hover:border-teal-700 hover:text-teal-800 transition flex items-center gap-2 cursor-pointer">
+          <span>🔄</span>
+          <span>Reset &amp; Shuffle</span>
+        </button>
+
+        <button type="button" onclick="switchTab('writing')" class="px-6 py-3 rounded-xl font-bold text-white shadow-md hover:opacity-95 transition flex items-center gap-2 cursor-pointer" style="background-color: #104552;">
+          <span>Next: Writing Task</span>
+          <span>➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: WRITING PRODUCTION (COPY & OPEN GEMINI)            -->
+    <!-- ========================================================= -->
+    <section id="tab-writing" class="hidden space-y-6">
+      
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 mb-2">
+              Guided Composition • Personal Routine &amp; Lifestyle
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Writing: A Week in My Life</h2>
+            <p class="text-sm text-slate-600 mt-1">Write a short text about yourself and your weekly routine following Gareth’s model.</p>
+          </div>
+
+          <div class="bg-teal-50 border border-teal-200 rounded-xl px-4 py-3 text-right shrink-0">
+            <p class="text-xs font-bold uppercase tracking-wider text-teal-700">Word Count</p>
+            <p id="wordCountDisplay" class="text-xl font-extrabold text-teal-900">0 words</p>
+          </div>
+        </div>
+
+        <!-- Writing Checklist / Ideas Guide -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="w-6 h-6 rounded-md bg-teal-700 text-white text-xs font-extrabold flex items-center justify-center">1</span>
+              <h3 class="font-bold text-sm text-slate-900">About You &amp; Your Home</h3>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">Introduce your name, age, nationality, job, family, and describe your house or neighbourhood using <em>there is / there are</em>.</p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="w-6 h-6 rounded-md bg-teal-700 text-white text-xs font-extrabold flex items-center justify-center">2</span>
+              <h3 class="font-bold text-sm text-slate-900">Weekdays &amp; Free Time</h3>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">Describe your morning and work routine using frequency adverbs (<em>usually, always, often, sometimes, rarely</em>) and hobbies.</p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="w-6 h-6 rounded-md bg-teal-700 text-white text-xs font-extrabold flex items-center justify-center">3</span>
+              <h3 class="font-bold text-sm text-slate-900">Weekends &amp; Reflections</h3>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">Explain what you do on Saturdays and Sundays, who you spend time with, and answer Gareth’s final questions.</p>
+          </div>
+        </div>
+
+        <!-- Optional Useful Vocabulary & Ideas Bank (Clickable to insert at cursor) -->
+        <div class="bg-teal-50/70 border border-teal-200/90 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-teal-900">
+              ✨ Optional Word &amp; Phrase Bank (Try using some of these ideas — click any chip to insert it):
+            </span>
+          </div>
+
+          <div class="space-y-2.5">
+            <!-- Row 1: Routines & Verbs -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wide text-teal-800/80 mr-1">Actions &amp; Routines:</span>
+              <button type="button" onclick="insertWordIdea('get up')" class="idea-chip">get up</button>
+              <button type="button" onclick="insertWordIdea('drive')" class="idea-chip">drive</button>
+              <button type="button" onclick="insertWordIdea('drop off')" class="idea-chip">drop off</button>
+              <button type="button" onclick="insertWordIdea('pick up')" class="idea-chip">pick up</button>
+              <button type="button" onclick="insertWordIdea('start work')" class="idea-chip">start work</button>
+              <button type="button" onclick="insertWordIdea('finish work')" class="idea-chip">finish work</button>
+              <button type="button" onclick="insertWordIdea('train')" class="idea-chip">train</button>
+              <button type="button" onclick="insertWordIdea('meet friends')" class="idea-chip">meet friends</button>
+              <button type="button" onclick="insertWordIdea('have dinner')" class="idea-chip">have dinner</button>
+              <button type="button" onclick="insertWordIdea('invite')" class="idea-chip">invite</button>
+              <button type="button" onclick="insertWordIdea('share')" class="idea-chip">share</button>
+            </div>
+
+            <!-- Row 2: Adjectives & Feelings -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wide text-teal-800/80 mr-1">Adjectives:</span>
+              <button type="button" onclick="insertWordIdea('noisy')" class="idea-chip">noisy</button>
+              <button type="button" onclick="insertWordIdea('cheerful')" class="idea-chip">cheerful</button>
+              <button type="button" onclick="insertWordIdea('comfortable')" class="idea-chip">comfortable</button>
+              <button type="button" onclick="insertWordIdea('exhausted')" class="idea-chip">exhausted</button>
+              <button type="button" onclick="insertWordIdea('pumped')" class="idea-chip">pumped</button>
+              <button type="button" onclick="insertWordIdea('tired but happy')" class="idea-chip">tired but happy</button>
+              <button type="button" onclick="insertWordIdea('different from')" class="idea-chip">different from</button>
+            </div>
+
+            <!-- Row 3: Structures, Places & Connectors -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wide text-teal-800/80 mr-1">Structures &amp; Connectors:</span>
+              <button type="button" onclick="insertWordIdea('There is / There are')" class="idea-chip">There is / There are</button>
+              <button type="button" onclick="insertWordIdea('usually')" class="idea-chip">usually</button>
+              <button type="button" onclick="insertWordIdea('always')" class="idea-chip">always</button>
+              <button type="button" onclick="insertWordIdea('often')" class="idea-chip">often</button>
+              <button type="button" onclick="insertWordIdea('sometimes')" class="idea-chip">sometimes</button>
+              <button type="button" onclick="insertWordIdea('rarely')" class="idea-chip">rarely</button>
+              <button type="button" onclick="insertWordIdea('near / next to / between')" class="idea-chip">near / next to / between</button>
+              <button type="button" onclick="insertWordIdea('On weekdays,')" class="idea-chip">On weekdays,</button>
+              <button type="button" onclick="insertWordIdea('At weekends,')" class="idea-chip">At weekends,</button>
+              <button type="button" onclick="insertWordIdea('However,')" class="idea-chip">However,</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Textarea -->
+        <div class="space-y-2">
+          <label for="writingArea" class="block text-sm font-bold text-slate-800">Your Composition:</label>
+          <textarea id="writingArea" rows="12" oninput="updateWritingStats()" placeholder="Hello! My name is... I live in... On weekdays, I usually..." class="w-full rounded-2xl border-2 border-slate-300 focus:border-teal-700 outline-none p-4 sm:p-5 text-base text-slate-800 leading-relaxed transition bg-white shadow-inner"></textarea>
+        </div>
+
+        <!-- Action Buttons: Copy & Open Gemini (Chrome & Edge compatible) -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-slate-100">
+          <div id="copyFeedbackBanner" class="text-sm font-semibold text-slate-600">
+            Write your text above, then copy it or open Gemini to get instant feedback.
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" id="btnCopyWriting" onclick="copyWritingText()" class="px-5 py-3 rounded-xl font-bold text-sm bg-slate-100 text-slate-800 border-2 border-slate-300 hover:bg-slate-200 transition flex items-center gap-2 cursor-pointer">
+              <span>📋</span>
+              <span id="copyBtnLabel">Copy Text</span>
+            </button>
+
+            <button type="button" id="btnOpenGemini" onclick="copyAndOpenGemini()" class="px-6 py-3 rounded-xl font-bold text-sm text-white shadow-md hover:opacity-95 transition flex items-center gap-2 cursor-pointer" style="background: linear-gradient(135deg, #104552 0%, #1d7084 100%);">
+              <span>✨</span>
+              <span>Copy &amp; Open Gemini</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" onclick="clearWritingArea()" class="px-5 py-3 rounded-xl font-bold text-sm bg-white text-slate-700 border-2 border-slate-300 hover:border-red-400 hover:text-red-700 transition flex items-center gap-2 cursor-pointer">
+          <span>🗑️</span>
+          <span>Clear Text</span>
+        </button>
+
+        <button type="button" onclick="switchTab('reading')" class="px-6 py-3 rounded-xl font-bold text-sm bg-white text-teal-900 border-2 border-teal-700 hover:bg-teal-50 transition flex items-center gap-2 cursor-pointer">
+          <span>⬅️</span>
+          <span>Back to Reading</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- HELP MODAL                                                -->
+  <!-- ========================================================= -->
+  <div id="helpModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 animate-pop space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">❓</span>
+          <h3 class="text-xl font-extrabold text-slate-900">How to Use This Activity</h3>
+        </div>
+        <button type="button" onclick="closeHelpModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-3.5 text-sm text-slate-700 leading-relaxed">
+        <div class="flex items-start gap-3">
+          <span class="text-lg">🎙️</span>
+          <p><strong>Voice Selector:</strong> Choose between British (UK) or American (US) Female and Male voices in the top bar for all audio playback.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="text-lg">📘</span>
+          <p><strong>1. Reading &amp; Vocabulary:</strong> Listen to the full passage or click any highlighted word to see its definition, Spanish translation, and hear it pronounced aloud.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="text-lg">✅</span>
+          <p><strong>2. Comprehension Quiz:</strong> Select an option to check your answer immediately. Pay close attention to both story facts and English grammar rules!</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="text-lg">✍️</span>
+          <p><strong>3. Writing &amp; Gemini Feedback:</strong> Write your own weekly routine following Gareth’s structure. You can click any optional word chip to insert it into your text. Click <strong>Copy &amp; Open Gemini</strong> to copy your text with a correction prompt and open Gemini in a new browser tab (compatible with Chrome and Edge).</p>
+        </div>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="closeHelpModal()" class="px-6 py-2.5 rounded-xl font-bold text-white cursor-pointer" style="background-color: #104552;">Got it!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- CONGRATULATIONS MODAL (WITH REAL ACCURACY & CONFETTI)     -->
+  <!-- ========================================================= -->
+  <div id="congratsModal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border-2 border-emerald-200 text-center animate-pop space-y-5">
+      <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-700 text-3xl flex items-center justify-center mx-auto shadow-xs">
+        🏆
+      </div>
+      <div>
+        <h3 class="text-2xl font-extrabold text-slate-900">Congratulations!</h3>
+        <p class="text-sm text-slate-600 mt-1">You completed the Reading Comprehension Quiz!</p>
+      </div>
+
+      <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-1">
+        <p id="congratsAccuracyTitle" class="text-lg font-extrabold text-emerald-800">100% Flawless First Try!</p>
+        <p id="congratsStatsDetail" class="text-xs font-medium text-emerald-700">5 out of 5 questions solved with 0 mistakes.</p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+        <button type="button" onclick="closeCongratsModal()" class="flex-1 px-4 py-3 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+          Review Answers
+        </button>
+        <button type="button" onclick="closeCongratsModal(); switchTab('writing');" class="flex-1 px-4 py-3 rounded-xl font-bold text-sm text-white shadow-md hover:opacity-95 transition cursor-pointer" style="background-color: #104552;">
+          Go to Writing ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. VOCABULARY & PHRASES DATA (12 UNIQUE ITEMS)
+    ===================================================================== */
+    const VOCABULARY_DATA = {
+      "welsh": {
+        word: "Welsh",
+        pos: "adjective",
+        spanish: "Galés / galesa (de Gales, Reino Unido)",
+        definition: "Belonging to or relating to Wales, its people, or its language.",
+        example: "Gareth is Welsh, so he grew up drinking tea in Wales before moving to Argentina."
+      },
+      "cheerful": {
+        word: "cheerful",
+        pos: "adjective",
+        spanish: "Alegre / animado/a",
+        definition: "Noticeably happy, optimistic, and full of positive energy.",
+        example: "Tom and Emma are very cheerful children who always smile and laugh."
+      },
+      "eraser": {
+        word: "eraser",
+        pos: "noun",
+        spanish: "Goma de borrar",
+        definition: "A small piece of rubber used to remove pencil or ink marks from paper.",
+        example: "There is an eraser next to the notebooks on the kitchen table."
+      },
+      "kit bag": {
+        word: "kit bag",
+        pos: "noun",
+        spanish: "Bolso deportivo / bolso de equipo",
+        definition: "A large, strong bag used to carry sports clothes and equipment.",
+        example: "I always keep my rugby boots and jersey inside my kit bag next to the door."
+      },
+      "shin pads": {
+        word: "shin pads",
+        pos: "noun (plural)",
+        spanish: "Canilleras / espinilleras",
+        definition: "Protective pads worn inside socks to protect the lower front part of the legs during sport.",
+        example: "Rugby and football players wear shin pads to protect their legs during matches."
+      },
+      "drop off": {
+        word: "drop off",
+        pos: "phrasal verb",
+        spanish: "Dejar / llevar a alguien en auto hasta un lugar",
+        definition: "To take someone or something to a particular place and leave them there.",
+        example: "Every morning, Gareth drops his children off at school before going to his office."
+      },
+      "picks up": {
+        word: "pick up (picks up)",
+        pos: "phrasal verb",
+        spanish: "Pasar a buscar / recoger a alguien",
+        definition: "To go to a place and collect someone, usually in a car, to take them home.",
+        example: "Lucía finishes work at four o\u2019clock and picks them up from school."
+      },
+      "pitches": {
+        word: "pitches",
+        pos: "noun (plural)",
+        spanish: "Canchas / campos de juego (de rugby o fútbol)",
+        definition: "Areas of grass marked out for playing outdoor sports such as rugby or football.",
+        example: "The local rugby club has two green pitches where teams train and play matches."
+      },
+      "clubhouse": {
+        word: "clubhouse",
+        pos: "noun",
+        spanish: "Sede del club / vestuarios y salón social",
+        definition: "A building at a sports club where members meet, change clothes, and socialize.",
+        example: "After training on the pitches, the players meet in the clubhouse."
+      },
+      "pumped": {
+        word: "pumped",
+        pos: "adjective (informal)",
+        spanish: "Entusiasmado / con mucha adrenalina y energía",
+        definition: "Very excited, energized, and full of enthusiasm after doing something intense.",
+        example: "Even though practice is tiring, Gareth feels pumped and energized afterwards."
+      },
+      "noisy": {
+        word: "noisy",
+        pos: "adjective",
+        spanish: "Ruidoso/a / bullicioso/a",
+        definition: "Making a lot of loud sounds or shouting excitedly.",
+        example: "The children are always very noisy when they cheer for their dad at Saturday matches."
+      },
+      "however": {
+        word: "However",
+        pos: "adverb / connector",
+        spanish: "Sin embargo / no obstante",
+        definition: "Used to introduce a statement that contrasts with or seems to contradict what was said before.",
+        example: "Gareth misses his parents in Wales; however, his family is very happy in Argentina."
+      }
+    };
+
+    let currentVocabKey = null;
+
+    function initVocabChips() {
+      const container = document.getElementById("vocabChipList");
+      container.innerHTML = "";
+      Object.keys(VOCABULARY_DATA).forEach(key => {
+        const item = VOCABULARY_DATA[key];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-teal-700 hover:text-white transition cursor-pointer";
+        btn.textContent = item.word;
+        btn.dataset.vocabChip = key;
+        btn.onclick = () => {
+          const inlineMatch = document.querySelector(`.vocab-term[data-vocab="${key}"]`);
+          selectVocab(key, inlineMatch);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function selectVocab(key, element) {
+      const data = VOCABULARY_DATA[key];
+      if (!data) return;
+      currentVocabKey = key;
+
+      document.querySelectorAll(".vocab-term").forEach(el => el.classList.remove("active-term"));
+      if (element) {
+        element.classList.add("active-term");
+      }
+
+      document.querySelectorAll("[data-vocab-chip]").forEach(chip => {
+        if (chip.dataset.vocabChip === key) {
+          chip.className = "text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-800 text-white transition cursor-pointer";
+        } else {
+          chip.className = "text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-teal-700 hover:text-white transition cursor-pointer";
+        }
+      });
+
+      document.getElementById("vocabEmptyState").classList.add("hidden");
+      const detail = document.getElementById("vocabDetailContent");
+      detail.classList.remove("hidden");
+      detail.classList.remove("animate-pop");
+      void detail.offsetWidth;
+      detail.classList.add("animate-pop");
+
+      document.getElementById("vocabWordTitle").textContent = data.word;
+      document.getElementById("vocabPosBadge").textContent = data.pos;
+      document.getElementById("vocabSpanish").textContent = "🇪🇸 " + data.spanish;
+      document.getElementById("vocabDefinition").textContent = data.definition;
+      document.getElementById("vocabExample").textContent = "\u201C" + data.example + "\u201D";
+    }
+
+    function speakCurrentVocab() {
+      if (!currentVocabKey || !VOCABULARY_DATA[currentVocabKey]) return;
+      const item = VOCABULARY_DATA[currentVocabKey];
+      speakText(`${item.word}. ${item.definition} For example: ${item.example}`);
+    }
+
+    /* =====================================================================
+       2. WEB SPEECH API (VOICE SELECTOR & READING AUDIO PLAYER)
+    ===================================================================== */
+    let availableVoices = [];
+    let isReadingPlaying = false;
+    let isReadingPaused = false;
+
+    function loadVoices() {
+      availableVoices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+    }
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function getSelectedVoiceConfig() {
+      const mode = document.getElementById("voiceSelect").value;
+      const isUK = mode.startsWith("uk");
+      const isFemale = mode.endsWith("female");
+      const targetLang = isUK ? "en-GB" : "en-US";
+
+      if (!availableVoices.length) loadVoices();
+
+      const langVoices = availableVoices.filter(v =>
+        v.lang && v.lang.toLowerCase().replace("_", "-").startsWith(targetLang.toLowerCase())
+      );
+
+      const femaleHints = ["female", "woman", "girl", "libby", "sonia", "hazel", "susan", "kate", "serena", "jenny", "aria", "samantha", "victoria", "zira", "google uk english female"];
+      const maleHints = ["male", "man", "boy", "ryan", "george", "daniel", "arthur", "oliver", "alfie", "guy", "david", "mark", "alex", "google uk english male"];
+      const hints = isFemale ? femaleHints : maleHints;
+
+      let chosen = langVoices.find(v => hints.some(h => v.name.toLowerCase().includes(h)));
+      if (!chosen && langVoices.length > 0) {
+        chosen = isFemale ? langVoices[0] : (langVoices[1] || langVoices[0]);
+      }
+      if (!chosen) {
+        chosen = availableVoices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+      }
+
+      return {
+        voice: chosen,
+        lang: targetLang,
+        pitch: isFemale ? 1.06 : 0.94,
+        rate: 0.95
+      };
+    }
+
+    function speakText(text, onEndCallback) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      isReadingPlaying = false;
+      isReadingPaused = false;
+      updateReadingAudioUI("Ready to play", "▶️", "Listen");
+
+      const cfg = getSelectedVoiceConfig();
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (cfg.voice) utterance.voice = cfg.voice;
+      utterance.lang = cfg.lang;
+      utterance.pitch = cfg.pitch;
+      utterance.rate = cfg.rate;
+
+      if (onEndCallback) {
+        utterance.onend = onEndCallback;
+      }
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function updateReadingAudioUI(statusText, iconChar, btnLabel) {
+      document.getElementById("readingAudioStatus").textContent = statusText;
+      document.getElementById("readPlayIcon").textContent = iconChar;
+      document.getElementById("readPlayLabel").textContent = btnLabel;
+    }
+
+    function toggleReadingAudio() {
+      if (!("speechSynthesis" in window)) return;
+
+      if (isReadingPlaying && !isReadingPaused) {
+        window.speechSynthesis.pause();
+        isReadingPaused = true;
+        updateReadingAudioUI("Paused", "▶️", "Resume");
+        return;
+      }
+
+      if (isReadingPlaying && isReadingPaused) {
+        window.speechSynthesis.resume();
+        isReadingPaused = false;
+        updateReadingAudioUI("Reading passage aloud...", "⏸️", "Pause");
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const paragraphs = Array.from(document.querySelectorAll("#readingPassageCard p, #readingPassageCard div"))
+        .map(el => el.innerText.trim())
+        .filter(Boolean);
+      const fullPassage = paragraphs.join(" ");
+
+      const cfg = getSelectedVoiceConfig();
+      const utterance = new SpeechSynthesisUtterance(fullPassage);
+      if (cfg.voice) utterance.voice = cfg.voice;
+      utterance.lang = cfg.lang;
+      utterance.pitch = cfg.pitch;
+      utterance.rate = 0.93;
+
+      utterance.onstart = () => {
+        isReadingPlaying = true;
+        isReadingPaused = false;
+        updateReadingAudioUI("Reading passage aloud...", "⏸️", "Pause");
+      };
+
+      utterance.onend = () => {
+        isReadingPlaying = false;
+        isReadingPaused = false;
+        updateReadingAudioUI("Finished reading", "▶️", "Listen");
+      };
+
+      utterance.onerror = () => {
+        isReadingPlaying = false;
+        isReadingPaused = false;
+        updateReadingAudioUI("Ready to play", "▶️", "Listen");
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopReadingAudio() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      isReadingPlaying = false;
+      isReadingPaused = false;
+      updateReadingAudioUI("Ready to play", "▶️", "Listen");
+    }
+
+    /* =====================================================================
+       3. AUDIO FEEDBACK TONES (WEB AUDIO API)
+    ===================================================================== */
+    function playSound(type) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === "success") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.09);
+          osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.18);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.36);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.36);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(210, ctx.currentTime);
+          osc.frequency.setValueAtTime(175, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.28);
+        }
+      } catch (e) {}
+    }
+
+    /* =====================================================================
+       4. COMPREHENSION MULTIPLE CHOICE QUIZ
+    ===================================================================== */
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        question: "What is in Gareth\u2019s kitchen?",
+        explanation: "Correct! \u201CThere are\u201D goes with a plural noun (some school things), and we use the preposition \u201Con\u201D (on the table).",
+        options: [
+          { text: "There is some school things on the table.", correct: false },
+          { text: "There are some school things on the table.", correct: true },
+          { text: "There are some school things in the table.", correct: false },
+          { text: "There are any school things on the table.", correct: false }
+        ]
+      },
+      {
+        id: 2,
+        question: "How does Gareth get to the pitch?",
+        explanation: "Correct! Third-person singular takes -s (drives), and we need the object pronoun \u201Chim\u201D after the verb.",
+        options: [
+          { text: "His teammate\u2019s Mart\u00edn always drives him there.", correct: false },
+          { text: "His teammate Mart\u00edn always drive him there.", correct: false },
+          { text: "His teammate Mart\u00edn always drives him there.", correct: true },
+          { text: "His teammate Mart\u00edn always drives he there.", correct: false }
+        ]
+      },
+      {
+        id: 3,
+        question: "What do we know about David?",
+        explanation: "Correct! After the auxiliary \u201Cdoesn\u2019t\u201D, the main verb uses its base form without -s (play).",
+        options: [
+          { text: "He doesn\u2019t play rugby, but he likes music.", correct: true },
+          { text: "He doesn\u2019t plays rugby, but he likes music.", correct: false },
+          { text: "He don\u2019t play rugby, but he likes music.", correct: false },
+          { text: "He doesn\u2019t practise rugby, but he likes the musician.", correct: false }
+        ]
+      },
+      {
+        id: 4,
+        question: "Which sentence about the children\u2019s school routine is correct?",
+        explanation: "Correct! With a separable phrasal verb and an object pronoun, the pronoun goes in the middle: drops them off, picks them up.",
+        options: [
+          { text: "Gareth drops off them at school, and Luc\u00eda picks them up.", correct: false },
+          { text: "Gareth drops off at school, and Luc\u00eda picks up them.", correct: false },
+          { text: "Gareth drops off at school, and Luc\u00eda picks their up.", correct: false },
+          { text: "Gareth drops them off at school, and Luc\u00eda picks them up.", correct: true }
+        ]
+      },
+      {
+        id: 5,
+        question: "Why don\u2019t Gareth\u2019s parents understand late dinners?",
+        explanation: "Correct! The frequency adverb \u201Cusually\u201D goes before the main verb \u201Chave\u201D, and \u201Cthey\u201D takes the base form.",
+        options: [
+          { text: "Because they usually have dinner at six.", correct: true },
+          { text: "Because they have usually dinner at six.", correct: false },
+          { text: "Because they usually has dinner at six.", correct: false },
+          { text: "Because they usually make dinner at six o\u2019clock hours.", correct: false }
+        ]
+      }
+    ];
+
+    let activeQuizOrder = [];
+    let solvedQuestions = new Set();
+    let wrongAttemptsCount = 0;
+    let totalClicksCount = 0;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderQuiz(shuffle = false) {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+      solvedQuestions.clear();
+      wrongAttemptsCount = 0;
+      totalClicksCount = 0;
+      updateQuizProgress();
+
+      const baseList = shuffle ? shuffleArray(QUIZ_QUESTIONS) : [...QUIZ_QUESTIONS];
+      activeQuizOrder = baseList.map(q => ({
+        ...q,
+        shuffledOptions: shuffle ? shuffleArray(q.options) : [...q.options]
+      }));
+
+      const letters = ["a", "b", "c", "d"];
+
+      activeQuizOrder.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.id = `quiz-card-${q.id}`;
+        card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4 transition-all";
+
+        const correctOptionObj = q.shuffledOptions.find(o => o.correct);
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+              Question ${idx + 1} of ${activeQuizOrder.length}
+            </span>
+            <button type="button" id="listen-q-${q.id}" onclick="speakQuizSentence('${escapeForAttr(correctOptionObj.text)}')" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold text-white shadow-xs hover:opacity-90 transition items-center gap-1.5 cursor-pointer" style="background-color: #104552;">
+              <span>🔊</span>
+              <span>Listen</span>
+            </button>
+          </div>
+
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900">${q.question}</h3>
+
+          <div class="grid grid-cols-1 gap-2.5" id="options-group-${q.id}"></div>
+
+          <div id="feedback-q-${q.id}" class="hidden rounded-xl p-3.5 text-sm font-medium"></div>
+        `;
+
+        container.appendChild(card);
+
+        const optionsGroup = card.querySelector(`#options-group-${q.id}`);
+        q.shuffledOptions.forEach((opt, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.innerHTML = `
+            <span class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0">${letters[optIdx]})</span>
+              <span>${opt.text}</span>
+            </span>
+            <span class="status-icon text-base shrink-0"></span>
+          `;
+          btn.onclick = () => handleQuizAnswer(q, btn, opt, optionsGroup);
+          optionsGroup.appendChild(btn);
+        });
+      });
+    }
+
+    function escapeForAttr(str) {
+      return str.replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    function speakQuizSentence(sentence) {
+      speakText(sentence);
+    }
+
+    function handleQuizAnswer(questionObj, clickedBtn, optionObj, optionsGroup) {
+      if (solvedQuestions.has(questionObj.id)) return;
+      totalClicksCount++;
+
+      const feedbackEl = document.getElementById(`feedback-q-${questionObj.id}`);
+      const cardEl = document.getElementById(`quiz-card-${questionObj.id}`);
+      const listenBtn = document.getElementById(`listen-q-${questionObj.id}`);
+
+      if (optionObj.correct) {
+        playSound("success");
+        solvedQuestions.add(questionObj.id);
+
+        clickedBtn.classList.remove("incorrect");
+        clickedBtn.classList.add("correct");
+        clickedBtn.querySelector(".status-icon").textContent = "✅";
+
+        Array.from(optionsGroup.querySelectorAll("button")).forEach(b => {
+          b.disabled = true;
+        });
+
+        cardEl.classList.remove("border-slate-200");
+        cardEl.classList.add("border-emerald-300", "bg-emerald-50/15");
+
+        // Unlock Listen button ONLY after solving!
+        listenBtn.classList.remove("hidden");
+        listenBtn.classList.add("inline-flex");
+
+        feedbackEl.className = "rounded-xl p-3.5 text-sm font-medium bg-emerald-50 border border-emerald-200 text-emerald-900 animate-pop";
+        feedbackEl.innerHTML = `<strong>Well done!</strong> ${questionObj.explanation}`;
+        feedbackEl.classList.remove("hidden");
+
+        updateQuizProgress();
+
+        if (solvedQuestions.size === activeQuizOrder.length) {
+          setTimeout(triggerCongratsModal, 550);
+        }
+      } else {
+        playSound("error");
+        wrongAttemptsCount++;
+
+        clickedBtn.classList.remove("incorrect");
+        void clickedBtn.offsetWidth;
+        clickedBtn.classList.add("incorrect");
+        clickedBtn.querySelector(".status-icon").textContent = "❌";
+
+        feedbackEl.className = "rounded-xl p-3.5 text-sm font-medium bg-red-50 border border-red-200 text-red-900 animate-pop";
+        feedbackEl.innerHTML = "<strong>Not quite!</strong> Check the grammar, prepositions, or facts in Gareth\u2019s text and try another option.";
+        feedbackEl.classList.remove("hidden");
+      }
+    }
+
+    function updateQuizProgress() {
+      document.getElementById("quizProgressBadge").textContent = `${solvedQuestions.size} / ${QUIZ_QUESTIONS.length} Solved`;
+    }
+
+    function resetAndShuffleQuiz() {
+      stopReadingAudio();
+      renderQuiz(true);
+    }
+
+    function triggerCongratsModal() {
+      const totalQuestions = QUIZ_QUESTIONS.length;
+      const accuracy = Math.max(0, Math.round((totalQuestions / Math.max(totalQuestions, totalClicksCount)) * 100));
+
+      const titleEl = document.getElementById("congratsAccuracyTitle");
+      const detailEl = document.getElementById("congratsStatsDetail");
+
+      if (wrongAttemptsCount === 0) {
+        titleEl.textContent = "100% Flawless First Try!";
+        detailEl.textContent = `You solved all ${totalQuestions} questions with 0 mistakes!`;
+      } else {
+        titleEl.textContent = `${accuracy}% Accuracy Achieved!`;
+        detailEl.textContent = `All ${totalQuestions} questions completed with ${wrongAttemptsCount} correction${wrongAttemptsCount === 1 ? "" : "s"}.`;
+      }
+
+      const modal = document.getElementById("congratsModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      if (typeof confetti === "function") {
+        confetti({
+          particleCount: 110,
+          spread: 75,
+          origin: { y: 0.6 }
+        });
+      }
+    }
+
+    function closeCongratsModal() {
+      const modal = document.getElementById("congratsModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    /* =====================================================================
+       5. WRITING TAB: WORD COUNT, CLICK-TO-INSERT, COPY & OPEN GEMINI
+    ===================================================================== */
+    function insertWordIdea(phrase) {
+      const textarea = document.getElementById("writingArea");
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const currentVal = textarea.value;
+      const before = currentVal.substring(0, start);
+      const after = currentVal.substring(end);
+
+      const needsSpaceBefore = before.length > 0 && !/\s$/.test(before);
+      const needsSpaceAfter = after.length > 0 && !/^\s/.test(after);
+      const inserted = (needsSpaceBefore ? " " : "") + phrase + (needsSpaceAfter ? " " : "");
+
+      textarea.value = before + inserted + after;
+      const newCursorPos = start + inserted.length;
+      textarea.focus();
+      textarea.setSelectionRange(newCursorPos, newCursorPos);
+      updateWritingStats();
+    }
+
+    function updateWritingStats() {
+      const text = document.getElementById("writingArea").value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      document.getElementById("wordCountDisplay").textContent = `${words} word${words === 1 ? "" : "s"}`;
+    }
+
+    function buildGeminiPromptPayload(userText) {
+      const cleanText = userText.trim();
+      if (!cleanText) {
+        return "Hello! I am an English student practicing a composition modeled on 'A Week in My Life'. Please help me brainstorm and review my writing.";
+      }
+      return `Hello! Please check my English writing exercise ("A Week in My Life") for grammar, vocabulary, spelling, and natural phrasing. Please highlight my corrections clearly and give me encouraging feedback:\n\n"${cleanText}"`;
+    }
+
+    async function fallbackCopyText(text) {
+      const tempArea = document.createElement("textarea");
+      tempArea.value = text;
+      tempArea.setAttribute("readonly", "");
+      tempArea.style.position = "fixed";
+      tempArea.style.top = "-9999px";
+      tempArea.style.left = "-9999px";
+      document.body.appendChild(tempArea);
+      tempArea.focus();
+      tempArea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (err) {
+        ok = false;
+      }
+      document.body.removeChild(tempArea);
+      return ok;
+    }
+
+    async function copyToClipboardUniversal(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {
+          return await fallbackCopyText(text);
+        }
+      }
+      return await fallbackCopyText(text);
+    }
+
+    async function copyWritingText() {
+      const rawText = document.getElementById("writingArea").value.trim();
+      const banner = document.getElementById("copyFeedbackBanner");
+      const label = document.getElementById("copyBtnLabel");
+
+      if (!rawText) {
+        banner.innerHTML = "<span class='text-amber-700'>⚠️ Please write a few sentences first before copying.</span>";
+        document.getElementById("writingArea").focus();
+        return;
+      }
+
+      const copied = await copyToClipboardUniversal(rawText);
+      if (copied) {
+        playSound("success");
+        label.textContent = "Copied!";
+        banner.innerHTML = "<span class='text-emerald-700'>✅ Your text has been copied to the clipboard!</span>";
+        setTimeout(() => {
+          label.textContent = "Copy Text";
+        }, 2500);
+      } else {
+        banner.innerHTML = "<span class='text-red-700'>⚠️ Could not access clipboard automatically. Please select your text and press Ctrl+C.</span>";
+      }
+    }
+
+    async function copyAndOpenGemini() {
+      const rawText = document.getElementById("writingArea").value.trim();
+      const banner = document.getElementById("copyFeedbackBanner");
+
+      if (!rawText) {
+        banner.innerHTML = "<span class='text-amber-700'>⚠️ Write your composition first, then click Copy &amp; Open Gemini!</span>";
+        document.getElementById("writingArea").focus();
+        return;
+      }
+
+      const promptPayload = buildGeminiPromptPayload(rawText);
+      const copied = await copyToClipboardUniversal(promptPayload);
+
+      if (copied) {
+        playSound("success");
+        banner.innerHTML = "<span class='text-emerald-700'>✅ Text &amp; feedback prompt copied! Paste it (<strong>Ctrl+V</strong>) into Gemini.</span>";
+      } else {
+        banner.innerHTML = "<span class='text-teal-800'>ℹ️ Opening Gemini... Copy your text above and paste it into the chat.</span>";
+      }
+
+      const geminiUrl = "https://gemini.google.com/app";
+      const link = document.createElement("a");
+      link.href = geminiUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function clearWritingArea() {
+      const area = document.getElementById("writingArea");
+      area.value = "";
+      updateWritingStats();
+      document.getElementById("copyFeedbackBanner").textContent = "Write your text above, then copy it or open Gemini to get instant feedback.";
+      area.focus();
+    }
+
+    /* =====================================================================
+       6. TABS & MODALS NAVIGATION
+    ===================================================================== */
+    function switchTab(tabName) {
+      stopReadingAudio();
+
+      const tabs = ["reading", "quiz", "writing"];
+      tabs.forEach(t => {
+        const section = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          section.classList.remove("hidden");
+          btn.classList.remove("inactive");
+          btn.classList.add("active");
+        } else {
+          section.classList.add("hidden");
+          btn.classList.remove("active");
+          btn.classList.add("inactive");
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openHelpModal() {
+      const modal = document.getElementById("helpModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeHelpModal() {
+      const modal = document.getElementById("helpModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    /* =====================================================================
+       7. INITIALIZATION
+    ===================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      initVocabChips();
+      renderQuiz(false);
+    });
+  </script>
+</body>
+</html>
