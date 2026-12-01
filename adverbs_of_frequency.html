@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Mery English • Adverbs & Expressions of Frequency (B1+)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f7f8;
+      color: #1e293b;
+    }
+
+    .font-mono-pill {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      object-fit: cover;
+      border: 3px solid #ffffff;
+      background-color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .tab-btn {
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background-color: #104552;
+      color: #ffffff;
+      border-color: #104552;
+      box-shadow: 0 2px 6px rgba(16, 69, 82, 0.25);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    .word-chip {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      user-select: none;
+    }
+
+    .word-chip:hover:not(.used) {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(16, 69, 82, 0.15);
+    }
+
+    .word-chip.used {
+      opacity: 0.38;
+      text-decoration: line-through;
+      pointer-events: none;
+      background-color: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #64748b;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- HEADER -->
+  <header class="bg-[#104552] text-white shadow-md sticky top-0 z-40">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <!-- Left: Logo + Title -->
+      <div class="flex items-center gap-3.5">
+        <div class="relative flex-shrink-0">
+          <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';" />
+          <div id="logo-fallback" style="display:none;" class="w-14 h-14 rounded-full bg-white text-[#104552] border-3 border-white font-extrabold text-lg items-center justify-center shadow">MME</div>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight text-white">Merry Mery English</h1>
+          <p class="text-xs sm:text-sm text-white/80 font-medium">Interactive Grammar &amp; Listening • Adverbs &amp; Prepositions of Frequency (B1+)</p>
+        </div>
+      </div>
+
+      <!-- Right: Voice Box + Dictionary + Help + Home -->
+      <div class="flex flex-wrap items-center gap-2.5 lg:ml-auto justify-end">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.08] border border-white/[0.22]">
+          <label for="voice-select" class="text-xs sm:text-sm font-semibold text-white whitespace-nowrap">🎙️ Voice:</label>
+          <select id="voice-select" class="bg-white text-slate-800 text-xs sm:text-sm font-semibold rounded-lg px-2.5 py-1.5 focus:outline-none cursor-pointer">
+            <option value="uk-female" selected>British Female (UK)</option>
+            <option value="uk-male">British Male (UK)</option>
+            <option value="us-female">American Female (US)</option>
+            <option value="us-male">American Male (US)</option>
+          </select>
+        </div>
+
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/[0.12] hover:bg-white/[0.20] border border-white/[0.25] text-white text-xs sm:text-sm font-bold transition">
+          <span>📖</span><span>Dictionary</span>
+        </a>
+
+        <button type="button" onclick="openHelpModal()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/[0.12] hover:bg-white/[0.20] border border-white/[0.25] text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+          <span>❓</span><span>Help</span>
+        </button>
+
+        <a href="index.html"
+           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/[0.12] hover:bg-white/[0.20] border border-white/[0.25] text-white text-xs sm:text-sm font-bold transition">
+          <span>🏠</span><span>Home</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- TABS NAVIGATION -->
+  <nav class="bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap gap-2">
+      <button type="button" id="tab-btn-0" onclick="switchTab(0)" class="tab-btn active px-4 py-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
+        1. Grammar &amp; Vocabulary Guide
+      </button>
+      <button type="button" id="tab-btn-1" onclick="switchTab(1)" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
+        2. Drop Option (Gaps)
+      </button>
+      <button type="button" id="tab-btn-2" onclick="switchTab(2)" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
+        3. Build the Sentence
+      </button>
+      <button type="button" id="tab-btn-3" onclick="switchTab(3)" class="tab-btn px-4 py-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
+        4. B1+ Listening Dictation
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- TAB 0: GRAMMAR & VOCABULARY GUIDE -->
+    <section id="tab-panel-0" class="space-y-8">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h2 class="text-2xl font-extrabold text-[#104552] mb-2">Adverbs &amp; Prepositions of Frequency in Present Simple &amp; Present Continuous</h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          At B1+ level, frequency expressions combine single-word adverbs with prepositional phrases (<em>on</em>, <em>in</em>, <em>at</em>, <em>from... to</em>, <em>every</em>) to describe routines in the <strong>Present Simple</strong> and temporary or irritating habits in the <strong>Present Continuous</strong>. Click any speaker icon to hear the rule and example aloud.
+        </p>
+      </div>
+
+      <!-- 6 Grammar Cards Grid -->
+      <div id="grammar-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- Thematic Vocabulary Bank -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div>
+          <h3 class="text-xl font-extrabold text-[#104552]">Active B1+ Vocabulary Bank</h3>
+          <p class="text-sm text-slate-600 mt-1">Click any item to hear its British or American pronunciation before practising in the exercises.</p>
+        </div>
+        <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" onclick="switchTab(1)" class="px-6 py-3 rounded-xl bg-[#104552] hover:bg-[#0c3540] text-white font-bold text-sm shadow transition cursor-pointer">
+          Next: Drop Option Exercise ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 1: DROP OPTION -->
+    <section id="tab-panel-1" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#104552]">Exercise 1 • Drop Option</h2>
+          <p class="text-sm text-slate-600 mt-1">Select the accurate adverb or prepositional frequency expression for each Present Simple or Present Continuous sentence. The <strong>Listen</strong> button unlocks automatically once you solve each sentence.</p>
+        </div>
+        <div class="px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-bold">
+          Solved: <span id="drop-progress">0</span> / 10
+        </div>
+      </div>
+
+      <div id="drop-list" class="space-y-4"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200">
+        <button type="button" onclick="resetDropExercise()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition cursor-pointer">
+          🔄 Reset &amp; Shuffle
+        </button>
+        <button type="button" onclick="switchTab(2)" class="px-6 py-2.5 rounded-xl bg-[#104552] hover:bg-[#0c3540] text-white font-bold text-sm shadow transition cursor-pointer">
+          Next: Build the Sentence ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: BUILD THE SENTENCE -->
+    <section id="tab-panel-2" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#104552]">Exercise 2 • Build the Sentence</h2>
+          <p class="text-sm text-slate-600 mt-1">Click or drag the word tiles in order to form accurate B1+ sentences. Use <strong>💡 Hint</strong> if you need structural guidance. The <strong>Listen</strong> button unlocks once each sentence is complete.</p>
+        </div>
+        <div class="px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-bold">
+          Solved: <span id="build-progress">0</span> / 10
+        </div>
+      </div>
+
+      <div id="build-list" class="space-y-5"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200">
+        <button type="button" onclick="resetBuildExercise()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition cursor-pointer">
+          🔄 Reset &amp; Shuffle
+        </button>
+        <button type="button" onclick="switchTab(3)" class="px-6 py-2.5 rounded-xl bg-[#104552] hover:bg-[#0c3540] text-white font-bold text-sm shadow transition cursor-pointer">
+          Next: B1+ Listening Dictation ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 3: B1+ LISTENING DICTATION -->
+    <section id="tab-panel-3" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#104552]">Exercise 3 • B1+ Listening Dictation</h2>
+          <p class="text-sm text-slate-600 mt-1">Click <strong>🔊 Listen</strong> on each card and type the complete sentence you hear in Present Simple or Present Continuous. Use <strong>💡 Hint</strong> or <strong>+1 Letter</strong> whenever you need support.</p>
+        </div>
+        <div class="px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-bold">
+          Solved: <span id="dict-progress">0</span> / 10
+        </div>
+      </div>
+
+      <div id="dict-list" class="space-y-4"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200">
+        <button type="button" onclick="resetDictExercise()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition cursor-pointer">
+          🔄 Reset &amp; Shuffle
+        </button>
+        <button type="button" onclick="switchTab(0)" class="px-6 py-2.5 rounded-xl bg-[#104552] hover:bg-[#0c3540] text-white font-bold text-sm shadow transition cursor-pointer">
+          Back to Grammar Guide ↺
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- HELP MODAL -->
+  <div id="help-modal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-[#104552]">How to Use This Interactive Lesson</h3>
+        <button type="button" onclick="closeHelpModal()" class="text-slate-400 hover:text-slate-700 font-bold text-xl cursor-pointer">&times;</button>
+      </div>
+      <ul class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
+        <li><strong>🎙️ Global Voice Selector:</strong> Switch anytime between British (UK) and American (US) female or male voices in the top bar.</li>
+        <li><strong>⚡ Instant Automatic Checking:</strong> There is no check button. Every dropdown, sentence tile, and dictation box validates your answer automatically in real time.</li>
+        <li><strong>🔊 Unlockable Audio:</strong> In <em>Drop Option</em> and <em>Build the Sentence</em>, the <strong>Listen</strong> button appears once you solve the sentence so you test your grammar before hearing the pronunciation.</li>
+        <li><strong>💡 Hint &amp; +1 Letter:</strong> In <em>Listening Dictation</em>, click <strong>💡 Hint</strong> for a grammar clue or <strong>+1 Letter</strong> to reveal the next character progressively.</li>
+      </ul>
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="closeHelpModal()" class="px-5 py-2 rounded-xl bg-[#104552] text-white font-bold text-sm cursor-pointer">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONGRATULATIONS MODAL -->
+  <div id="congrats-modal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-7 shadow-2xl border border-emerald-200 text-center space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl">🎉</div>
+      <h3 id="congrats-title" class="text-2xl font-extrabold text-[#104552]">Section Completed!</h3>
+      <p id="congrats-stats" class="text-sm sm:text-base text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-center gap-3 pt-2">
+        <button type="button" onclick="closeCongratsModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm cursor-pointer">Stay Here</button>
+        <button type="button" id="congrats-next-btn" class="px-5 py-2.5 rounded-xl bg-[#104552] hover:bg-[#0c3540] text-white font-bold text-sm cursor-pointer">Continue ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===========================
+    // AUDIO & SPEECH SYNTHESIS
+    // ===========================
+    let audioCtx = null;
+
+    function playSound(type) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(175, now + 0.18);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        }
+      } catch (e) {}
+    }
+
+    let cachedVoices = [];
+    function loadVoices() {
+      if ('speechSynthesis' in window) {
+        cachedVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    loadVoices();
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const choice = document.getElementById('voice-select').value;
+      const isUK = choice.startsWith('uk');
+      const isFemale = choice.endsWith('female');
+
+      utter.lang = isUK ? 'en-GB' : 'en-US';
+      const targetLang = isUK ? 'en-GB' : 'en-US';
+      const matching = cachedVoices.filter(v => v.lang && v.lang.replace('_', '-').toLowerCase().startsWith(targetLang.toLowerCase()));
+
+      let chosen = null;
+      if (matching.length > 0) {
+        if (isFemale) {
+          chosen = matching.find(v => /female|libby|sonia|hazel|kate|serena|aria|jenny|samantha|victoria|zira/i.test(v.name)) || matching[0];
+        } else {
+          chosen = matching.find(v => /male|ryan|daniel|arthur|oliver|george|guy|christopher|david|alex/i.test(v.name) && !/female/i.test(v.name)) || matching[matching.length - 1];
+        }
+      }
+      if (chosen) {
+        utter.voice = chosen;
+      }
+      utter.pitch = isFemale ? 1.06 : 0.92;
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ===========================
+    // GRAMMAR & VOCABULARY DATA
+    // ===========================
+    const grammarRules = [
+      {
+        num: 1,
+        title: "Mid-Position Adverbs of Frequency",
+        pill: "seldom / rarely / frequently + Present Simple",
+        explanation: "Place single-word frequency adverbs before the main verb, but directly after the verb to be.",
+        examplePrefix: "My niece ",
+        exampleHighlight: "seldom leaves",
+        exampleSuffix: " her leather rucksack unattended on the commuter train.",
+        audioText: "Mid-Position Adverbs of Frequency. Place single-word frequency adverbs before the main verb, but directly after the verb to be. Example: My niece seldom leaves her leather rucksack unattended on the commuter train."
+      },
+      {
+        num: 2,
+        title: "Preposition IN + Months & Seasons",
+        pill: "in January / in August / in autumn",
+        explanation: "Use the preposition in before months and longer periods to express recurring seasonal habits.",
+        examplePrefix: "Our relatives ",
+        exampleHighlight: "usually pack woollen cardigans in July",
+        exampleSuffix: " when winter winds arrive.",
+        audioText: "Preposition IN plus Months and Seasons. Use the preposition in before months and longer periods to express recurring seasonal habits. Example: Our relatives usually pack woollen cardigans in July when winter winds arrive."
+      },
+      {
+        num: 3,
+        title: "Preposition ON + Specific Days & Dates",
+        pill: "on Monday mornings / on weekdays",
+        explanation: "Use on with days of the week or combinations of day plus part of the day for regular routines.",
+        examplePrefix: "My brother-in-law ",
+        exampleHighlight: "ironically feels overwhelmed on Monday mornings",
+        exampleSuffix: " before his first briefing.",
+        audioText: "Preposition ON plus Specific Days and Dates. Use on with days of the week or combinations of day plus part of the day for regular routines. Example: My brother-in-law ironically feels overwhelmed on Monday mornings before his first briefing."
+      },
+      {
+        num: 4,
+        title: "Preposition AT + Exact Times & Weekends",
+        pill: "at noon / at midnight / at weekends",
+        explanation: "Use at for clock times, night, and weekends in standard British English routines.",
+        examplePrefix: "My stepmother ",
+        exampleHighlight: "always polishes her vintage wristwatch at weekends",
+        exampleSuffix: " with tremendous care.",
+        audioText: "Preposition AT plus Exact Times and Weekends. Use at for clock times, night, and weekends in standard British English routines. Example: My stepmother always polishes her vintage wristwatch at weekends with tremendous care."
+      },
+      {
+        num: 5,
+        title: "Repeated Actions in Present Continuous",
+        pill: "am / is / are + constantly / forever + -ing",
+        explanation: "Combine Present Continuous with constantly or forever to express frequent habits that cause annoyance or surprise.",
+        examplePrefix: "My nephew ",
+        exampleHighlight: "is constantly misplacing",
+        exampleSuffix: " his house keys whenever he feels flustered.",
+        audioText: "Repeated Actions in Present Continuous. Combine Present Continuous with constantly or forever to express frequent habits that cause annoyance or surprise. Example: My nephew is constantly misplacing his house keys whenever he feels flustered."
+      },
+      {
+        num: 6,
+        title: "Multi-Word Frequency Phrases",
+        pill: "every other week / from time to time / twice a month",
+        explanation: "Longer prepositional and adverbial frequency phrases usually appear at the end of the clause.",
+        examplePrefix: "My cousins ",
+        exampleHighlight: "donate tailored blazers from time to time",
+        exampleSuffix: " to local community drives.",
+        audioText: "Multi-Word Frequency Phrases. Longer prepositional and adverbial frequency phrases usually appear at the end of the clause. Example: My cousins donate tailored blazers from time to time to local community drives."
+      }
+    ];
+
+    const vocabCategories = [
+      {
+        category: "Personal Belongings",
+        items: ["leather rucksack", "house keys", "vintage wristwatch", "silk umbrella", "fountain pen"]
+      },
+      {
+        category: "Clothing",
+        items: ["woollen cardigan", "tailored blazer", "trench coat", "linen trousers", "suede ankle boots"]
+      },
+      {
+        category: "Family",
+        items: ["niece", "nephew", "brother-in-law", "stepmother", "godfather"]
+      },
+      {
+        category: "Moods & Feelings",
+        items: ["overwhelmed", "flustered", "relieved", "cheerful", "nostalgic"]
+      },
+      {
+        category: "Months",
+        items: ["February", "April", "July", "September", "November"]
+      }
+    ];
+
+    // ===========================
+    // EXERCISE 1: DROP OPTION DATA
+    // ===========================
+    const dropItemsData = [
+      {
+        before: "My godfather",
+        after: "carries his engraved fountain pen in his breast pocket during client meetings.",
+        options: ["invariably", "in Tuesday", "on February"],
+        answer: "invariably"
+      },
+      {
+        before: "My niece feels slightly nostalgic",
+        after: "when she unpacks her late grandmother's silk umbrella.",
+        options: ["in November", "on November", "at November"],
+        answer: "in November"
+      },
+      {
+        before: "My younger nephew",
+        after: "forgetting his house keys on the hallway table whenever he is flustered.",
+        options: ["is forever", "forever is", "in forever"],
+        answer: "is forever"
+      },
+      {
+        before: "My stepmother wears her camel trench coat",
+        after: "because the morning breeze feels brisk.",
+        options: ["on chilly April mornings", "in chilly April mornings", "at chilly April mornings"],
+        answer: "on chilly April mornings"
+      },
+      {
+        before: "My brother-in-law",
+        after: "checks the clasp on his vintage wristwatch before boarding any flight.",
+        options: ["habitually", "at Sundays", "every months"],
+        answer: "habitually"
+      },
+      {
+        before: "Our entire extended family gathers",
+        after: "to sort out winter woollen cardigans for charity.",
+        options: ["twice a year in September", "two times in September on", "at September twice"],
+        answer: "twice a year in September"
+      },
+      {
+        before: "My eldest cousin looks remarkably cheerful",
+        after: "when he wears his tailored navy blazer.",
+        options: ["at weekends", "in weekends", "on every weekend"],
+        answer: "at weekends"
+      },
+      {
+        before: "My sister-in-law",
+        after: "rearranging her leather rucksack right before we leave the house.",
+        options: ["is constantly", "constantly is", "at constantly"],
+        answer: "is constantly"
+      },
+      {
+        before: "My grandfather feels genuinely relieved",
+        after: "once he polishes his suede ankle boots for the rainy season.",
+        options: ["from time to time", "on time to time", "in time to time"],
+        answer: "from time to time"
+      },
+      {
+        before: "My twin nieces",
+        after: "borrow each other's linen trousers without asking first.",
+        options: ["occasionally", "in Fridays", "at February"],
+        answer: "occasionally"
+      }
+    ];
+
+    // ===========================
+    // EXERCISE 2: BUILD THE SENTENCE DATA
+    // (Using pronouns & Peter, Paul, Mary — never repeating Exercise 1 family subjects)
+    // ===========================
+    const buildItemsData = [
+      {
+        words: ["Peter", "seldom", "leaves", "his", "fountain pen", "on", "the", "desk", "in", "February."],
+        hint: "Subject (Peter) + mid-position adverb (seldom) + Present Simple verb + object + prepositional month phrase."
+      },
+      {
+        words: ["Mary", "is", "constantly", "losing", "her", "house keys", "when", "she", "feels", "flustered."],
+        hint: "Subject (Mary) + is + constantly + -ing verb + possessive + object + time clause."
+      },
+      {
+        words: ["Paul", "usually", "wears", "a", "woollen cardigan", "on", "crisp", "November", "mornings."],
+        hint: "Subject (Paul) + usually + Present Simple verb + clothing item + on + specific mornings."
+      },
+      {
+        words: ["They", "frequently", "feel", "overwhelmed", "at", "work", "in", "September."],
+        hint: "Pronoun (They) + frequently + verb + mood adjective + at work + in + month."
+      },
+      {
+        words: ["She", "always", "checks", "her", "vintage wristwatch", "at", "noon", "on", "weekdays."],
+        hint: "Pronoun (She) + always + Present Simple verb + object + at noon + on weekdays."
+      },
+      {
+        words: ["Peter", "and", "Paul", "rarely", "pack", "linen trousers", "in", "July."],
+        hint: "Compound subject (Peter and Paul) + rarely + verb + clothing item + in + month."
+      },
+      {
+        words: ["I", "am", "forever", "misplacing", "my", "silk umbrella", "on", "rainy", "April", "afternoons."],
+        hint: "Pronoun (I) + am + forever + -ing verb + belonging + on + specific afternoons."
+      },
+      {
+        words: ["Mary", "and", "Peter", "feel", "cheerful", "every", "other", "weekend", "in", "autumn."],
+        hint: "Compound subject + feel + mood + frequency phrase (every other weekend) + in autumn."
+      },
+      {
+        words: ["He", "occasionally", "cleans", "his", "suede ankle boots", "at", "night."],
+        hint: "Pronoun (He) + occasionally + Present Simple verb + object + at night."
+      },
+      {
+        words: ["We", "from", "time", "to", "time", "carry", "our", "leather rucksacks", "on", "Saturdays."],
+        hint: "Pronoun (We) + from time to time + Present Simple verb + object + on Saturdays."
+      }
+    ];
+
+    // ===========================
+    // EXERCISE 3: B1+ LISTENING DICTATION DATA
+    // ===========================
+    const dictItemsData = [
+      {
+        sentence: "She rarely forgets her fountain pen in February.",
+        hint: "Present Simple • Subject (She) + rarely + forgets + belonging + in February."
+      },
+      {
+        sentence: "He is constantly looking for his house keys when he feels overwhelmed.",
+        hint: "Present Continuous • He is constantly looking for + belonging + when clause."
+      },
+      {
+        sentence: "We usually wear tailored blazers on Monday mornings.",
+        hint: "Present Simple • We + usually + wear + clothing + on Monday mornings."
+      },
+      {
+        sentence: "Peter always feels cheerful in September when he unpacks his trench coat.",
+        hint: "Present Simple • Peter + always + feels + mood + in September + when clause."
+      },
+      {
+        sentence: "Mary is forever polishing her vintage wristwatch at weekends.",
+        hint: "Present Continuous • Mary is forever + -ing verb + belonging + at weekends."
+      },
+      {
+        sentence: "They seldom carry a silk umbrella in July.",
+        hint: "Present Simple • They + seldom + carry + belonging + in July."
+      },
+      {
+        sentence: "Paul occasionally feels nostalgic in November.",
+        hint: "Present Simple • Paul + occasionally + feels + mood + in November."
+      },
+      {
+        sentence: "I am constantly zipping up my leather rucksack on chilly April evenings.",
+        hint: "Present Continuous • I am constantly + -ing verb + belonging + on chilly April evenings."
+      },
+      {
+        sentence: "She frequently wears suede ankle boots from time to time in autumn.",
+        hint: "Present Simple • She + frequently + wears + footwear + from time to time + in autumn."
+      },
+      {
+        sentence: "He normally feels relieved at noon after he finds his woollen cardigan.",
+        hint: "Present Simple • He + normally + feels + mood + at noon + after clause."
+      }
+    ];
+
+    // ===========================
+    // STATE & SHUFFLE UTILITIES
+    // ===========================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let dropState = [];
+    let buildState = [];
+    let dictState = [];
+
+    // ===========================
+    // RENDER TAB 0: GRAMMAR & VOCAB
+    // ===========================
+    function renderGrammarAndVocab() {
+      const grid = document.getElementById('grammar-cards-grid');
+      grid.innerHTML = grammarRules.map((r, idx) => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-3.5 hover:border-[#104552]/40 transition">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-900 font-extrabold text-sm flex items-center justify-center">${r.num}</span>
+              <button type="button" onclick="speakGrammarRule(${idx})" title="Listen to rule and example"
+                      class="w-9 h-9 rounded-full bg-[#104552]/10 hover:bg-[#104552] text-[#104552] hover:text-white flex items-center justify-center transition cursor-pointer">
+                🔊
+              </button>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">${r.title}</h3>
+            <div>
+              <span class="inline-block font-mono-pill text-xs font-semibold px-2.5 py-1 rounded-md bg-teal-50 text-teal-900 border border-teal-200">
+                ${r.pill}
+              </span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">${r.explanation}</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-sm italic text-slate-700">
+            ${r.examplePrefix}<strong class="text-[#104552] font-bold not-italic">${r.exampleHighlight}</strong>${r.exampleSuffix}
+          </div>
+        </div>
+      `).join('');
+
+      const vocabGrid = document.getElementById('vocab-grid');
+      vocabGrid.innerHTML = vocabCategories.map(cat => `
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-[#104552] border-b border-slate-200 pb-1.5">${cat.category}</h4>
+          <ul class="space-y-1.5">
+            ${cat.items.map(item => `
+              <li>
+                <button type="button" onclick="speakText('${item.replace(/'/g, "\'")}')"
+                        class="w-full text-left text-sm font-medium text-slate-700 hover:text-[#104552] hover:bg-white px-2.5 py-1.5 rounded-lg border border-transparent hover:border-slate-200 flex items-center justify-between transition cursor-pointer">
+                  <span>${item}</span>
+                  <span class="text-xs opacity-70">🔊</span>
+                </button>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    function speakGrammarRule(idx) {
+      speakText(grammarRules[idx].audioText);
+    }
+
+    // ===========================
+    // RENDER & LOGIC TAB 1: DROP OPTION
+    // ===========================
+    function initDropExercise() {
+      const shuffled = shuffleArray(dropItemsData);
+      dropState = shuffled.map(item => ({
+        ...item,
+        shuffledOptions: shuffleArray(item.options),
+        solved: false,
+        mistakes: 0
+      }));
+      renderDropExercise();
+    }
+
+    function renderDropExercise() {
+      const container = document.getElementById('drop-list');
+      container.innerHTML = dropState.map((item, idx) => {
+        const fullSentence = `${item.before} ${item.answer} ${item.after}`;
+        return `
+          <div id="drop-card-${idx}" class="bg-white rounded-2xl border ${item.solved ? 'border-emerald-400 bg-emerald-50/30' : 'border-slate-200'} p-5 shadow-sm transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+                Sentence ${idx + 1} of ${dropState.length}
+              </span>
+              <button type="button" id="drop-listen-${idx}" onclick="speakDropSentence(${idx})"
+                      class="${item.solved ? 'inline-flex' : 'hidden'} items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#104552] hover:bg-[#0c3540] text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                <span>🔊</span><span>Listen</span>
+              </button>
+            </div>
+            <div class="text-base sm:text-lg text-slate-800 leading-relaxed font-medium">
+              <span>${item.before}</span>
+              <select id="drop-select-${idx}" onchange="handleDropChange(${idx})" ${item.solved ? 'disabled' : ''}
+                      class="mx-1.5 px-3 py-1.5 rounded-xl border-2 ${item.solved ? 'border-emerald-500 bg-emerald-100 text-emerald-950 font-bold' : 'border-slate-300 bg-slate-50 text-slate-800 font-semibold'} text-sm sm:text-base focus:outline-none focus:border-[#104552] cursor-pointer transition">
+                <option value="">— choose expression —</option>
+                ${item.shuffledOptions.map(opt => `<option value="${opt}" ${item.solved && opt === item.answer ? 'selected' : ''}>${opt}</option>`).join('')}
+              </select>
+              <span>${item.after}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      updateDropProgress();
+    }
+
+    function handleDropChange(idx) {
+      const item = dropState[idx];
+      if (item.solved) return;
+      const sel = document.getElementById(`drop-select-${idx}`);
+      const card = document.getElementById(`drop-card-${idx}`);
+      const val = sel.value;
+      if (!val) return;
+
+      if (val === item.answer) {
+        item.solved = true;
+        sel.disabled = true;
+        sel.className = "mx-1.5 px-3 py-1.5 rounded-xl border-2 border-emerald-500 bg-emerald-100 text-emerald-950 font-bold text-sm sm:text-base transition";
+        card.className = "bg-white rounded-2xl border border-emerald-400 bg-emerald-50/30 p-5 shadow-sm transition";
+        const listenBtn = document.getElementById(`drop-listen-${idx}`);
+        listenBtn.classList.remove('hidden');
+        listenBtn.classList.add('inline-flex');
+        playSound('success');
+        updateDropProgress();
+        checkSectionCompletion(dropState, 'Drop Option', 2);
+      } else {
+        item.mistakes += 1;
+        sel.classList.remove('border-slate-300');
+        sel.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900', 'animate-shake');
+        playSound('error');
+        setTimeout(() => {
+          sel.classList.remove('animate-shake');
+        }, 400);
+      }
+    }
+
+    function speakDropSentence(idx) {
+      const item = dropState[idx];
+      speakText(`${item.before} ${item.answer} ${item.after}`);
+    }
+
+    function updateDropProgress() {
+      const solvedCount = dropState.filter(i => i.solved).length;
+      document.getElementById('drop-progress').textContent = solvedCount;
+    }
+
+    function resetDropExercise() {
+      initDropExercise();
+    }
+
+    // ===========================
+    // RENDER & LOGIC TAB 2: BUILD THE SENTENCE
+    // ===========================
+    function initBuildExercise() {
+      const shuffled = shuffleArray(buildItemsData);
+      buildState = shuffled.map(item => {
+        const tiles = item.words.map((w, i) => ({ id: i, text: w }));
+        return {
+          ...item,
+          targetSentence: item.words.join(' '),
+          bankTiles: shuffleArray(tiles),
+          placedIds: [],
+          solved: false,
+          mistakes: 0,
+          showHint: false
+        };
+      });
+      renderBuildExercise();
+    }
+
+    function renderBuildExercise() {
+      const container = document.getElementById('build-list');
+      container.innerHTML = buildState.map((item, idx) => {
+        const placedTiles = item.placedIds.map(id => item.bankTiles.find(t => t.id === id));
+        return `
+          <div id="build-card-${idx}" class="bg-white rounded-2xl border ${item.solved ? 'border-emerald-400 bg-emerald-50/30' : 'border-slate-200'} p-5 shadow-sm space-y-3.5 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+                Sentence ${idx + 1} of ${buildState.length}
+              </span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleBuildHint(${idx})"
+                        class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold transition cursor-pointer">
+                  💡 Hint
+                </button>
+                <button type="button" id="build-listen-${idx}" onclick="speakBuildSentence(${idx})"
+                        class="${item.solved ? 'inline-flex' : 'hidden'} items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#104552] hover:bg-[#0c3540] text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                  <span>🔊</span><span>Listen</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="build-hint-${idx}" class="${item.showHint ? '' : 'hidden'} rounded-xl bg-amber-50/80 border border-amber-200 px-3.5 py-2 text-xs sm:text-sm text-amber-900 font-medium">
+              💡 ${item.hint}
+            </div>
+
+            <!-- Drop / Answer Slot -->
+            <div id="build-zone-${idx}"
+                 ondragover="event.preventDefault()"
+                 ondrop="handleBuildDrop(event, ${idx})"
+                 class="min-h-[54px] rounded-xl border-2 border-dashed ${item.solved ? 'border-emerald-500 bg-emerald-100/70' : 'border-slate-300 bg-slate-50'} p-2.5 flex flex-wrap items-center gap-2 transition">
+              ${placedTiles.length === 0 ? '<span class="text-xs sm:text-sm text-slate-400 italic px-1">Click or drag word tiles here in the correct order...</span>' : ''}
+              ${placedTiles.map(t => `
+                <button type="button" onclick="removeBuildTile(${idx}, ${t.id})" ${item.solved ? 'disabled' : ''}
+                        class="px-3 py-1.5 rounded-lg ${item.solved ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-[#104552] text-white hover:bg-[#0c3540] border-[#104552]'} border text-sm font-semibold shadow-sm transition cursor-pointer">
+                  ${t.text}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Word Bank -->
+            <div class="flex flex-wrap gap-2 pt-1">
+              ${item.bankTiles.map(t => {
+                const isUsed = item.placedIds.includes(t.id);
+                return `
+                  <button type="button"
+                          draggable="${!isUsed && !item.solved}"
+                          ondragstart="handleBuildDragStart(event, ${idx}, ${t.id})"
+                          onclick="addBuildTile(${idx}, ${t.id})"
+                          ${isUsed || item.solved ? 'disabled' : ''}
+                          class="word-chip ${isUsed ? 'used' : ''} px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-800 text-sm font-semibold shadow-xs cursor-pointer">
+                    ${t.text}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+      updateBuildProgress();
+    }
+
+    let draggedTileInfo = null;
+    function handleBuildDragStart(e, cardIdx, tileId) {
+      draggedTileInfo = { cardIdx, tileId };
+    }
+
+    function handleBuildDrop(e, cardIdx) {
+      e.preventDefault();
+      if (!draggedTileInfo || draggedTileInfo.cardIdx !== cardIdx) return;
+      addBuildTile(cardIdx, draggedTileInfo.tileId);
+      draggedTileInfo = null;
+    }
+
+    function addBuildTile(cardIdx, tileId) {
+      const item = buildState[cardIdx];
+      if (item.solved || item.placedIds.includes(tileId)) return;
+      item.placedIds.push(tileId);
+      renderBuildExercise();
+
+      if (item.placedIds.length === item.bankTiles.length) {
+        const built = item.placedIds.map(id => item.bankTiles.find(t => t.id === id).text).join(' ');
+        if (built === item.targetSentence) {
+          item.solved = true;
+          playSound('success');
+          renderBuildExercise();
+          checkSectionCompletion(buildState, 'Build the Sentence', 3);
+        } else {
+          item.mistakes += 1;
+          playSound('error');
+          const zone = document.getElementById(`build-zone-${cardIdx}`);
+          if (zone) {
+            zone.classList.remove('border-slate-300');
+            zone.classList.add('border-rose-500', 'bg-rose-50', 'animate-shake');
+            setTimeout(() => {
+              zone.classList.remove('animate-shake');
+            }, 400);
+          }
+        }
+      }
+    }
+
+    function removeBuildTile(cardIdx, tileId) {
+      const item = buildState[cardIdx];
+      if (item.solved) return;
+      item.placedIds = item.placedIds.filter(id => id !== tileId);
+      renderBuildExercise();
+    }
+
+    function toggleBuildHint(cardIdx) {
+      buildState[cardIdx].showHint = !buildState[cardIdx].showHint;
+      renderBuildExercise();
+    }
+
+    function speakBuildSentence(idx) {
+      speakText(buildState[idx].targetSentence);
+    }
+
+    function updateBuildProgress() {
+      const solvedCount = buildState.filter(i => i.solved).length;
+      document.getElementById('build-progress').textContent = solvedCount;
+    }
+
+    function resetBuildExercise() {
+      initBuildExercise();
+    }
+
+    // ===========================
+    // RENDER & LOGIC TAB 3: LISTENING DICTATION
+    // ===========================
+    function initDictExercise() {
+      const shuffled = shuffleArray(dictItemsData);
+      dictState = shuffled.map(item => ({
+        ...item,
+        solved: false,
+        mistakes: 0,
+        revealedChars: 0,
+        showHint: false,
+        userValue: ''
+      }));
+      renderDictExercise();
+    }
+
+    function normalizeSentence(str) {
+      return str
+        .toLowerCase()
+        .replace(/[.,!?;:'"’]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function renderDictExercise() {
+      const container = document.getElementById('dict-list');
+      container.innerHTML = dictState.map((item, idx) => `
+        <div id="dict-card-${idx}" class="bg-white rounded-2xl border ${item.solved ? 'border-emerald-400 bg-emerald-50/30' : 'border-slate-200'} p-5 shadow-sm space-y-3.5 transition">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+              Sentence ${idx + 1} of ${dictState.length}
+            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="speakDictSentence(${idx})"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#104552] hover:bg-[#0c3540] text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                <span>🔊</span><span>Listen</span>
+              </button>
+              <button type="button" onclick="toggleDictHint(${idx})"
+                      class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-xs font-bold transition cursor-pointer">
+                💡 Hint
+              </button>
+              <button type="button" onclick="revealNextDictLetter(${idx})" ${item.solved ? 'disabled' : ''}
+                      class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 disabled:opacity-40 border border-teal-200 text-teal-900 text-xs font-bold transition cursor-pointer">
+                +1 Letter
+              </button>
+            </div>
+          </div>
+
+          <div id="dict-hint-${idx}" class="${item.showHint ? '' : 'hidden'} rounded-xl bg-amber-50/80 border border-amber-200 px-3.5 py-2 text-xs sm:text-sm text-amber-900 font-medium">
+            💡 ${item.hint}
+          </div>
+
+          <div>
+            <input type="text" id="dict-input-${idx}"
+                   value="${item.userValue.replace(/"/g, '&quot;')}"
+                   oninput="handleDictInput(${idx}, false)"
+                   onblur="handleDictInput(${idx}, true)"
+                   ${item.solved ? 'disabled' : ''}
+                   placeholder="Type what you hear..."
+                   class="w-full px-4 py-3 rounded-xl border-2 ${item.solved ? 'border-emerald-500 bg-emerald-100 text-emerald-950 font-bold' : 'border-slate-300 bg-slate-50 text-slate-800 font-medium'} text-sm sm:text-base focus:outline-none focus:border-[#104552] transition" />
+          </div>
+        </div>
+      `).join('');
+      updateDictProgress();
+    }
+
+    function handleDictInput(idx, isBlur) {
+      const item = dictState[idx];
+      if (item.solved) return;
+      const input = document.getElementById(`dict-input-${idx}`);
+      item.userValue = input.value;
+
+      const cleanUser = normalizeSentence(item.userValue);
+      const cleanTarget = normalizeSentence(item.sentence);
+
+      if (cleanUser === cleanTarget && cleanTarget.length > 0) {
+        item.solved = true;
+        item.userValue = item.sentence;
+        input.value = item.sentence;
+        input.disabled = true;
+        input.className = "w-full px-4 py-3 rounded-xl border-2 border-emerald-500 bg-emerald-100 text-emerald-950 font-bold text-sm sm:text-base transition";
+        const card = document.getElementById(`dict-card-${idx}`);
+        card.className = "bg-white rounded-2xl border border-emerald-400 bg-emerald-50/30 p-5 shadow-sm space-y-3.5 transition";
+        playSound('success');
+        updateDictProgress();
+        checkSectionCompletion(dictState, 'B1+ Listening Dictation', 0);
+      } else if (isBlur && cleanUser.length > 0) {
+        item.mistakes += 1;
+        input.classList.remove('border-slate-300');
+        input.classList.add('border-rose-500', 'bg-rose-50', 'animate-shake');
+        playSound('error');
+        setTimeout(() => {
+          input.classList.remove('animate-shake');
+        }, 400);
+      }
+    }
+
+    function revealNextDictLetter(idx) {
+      const item = dictState[idx];
+      if (item.solved) return;
+      const target = item.sentence;
+      const current = item.userValue;
+
+      let matchLen = 0;
+      while (matchLen < current.length && matchLen < target.length && current[matchLen].toLowerCase() === target[matchLen].toLowerCase()) {
+        matchLen++;
+      }
+      if (matchLen < target.length) {
+        const nextStr = target.slice(0, matchLen + 1);
+        item.userValue = nextStr;
+        const input = document.getElementById(`dict-input-${idx}`);
+        input.value = nextStr;
+        input.focus();
+        handleDictInput(idx, false);
+      }
+    }
+
+    function toggleDictHint(idx) {
+      dictState[idx].showHint = !dictState[idx].showHint;
+      renderDictExercise();
+    }
+
+    function speakDictSentence(idx) {
+      speakText(dictState[idx].sentence);
+    }
+
+    function updateDictProgress() {
+      const solvedCount = dictState.filter(i => i.solved).length;
+      document.getElementById('dict-progress').textContent = solvedCount;
+    }
+
+    function resetDictExercise() {
+      initDictExercise();
+    }
+
+    // ===========================
+    // NAVIGATION, MODALS & CONFETTI
+    // ===========================
+    function switchTab(tabIndex) {
+      for (let i = 0; i < 4; i++) {
+        const panel = document.getElementById(`tab-panel-${i}`);
+        const btn = document.getElementById(`tab-btn-${i}`);
+        if (i === tabIndex) {
+          panel.classList.remove('hidden');
+          btn.classList.add('active');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('active');
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openHelpModal() {
+      const modal = document.getElementById('help-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeHelpModal() {
+      const modal = document.getElementById('help-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function checkSectionCompletion(stateArr, sectionName, nextTabIdx) {
+      const allSolved = stateArr.every(i => i.solved);
+      if (!allSolved) return;
+
+      const totalItems = stateArr.length;
+      const totalMistakes = stateArr.reduce((acc, cur) => acc + cur.mistakes, 0);
+      const totalAttempts = totalItems + totalMistakes;
+      const accuracy = Math.round((totalItems / totalAttempts) * 100);
+
+      document.getElementById('congrats-title').textContent = `${sectionName} Completed!`;
+      const summary = totalMistakes === 0
+        ? `100% Flawless First Try! You solved all ${totalItems} sentences with zero errors.`
+        : `You achieved ${accuracy}% accuracy (${totalItems} sentences solved with ${totalMistakes} correction${totalMistakes === 1 ? '' : 's'}).`;
+      document.getElementById('congrats-stats').textContent = summary;
+
+      const nextBtn = document.getElementById('congrats-next-btn');
+      nextBtn.textContent = nextTabIdx === 0 ? 'Review Grammar Guide ↺' : 'Next Exercise ➔';
+      nextBtn.onclick = () => {
+        closeCongratsModal();
+        switchTab(nextTabIdx);
+      };
+
+      const modal = document.getElementById('congrats-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      launchConfetti();
+    }
+
+    function closeCongratsModal() {
+      const modal = document.getElementById('congrats-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#104552', '#10b981', '#f59e0b', '#3b82f6', '#ec4899'];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 9 + 5,
+        h: Math.random() * 5 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 3.5 + 2,
+        vx: (Math.random() - 0.5) * 2.5,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 8
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 150) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+
+    // ===========================
+    // INITIALIZE APP
+    // ===========================
+    renderGrammarAndVocab();
+    initDropExercise();
+    initBuildExercise();
+    initDictExercise();
+  </script>
+</body>
+</html>
