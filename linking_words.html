@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linking Words | Merry Mery English</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400;1,6..12,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B2E59;
+      --turquoise: #15B7B4;
+      --yellow: #FFC329;
+      --ivory: #F8F6EF;
+      --sky: #D9EEF4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background-color: var(--ivory);
+      color: var(--navy);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Header */
+    .brand-header {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: linear-gradient(135deg, #0B2E59 0%, #103F79 65%, #12567D 100%);
+      border-bottom: 4px solid var(--turquoise);
+      box-shadow: 0 6px 20px rgba(11, 46, 89, 0.18);
+    }
+
+    .logo-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      border: 2.5px solid var(--turquoise);
+      background-color: #ffffff;
+      object-fit: cover;
+      box-shadow: 0 0 0 3px rgba(255, 195, 41, 0.35);
+      flex-shrink: 0;
+    }
+
+    .header-control-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 11px;
+      padding: 5px 9px;
+      backdrop-filter: blur(6px);
+      white-space: nowrap;
+    }
+
+    .header-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 11px;
+      padding: 7px 12px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .header-btn:hover {
+      background: var(--turquoise);
+      border-color: var(--turquoise);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Tabs */
+    .tab-btn {
+      font-family: 'Fredoka', sans-serif;
+      border-radius: 14px;
+      padding: 11px 20px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.22s ease;
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #ffffff;
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(11, 46, 89, 0.06);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--turquoise);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background-color: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+      box-shadow: 0 6px 16px rgba(11, 46, 89, 0.22);
+    }
+
+    .tab-btn.active .tab-badge {
+      background-color: var(--yellow);
+      color: var(--navy);
+    }
+
+    .tab-badge {
+      background-color: var(--sky);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 9999px;
+    }
+
+    /* Grammar Explanation Cards */
+    .grammar-card {
+      border-radius: 18px;
+      padding: 18px 20px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border-width: 2px;
+      box-shadow: 0 4px 14px rgba(11, 46, 89, 0.05);
+    }
+
+    .grammar-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(11, 46, 89, 0.1);
+    }
+
+    .audio-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid rgba(11, 46, 89, 0.16);
+      background-color: #ffffff;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .audio-circle-btn:hover {
+      background-color: var(--turquoise);
+      color: #ffffff;
+      border-color: var(--turquoise);
+      transform: scale(1.06);
+    }
+
+    /* Sticky Word Bank */
+    .sticky-bank {
+      position: sticky;
+      top: 84px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--turquoise);
+      border-radius: 18px;
+      box-shadow: 0 10px 26px rgba(11, 46, 89, 0.12);
+    }
+
+    .word-chip {
+      background-color: var(--sky);
+      color: var(--navy);
+      border: 2px solid var(--turquoise);
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: grab;
+      user-select: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .word-chip:hover:not(.used) {
+      background-color: var(--turquoise);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(21, 183, 180, 0.3);
+    }
+
+    .word-chip:active:not(.used) {
+      cursor: grabbing;
+    }
+
+    .word-chip.used {
+      text-decoration: line-through;
+      opacity: 0.42;
+      background-color: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #64748b;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* Missing Word Blank Input */
+    .blank-input {
+      border: 2px dashed var(--turquoise);
+      background-color: #f0fdfa;
+      color: var(--navy);
+      border-radius: 10px;
+      padding: 4px 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      min-width: 155px;
+      text-align: center;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .blank-input:focus {
+      border-style: solid;
+      border-color: var(--navy);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(21, 183, 180, 0.25);
+    }
+
+    .blank-input.drag-over {
+      background-color: #fef9c3;
+      border-color: var(--yellow);
+      border-style: solid;
+      transform: scale(1.03);
+    }
+
+    .blank-input.correct {
+      background-color: #dcfce7;
+      border: 2px solid #16a34a;
+      color: #14532d;
+      cursor: default;
+    }
+
+    .blank-input.incorrect {
+      background-color: #fee2e2;
+      border: 2px solid #dc2626;
+      color: #7f1d1d;
+      animation: shake 0.35s ease;
+    }
+
+    /* Reading Dropdowns */
+    .reading-select {
+      appearance: none;
+      background-color: #eef8fb;
+      border: 2px solid var(--turquoise);
+      border-radius: 10px;
+      padding: 3px 30px 3px 11px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--navy);
+      cursor: pointer;
+      outline: none;
+      transition: all 0.2s ease;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%230B2E59'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+      background-size: 14px;
+      margin: 2px 3px;
+    }
+
+    .reading-select:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(21, 183, 180, 0.25);
+    }
+
+    .reading-select.correct {
+      background-color: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      cursor: default;
+    }
+
+    .reading-select.incorrect {
+      background-color: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+      animation: shake 0.35s ease;
+    }
+
+    /* Hangman Keyboard & Slots */
+    .letter-slot {
+      min-width: 34px;
+      height: 44px;
+      border-bottom: 3.5px solid var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 3px;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+    }
+
+    .letter-slot.space-slot {
+      border-bottom: none;
+      min-width: 18px;
+    }
+
+    .letter-slot.revealed {
+      color: #15803d;
+      border-bottom-color: #16a34a;
+    }
+
+    .key-btn {
+      width: 40px;
+      height: 44px;
+      border-radius: 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      background-color: #ffffff;
+      border: 2px solid #cbd5e1;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 4px rgba(11, 46, 89, 0.06);
+    }
+
+    .key-btn:hover:not(:disabled) {
+      background-color: var(--sky);
+      border-color: var(--turquoise);
+      transform: translateY(-2px);
+    }
+
+    .key-btn.key-hit {
+      background-color: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      cursor: default;
+    }
+
+    .key-btn.key-miss {
+      background-color: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .action-btn-primary {
+      background-color: var(--navy);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(11, 46, 89, 0.2);
+    }
+
+    .action-btn-primary:hover {
+      background-color: var(--turquoise);
+      transform: translateY(-2px);
+    }
+
+    .action-btn-secondary {
+      background-color: #ffffff;
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 14px;
+      border: 2px solid var(--navy);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn-secondary:hover {
+      background-color: var(--sky);
+      transform: translateY(-2px);
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- HEADER -->
+  <header class="brand-header text-white py-2.5 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto w-full flex flex-wrap md:flex-nowrap items-center justify-between gap-3">
+      <!-- Left: Logo & Title in a compact single row -->
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%230B2E59%22 stroke=%22%2315B7B4%22 stroke-width=%226%22/><text x=%2250%22 y=%2260%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2234%22 fill=%22%23FFC329%22 text-anchor=%22middle%22>MM</text></svg>';">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white leading-none whitespace-nowrap">Merry Mery English</h1>
+            <span class="hidden xl:inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FFC329] text-[#0B2E59] whitespace-nowrap">Grammar &amp; Vocabulary</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#D9EEF4] mt-0.5 font-semibold truncate">Interactive Practice • Linking Words</p>
+        </div>
+      </div>
+
+      <!-- Right: Voice Selector & Action Buttons in a single row -->
+      <div class="flex items-center gap-2 ml-auto shrink-0">
+        <div class="header-control-box flex items-center gap-1.5">
+          <label for="voiceSelect" class="text-xs sm:text-sm font-bold text-white whitespace-nowrap">🎙️ Voice:</label>
+          <select id="voiceSelect" class="bg-white text-[#0B2E59] text-xs sm:text-sm font-bold rounded-lg px-2 py-1 outline-none cursor-pointer border border-slate-200">
+            <option value="uk-female">British Female (UK)</option>
+            <option value="uk-male">British Male (UK)</option>
+            <option value="us-female" selected>American Female (US)</option>
+            <option value="us-male">American Male (US)</option>
+          </select>
+        </div>
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="header-btn">
+          <span>📖</span> Dictionary
+        </a>
+        <button type="button" onclick="openHelpModal()" class="header-btn">
+          <span>❓</span> Help
+        </button>
+        <a href="index.html" class="header-btn">
+          <span>🏠</span> Home
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+
+    <!-- TOP NAVIGATION TABS -->
+    <nav class="flex flex-wrap items-center gap-3 mb-6 pb-4 border-b-2 border-[#D9EEF4]" aria-label="Exercise Tabs">
+      <button type="button" id="tab-btn-0" onclick="switchTab(0)" class="tab-btn active">
+        <span>📚</span>
+        <span>Linking Words Guide</span>
+      </button>
+      <button type="button" id="tab-btn-1" onclick="switchTab(1)" class="tab-btn">
+        <span>🧩</span>
+        <span>The Missing Word</span>
+        <span id="badge-tab-1" class="tab-badge">0/10</span>
+      </button>
+      <button type="button" id="tab-btn-2" onclick="switchTab(2)" class="tab-btn">
+        <span>📖</span>
+        <span>Reading: My Last Holidays in Panama</span>
+        <span id="badge-tab-2" class="tab-badge">0/14</span>
+      </button>
+      <button type="button" id="tab-btn-3" onclick="switchTab(3)" class="tab-btn">
+        <span>🎯</span>
+        <span>Hangman Challenge</span>
+        <span id="badge-tab-3" class="tab-badge">0/10</span>
+      </button>
+    </nav>
+
+    <!-- =====================================================================
+         TAB 0: GRAMMAR REFERENCE GUIDE (COLOR-CODED CARDS)
+         ===================================================================== -->
+    <section id="tab-panel-0" class="tab-panel">
+      <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border-2 border-[#D9EEF4]">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+          <div>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#D9EEF4] text-[#0B2E59] mb-1">Reference Guide</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#0B2E59]">Linking Words by Function</h2>
+          </div>
+          <p class="text-sm text-slate-600 font-semibold">Click 🔊 on any card to listen to the explanation and example.</p>
+        </div>
+
+        <div id="grammarCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <div class="mt-8 pt-5 border-t border-slate-200 flex justify-end">
+          <button type="button" onclick="switchTab(1)" class="action-btn-primary">
+            <span>Start Exercise 1: The Missing Word</span>
+            <span>➔</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 1: THE MISSING WORD (10 SENTENCES + AUTO STRIKETHROUGH WORD BANK)
+         ===================================================================== -->
+    <section id="tab-panel-1" class="tab-panel hidden">
+      <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border-2 border-[#D9EEF4]">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+          <div>
+            <h3 class="text-2xl font-bold text-[#0B2E59]">The Missing Word</h3>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">Drag a linking word from the bank below (or click it to fill the active blank). Each used connector is crossed out automatically.</p>
+          </div>
+          <div class="bg-[#F8F6EF] border border-[#15B7B4] rounded-xl px-4 py-2 text-sm font-bold text-[#0B2E59]">
+            Progress: <span id="progress-text-1" class="text-[#15B7B4]">0 / 10</span>
+          </div>
+        </div>
+
+        <!-- Sticky Word Bank -->
+        <div class="sticky-bank p-4 mb-6">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#0B2E59]">📌 Linking Words Bank (10 Connectors)</span>
+            <span class="text-xs text-slate-500 font-semibold">Drag &amp; drop or click a chip</span>
+          </div>
+          <div id="wordBankContainer" class="flex flex-wrap gap-2.5"></div>
+        </div>
+
+        <!-- Sentences List -->
+        <div id="missingWordList" class="space-y-4"></div>
+
+        <!-- Footer Navigation -->
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="resetMissingWord(true)" class="action-btn-secondary">
+            <span>🔄</span> Reset &amp; Shuffle
+          </button>
+          <button type="button" onclick="switchTab(2)" class="action-btn-primary">
+            <span>Next: Reading Exercise</span>
+            <span>➔</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 2: READING WITH DROPDOWN SELECTORS
+         ===================================================================== -->
+    <section id="tab-panel-2" class="tab-panel hidden">
+      <div class="bg-white rounded-2xl p-5 sm:p-8 shadow-sm border-2 border-[#D9EEF4]">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-5 pb-4 border-b border-slate-200">
+          <div>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FFC329] text-[#0B2E59] mb-1.5">Reading &amp; Discourse Connectors</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-[#0B2E59]">My Last Holidays in Panama</h3>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">Read the travel story carefully and choose the correct linking word from each dropdown menu.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="readingPlayBtn" onclick="toggleReadingAudio()" class="px-4 py-2 rounded-xl bg-[#15B7B4] hover:bg-[#0B2E59] text-white font-bold text-sm transition cursor-pointer">
+              🔊 Listen Passage
+            </button>
+            <button type="button" onclick="stopAudio()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0B2E59] font-bold text-sm transition cursor-pointer">
+              ⏹ Stop
+            </button>
+            <div class="bg-[#F8F6EF] border border-[#15B7B4] rounded-xl px-3.5 py-2 text-sm font-bold text-[#0B2E59]">
+              Solved: <span id="progress-text-2" class="text-[#15B7B4]">0 / 14</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="readingAudioStatus" class="text-xs font-bold text-[#15B7B4] mb-4">Ready to play</div>
+
+        <!-- Passage Body -->
+        <div id="readingPassageContainer" class="space-y-5 text-base sm:text-lg leading-relaxed text-[#0B2E59] bg-[#F8F6EF] p-5 sm:p-7 rounded-2xl border border-[#D9EEF4]"></div>
+
+        <!-- Footer Navigation -->
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="resetReading(true)" class="action-btn-secondary">
+            <span>🔄</span> Reset &amp; Shuffle
+          </button>
+          <button type="button" onclick="switchTab(3)" class="action-btn-primary">
+            <span>Next: Hangman Challenge</span>
+            <span>➔</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3: HANGMAN CHALLENGE (10 CONNECTORS WITH DEFINITIONS)
+         ===================================================================== -->
+    <section id="tab-panel-3" class="tab-panel hidden">
+      <div class="bg-white rounded-2xl p-5 sm:p-8 shadow-sm border-2 border-[#D9EEF4]">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6 pb-4 border-b border-slate-200">
+          <div>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#D9EEF4] text-[#0B2E59] mb-1.5">Active Recall Game</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-[#0B2E59]">Linking Words Hangman</h3>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">Read the definition and function clue, then guess the linking word letter by letter (on-screen keyboard or physical keyboard).</p>
+          </div>
+          <div class="bg-[#F8F6EF] border border-[#15B7B4] rounded-xl px-4 py-2 text-sm font-bold text-[#0B2E59]">
+            Words Solved: <span id="progress-text-3" class="text-[#15B7B4]">0 / 10</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Left: Hangman SVG & Lives -->
+          <div class="lg:col-span-4 bg-[#F8F6EF] rounded-2xl p-5 border-2 border-[#D9EEF4] flex flex-col items-center justify-center">
+            <div class="flex items-center justify-between w-full mb-2">
+              <span id="hangmanCounterBadge" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#0B2E59] text-white">Word 1 of 10</span>
+              <span id="hangmanLivesBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#FFC329] text-[#0B2E59]">Lives: 6 / 6</span>
+            </div>
+            <svg viewBox="0 0 200 220" class="w-44 h-48 my-2">
+              <!-- Gallows -->
+              <line x1="20" y1="205" x2="180" y2="205" stroke="#0B2E59" stroke-width="6" stroke-linecap="round"/>
+              <line x1="55" y1="205" x2="55" y2="20" stroke="#0B2E59" stroke-width="6" stroke-linecap="round"/>
+              <line x1="55" y1="20" x2="135" y2="20" stroke="#0B2E59" stroke-width="6" stroke-linecap="round"/>
+              <line x1="55" y1="52" x2="88" y2="20" stroke="#0B2E59" stroke-width="5" stroke-linecap="round"/>
+              <line x1="135" y1="20" x2="135" y2="46" stroke="#15B7B4" stroke-width="4" stroke-linecap="round"/>
+              <!-- Body Parts (6 mistakes) -->
+              <circle id="hm-part-1" cx="135" cy="66" r="19" fill="none" stroke="#dc2626" stroke-width="4.5" class="hidden"/>
+              <line id="hm-part-2" x1="135" y1="85" x2="135" y2="140" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round" class="hidden"/>
+              <line id="hm-part-3" x1="135" y1="100" x2="108" y2="125" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round" class="hidden"/>
+              <line id="hm-part-4" x1="135" y1="100" x2="162" y2="125" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round" class="hidden"/>
+              <line id="hm-part-5" x1="135" y1="140" x2="112" y2="178" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round" class="hidden"/>
+              <line id="hm-part-6" x1="135" y1="140" x2="158" y2="178" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round" class="hidden"/>
+            </svg>
+            <div class="flex items-center gap-2 mt-1">
+              <button type="button" onclick="useHangmanHint()" class="px-3.5 py-1.5 rounded-xl bg-[#FFC329] hover:bg-amber-400 text-[#0B2E59] font-bold text-xs transition cursor-pointer">
+                💡 Reveal 1 Letter
+              </button>
+              <button type="button" id="hangmanListenBtn" onclick="speakCurrentHangman()" class="hidden px-3.5 py-1.5 rounded-xl bg-[#15B7B4] hover:bg-[#0B2E59] text-white font-bold text-xs transition cursor-pointer">
+                🔊 Listen
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Definition, Word Slots & Keyboard -->
+          <div class="lg:col-span-8 flex flex-col justify-between">
+            <div class="bg-[#D9EEF4]/55 border-2 border-[#15B7B4] rounded-2xl p-5 mb-5">
+              <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+                <span id="hangmanCategoryPill" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#15B7B4] text-white">Category</span>
+                <span id="hangmanLengthNote" class="text-xs font-bold text-[#0B2E59]">Letters</span>
+              </div>
+              <p id="hangmanDefinitionText" class="text-base sm:text-lg font-bold text-[#0B2E59] leading-snug"></p>
+              <p id="hangmanExampleHint" class="text-sm italic text-slate-700 mt-2"></p>
+            </div>
+
+            <!-- Word Slots -->
+            <div id="hangmanWordSlots" class="flex flex-wrap items-center justify-center my-4 min-h-[56px]"></div>
+
+            <!-- Status Banner -->
+            <div id="hangmanStatusBanner" class="text-center min-h-[36px] mb-3 font-bold text-sm"></div>
+
+            <!-- Virtual Keyboard -->
+            <div id="hangmanKeyboard" class="flex flex-col items-center gap-2 select-none"></div>
+
+            <!-- Next Word Action -->
+            <div id="hangmanNextWordBox" class="mt-4 flex justify-center hidden">
+              <button type="button" onclick="nextHangmanWord()" class="action-btn-primary">
+                <span>Next Word</span>
+                <span>➔</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Navigation -->
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="resetHangman(true)" class="action-btn-secondary">
+            <span>🔄</span> Reset &amp; Shuffle
+          </button>
+          <button type="button" onclick="switchTab(1)" class="action-btn-primary">
+            <span>Back to Exercise 1</span>
+            <span>➔</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- HELP MODAL -->
+  <div id="helpModal" class="fixed inset-0 bg-[#0B2E59]/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 border-4 border-[#15B7B4] shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-2xl font-bold text-[#0B2E59]">How to Use This Activity</h3>
+        <button type="button" onclick="closeHelpModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0B2E59] font-bold cursor-pointer">✕</button>
+      </div>
+      <ul class="space-y-3 text-sm sm:text-base text-slate-700">
+        <li><strong>🎨 Color-Coded Reference Cards:</strong> Review the 6 categories of linking words at the top and click <strong>🔊</strong> to hear clear pronunciation.</li>
+        <li><strong>🧩 1. The Missing Word:</strong> Drag a connector from the sticky Word Bank into a blank (or click a blank and click a word chip). Used words cross out automatically, and correct answers turn green with audio unlocked.</li>
+        <li><strong>📖 2. Reading Comprehension:</strong> Read <em>My Last Holidays in Panama</em> and pick the right linking word from each dropdown menu. Instant feedback highlights every choice.</li>
+        <li><strong>🎯 3. Hangman Challenge:</strong> Read each definition and guess the 10 linking words letter by letter before running out of lives.</li>
+        <li><strong>🎙️ Voice Selector:</strong> Switch between British (UK) and American (US) male or female voices in the top bar at any time.</li>
+      </ul>
+      <div class="mt-6 text-right">
+        <button type="button" onclick="closeHelpModal()" class="action-btn-primary">Got it!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONGRATULATIONS MODAL -->
+  <div id="congratsModal" class="fixed inset-0 bg-[#0B2E59]/65 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 border-4 border-[#FFC329] shadow-2xl text-center">
+      <div class="w-16 h-16 rounded-full bg-[#FFC329]/25 text-4xl flex items-center justify-center mx-auto mb-3">🏆</div>
+      <h3 id="congratsTitle" class="text-2xl sm:text-3xl font-bold text-[#0B2E59] mb-2">Congratulations!</h3>
+      <p id="congratsSubtitle" class="text-slate-600 font-semibold mb-4">You completed the exercise!</p>
+      <div class="bg-[#F8F6EF] border-2 border-[#15B7B4] rounded-2xl p-4 mb-5">
+        <div id="congratsAccuracy" class="text-2xl font-extrabold text-[#15B7B4]">100% Accuracy</div>
+        <div id="congratsDetails" class="text-sm font-bold text-[#0B2E59] mt-1">Flawless performance!</div>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button type="button" onclick="closeCongratsModal()" class="action-btn-secondary">Stay Here</button>
+        <button type="button" id="congratsNextBtn" onclick="goNextFromCongrats()" class="action-btn-primary">Next Exercise ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. AUDIO & SPEECH SYNTHESIS ENGINE
+       ========================================================================= */
+    let audioCtx = null;
+    let isReadingPlaying = false;
+
+    function playSound(type) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'error') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(175, now + 0.12);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === 'fanfare') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(freq, now + idx * 0.11);
+            g.gain.setValueAtTime(0.14, now + idx * 0.11);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.32);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start(now + idx * 0.11);
+            o.stop(now + idx * 0.11 + 0.32);
+          });
+        }
+      } catch (e) {
+        // Ignore audio context restrictions if blocked
+      }
+    }
+
+    function getSelectedVoice() {
+      const choice = document.getElementById('voiceSelect').value;
+      const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+      const isUK = choice.startsWith('uk');
+      const isFemale = choice.endsWith('female');
+      const targetLang = isUK ? 'en-GB' : 'en-US';
+
+      const langVoices = voices.filter(v => v.lang && v.lang.toLowerCase().includes(targetLang.toLowerCase()));
+      const femaleHints = ['female', 'samantha', 'victoria', 'kate', 'serena', 'hazel', 'susan', 'zira', 'libby', 'sonia', 'aria', 'jenny', 'google uk english female'];
+      const maleHints = ['male', 'daniel', 'arthur', 'oliver', 'george', 'ryan', 'alex', 'david', 'mark', 'guy', 'christopher', 'google uk english male'];
+      const hints = isFemale ? femaleHints : maleHints;
+
+      let matched = langVoices.find(v => hints.some(h => v.name.toLowerCase().includes(h)));
+      if (!matched && langVoices.length > 0) {
+        matched = langVoices[0];
+      }
+      if (!matched) {
+        matched = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+      }
+      return { voice: matched || null, lang: targetLang, pitch: isFemale ? 1.08 : 0.92 };
+    }
+
+    function speakText(text, onEndCallback) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      isReadingPlaying = false;
+      updateReadingButtonUI();
+
+      const utter = new SpeechSynthesisUtterance(text);
+      const cfg = getSelectedVoice();
+      if (cfg.voice) utter.voice = cfg.voice;
+      utter.lang = cfg.lang;
+      utter.pitch = cfg.pitch;
+      utter.rate = 0.96;
+      if (onEndCallback) {
+        utter.onend = onEndCallback;
+        utter.onerror = onEndCallback;
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isReadingPlaying = false;
+      updateReadingButtonUI();
+      const statusEl = document.getElementById('readingAudioStatus');
+      if (statusEl) statusEl.textContent = 'Ready to play';
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => { getSelectedVoice(); };
+    }
+
+    /* =========================================================================
+       2. COLOR-CODED GRAMMAR EXPLANATION CARDS
+       ========================================================================= */
+    const grammarCategories = [
+      {
+        num: 1,
+        title: 'Addition (Adding Ideas)',
+        connectors: 'and • also • in addition • furthermore • moreover • besides • as well as',
+        explanation: 'Used to add extra information, reinforce a point, or connect two compatible ideas.',
+        example: 'We visited the historic streets; <strong>moreover</strong>, we explored the Panama Canal.',
+        cardBg: 'bg-[#E6F7F7]',
+        border: 'border-[#15B7B4]',
+        badgeBg: 'bg-[#15B7B4] text-white',
+        pillBg: 'bg-white text-[#0B2E59] border border-[#15B7B4]'
+      },
+      {
+        num: 2,
+        title: 'Contrast & Concession',
+        connectors: 'but • however • nevertheless • although • even though • despite • whereas • unlike • on the other hand',
+        explanation: 'Used to introduce an opposite idea, an unexpected result, or a comparison between two facts.',
+        example: '<strong>Although</strong> the weather was unpredictable, the islands were breathtaking.',
+        cardBg: 'bg-[#FFF8E1]',
+        border: 'border-[#FFC329]',
+        badgeBg: 'bg-[#FFC329] text-[#0B2E59]',
+        pillBg: 'bg-white text-[#0B2E59] border border-[#FFC329]'
+      },
+      {
+        num: 3,
+        title: 'Cause & Reason',
+        connectors: 'because • since • as • because of • due to',
+        explanation: 'Used to explain why something happens. Use because/since + clause, and due to/because of + noun.',
+        example: 'We flew to Bocas del Toro <strong>because</strong> a friend had recommended it.',
+        cardBg: 'bg-[#E8F1FA]',
+        border: 'border-[#3B82F6]',
+        badgeBg: 'bg-[#0B2E59] text-white',
+        pillBg: 'bg-white text-[#0B2E59] border border-[#3B82F6]'
+      },
+      {
+        num: 4,
+        title: 'Result & Consequence',
+        connectors: 'so • therefore • as a result • consequently',
+        explanation: 'Used to show the logical outcome or consequence of a previous action or situation.',
+        example: 'A sudden storm ruined our boat trip. <strong>As a result</strong>, we stayed in the hotel.',
+        cardBg: 'bg-[#ECFDF5]',
+        border: 'border-[#10B981]',
+        badgeBg: 'bg-[#10B981] text-white',
+        pillBg: 'bg-white text-[#0B2E59] border border-[#10B981]'
+      },
+      {
+        num: 5,
+        title: 'Sequence & Time Order',
+        connectors: 'first of all • at first • then • after that • meanwhile • finally • in conclusion',
+        explanation: 'Used to organize events chronologically in a narrative or structure paragraphs in an essay.',
+        example: '<strong>First of all</strong>, my last holidays in Panama were unforgettable.',
+        cardBg: 'bg-[#F3E8FF]',
+        border: 'border-[#8B5CF6]',
+        badgeBg: 'bg-[#7C3AED] text-white',
+        pillBg: 'bg-white text-[#0B2E59] border border-[#8B5CF6]'
+      },
+      {
+        num: 6,
+        title: 'Exemplification',
+        connectors: 'for example • for instance • such as',
+        explanation: 'Used to illustrate a general statement with specific cases, places, or activities.',
+        example: '<strong>For example</strong>, we spent an entire afternoon wandering through the old town.',
+        cardBg: 'bg-[#FFF1F2]',
+        border: 'border-[#F43F5E]',
+        badgeBg: 'bg-[#E11D48] text-white',
+        pillBg: 'bg-white text-[#0B2E59] border border-[#F43F5E]'
+      }
+    ];
+
+    function renderGrammarCards() {
+      const grid = document.getElementById('grammarCardsGrid');
+      grid.innerHTML = grammarCategories.map(item => {
+        const cleanExample = item.example.replace(/<[^>]+>/g, '');
+        const speakPayload = `${item.title}. ${item.explanation} Example: ${cleanExample}`;
+        return `
+          <article class="grammar-card ${item.cardBg} ${item.border} flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-8 h-8 rounded-xl ${item.badgeBg} font-heading font-bold text-sm flex items-center justify-center shadow-xs">${item.num}</span>
+                <button type="button" onclick="speakText('${speakPayload.replace(/'/g, "\\'")}')" class="audio-circle-btn" title="Listen to explanation and example">🔊</button>
+              </div>
+              <h3 class="text-lg font-bold text-[#0B2E59] mb-2">${item.title}</h3>
+              <div class="inline-block font-mono text-xs font-bold px-2.5 py-1.5 rounded-lg ${item.pillBg} mb-2.5 leading-relaxed">
+                ${item.connectors}
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed mb-3">${item.explanation}</p>
+            </div>
+            <div class="bg-white/90 rounded-xl p-3 border border-slate-200/80 text-sm italic text-[#0B2E59]">
+              ${item.example}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       3. TAB 1: THE MISSING WORD (10 ITEMS + AUTO STRIKETHROUGH WORD BANK)
+       ========================================================================= */
+    const missingWordData = [
+      {
+        id: 1,
+        before: 'The flight was delayed for four hours',
+        after: 'thick fog at the airport.',
+        answer: 'due to',
+        fullSentence: 'The flight was delayed for four hours due to thick fog at the airport.'
+      },
+      {
+        id: 2,
+        before: 'She speaks fluent Spanish and English;',
+        after: ', she is currently learning Portuguese.',
+        answer: 'furthermore',
+        fullSentence: 'She speaks fluent Spanish and English; furthermore, she is currently learning Portuguese.'
+      },
+      {
+        id: 3,
+        before: '',
+        after: 'having little experience, he managed the international project brilliantly.',
+        answer: 'Despite',
+        fullSentence: 'Despite having little experience, he managed the international project brilliantly.'
+      },
+      {
+        id: 4,
+        before: 'We forgot to book our museum tickets in advance;',
+        after: ', we had to wait in line for an hour.',
+        answer: 'consequently',
+        fullSentence: 'We forgot to book our museum tickets in advance; consequently, we had to wait in line for an hour.'
+      },
+      {
+        id: 5,
+        before: 'You should pack warm clothes',
+        after: 'a waterproof jacket for the mountain trip.',
+        answer: 'as well as',
+        fullSentence: 'You should pack warm clothes as well as a waterproof jacket for the mountain trip.'
+      },
+      {
+        id: 6,
+        before: 'The hotel room was very small;',
+        after: ', the view of the ocean was spectacular.',
+        answer: 'nevertheless',
+        fullSentence: 'The hotel room was very small; nevertheless, the view of the ocean was spectacular.'
+      },
+      {
+        id: 7,
+        before: 'I love outdoor adventure sports,',
+        after: 'kayaking, rock climbing, and scuba diving.',
+        answer: 'such as',
+        fullSentence: 'I love outdoor adventure sports, such as kayaking, rock climbing, and scuba diving.'
+      },
+      {
+        id: 8,
+        before: '',
+        after: 'everyone has arrived, we can finally start the presentation.',
+        answer: 'Since',
+        fullSentence: 'Since everyone has arrived, we can finally start the presentation.'
+      },
+      {
+        id: 9,
+        before: 'Living downtown is convenient.',
+        after: ', it can be quite noisy at night.',
+        answer: 'On the other hand',
+        fullSentence: 'Living downtown is convenient. On the other hand, it can be quite noisy at night.'
+      },
+      {
+        id: 10,
+        before: 'We walked along the beach until sunset;',
+        after: ', we had dinner at a cozy seaside restaurant.',
+        answer: 'after that',
+        fullSentence: 'We walked along the beach until sunset; after that, we had dinner at a cozy seaside restaurant.'
+      }
+    ];
+
+    let tab1Items = [];
+    let tab1Bank = [];
+    let tab1ActiveInputId = null;
+    let tab1Mistakes = 0;
+    let tab1CompletedModalShown = false;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initMissingWord(shouldShuffle = false) {
+      tab1Mistakes = 0;
+      tab1CompletedModalShown = false;
+      tab1Items = (shouldShuffle ? shuffleArray(missingWordData) : [...missingWordData]).map(item => ({
+        ...item,
+        solved: false,
+        usedChipId: null
+      }));
+      tab1Bank = shuffleArray(missingWordData.map((item, idx) => ({
+        chipId: 'chip-' + idx,
+        word: item.answer,
+        used: false
+      })));
+      tab1ActiveInputId = tab1Items[0].id;
+      renderMissingWord();
+    }
+
+    function renderMissingWord() {
+      const bankEl = document.getElementById('wordBankContainer');
+      bankEl.innerHTML = tab1Bank.map(chip => `
+        <button
+          type="button"
+          id="${chip.chipId}"
+          draggable="${!chip.used}"
+          ondragstart="handleChipDragStart(event, '${chip.chipId}')"
+          onclick="handleChipClick('${chip.chipId}')"
+          class="word-chip ${chip.used ? 'used' : ''}"
+        >
+          ${chip.word}
+        </button>
+      `).join('');
+
+      const listEl = document.getElementById('missingWordList');
+      listEl.innerHTML = tab1Items.map((item, idx) => {
+        const isFirstBlank = item.before === '';
+        return `
+          <div id="mw-card-${item.id}" class="p-4 sm:p-5 rounded-2xl border-2 ${item.solved ? 'bg-emerald-50/70 border-emerald-400' : 'bg-[#F8F6EF] border-[#D9EEF4]'} transition-all">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#0B2E59] text-white">Sentence ${idx + 1} of 10</span>
+              <button
+                type="button"
+                id="mw-listen-${item.id}"
+                onclick="speakText('${item.fullSentence.replace(/'/g, "\\'")}')"
+                class="${item.solved ? 'inline-flex' : 'hidden'} items-center gap-1.5 px-3 py-1 rounded-full bg-[#15B7B4] hover:bg-[#0B2E59] text-white text-xs font-bold transition cursor-pointer"
+              >
+                🔊 Listen
+              </button>
+            </div>
+            <div class="text-base sm:text-lg text-[#0B2E59] font-semibold leading-relaxed flex flex-wrap items-center gap-1.5">
+              ${!isFirstBlank ? `<span>${item.before}</span>` : ''}
+              <input
+                type="text"
+                id="mw-input-${item.id}"
+                value="${item.solved ? item.answer : ''}"
+                ${item.solved ? 'disabled' : ''}
+                placeholder="Drop or type..."
+                onfocus="tab1ActiveInputId = ${item.id}"
+                ondragover="handleInputDragOver(event)"
+                ondragleave="handleInputDragLeave(event)"
+                ondrop="handleInputDrop(event, ${item.id})"
+                oninput="validateMissingWordInput(${item.id}, false)"
+                onblur="validateMissingWordInput(${item.id}, true)"
+                class="blank-input ${item.solved ? 'correct' : ''}"
+              />
+              <span>${item.after}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateTab1Progress();
+    }
+
+    function handleChipDragStart(e, chipId) {
+      e.dataTransfer.setData('text/plain', chipId);
+    }
+
+    function handleInputDragOver(e) {
+      e.preventDefault();
+      e.target.classList.add('drag-over');
+    }
+
+    function handleInputDragLeave(e) {
+      e.target.classList.remove('drag-over');
+    }
+
+    function handleInputDrop(e, itemId) {
+      e.preventDefault();
+      e.target.classList.remove('drag-over');
+      const chipId = e.dataTransfer.getData('text/plain');
+      const chip = tab1Bank.find(c => c.chipId === chipId);
+      if (!chip || chip.used) return;
+      applyWordToMissingInput(itemId, chip);
+    }
+
+    function handleChipClick(chipId) {
+      const chip = tab1Bank.find(c => c.chipId === chipId);
+      if (!chip || chip.used) return;
+      let targetItem = tab1Items.find(i => i.id === tab1ActiveInputId && !i.solved);
+      if (!targetItem) {
+        targetItem = tab1Items.find(i => !i.solved);
+      }
+      if (!targetItem) return;
+      applyWordToMissingInput(targetItem.id, chip);
+    }
+
+    function applyWordToMissingInput(itemId, chip) {
+      const item = tab1Items.find(i => i.id === itemId);
+      if (!item || item.solved) return;
+      const inputEl = document.getElementById(`mw-input-${itemId}`);
+      inputEl.value = chip.word;
+      validateMissingWordInput(itemId, true, chip.chipId);
+    }
+
+    function validateMissingWordInput(itemId, isFinalAttempt, explicitChipId = null) {
+      const item = tab1Items.find(i => i.id === itemId);
+      if (!item || item.solved) return;
+      const inputEl = document.getElementById(`mw-input-${itemId}`);
+      const typed = inputEl.value.trim().toLowerCase();
+      const expected = item.answer.trim().toLowerCase();
+
+      if (!typed) {
+        inputEl.classList.remove('incorrect');
+        return;
+      }
+
+      if (typed === expected) {
+        item.solved = true;
+        inputEl.value = item.answer;
+        inputEl.disabled = true;
+        inputEl.classList.remove('incorrect');
+        inputEl.classList.add('correct');
+
+        // Cross out matching unused chip in the word bank
+        let matchedChip = explicitChipId
+          ? tab1Bank.find(c => c.chipId === explicitChipId && !c.used)
+          : tab1Bank.find(c => c.word.toLowerCase() === expected && !c.used);
+        if (matchedChip) {
+          matchedChip.used = true;
+          item.usedChipId = matchedChip.chipId;
+          const chipBtn = document.getElementById(matchedChip.chipId);
+          if (chipBtn) {
+            chipBtn.classList.add('used');
+            chipBtn.setAttribute('draggable', 'false');
+          }
+        }
+
+        // Style card & reveal Listen button
+        const cardEl = document.getElementById(`mw-card-${itemId}`);
+        if (cardEl) {
+          cardEl.classList.remove('bg-[#F8F6EF]', 'border-[#D9EEF4]');
+          cardEl.classList.add('bg-emerald-50/70', 'border-emerald-400');
+        }
+        const listenBtn = document.getElementById(`mw-listen-${itemId}`);
+        if (listenBtn) {
+          listenBtn.classList.remove('hidden');
+          listenBtn.classList.add('inline-flex');
+        }
+
+        playSound('success');
+
+        // Move focus to next unsolved input
+        const nextUnsolved = tab1Items.find(i => !i.solved);
+        if (nextUnsolved) {
+          tab1ActiveInputId = nextUnsolved.id;
+        }
+
+        updateTab1Progress();
+      } else if (isFinalAttempt) {
+        tab1Mistakes++;
+        inputEl.classList.remove('incorrect');
+        void inputEl.offsetWidth;
+        inputEl.classList.add('incorrect');
+        playSound('error');
+      }
+    }
+
+    function updateTab1Progress() {
+      const solvedCount = tab1Items.filter(i => i.solved).length;
+      document.getElementById('progress-text-1').textContent = `${solvedCount} / 10`;
+      document.getElementById('badge-tab-1').textContent = `${solvedCount}/10`;
+
+      if (solvedCount === 10 && !tab1CompletedModalShown) {
+        tab1CompletedModalShown = true;
+        const totalAttempts = 10 + tab1Mistakes;
+        const accuracy = Math.round((10 / totalAttempts) * 100);
+        setTimeout(() => {
+          showCongratsModal(
+            'Exercise 1 Completed!',
+            'You mastered all 10 linking words in The Missing Word.',
+            accuracy,
+            tab1Mistakes,
+            2
+          );
+        }, 450);
+      }
+    }
+
+    function resetMissingWord(shouldShuffle) {
+      stopAudio();
+      initMissingWord(shouldShuffle);
+    }
+
+    /* =========================================================================
+       4. TAB 2: READING WITH DROPDOWN MENUS (MY LAST HOLIDAYS IN PANAMA)
+       ========================================================================= */
+    const readingParagraphs = [
+      [
+        { type: 'select', id: 'r1', answer: 'First of all', options: ['First of all', 'However', 'As a result', 'Whereas'] },
+        { type: 'text', value: ', I have to say that my last holidays in Panama were absolutely unforgettable. I had been dreaming about visiting Central America for years, ' },
+        { type: 'select', id: 'r2', answer: 'so', options: ['so', 'despite', 'although', 'unlike'] },
+        { type: 'text', value: ' when I finally found a reasonably priced flight, I booked it immediately. ' },
+        { type: 'select', id: 'r3', answer: 'Although', options: ['Although', 'Therefore', 'Because of', 'For example'] },
+        { type: 'text', value: ' I was a little nervous about the humid climate, I packed light clothes and a good pair of sunglasses, and I set off with great enthusiasm.' }
+      ],
+      [
+        { type: 'text', value: 'We landed in Panama City early in the morning. At first, the capital seemed chaotic and overwhelming; ' },
+        { type: 'select', id: 'r4', answer: 'however', options: ['however', 'because', 'in conclusion', 'for instance'] },
+        { type: 'text', value: ', it soon revealed its fascinating contrasts. Gleaming skyscrapers stand right next to the colorful, historic streets of Casco Viejo. ' },
+        { type: 'select', id: 'r5', answer: 'For example', options: ['For example', 'Despite', 'Whereas', 'Finally'] },
+        { type: 'text', value: ', we spent an entire afternoon wandering through the old town, where we tasted delicious ceviche and sipped strong local coffee. ' },
+        { type: 'select', id: 'r6', answer: 'Besides', options: ['Besides', 'Although', 'So', 'At first'] },
+        { type: 'text', value: ', we visited the Panama Canal, which is undoubtedly one of the most impressive engineering achievements in the world. ' },
+        { type: 'select', id: 'r7', answer: 'Despite', options: ['Despite', 'Because', 'Therefore', 'Meanwhile'] },
+        { type: 'text', value: ' the crowds at the Miraflores Locks, we managed to watch an enormous cargo ship slowly pass through.' }
+      ],
+      [
+        { type: 'text', value: 'After that, we took a short flight to the Bocas del Toro archipelago, ' },
+        { type: 'select', id: 'r8', answer: 'because', options: ['because', 'however', 'moreover', 'unlike'] },
+        { type: 'text', value: ' a friend had warmly recommended it. ' },
+        { type: 'select', id: 'r9', answer: 'Even though', options: ['Even though', 'As a result', 'In addition', 'Therefore'] },
+        { type: 'text', value: ' the weather was unpredictable, the islands were breathtaking. The water was crystal clear, and the beaches were wonderfully peaceful. Meanwhile, my sister, who is quite adventurous, went snorkeling every morning, ' },
+        { type: 'select', id: 'r10', answer: 'whereas', options: ['whereas', 'due to', 'moreover', 'finally'] },
+        { type: 'text', value: ' I preferred to relax in a hammock with a good book. In addition, we met some extremely friendly locals who taught us a few useful phrases and generously shared their traditional recipes.' }
+      ],
+      [
+        { type: 'select', id: 'r11', answer: 'On the other hand', options: ['On the other hand', 'For example', 'Because', 'First of all'] },
+        { type: 'text', value: ', not everything went perfectly. One evening, a sudden storm completely ruined our plans for a boat trip. ' },
+        { type: 'select', id: 'r12', answer: 'As a result', options: ['As a result', 'Although', 'Whereas', 'Despite'] },
+        { type: 'text', value: ', we had to stay in the hotel, but we ended up having a hilarious time playing cards with other travelers. Moreover, the delay allowed us to rest, which was unquestionably necessary after such a busy week. Fortunately, the following day was sunny, so we rented a kayak and carefully explored the mangroves.' }
+      ],
+      [
+        { type: 'text', value: 'Finally, we spent our last two days in the cool mountains near Boquete. ' },
+        { type: 'select', id: 'r13', answer: 'Unlike', options: ['Unlike', 'Because', 'Moreover', 'Therefore'] },
+        { type: 'text', value: ' the hot coast, the air there was fresh and clean. We hiked through a dense, misty forest until we reached a spectacular waterfall. Although my legs were aching badly, the view was totally worth it.' }
+      ],
+      [
+        { type: 'text', value: 'In conclusion, Panama exceeded all my expectations. Despite a few minor problems, it was a truly rewarding trip. ' },
+        { type: 'select', id: 'r14', answer: 'Therefore', options: ['Therefore', 'Although', 'Whereas', 'For instance'] },
+        { type: 'text', value: ', I would strongly recommend it to anyone who loves nature, culture and good food. I am already planning to go back next year.' }
+      ]
+    ];
+
+    const fullReadingPlainText = "My Last Holidays in Panama. First of all, I have to say that my last holidays in Panama were absolutely unforgettable. I had been dreaming about visiting Central America for years, so when I finally found a reasonably priced flight, I booked it immediately. Although I was a little nervous about the humid climate, I packed light clothes and a good pair of sunglasses, and I set off with great enthusiasm. We landed in Panama City early in the morning. At first, the capital seemed chaotic and overwhelming; however, it soon revealed its fascinating contrasts. Gleaming skyscrapers stand right next to the colorful, historic streets of Casco Viejo. For example, we spent an entire afternoon wandering through the old town, where we tasted delicious ceviche and sipped strong local coffee. Besides, we visited the Panama Canal, which is undoubtedly one of the most impressive engineering achievements in the world. Despite the crowds at the Miraflores Locks, we managed to watch an enormous cargo ship slowly pass through. After that, we took a short flight to the Bocas del Toro archipelago, because a friend had warmly recommended it. Even though the weather was unpredictable, the islands were breathtaking. The water was crystal clear, and the beaches were wonderfully peaceful. Meanwhile, my sister, who is quite adventurous, went snorkeling every morning, whereas I preferred to relax in a hammock with a good book. In addition, we met some extremely friendly locals who taught us a few useful phrases and generously shared their traditional recipes. On the other hand, not everything went perfectly. One evening, a sudden storm completely ruined our plans for a boat trip. As a result, we had to stay in the hotel, but we ended up having a hilarious time playing cards with other travelers. Moreover, the delay allowed us to rest, which was unquestionably necessary after such a busy week. Fortunately, the following day was sunny, so we rented a kayak and carefully explored the mangroves. Finally, we spent our last two days in the cool mountains near Boquete. Unlike the hot coast, the air there was fresh and clean. We hiked through a dense, misty forest until we reached a spectacular waterfall. Although my legs were aching badly, the view was totally worth it. In conclusion, Panama exceeded all my expectations. Despite a few minor problems, it was a truly rewarding trip. Therefore, I would strongly recommend it to anyone who loves nature, culture and good food. I am already planning to go back next year.";
+
+    let readingSolvedSet = new Set();
+    let readingMistakes = 0;
+    let readingModalShown = false;
+
+    function renderReading() {
+      readingSolvedSet = new Set();
+      readingMistakes = 0;
+      readingModalShown = false;
+
+      const container = document.getElementById('readingPassageContainer');
+      container.innerHTML = readingParagraphs.map(para => {
+        const inner = para.map(seg => {
+          if (seg.type === 'text') {
+            return `<span>${seg.value}</span>`;
+          } else {
+            const shuffledOpts = shuffleArray(seg.options);
+            const optionsHtml = shuffledOpts.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+            return `
+              <select
+                id="sel-${seg.id}"
+                data-answer="${seg.answer}"
+                onchange="handleReadingSelect('${seg.id}')"
+                class="reading-select"
+              >
+                <option value="">-- choose --</option>
+                ${optionsHtml}
+              </select>
+            `;
+          }
+        }).join('');
+        return `<p class="leading-8">${inner}</p>`;
+      }).join('');
+
+      updateReadingProgress();
+    }
+
+    function handleReadingSelect(selectId) {
+      const el = document.getElementById(`sel-${selectId}`);
+      if (!el || readingSolvedSet.has(selectId)) return;
+
+      const chosen = el.value;
+      const expected = el.getAttribute('data-answer');
+
+      if (!chosen) {
+        el.classList.remove('incorrect');
+        return;
+      }
+
+      if (chosen === expected) {
+        readingSolvedSet.add(selectId);
+        el.disabled = true;
+        el.classList.remove('incorrect');
+        el.classList.add('correct');
+        playSound('success');
+        updateReadingProgress();
+      } else {
+        readingMistakes++;
+        el.classList.remove('incorrect');
+        void el.offsetWidth;
+        el.classList.add('incorrect');
+        playSound('error');
+      }
+    }
+
+    function updateReadingProgress() {
+      const count = readingSolvedSet.size;
+      document.getElementById('progress-text-2').textContent = `${count} / 14`;
+      document.getElementById('badge-tab-2').textContent = `${count}/14`;
+
+      if (count === 14 && !readingModalShown) {
+        readingModalShown = true;
+        const totalAttempts = 14 + readingMistakes;
+        const accuracy = Math.round((14 / totalAttempts) * 100);
+        setTimeout(() => {
+          showCongratsModal(
+            'Reading Completed!',
+            'You selected every linking word accurately in My Last Holidays in Panama.',
+            accuracy,
+            readingMistakes,
+            3
+          );
+        }, 450);
+      }
+    }
+
+    function toggleReadingAudio() {
+      if (!('speechSynthesis' in window)) return;
+      const statusEl = document.getElementById('readingAudioStatus');
+
+      if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        window.speechSynthesis.pause();
+        isReadingPlaying = false;
+        statusEl.textContent = 'Paused';
+        updateReadingButtonUI();
+        return;
+      }
+
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        isReadingPlaying = true;
+        statusEl.textContent = 'Reading passage aloud...';
+        updateReadingButtonUI();
+        return;
+      }
+
+      speakText(fullReadingPlainText, () => {
+        isReadingPlaying = false;
+        statusEl.textContent = 'Ready to play';
+        updateReadingButtonUI();
+      });
+      isReadingPlaying = true;
+      statusEl.textContent = 'Reading passage aloud...';
+      updateReadingButtonUI();
+    }
+
+    function updateReadingButtonUI() {
+      const btn = document.getElementById('readingPlayBtn');
+      if (!btn) return;
+      if (window.speechSynthesis && window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        btn.innerHTML = '⏸ Pause';
+      } else if (window.speechSynthesis && window.speechSynthesis.paused) {
+        btn.innerHTML = '▶ Resume';
+      } else {
+        btn.innerHTML = '🔊 Listen Passage';
+      }
+    }
+
+    function resetReading() {
+      stopAudio();
+      renderReading();
+    }
+
+    /* =========================================================================
+       5. TAB 3: HANGMAN CHALLENGE (10 CONNECTORS: UNUSED FIRST, THEN MOST COMMON)
+       ========================================================================= */
+    const hangmanWordsList = [
+      // First 5: Connectors from the initial list that did NOT appear as targets in Tabs 1 & 2
+      {
+        word: 'MOREOVER',
+        category: 'Addition (Formal)',
+        definition: 'Used to introduce an additional, important piece of information that supports what you have just said.',
+        example: 'The hotel is affordable; ________, it is right next to the beach.'
+      },
+      {
+        word: 'MEANWHILE',
+        category: 'Sequence & Time',
+        definition: 'Used to describe another action happening at the exact same time as the main event.',
+        example: 'I was preparing dinner; ________, my brother was setting the table.'
+      },
+      {
+        word: 'IN ADDITION',
+        category: 'Addition (2 Words)',
+        definition: 'A two-word formal expression used at the start of a sentence to add extra facts or benefits.',
+        example: '________, the tour includes free museum tickets.'
+      },
+      {
+        word: 'FOR INSTANCE',
+        category: 'Exemplification (2 Words)',
+        definition: 'A two-word connector meaning "for example", used to introduce a specific illustration.',
+        example: 'Many tropical countries, ________ Costa Rica and Panama, have rich biodiversity.'
+      },
+      {
+        word: 'IN CONCLUSION',
+        category: 'Sequence & Summary (2 Words)',
+        definition: 'A two-word closing phrase used to introduce the final summary of an essay or speech.',
+        example: '________, traveling abroad is one of the best ways to learn a language.'
+      },
+      // Next 5: Most frequently used everyday linking words
+      {
+        word: 'HOWEVER',
+        category: 'Contrast (High Frequency)',
+        definition: 'One of the most common connectors used to introduce a contrasting statement, usually followed by a comma.',
+        example: 'We wanted to go hiking; ________, it started raining heavily.'
+      },
+      {
+        word: 'ALTHOUGH',
+        category: 'Concession (High Frequency)',
+        definition: 'Used before a subject and verb to mean "in spite of the fact that".',
+        example: '________ she was exhausted, she finished her homework before midnight.'
+      },
+      {
+        word: 'BECAUSE',
+        category: 'Cause & Reason (High Frequency)',
+        definition: 'The most common conjunction used to explain the reason why something happened.',
+        example: 'We stayed indoors ________ the weather was freezing.'
+      },
+      {
+        word: 'THEREFORE',
+        category: 'Result & Consequence (High Frequency)',
+        definition: 'A formal connector meaning "for that reason" or "consequently".',
+        example: 'He practiced every day; ________, he passed the exam with flying colors.'
+      },
+      {
+        word: 'FINALLY',
+        category: 'Sequence & Order (High Frequency)',
+        definition: 'Used to introduce the last step in a series of events or after a long wait.',
+        example: 'After three connecting flights, we ________ arrived at our destination.'
+      }
+    ];
+
+    let hmQueue = [];
+    let hmCurrentIndex = 0;
+    let hmGuessedLetters = new Set();
+    let hmMistakesInWord = 0;
+    let hmTotalMistakes = 0;
+    let hmSolvedCount = 0;
+    let hmWordFinished = false;
+    const HM_MAX_LIVES = 6;
+
+    function initHangman(shouldShuffle = false) {
+      hmQueue = shouldShuffle ? shuffleArray(hangmanWordsList) : [...hangmanWordsList];
+      hmCurrentIndex = 0;
+      hmTotalMistakes = 0;
+      hmSolvedCount = 0;
+      loadHangmanWord();
+    }
+
+    function loadHangmanWord() {
+      hmGuessedLetters = new Set();
+      hmMistakesInWord = 0;
+      hmWordFinished = false;
+
+      const currentObj = hmQueue[hmCurrentIndex];
+      document.getElementById('hangmanCounterBadge').textContent = `Word ${hmCurrentIndex + 1} of 10`;
+      document.getElementById('hangmanLivesBadge').textContent = `Lives: ${HM_MAX_LIVES} / ${HM_MAX_LIVES}`;
+      document.getElementById('hangmanCategoryPill').textContent = currentObj.category;
+
+      const letterCount = currentObj.word.replace(/[^A-Z]/g, '').length;
+      const wordCount = currentObj.word.split(' ').length;
+      document.getElementById('hangmanLengthNote').textContent = `${letterCount} letters • ${wordCount === 1 ? '1 word' : wordCount + ' words'}`;
+
+      document.getElementById('hangmanDefinitionText').textContent = currentObj.definition;
+      document.getElementById('hangmanExampleHint').textContent = `Example: "${currentObj.example}"`;
+      document.getElementById('hangmanStatusBanner').textContent = '';
+      document.getElementById('hangmanNextWordBox').classList.add('hidden');
+      document.getElementById('hangmanListenBtn').classList.add('hidden');
+
+      // Reset SVG body parts
+      for (let i = 1; i <= 6; i++) {
+        document.getElementById(`hm-part-${i}`).classList.add('hidden');
+      }
+
+      renderHangmanSlots();
+      renderHangmanKeyboard();
+      updateHangmanProgress();
+    }
+
+    function renderHangmanSlots() {
+      const target = hmQueue[hmCurrentIndex].word;
+      const slotsEl = document.getElementById('hangmanWordSlots');
+      slotsEl.innerHTML = target.split('').map(char => {
+        if (char === ' ') {
+          return `<span class="letter-slot space-slot"></span>`;
+        }
+        const isShown = hmGuessedLetters.has(char) || hmWordFinished;
+        return `<span class="letter-slot ${isShown ? 'revealed' : ''}">${isShown ? char : ''}</span>`;
+      }).join('');
+    }
+
+    function renderHangmanKeyboard() {
+      const rows = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
+      const target = hmQueue[hmCurrentIndex].word;
+      const kbEl = document.getElementById('hangmanKeyboard');
+
+      kbEl.innerHTML = rows.map(row => {
+        const btns = row.split('').map(letter => {
+          const isGuessed = hmGuessedLetters.has(letter);
+          let extraClass = '';
+          if (isGuessed) {
+            extraClass = target.includes(letter) ? 'key-hit' : 'key-miss';
+          }
+          return `
+            <button
+              type="button"
+              onclick="guessHangmanLetter('${letter}')"
+              ${isGuessed || hmWordFinished ? 'disabled' : ''}
+              class="key-btn ${extraClass}"
+            >
+              ${letter}
+            </button>
+          `;
+        }).join('');
+        return `<div class="flex flex-wrap justify-center gap-1.5">${btns}</div>`;
+      }).join('');
+    }
+
+    function guessHangmanLetter(letter) {
+      if (hmWordFinished || hmGuessedLetters.has(letter)) return;
+      hmGuessedLetters.add(letter);
+
+      const currentObj = hmQueue[hmCurrentIndex];
+      const target = currentObj.word;
+
+      if (target.includes(letter)) {
+        playSound('success');
+        renderHangmanSlots();
+        renderHangmanKeyboard();
+
+        // Check if all letters are guessed
+        const uniqueLetters = [...new Set(target.replace(/[^A-Z]/g, '').split(''))];
+        const allFound = uniqueLetters.every(l => hmGuessedLetters.has(l));
+        if (allFound) {
+          hmWordFinished = true;
+          hmSolvedCount++;
+          document.getElementById('hangmanStatusBanner').innerHTML = `<span class="text-emerald-700">🎉 Great job! The linking word is <strong>${target}</strong>.</span>`;
+          document.getElementById('hangmanListenBtn').classList.remove('hidden');
+          renderHangmanKeyboard();
+          updateHangmanProgress();
+          showNextHangmanOrFinish();
+        }
+      } else {
+        hmMistakesInWord++;
+        hmTotalMistakes++;
+        playSound('error');
+        const partEl = document.getElementById(`hm-part-${hmMistakesInWord}`);
+        if (partEl) partEl.classList.remove('hidden');
+
+        const remaining = Math.max(0, HM_MAX_LIVES - hmMistakesInWord);
+        document.getElementById('hangmanLivesBadge').textContent = `Lives: ${remaining} / ${HM_MAX_LIVES}`;
+        renderHangmanKeyboard();
+
+        if (hmMistakesInWord >= HM_MAX_LIVES) {
+          hmWordFinished = true;
+          hmSolvedCount++;
+          renderHangmanSlots();
+          renderHangmanKeyboard();
+          document.getElementById('hangmanStatusBanner').innerHTML = `<span class="text-rose-700">Out of lives! The answer was <strong>${target}</strong>.</span>`;
+          document.getElementById('hangmanListenBtn').classList.remove('hidden');
+          updateHangmanProgress();
+          showNextHangmanOrFinish();
+        }
+      }
+    }
+
+    function useHangmanHint() {
+      if (hmWordFinished) return;
+      const target = hmQueue[hmCurrentIndex].word;
+      const unrevealed = [...new Set(target.replace(/[^A-Z]/g, '').split(''))].filter(l => !hmGuessedLetters.has(l));
+      if (unrevealed.length === 0) return;
+      const randomLetter = unrevealed[Math.floor(Math.random() * unrevealed.length)];
+      guessHangmanLetter(randomLetter);
+    }
+
+    function speakCurrentHangman() {
+      const currentObj = hmQueue[hmCurrentIndex];
+      speakText(currentObj.word.toLowerCase());
+    }
+
+    function showNextHangmanOrFinish() {
+      if (hmCurrentIndex < hmQueue.length - 1) {
+        document.getElementById('hangmanNextWordBox').classList.remove('hidden');
+      } else {
+        const totalGuesses = 50 + hmTotalMistakes;
+        const accuracy = Math.max(60, Math.round((50 / totalGuesses) * 100));
+        setTimeout(() => {
+          showCongratsModal(
+            'Hangman Challenge Completed!',
+            'You completed all 10 linking words in the Hangman Challenge.',
+            accuracy,
+            hmTotalMistakes,
+            1
+          );
+        }, 500);
+      }
+    }
+
+    function nextHangmanWord() {
+      if (hmCurrentIndex < hmQueue.length - 1) {
+        hmCurrentIndex++;
+        loadHangmanWord();
+      }
+    }
+
+    function updateHangmanProgress() {
+      document.getElementById('progress-text-3').textContent = `${hmSolvedCount} / 10`;
+      document.getElementById('badge-tab-3').textContent = `${hmSolvedCount}/10`;
+    }
+
+    function resetHangman(shouldShuffle) {
+      stopAudio();
+      initHangman(shouldShuffle);
+    }
+
+    // Physical keyboard support for Hangman when Tab 3 is active
+    document.addEventListener('keydown', (e) => {
+      const tab3Active = !document.getElementById('tab-panel-3').classList.contains('hidden');
+      if (!tab3Active) return;
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+      const key = e.key.toUpperCase();
+      if (/^[A-Z]$/.test(key)) {
+        guessHangmanLetter(key);
+      }
+    });
+
+    /* =========================================================================
+       6. TABS, MODALS & CONFETTI ANIMATION
+       ========================================================================= */
+    let nextTabAfterCongrats = 2;
+
+    function switchTab(tabNum) {
+      stopAudio();
+      [0, 1, 2, 3].forEach(n => {
+        const panel = document.getElementById(`tab-panel-${n}`);
+        const btn = document.getElementById(`tab-btn-${n}`);
+        if (n === tabNum) {
+          panel.classList.remove('hidden');
+          btn.classList.add('active');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    function openHelpModal() {
+      const modal = document.getElementById('helpModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeHelpModal() {
+      const modal = document.getElementById('helpModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showCongratsModal(title, subtitle, accuracy, mistakes, nextTab) {
+      playSound('fanfare');
+      launchConfetti();
+      nextTabAfterCongrats = nextTab;
+      document.getElementById('congratsTitle').textContent = title;
+      document.getElementById('congratsSubtitle').textContent = subtitle;
+      document.getElementById('congratsAccuracy').textContent = `${accuracy}% Accuracy`;
+      document.getElementById('congratsDetails').textContent =
+        mistakes === 0
+          ? 'Flawless First Try! Zero mistakes!'
+          : `Completed with ${mistakes} ${mistakes === 1 ? 'correction' : 'corrections'}.`;
+
+      const nextBtn = document.getElementById('congratsNextBtn');
+      nextBtn.textContent = nextTab === 1 ? 'Back to Exercise 1 ➔' : `Go to Exercise ${nextTab} ➔`;
+
+      const modal = document.getElementById('congratsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCongratsModal() {
+      const modal = document.getElementById('congratsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function goNextFromCongrats() {
+      closeCongratsModal();
+      switchTab(nextTabAfterCongrats);
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#0B2E59', '#15B7B4', '#FFC329', '#10B981', '#F43F5E', '#8B5CF6'];
+      const particles = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 3.5 + 2.5,
+        speedX: (Math.random() - 0.5) * 2.5,
+        angle: Math.random() * 360,
+        spin: (Math.random() - 0.5) * 8
+      }));
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += p.spin;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 165) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    /* =========================================================================
+       7. INITIALIZE ON PAGE LOAD
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderGrammarCards();
+      initMissingWord(false);
+      renderReading();
+      initHangman(false);
+    });
+  </script>
+</body>
+</html>
