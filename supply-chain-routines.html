@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Mery English – Reading Comprehension: Supply Chain Routines & Ongoing Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400;1,6..12,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B2E59;
+      --navy-light: #16447D;
+      --turquoise: #15B7B4;
+      --turquoise-dark: #0F8F8C;
+      --yellow: #FFC329;
+      --yellow-soft: #FFF5D6;
+      --ivory: #F8F6EF;
+      --sky: #D9EEF4;
+      --sky-soft: #EDF7FA;
+      --white: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --success: #10B981;
+      --success-bg: #ECFDF5;
+      --success-border: #6EE7B7;
+      --error: #EF4444;
+      --error-bg: #FEF2F2;
+      --error-border: #FCA5A5;
+      --border-soft: #CBD5E1;
+      --shadow-sm: 0 4px 12px rgba(11, 46, 89, 0.06);
+      --shadow-md: 0 10px 26px rgba(11, 46, 89, 0.10);
+      --shadow-lg: 0 18px 40px rgba(11, 46, 89, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito Sans', 'Poppins', sans-serif;
+      background-color: var(--ivory);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: 'Fredoka', 'Baloo 2', cursive, sans-serif;
+      color: var(--navy);
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #113F77 100%);
+      color: var(--white);
+      padding: 16px 24px;
+      box-shadow: 0 4px 18px rgba(11, 46, 89, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 4px solid var(--turquoise);
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 1024px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-wrapper {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+    }
+
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--turquoise);
+      background: var(--white);
+      box-shadow: 0 0 0 2px var(--yellow);
+    }
+
+    .logo-fallback {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 3px solid var(--turquoise);
+      box-shadow: 0 0 0 2px var(--yellow);
+      background: var(--white);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-text .brand-title {
+      color: var(--white);
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.15;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-sparkle {
+      color: var(--yellow);
+      font-size: 1.1rem;
+    }
+
+    .brand-subtitle {
+      font-size: 0.88rem;
+      color: var(--sky);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (min-width: 1024px) {
+      .header-controls {
+        margin-left: auto;
+        justify-content: flex-end;
+      }
+    }
+
+    .voice-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 6px 10px;
+    }
+
+    .voice-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .voice-select {
+      background: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .header-btn:hover {
+      background: var(--turquoise);
+      border-color: var(--turquoise);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    /* TABS BAR */
+    .tabs-wrapper {
+      background: var(--white);
+      border-bottom: 2px solid var(--sky);
+      box-shadow: 0 2px 10px rgba(11, 46, 89, 0.04);
+    }
+
+    .tabs-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--sky);
+      background: var(--ivory);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--turquoise);
+      background: var(--sky-soft);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+      box-shadow: 0 4px 12px rgba(11, 46, 89, 0.18);
+    }
+
+    .tab-badge {
+      background: var(--turquoise);
+      color: var(--white);
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .tab-btn.active .tab-badge {
+      background: var(--yellow);
+      color: var(--navy);
+    }
+
+    /* MAIN CONTAINER */
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 28px auto 48px;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CARDS & BANNERS */
+    .section-card {
+      background: var(--white);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(21, 183, 180, 0.22);
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--sky);
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      background: var(--sky);
+      color: var(--navy);
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(21, 183, 180, 0.35);
+    }
+
+    .instruction-banner {
+      background: var(--sky-soft);
+      border-left: 5px solid var(--turquoise);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      color: var(--navy);
+      font-size: 0.96rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    /* AUDIO PLAYER BAR */
+    .audio-bar {
+      background: linear-gradient(135deg, var(--sky-soft), var(--ivory));
+      border: 2px solid var(--sky);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .audio-controls-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-audio {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-audio:hover {
+      background: var(--turquoise-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-audio.secondary {
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+
+    .btn-audio.secondary:hover {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .audio-status {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--turquoise-dark);
+      background: var(--white);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--sky);
+    }
+
+    /* READING PASSAGE */
+    .passage-container {
+      background: var(--ivory);
+      border: 1px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 26px 28px;
+      font-size: 1.06rem;
+      line-height: 1.82;
+      color: var(--text-main);
+    }
+
+    .passage-container p {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .passage-container p:last-child {
+      margin-bottom: 0;
+    }
+
+    .vocab-highlight {
+      background: var(--yellow-soft);
+      color: var(--navy);
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border-bottom: 2px solid var(--yellow);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .vocab-highlight:hover {
+      background: var(--yellow);
+    }
+
+    /* GRAMMAR CARDS (MERRY MERY ENGLISH STYLE) */
+    .grammar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .grammar-card {
+      background: var(--white);
+      border: 2px solid var(--sky);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .grammar-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--turquoise);
+    }
+
+    .g-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .g-num-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--sky);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(21, 183, 180, 0.35);
+    }
+
+    .btn-circle-audio {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--turquoise);
+      color: var(--white);
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 8px rgba(21, 183, 180, 0.28);
+    }
+
+    .btn-circle-audio:hover {
+      background: var(--navy);
+      transform: scale(1.06);
+    }
+
+    .g-card-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .g-structure-pill {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--turquoise-dark);
+      background: var(--sky-soft);
+      border: 1px solid var(--sky);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .g-explanation {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+
+    .g-example-box {
+      background: var(--ivory);
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-style: italic;
+      font-size: 0.93rem;
+      color: var(--text-main);
+    }
+
+    .g-example-box strong {
+      color: var(--navy);
+      font-style: normal;
+      background: var(--yellow-soft);
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    /* DISCUSSION SECTION */
+    .discussion-box {
+      background: linear-gradient(135deg, #FFFDF7 0%, var(--yellow-soft) 100%);
+      border: 2px solid var(--yellow);
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-top: 26px;
+    }
+
+    .discussion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .discussion-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .discussion-question {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .discussion-tips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tip-chip {
+      background: var(--white);
+      border: 1px solid rgba(255, 195, 41, 0.7);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+    }
+
+    .tip-chip strong {
+      color: var(--turquoise-dark);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .discussion-textarea {
+      width: 100%;
+      min-height: 105px;
+      border: 2px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 14px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      background: var(--white);
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .discussion-textarea:focus {
+      border-color: var(--turquoise);
+    }
+
+    .discussion-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .model-answer-box {
+      display: none;
+      margin-top: 14px;
+      background: var(--white);
+      border-left: 4px solid var(--turquoise);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    .model-answer-box.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    /* TRUE / FALSE INTERACTIVE CARDS */
+    .progress-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--ivory);
+      border: 1px solid var(--sky);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar-outer {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: var(--sky);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--turquoise), var(--navy));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-stats {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tf-card {
+      background: var(--white);
+      border: 2px solid var(--sky);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+    }
+
+    .tf-card.solved-true,
+    .tf-card.solved-false {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+    }
+
+    .tf-card.shake-error {
+      border-color: var(--error);
+      background: var(--error-bg);
+      animation: shake 0.36s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    .tf-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .question-badge {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+
+    .tf-statement {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .tf-buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tf-choice-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 12px;
+      border: 2px solid var(--navy);
+      background: var(--white);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tf-choice-btn:hover:not(:disabled) {
+      background: var(--sky-soft);
+      border-color: var(--turquoise);
+      transform: translateY(-1px);
+    }
+
+    .tf-choice-btn:disabled {
+      cursor: default;
+      opacity: 0.75;
+    }
+
+    .tf-choice-btn.correct-selected {
+      background: var(--success);
+      border-color: var(--success);
+      color: var(--white);
+      opacity: 1;
+    }
+
+    .tf-choice-btn.wrong-selected {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--white);
+    }
+
+    .tf-letter-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--sky);
+      color: var(--navy);
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .tf-choice-btn.correct-selected .tf-letter-pill {
+      background: rgba(255, 255, 255, 0.25);
+      color: var(--white);
+    }
+
+    .tf-feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .tf-feedback.visible {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tf-feedback.success {
+      background: rgba(16, 185, 129, 0.12);
+      color: #065F46;
+      border: 1px solid var(--success-border);
+    }
+
+    .tf-feedback.error {
+      background: rgba(239, 68, 68, 0.12);
+      color: #991B1B;
+      border: 1px solid var(--error-border);
+    }
+
+    /* MULTIPLE CHOICE READING COMPREHENSION */
+    .mc-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .mc-options {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .mc-btn {
+      text-align: left;
+      padding: 12px 15px;
+      border-radius: 13px;
+      border: 2px solid var(--sky);
+      background: var(--ivory);
+      color: var(--text-main);
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .mc-btn:hover:not(:disabled) {
+      border-color: var(--turquoise);
+      background: var(--sky-soft);
+    }
+
+    .mc-btn.correct-selected {
+      background: var(--success);
+      border-color: var(--success);
+      color: var(--white);
+    }
+
+    .mc-btn.wrong-selected {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--white);
+    }
+
+    .mc-btn:disabled {
+      cursor: default;
+    }
+
+    /* VOCABULARY CARDS & MATCHING */
+    .vocab-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .vocab-study-card {
+      background: var(--white);
+      border: 2px solid var(--sky);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .vocab-study-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--turquoise);
+    }
+
+    .vocab-word-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .vocab-pos-pill {
+      display: inline-block;
+      background: var(--sky);
+      color: var(--turquoise-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .vocab-def-text {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .vocab-example-box {
+      background: var(--ivory);
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-style: italic;
+      font-size: 0.91rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .btn-listen-card {
+      width: 100%;
+      background: var(--sky-soft);
+      color: var(--navy);
+      border: 2px solid var(--turquoise);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-listen-card:hover {
+      background: var(--turquoise);
+      color: var(--white);
+    }
+
+    /* MATCHING EXERCISE */
+    .matching-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .match-card {
+      background: var(--ivory);
+      border: 2px solid var(--sky);
+      border-radius: 16px;
+      padding: 18px;
+      transition: all 0.22s ease;
+    }
+
+    .match-card.solved {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .match-card.error {
+      background: var(--error-bg);
+      border-color: var(--error);
+      animation: shake 0.36s ease;
+    }
+
+    .match-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .match-term {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .match-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--navy);
+      background: var(--white);
+      color: var(--navy);
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .match-select:disabled {
+      background: var(--success);
+      color: var(--white);
+      border-color: var(--success);
+      cursor: default;
+    }
+
+    /* FOOTER NAVIGATION */
+    .exercise-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 2px solid var(--sky);
+    }
+
+    .btn-reset {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      border-radius: 14px;
+      padding: 11px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reset:hover {
+      background: var(--yellow-soft);
+      border-color: var(--yellow);
+    }
+
+    .btn-next {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--turquoise);
+      color: var(--white);
+      border: none;
+      border-radius: 14px;
+      padding: 12px 24px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(21, 183, 180, 0.3);
+      transition: all 0.2s ease;
+      margin-left: auto;
+    }
+
+    .btn-next:hover {
+      background: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 46, 89, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 24px;
+      max-width: 540px;
+      width: 100%;
+      padding: 30px;
+      box-shadow: var(--shadow-lg);
+      border: 3px solid var(--turquoise);
+      position: relative;
+      z-index: 102;
+    }
+
+    .modal-box.celebration {
+      border-color: var(--yellow);
+      text-align: center;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--sky);
+      color: var(--navy);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: var(--error);
+      color: var(--white);
+    }
+
+    .celebration-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .celebration-metric {
+      background: var(--sky-soft);
+      border: 2px solid var(--sky);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 16px 0 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 101;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--sky);
+      background: var(--white);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="logo-wrapper">
+          <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+          <div id="logoFallback" class="logo-fallback" style="display:none;">MME</div>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Merry Mery English <span class="brand-sparkle">✦</span></div>
+          <div class="brand-subtitle">Reading Comprehension &amp; Grammar • Present Simple vs. Present Continuous</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="voice-box">
+          <label for="voiceSelect" class="voice-label">🎙️ Voice:</label>
+          <select id="voiceSelect" class="voice-select" aria-label="Select English Accent and Voice">
+            <option value="uk-female" selected>British Female (UK)</option>
+            <option value="uk-male">British Male (UK)</option>
+            <option value="us-female">American Female (US)</option>
+            <option value="us-male">American Male (US)</option>
+          </select>
+        </div>
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="header-btn">📖 Dictionary</a>
+        <button type="button" class="header-btn" onclick="openHelpModal()">❓ Help</button>
+        <a href="index.html" class="header-btn">🏠 Home</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- TABS -->
+  <nav class="tabs-wrapper" aria-label="Lesson Sections">
+    <div class="tabs-container">
+      <button type="button" class="tab-btn active" data-tab="tab-reading" onclick="switchTab('tab-reading')">
+        📖 Reading, Grammar &amp; Discussion
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-comprehension" onclick="switchTab('tab-comprehension')">
+        ✅ Reading Comprehension <span class="tab-badge" id="badge-comp">0/11</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-vocabulary" onclick="switchTab('tab-vocabulary')">
+        🧩 Vocabulary Studio <span class="tab-badge" id="badge-vocab">0/6</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- TAB 1: READING PASSAGE, GRAMMAR FOCUS & DISCUSSION -->
+    <section id="tab-reading" class="tab-panel active">
+      <div class="section-card">
+        <div class="section-header">
+          <h1 class="section-title">A Week in Supply Chain: Routines and Ongoing Projects</h1>
+          <span class="pill-tag">Business English • B1–B2</span>
+        </div>
+
+        <div class="instruction-banner">
+          <span>💡</span>
+          <div>
+            Read the passage carefully. Notice how <strong>Present Simple</strong> describes regular routines and permanent facts, while <strong>Present Continuous</strong> highlights temporary projects happening this week. Click any highlighted term to hear its pronunciation.
+          </div>
+        </div>
+
+        <div class="audio-bar">
+          <div class="audio-controls-group">
+            <button type="button" class="btn-audio" id="btnPassagePlay" onclick="togglePassageAudio()">🔊 Listen</button>
+            <button type="button" class="btn-audio secondary" onclick="stopAudio()">⏹ Stop</button>
+          </div>
+          <span class="audio-status" id="passageAudioStatus">Ready to play</span>
+        </div>
+
+        <article class="passage-container" id="readingPassageText">
+          <p>Every Monday morning, Laura Benítez arrives at the regional distribution center in Rosario at 7:30. She <span class="vocab-highlight" onclick="speakText('oversees')">oversees</span> a team of twelve people, and her day follows a clear pattern. First, she reviews the weekend reports. Then she checks the inventory levels for the company's top fifty products. At nine o'clock, she leads a short meeting in which each supervisor explains what is happening in their area.</p>
+
+          <p>Laura's routine rarely changes. The warehouse receives shipments every Tuesday and Thursday, and the quality team inspects each delivery before it enters the system. Every month, the planning department prepares a <span class="vocab-highlight" onclick="speakText('forecast')">forecast</span> that estimates demand for the next quarter. Laura reads it carefully because she knows that a small mistake can cause either shortages or excess stock. She also knows the <span class="vocab-highlight" onclick="speakText('lead time')">lead time</span> for each supplier: the Brazilian vendor needs ten days, while the local one delivers in only three.</p>
+
+          <p>This week, however, is different from a normal one. The company is launching a new regional platform, and Laura is currently handling several tasks at once. Her team is migrating the inventory data to the new software, and two analysts are testing the system's alerts. "We are not working on the usual schedule this week," she tells the group. "I am asking everyone to record every problem they find, because we are building a better process for the whole company."</p>
+
+          <p>During Wednesday's meeting, Marcos, the logistics coordinator, presents his update. "I believe we need more space for the new product line," he says. "Right now, we are using almost ninety percent of the warehouse, and the supplier is sending larger orders than expected." Laura listens, then asks how much extra capacity he needs. Marcos explains that he wants to <span class="vocab-highlight" onclick="speakText('allocate')">allocate</span> two additional aisles to the new items, but the request is still <span class="vocab-highlight" onclick="speakText('pending approval')">pending approval</span> from the finance department. "I know the budget is tight," Laura answers, "but I understand your concern. I want to see the numbers before I decide."</p>
+
+          <p>Meanwhile, the purchasing team is negotiating a new contract. Carla, the buyer, is talking to three suppliers this week and comparing their prices. She knows that <span class="vocab-highlight" onclick="speakText('reliability')">reliability</span> matters as much as cost. "I prefer a vendor that delivers on time," she says, "even if the price is a little higher." Laura agrees. She remembers a previous project in which a cheap supplier caused delays for weeks.</p>
+
+          <p>By Friday, the team is tired but satisfied. The data migration is almost complete, and the first alerts are working correctly. Marcos is still waiting for the budget decision, but finance promises an answer on Monday. Laura writes her weekly summary and sends it to the regional director. In the last line, she adds: "The routine continues, but we are improving it day by day."</p>
+        </article>
+      </div>
+
+      <!-- GRAMMAR FOCUS CARDS -->
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">Grammar Focus: Key Structures from the Text</h2>
+          <span class="pill-tag">Present Simple vs. Present Continuous</span>
+        </div>
+
+        <div class="grammar-grid">
+          <div class="grammar-card">
+            <div>
+              <div class="g-card-top">
+                <span class="g-num-badge">1</span>
+                <button type="button" class="btn-circle-audio" aria-label="Listen to Grammar Card 1" onclick="speakText('Present Simple for Routines. Used for habitual actions, schedules, and regular operational patterns. For example: Every Monday morning, Laura arrives at the regional distribution center at seven thirty.')">🔊</button>
+              </div>
+              <div class="g-card-title">Present Simple: Routines</div>
+              <span class="g-structure-pill">Subject + base verb (-s / -es)</span>
+              <p class="g-explanation">Used for habitual actions, fixed schedules, and recurring operational procedures.</p>
+            </div>
+            <div class="g-example-box">
+              "Every Monday morning, Laura <strong>arrives</strong> at the regional distribution center at 7:30."
+            </div>
+          </div>
+
+          <div class="grammar-card">
+            <div>
+              <div class="g-card-top">
+                <span class="g-num-badge">2</span>
+                <button type="button" class="btn-circle-audio" aria-label="Listen to Grammar Card 2" onclick="speakText('Present Continuous for Ongoing Projects. Used for temporary actions and special projects happening around the present time. For example: Her team is migrating the inventory data to the new software.')">🔊</button>
+              </div>
+              <div class="g-card-title">Present Continuous: Ongoing Projects</div>
+              <span class="g-structure-pill">am / is / are + verb-ing</span>
+              <p class="g-explanation">Used for temporary initiatives and active tasks taking place this week or around now.</p>
+            </div>
+            <div class="g-example-box">
+              "Her team <strong>is migrating</strong> the inventory data to the new software."
+            </div>
+          </div>
+
+          <div class="grammar-card">
+            <div>
+              <div class="g-card-top">
+                <span class="g-num-badge">3</span>
+                <button type="button" class="btn-circle-audio" aria-label="Listen to Grammar Card 3" onclick="speakText('Stative Verbs. Verbs such as know, believe, prefer, and understand describe mental states, opinions, or preferences rather than physical actions, so they are normally used in the Present Simple. For example: I prefer a vendor that delivers on time.')">🔊</button>
+              </div>
+              <div class="g-card-title">Stative Verbs (Non-Action)</div>
+              <span class="g-structure-pill">know • believe • prefer • understand</span>
+              <p class="g-explanation">Describe mental states, opinions, or preferences rather than dynamic actions, so they are not normally used in continuous forms.</p>
+            </div>
+            <div class="g-example-box">
+              "I <strong>prefer</strong> a vendor that delivers on time, even if the price is higher."
+            </div>
+          </div>
+        </div>
+
+        <!-- DISCUSSION SECTION BELOW -->
+        <div class="discussion-box">
+          <div class="discussion-header">
+            <h3 class="discussion-title">💬 Discussion &amp; Speaking Practice</h3>
+            <button type="button" class="btn-circle-audio" aria-label="Listen to Discussion Prompt" onclick="speakText('Which routines in your own job or daily work could change during a big project? Use both Present Simple and Present Continuous in your answer.')">🔊</button>
+          </div>
+          <p class="discussion-question">Which routines in your own job could change during a big project? Use both tenses in your answer.</p>
+
+          <div class="discussion-tips">
+            <div class="tip-chip">
+              <strong>1. Describe your normal routine (Present Simple)</strong>
+              "Usually, I check my emails first thing in the morning and attend two weekly meetings."
+            </div>
+            <div class="tip-chip">
+              <strong>2. Contrast with a special project (Present Continuous)</strong>
+              "However, during a big launch, I am coordinating with extra teams and testing new tools every day."
+            </div>
+          </div>
+
+          <textarea id="discussionInput" class="discussion-textarea" placeholder="Write your reflection here using Present Simple for routines and Present Continuous for temporary changes..."></textarea>
+
+          <div class="discussion-actions">
+            <button type="button" class="btn-audio" onclick="toggleModelAnswer()">💡 Show / Hide Sample Response</button>
+            <button type="button" class="btn-audio secondary" onclick="readUserDiscussion()">🔊 Read My Answer Aloud</button>
+          </div>
+
+          <div id="modelAnswerBox" class="model-answer-box">
+            <strong>Sample Model Response:</strong><br>
+            "In my normal routine, I <strong>prepare</strong> weekly reports on Fridays and <strong>communicate</strong> mainly with my immediate team. However, when we <strong>are implementing</strong> a major project, my schedule changes completely: I <strong>am attending</strong> daily check-ins, <strong>reviewing</strong> urgent updates, and <strong>solving</strong> unexpected issues with different departments."
+          </div>
+        </div>
+
+        <div class="exercise-footer-nav">
+          <button type="button" class="btn-next" onclick="switchTab('tab-comprehension')">Next: Reading Comprehension ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: READING COMPREHENSION (TRUE/FALSE + 4 DEEP QUESTIONS) -->
+    <section id="tab-comprehension" class="tab-panel">
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">Reading Comprehension Quiz</h2>
+          <span class="pill-tag">Part A: True / False • Part B: Deep Analysis</span>
+        </div>
+
+        <div class="instruction-banner">
+          <span>🎯</span>
+          <div>
+            <strong>Part A:</strong> Click <strong>T (True)</strong> or <strong>F (False)</strong> for each statement. If a statement is false, read the instant correction carefully.<br>
+            <strong>Part B:</strong> Answer the analytical questions based on subtle details and inferences from the text.
+          </div>
+        </div>
+
+        <div class="progress-strip">
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" id="compProgressBar"></div>
+          </div>
+          <div class="progress-stats" id="compProgressText">0 / 11 Completed • 0 Mistakes</div>
+        </div>
+
+        <h3 style="font-size: 1.25rem; margin-bottom: 14px; color: var(--navy);">Part A: True or False? (Click T or F)</h3>
+        <div class="tf-list" id="tfContainer"></div>
+
+        <h3 style="font-size: 1.25rem; margin: 28px 0 14px; color: var(--navy);">Part B: Deeper Comprehension Questions</h3>
+        <div class="tf-list" id="mcContainer"></div>
+
+        <div class="exercise-footer-nav">
+          <button type="button" class="btn-reset" onclick="resetComprehension()">🔄 Reset &amp; Shuffle</button>
+          <button type="button" class="btn-next" onclick="switchTab('tab-vocabulary')">Next: Vocabulary Studio ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: VOCABULARY STUDIO -->
+    <section id="tab-vocabulary" class="tab-panel">
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">Essential Supply Chain Vocabulary</h2>
+          <span class="pill-tag">Study Cards &amp; Definition Matching</span>
+        </div>
+
+        <div class="instruction-banner">
+          <span>📚</span>
+          <div>
+            Review the six key supply chain terms below and listen to their pronunciation. Then complete the interactive matching exercise underneath.
+          </div>
+        </div>
+
+        <div class="vocab-cards-grid" id="vocabStudyGrid"></div>
+
+        <div class="section-header" style="margin-top: 12px;">
+          <h3 class="section-title" style="font-size: 1.3rem;">Practice: Match Each Word with Its Meaning</h3>
+          <span class="pill-tag" id="vocabProgressText">0 / 6 Matched</span>
+        </div>
+
+        <div class="matching-grid" id="vocabMatchGrid"></div>
+
+        <div class="exercise-footer-nav">
+          <button type="button" class="btn-reset" onclick="resetVocabulary()">🔄 Reset &amp; Shuffle</button>
+          <button type="button" class="btn-next" onclick="switchTab('tab-reading')">Back to Reading ➔</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Merry Mery English • Interactive Business English &amp; Reading Comprehension • <em>Learn English with confidence!</em>
+  </footer>
+
+  <!-- HELP MODAL -->
+  <div id="helpModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeHelpModal()" aria-label="Close Help">✕</button>
+      <h2 id="helpModalTitle" style="font-size: 1.45rem; margin-bottom: 12px;">How to Use This Interactive Lesson</h2>
+      <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 0.95rem; color: var(--text-main);">
+        <li><strong>🎙️ Voice Selector:</strong> Choose between British (UK) and American (US) Female or Male voices at the top right to customize all audio playback.</li>
+        <li><strong>📖 Reading, Grammar &amp; Discussion:</strong> Listen to the full passage, inspect the Present Simple vs. Present Continuous cards, and write your own reflection in the Discussion section.</li>
+        <li><strong>✅ Reading Comprehension:</strong> Click <strong>T</strong> or <strong>F</strong> directly on the True/False cards to check each statement immediately (including corrections for false statements), and solve the 7 analytical questions below.</li>
+        <li><strong>🧩 Vocabulary Studio:</strong> Study the 6 supply chain terms with audio examples and match each term to its definition.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CELEBRATION MODAL -->
+  <div id="celebrationModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="celebTitle">
+    <div class="modal-box celebration">
+      <button type="button" class="modal-close" onclick="closeCelebrationModal()" aria-label="Close Celebration">✕</button>
+      <div class="celebration-badge">🎉 Outstanding Work!</div>
+      <h2 id="celebTitle" style="font-size: 1.65rem; margin-bottom: 8px;">Exercise Completed!</h2>
+      <p id="celebSubtitle" style="color: var(--text-muted); font-size: 0.98rem;">You mastered every item in this section.</p>
+      <div class="celebration-metric" id="celebMetric">Accuracy: 100% • 0 Mistakes</div>
+      <button type="button" class="btn-next" style="margin: 0 auto;" onclick="closeCelebrationModal()">Continue Learning ➔</button>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       SOUND EFFECTS (WEB AUDIO API)
+    ========================================================= */
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playSound(type) {
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(155, now + 0.22);
+          gain.gain.setValueAtTime(0.13, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }
+      } catch (e) {
+        // Audio feedback fallback ignored safely
+      }
+    }
+
+    /* =========================================================
+       SPEECH SYNTHESIS (UK / US FEMALE & MALE)
+    ========================================================= */
+    let availableVoices = [];
+    let isPassagePlaying = false;
+    let isPassagePaused = false;
+
+    function loadVoices() {
+      if ('speechSynthesis' in window) {
+        availableVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    loadVoices();
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function getSelectedVoiceConfig() {
+      const choice = document.getElementById('voiceSelect').value;
+      const isUK = choice.startsWith('uk');
+      const isFemale = choice.endsWith('female');
+      const targetLang = isUK ? 'en-GB' : 'en-US';
+
+      const langVoices = availableVoices.filter(v =>
+        v.lang && v.lang.toLowerCase().replace('_', '-').startsWith(targetLang.toLowerCase())
+      );
+
+      let chosen = null;
+      if (langVoices.length > 0) {
+        if (isFemale) {
+          chosen = langVoices.find(v => /female|hazel|libby|sonia|serena|kate|zira|jenny|aria|samantha|victoria|google uk english female/i.test(v.name)) || langVoices[0];
+        } else {
+          chosen = langVoices.find(v => /male|daniel|ryan|george|arthur|david|guy|christopher|alex|google uk english male/i.test(v.name)) || langVoices[langVoices.length - 1];
+        }
+      }
+
+      return {
+        voice: chosen,
+        lang: targetLang,
+        pitch: isFemale ? 1.06 : 0.90,
+        rate: 0.96
+      };
+    }
+
+    function speakText(text, onEndCallback) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      isPassagePlaying = false;
+      isPassagePaused = false;
+      updatePassageUI('Ready to play', '🔊 Listen');
+
+      const utter = new SpeechSynthesisUtterance(text);
+      const cfg = getSelectedVoiceConfig();
+      if (cfg.voice) utter.voice = cfg.voice;
+      utter.lang = cfg.lang;
+      utter.pitch = cfg.pitch;
+      utter.rate = cfg.rate;
+
+      utter.onend = () => {
+        if (typeof onEndCallback === 'function') onEndCallback();
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function updatePassageUI(statusText, btnLabel) {
+      const statusEl = document.getElementById('passageAudioStatus');
+      const btnEl = document.getElementById('btnPassagePlay');
+      if (statusEl) statusEl.textContent = statusText;
+      if (btnEl) btnEl.textContent = btnLabel;
+    }
+
+    function togglePassageAudio() {
+      if (!('speechSynthesis' in window)) return;
+
+      if (isPassagePlaying && !isPassagePaused) {
+        window.speechSynthesis.pause();
+        isPassagePaused = true;
+        updatePassageUI('Paused', '▶ Resume');
+        return;
+      }
+
+      if (isPassagePlaying && isPassagePaused) {
+        window.speechSynthesis.resume();
+        isPassagePaused = false;
+        updatePassageUI('Reading passage aloud...', '⏸ Pause');
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const rawText = document.getElementById('readingPassageText').innerText;
+      const utter = new SpeechSynthesisUtterance(rawText);
+      const cfg = getSelectedVoiceConfig();
+      if (cfg.voice) utter.voice = cfg.voice;
+      utter.lang = cfg.lang;
+      utter.pitch = cfg.pitch;
+      utter.rate = 0.94;
+
+      utter.onstart = () => {
+        isPassagePlaying = true;
+        isPassagePaused = false;
+        updatePassageUI('Reading passage aloud...', '⏸ Pause');
+      };
+
+      utter.onend = () => {
+        isPassagePlaying = false;
+        isPassagePaused = false;
+        updatePassageUI('Ready to play', '🔊 Listen');
+      };
+
+      utter.onerror = () => {
+        isPassagePlaying = false;
+        isPassagePaused = false;
+        updatePassageUI('Ready to play', '🔊 Listen');
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isPassagePlaying = false;
+      isPassagePaused = false;
+      updatePassageUI('Ready to play', '🔊 Listen');
+    }
+
+    /* =========================================================
+       TAB SWITCHING & DISCUSSION HELPERS
+    ========================================================= */
+    function switchTab(tabId) {
+      stopAudio();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+      const targetPanel = document.getElementById(tabId);
+      const targetBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+      if (targetPanel) targetPanel.classList.add('active');
+      if (targetBtn) targetBtn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleModelAnswer() {
+      const box = document.getElementById('modelAnswerBox');
+      box.classList.toggle('visible');
+    }
+
+    function readUserDiscussion() {
+      const val = document.getElementById('discussionInput').value.trim();
+      if (!val) {
+        speakText('Please write your response in the text box first, and then click Read My Answer Aloud.');
+      } else {
+        speakText(val);
+      }
+    }
+
+    /* =========================================================
+       DATA: READING COMPREHENSION (4 T/F + 7 MULTIPLE CHOICE)
+    ========================================================= */
+    const tfData = [
+      {
+        id: 'tf1',
+        statement: "Laura starts work at nine o'clock every day.",
+        answer: false,
+        correction: "False! She arrives at the distribution center at 7:30 on Monday mornings; 9:00 is when she leads her short supervisor meeting."
+      },
+      {
+        id: 'tf2',
+        statement: "The warehouse receives shipments three times a week.",
+        answer: false,
+        correction: "False! The warehouse receives shipments twice a week, specifically every Tuesday and Thursday."
+      },
+      {
+        id: 'tf3',
+        statement: "The forecast is prepared every month.",
+        answer: true,
+        correction: "True! Every month, the planning department prepares a forecast estimating demand for the next quarter."
+      },
+      {
+        id: 'tf4',
+        statement: "Marcos's request for extra space has already been approved.",
+        answer: false,
+        correction: "False! His request to allocate two additional aisles is still pending approval from the finance department, which promises an answer on Monday."
+      }
+    ];
+
+    const mcData = [
+      {
+        id: 'mc1',
+        question: "Why is this week different from a normal one for Laura and her team?",
+        options: [
+          "The company is launching a new regional platform, so the team is migrating inventory data and testing system alerts.",
+          "The warehouse is closed for maintenance and no shipments are arriving this week.",
+          "Laura is replacing the regional director while the planning department prepares an annual audit."
+        ],
+        correctIndex: 0,
+        explanation: "The company is launching a new regional platform, requiring data migration and alert testing outside their usual schedule."
+      },
+      {
+        id: 'mc2',
+        question: "How long does the Brazilian supplier take to deliver compared to the local vendor?",
+        options: [
+          "The Brazilian supplier takes three days, whereas the local one needs ten days.",
+          "The Brazilian supplier needs ten days, which is seven days longer than the local vendor's three-day lead time.",
+          "Both suppliers deliver within one week if orders are placed on Monday."
+        ],
+        correctIndex: 1,
+        explanation: "The Brazilian vendor has a ten-day lead time, while the local supplier delivers in only three days."
+      },
+      {
+        id: 'mc3',
+        question: "What does Carla prefer in a supplier, and what past experience shapes Laura's agreement?",
+        options: [
+          "Carla prefers the lowest possible price, and Laura agrees because budgets are tight.",
+          "Carla prefers a supplier that delivers on time even at a slightly higher price, and Laura remembers a cheap supplier that once caused weeks of delays.",
+          "Carla prefers working with only one local vendor to avoid comparing contracts."
+        ],
+        correctIndex: 1,
+        explanation: "Carla values reliability and on-time delivery over the cheapest price, and Laura recalls a low-cost vendor causing multi-week delays."
+      },
+      {
+        id: 'mc4',
+        question: "Why does Laura ask everyone to record every problem they find during the software migration?",
+        options: [
+          "To penalize analysts who make mistakes while entering new stock numbers.",
+          "To prove to the finance department that the new platform is too expensive.",
+          "To build a stronger, more reliable process for the entire company."
+        ],
+        correctIndex: 2,
+        explanation: "She asks the team to document every issue so they can build a better process for the whole company."
+      },
+      {
+        id: 'mc5',
+        question: "What combined factors are creating space pressure in the warehouse right now?",
+        options: [
+          "The warehouse is already nearly 90% full, and the supplier is sending larger orders than expected for the new product line.",
+          "Two aisles are currently closed because the quality team has not inspected Tuesday's shipments.",
+          "The planning department underestimated demand for the Brazilian vendor's products."
+        ],
+        correctIndex: 0,
+        explanation: "Almost 90% of the warehouse is already in use, and larger-than-expected orders are arriving for the new product line."
+      },
+      {
+        id: 'mc6',
+        question: "How would you best describe Laura's leadership approach when handling Marcos's budget request?",
+        options: [
+          "Impulsive: she immediately approves the two aisles without checking the budget.",
+          "Empathetic yet data-driven: she understands his concern and tight budget constraints, but wants to review the figures before deciding.",
+          "Dismissive: she tells Marcos to solve the storage issue without involving finance."
+        ],
+        correctIndex: 1,
+        explanation: "Laura validates Marcos's concern while acting responsibly—she wants to examine the numbers before making a final decision."
+      },
+      {
+        id: 'mc7',
+        question: "What does Laura's final note ('The routine continues, but we are improving it day by day') suggest about the team's mindset by Friday?",
+        options: [
+          "They plan to abandon the new software and return to their old routine next week.",
+          "Despite being tired, they view operational improvement as an ongoing effort alongside their daily responsibilities.",
+          "They have finished every single task, including Marcos's budget approval."
+        ],
+        correctIndex: 1,
+        explanation: "Even though they are tired and still awaiting Monday's budget answer, they recognize that continuous improvement happens alongside daily routines."
+      }
+    ];
+
+    let compState = {
+      tfList: [],
+      mcList: [],
+      solvedIds: new Set(),
+      mistakes: 0,
+      celebrated: false
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initComprehension(doShuffle = false) {
+      compState.tfList = doShuffle ? shuffleArray(tfData) : [...tfData];
+      compState.mcList = doShuffle ? shuffleArray(mcData) : [...mcData];
+      compState.solvedIds = new Set();
+      compState.mistakes = 0;
+      compState.celebrated = false;
+
+      renderTrueFalse();
+      renderMultipleChoice();
+      updateComprehensionProgress();
+    }
+
+    function renderTrueFalse() {
+      const container = document.getElementById('tfContainer');
+      container.innerHTML = '';
+
+      compState.tfList.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'tf-card';
+        card.id = `card-${item.id}`;
+
+        card.innerHTML = `
+          <div class="tf-top-row">
+            <span class="question-badge">Statement ${idx + 1} of ${compState.tfList.length}</span>
+            <button type="button" class="btn-circle-audio" aria-label="Listen to statement" onclick="speakText('${item.statement.replace(/'/g, "\\'")}')">🔊</button>
+          </div>
+          <div class="tf-statement">${item.statement}</div>
+          <div class="tf-buttons-row">
+            <button type="button" class="tf-choice-btn" id="btn-${item.id}-true" onclick="handleTFClick('${item.id}', true)">
+              <span class="tf-letter-pill">T</span> True
+            </button>
+            <button type="button" class="tf-choice-btn" id="btn-${item.id}-false" onclick="handleTFClick('${item.id}', false)">
+              <span class="tf-letter-pill">F</span> False
+            </button>
+          </div>
+          <div class="tf-feedback" id="fb-${item.id}"></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function handleTFClick(id, userChoice) {
+      if (compState.solvedIds.has(id)) return;
+      const item = compState.tfList.find(x => x.id === id);
+      const card = document.getElementById(`card-${id}`);
+      const fb = document.getElementById(`fb-${id}`);
+      const btnTrue = document.getElementById(`btn-${id}-true`);
+      const btnFalse = document.getElementById(`btn-${id}-false`);
+
+      if (userChoice === item.answer) {
+        playSound('success');
+        compState.solvedIds.add(id);
+        card.classList.remove('shake-error');
+        card.classList.add(item.answer ? 'solved-true' : 'solved-false');
+
+        const selectedBtn = userChoice ? btnTrue : btnFalse;
+        selectedBtn.classList.add('correct-selected');
+        btnTrue.disabled = true;
+        btnFalse.disabled = true;
+
+        fb.className = 'tf-feedback success visible';
+        fb.textContent = item.correction;
+        updateComprehensionProgress();
+      } else {
+        playSound('error');
+        compState.mistakes++;
+        const wrongBtn = userChoice ? btnTrue : btnFalse;
+        wrongBtn.classList.add('wrong-selected');
+        card.classList.remove('shake-error');
+        void card.offsetWidth;
+        card.classList.add('shake-error');
+
+        fb.className = 'tf-feedback error visible';
+        fb.textContent = 'Not quite! Re-read that detail in the passage and try the other option.';
+        updateComprehensionProgress();
+      }
+    }
+
+    function renderMultipleChoice() {
+      const container = document.getElementById('mcContainer');
+      container.innerHTML = '';
+
+      compState.mcList.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'tf-card';
+        card.id = `card-${item.id}`;
+
+        const optionsWithOrig = item.options.map((text, origIdx) => ({ text, origIdx }));
+        const letters = ['A', 'B', 'C'];
+
+        const optionsHtml = optionsWithOrig.map((opt, optIdx) => `
+          <button type="button" class="mc-btn" id="btn-${item.id}-${opt.origIdx}" onclick="handleMCClick('${item.id}', ${opt.origIdx})">
+            <span class="tf-letter-pill">${letters[optIdx]}</span>
+            <span>${opt.text}</span>
+          </button>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="tf-top-row">
+            <span class="question-badge">Question ${idx + 1} of ${compState.mcList.length}</span>
+            <button type="button" class="btn-circle-audio" aria-label="Listen to question" onclick="speakText('${item.question.replace(/'/g, "\\'")}')">🔊</button>
+          </div>
+          <div class="tf-statement">${item.question}</div>
+          <div class="mc-options">${optionsHtml}</div>
+          <div class="tf-feedback" id="fb-${item.id}"></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function handleMCClick(id, chosenIdx) {
+      if (compState.solvedIds.has(id)) return;
+      const item = compState.mcList.find(x => x.id === id);
+      const card = document.getElementById(`card-${id}`);
+      const fb = document.getElementById(`fb-${id}`);
+
+      if (chosenIdx === item.correctIndex) {
+        playSound('success');
+        compState.solvedIds.add(id);
+        card.classList.remove('shake-error');
+        card.classList.add('solved-true');
+
+        item.options.forEach((_, idx) => {
+          const b = document.getElementById(`btn-${id}-${idx}`);
+          if (b) {
+            b.disabled = true;
+            if (idx === item.correctIndex) b.classList.add('correct-selected');
+          }
+        });
+
+        fb.className = 'tf-feedback success visible';
+        fb.textContent = `Correct! ${item.explanation}`;
+        updateComprehensionProgress();
+      } else {
+        playSound('error');
+        compState.mistakes++;
+        const wrongBtn = document.getElementById(`btn-${id}-${chosenIdx}`);
+        if (wrongBtn) {
+          wrongBtn.classList.add('wrong-selected');
+          wrongBtn.disabled = true;
+        }
+        card.classList.remove('shake-error');
+        void card.offsetWidth;
+        card.classList.add('shake-error');
+
+        fb.className = 'tf-feedback error visible';
+        fb.textContent = 'Incorrect choice. Check the text carefully and try another option.';
+        updateComprehensionProgress();
+      }
+    }
+
+    function updateComprehensionProgress() {
+      const total = compState.tfList.length + compState.mcList.length;
+      const solved = compState.solvedIds.size;
+      const pct = Math.round((solved / total) * 100);
+
+      document.getElementById('compProgressBar').style.width = `${pct}%`;
+      document.getElementById('compProgressText').textContent = `${solved} / ${total} Completed • ${compState.mistakes} Mistakes`;
+      document.getElementById('badge-comp').textContent = `${solved}/${total}`;
+
+      if (solved === total && !compState.celebrated) {
+        compState.celebrated = true;
+        const accuracy = Math.max(0, Math.round((total / (total + compState.mistakes)) * 100));
+        triggerCelebration(
+          'Reading Comprehension Complete!',
+          'You analyzed both the explicit facts and subtle inferences of the supply chain text.',
+          `Accuracy: ${accuracy}% • Total Mistakes: ${compState.mistakes}`
+        );
+      }
+    }
+
+    function resetComprehension() {
+      initComprehension(true);
+    }
+
+    /* =========================================================
+       DATA: VOCABULARY STUDIO (CARDS + MATCHING)
+    ========================================================= */
+    const vocabData = [
+      {
+        id: 'v1',
+        word: 'forecast',
+        pos: 'noun / verb',
+        definition: 'a prediction of future demand',
+        example: 'Every month, the planning department prepares a forecast that estimates demand for the next quarter.'
+      },
+      {
+        id: 'v2',
+        word: 'lead time',
+        pos: 'noun phrase',
+        definition: 'time between placing an order and receiving it',
+        example: 'She knows the lead time for each supplier: the Brazilian vendor needs ten days, while the local one delivers in three.'
+      },
+      {
+        id: 'v3',
+        word: 'allocate',
+        pos: 'verb',
+        definition: 'to assign resources to a specific purpose',
+        example: 'Marcos explains that he wants to allocate two additional aisles to the new items.'
+      },
+      {
+        id: 'v4',
+        word: 'oversee',
+        pos: 'verb',
+        definition: 'to supervise or manage',
+        example: 'Laura oversees a team of twelve people at the regional distribution center.'
+      },
+      {
+        id: 'v5',
+        word: 'pending approval',
+        pos: 'adjective phrase',
+        definition: 'waiting for official authorization',
+        example: 'The request for additional warehouse aisles is still pending approval from the finance department.'
+      },
+      {
+        id: 'v6',
+        word: 'reliability',
+        pos: 'noun',
+        definition: 'the quality of being trustworthy and performing consistently on time',
+        example: 'She knows that reliability matters as much as cost when selecting a supplier.'
+      }
+    ];
+
+    let vocabState = {
+      items: [],
+      shuffledDefs: [],
+      matchedIds: new Set(),
+      mistakes: 0,
+      celebrated: false
+    };
+
+    function renderVocabStudyCards() {
+      const grid = document.getElementById('vocabStudyGrid');
+      grid.innerHTML = '';
+
+      vocabData.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'vocab-study-card';
+        const speech = `${item.word}. ${item.definition}. Example: ${item.example}`;
+        card.innerHTML = `
+          <div>
+            <div class="vocab-word-title">${item.word}</div>
+            <span class="vocab-pos-pill">${item.pos}</span>
+            <p class="vocab-def-text">${item.definition.charAt(0).toUpperCase() + item.definition.slice(1)}.</p>
+            <div class="vocab-example-box">"${item.example}"</div>
+          </div>
+          <button type="button" class="btn-listen-card" onclick="speakText('${speech.replace(/'/g, "\\'")}')">
+            🔊 Listen Word &amp; Example
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function initVocabulary(doShuffle = false) {
+      vocabState.items = doShuffle ? shuffleArray(vocabData) : [...vocabData];
+      vocabState.shuffledDefs = shuffleArray(vocabData.map(v => ({ id: v.id, definition: v.definition })));
+      vocabState.matchedIds = new Set();
+      vocabState.mistakes = 0;
+      vocabState.celebrated = false;
+
+      renderVocabMatching();
+      updateVocabProgress();
+    }
+
+    function renderVocabMatching() {
+      const grid = document.getElementById('vocabMatchGrid');
+      grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+      vocabState.items.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'match-card';
+        card.id = `match-card-${item.id}`;
+
+        const optionsHtml = vocabState.shuffledDefs.map((defObj, dIdx) => `
+          <option value="${defObj.id}">${letters[dIdx]}) ${defObj.definition}</option>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="match-card-header">
+            <span class="match-term">${idx + 1}. ${item.word}</span>
+            <button type="button" class="btn-circle-audio" aria-label="Listen to ${item.word}" onclick="speakText('${item.word.replace(/'/g, "\\'")}')">🔊</button>
+          </div>
+          <select class="match-select" id="select-${item.id}" onchange="handleVocabMatch('${item.id}', this.value)">
+            <option value="">-- Select the matching definition --</option>
+            ${optionsHtml}
+          </select>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function handleVocabMatch(itemId, selectedVal) {
+      if (!selectedVal || vocabState.matchedIds.has(itemId)) return;
+      const card = document.getElementById(`match-card-${itemId}`);
+      const selectEl = document.getElementById(`select-${itemId}`);
+
+      if (selectedVal === itemId) {
+        playSound('success');
+        vocabState.matchedIds.add(itemId);
+        card.classList.remove('error');
+        card.classList.add('solved');
+        selectEl.disabled = true;
+        updateVocabProgress();
+      } else {
+        playSound('error');
+        vocabState.mistakes++;
+        card.classList.remove('error');
+        void card.offsetWidth;
+        card.classList.add('error');
+        selectEl.value = '';
+        updateVocabProgress();
+      }
+    }
+
+    function updateVocabProgress() {
+      const total = vocabState.items.length;
+      const matched = vocabState.matchedIds.size;
+      document.getElementById('vocabProgressText').textContent = `${matched} / ${total} Matched`;
+      document.getElementById('badge-vocab').textContent = `${matched}/${total}`;
+
+      if (matched === total && !vocabState.celebrated) {
+        vocabState.celebrated = true;
+        const accuracy = Math.max(0, Math.round((total / (total + vocabState.mistakes)) * 100));
+        triggerCelebration(
+          'Vocabulary Studio Mastered!',
+          'You matched every supply chain term with its exact meaning.',
+          `Accuracy: ${accuracy}% • Total Mistakes: ${vocabState.mistakes}`
+        );
+      }
+    }
+
+    function resetVocabulary() {
+      initVocabulary(true);
+    }
+
+    /* =========================================================
+       MODALS & CONFETTI ANIMATION
+    ========================================================= */
+    function openHelpModal() {
+      document.getElementById('helpModal').classList.add('open');
+    }
+
+    function closeHelpModal() {
+      document.getElementById('helpModal').classList.remove('open');
+    }
+
+    function triggerCelebration(title, subtitle, metric) {
+      document.getElementById('celebTitle').textContent = title;
+      document.getElementById('celebSubtitle').textContent = subtitle;
+      document.getElementById('celebMetric').textContent = metric;
+      document.getElementById('celebrationModal').classList.add('open');
+      launchConfetti();
+    }
+
+    function closeCelebrationModal() {
+      document.getElementById('celebrationModal').classList.remove('open');
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#0B2E59', '#15B7B4', '#FFC329', '#10B981', '#F43F5E'];
+      const particles = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 3.5 + 2,
+        speedX: Math.random() * 2 - 1,
+        angle: Math.random() * 360,
+        spin: Math.random() * 6 - 3
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += p.spin;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 180) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+
+    // Close modals on backdrop click
+    window.addEventListener('click', (e) => {
+      if (e.target.id === 'helpModal') closeHelpModal();
+      if (e.target.id === 'celebrationModal') closeCelebrationModal();
+    });
+
+    // Initialize everything on load
+    document.addEventListener('DOMContentLoaded', () => {
+      initComprehension(false);
+      renderVocabStudyCards();
+      initVocabulary(false);
+    });
+  </script>
+</body>
+</html>
