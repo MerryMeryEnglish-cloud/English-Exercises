@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Mery English — René Favaloro: Past Simple &amp; Reading</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400;1,6..12,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B2E59;
+      --turquoise: #15B7B4;
+      --yellow: #FFC329;
+      --ivory: #F8F6EF;
+      --sky: #D9EEF4;
+    }
+
+    body {
+      font-family: 'Nunito Sans', 'Poppins', sans-serif;
+      background-color: var(--ivory);
+      color: var(--navy);
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Baloo 2', cursive, sans-serif;
+    }
+
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      object-fit: cover;
+      border: 3px solid var(--turquoise);
+      background-color: #ffffff;
+      box-shadow: 0 4px 10px rgba(11, 46, 89, 0.15);
+    }
+
+    /* Tab Navigation */
+    .tab-btn {
+      transition: all 0.2s ease;
+      border: 2px solid transparent;
+    }
+    .tab-btn.active {
+      background-color: var(--navy);
+      color: #ffffff;
+      border-color: var(--turquoise);
+      box-shadow: 0 4px 12px rgba(11, 46, 89, 0.18);
+    }
+    .tab-btn:not(.active) {
+      background-color: #ffffff;
+      color: var(--navy);
+      border-color: #cbd5e1;
+    }
+    .tab-btn:not(.active):hover {
+      background-color: var(--sky);
+      border-color: var(--turquoise);
+    }
+
+    /* Verb Spotting Interactive Words */
+    .spot-word {
+      display: inline-block;
+      padding: 1px 4px;
+      margin: 1px 0;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease, color 0.15s ease;
+      user-select: none;
+    }
+    .spot-word:hover {
+      background-color: rgba(21, 183, 180, 0.18);
+    }
+    .spot-word.found {
+      background-color: #10b981;
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+      cursor: default;
+    }
+    .spot-word.wrong-flash {
+      background-color: #ef4444;
+      color: #ffffff;
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+      75% { transform: translateX(-3px); }
+    }
+
+    .shake-card {
+      animation: shake 0.35s ease;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--ivory);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--navy);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- HEADER -->
+  <header class="bg-[#0B2E59] text-white shadow-lg border-b-4 border-[#15B7B4]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <!-- Left: Brand & Topic -->
+      <div class="flex items-center gap-3.5">
+        <div class="relative flex-shrink-0">
+          <img src="logo.png" onerror="this.style.display='none'; document.getElementById('fallback-logo').style.display='flex';" alt="Merry Mery English Logo" class="logo-img">
+          <div id="fallback-logo" style="display:none;" class="w-14 h-14 rounded-full bg-white border-4 border-[#15B7B4] flex flex-col items-center justify-center text-center leading-none shadow-md">
+            <span class="font-display font-extrabold text-[11px] text-[#0B2E59]">Merry</span>
+            <span class="font-display font-extrabold text-[11px] text-[#0B2E59]">Mery</span>
+            <span class="font-display font-bold text-[10px] text-[#15B7B4]">English</span>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Merry Mery English</h1>
+            <span class="hidden sm:inline-block bg-[#FFC329] text-[#0B2E59] text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Past Simple &amp; Continuous</span>
+          </div>
+          <p class="text-sm text-[#D9EEF4] font-medium">Interactive Grammar, Reading &amp; Listening • René Favaloro</p>
+        </div>
+      </div>
+
+      <!-- Right: Single-Row Controls -->
+      <div class="flex flex-wrap items-center gap-2.5 lg:ml-auto justify-end">
+        <!-- Voice Selector Box -->
+        <div class="flex items-center gap-2 bg-white/10 border border-white/25 rounded-xl px-2.5 py-1.5 backdrop-blur-sm">
+          <label for="voice-select" class="text-xs sm:text-sm font-bold text-[#FFC329] whitespace-nowrap">🎙️ Voice:</label>
+          <select id="voice-select" class="bg-white text-[#0B2E59] text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 focus:outline-none focus:ring-2 focus:ring-[#15B7B4] cursor-pointer">
+            <option value="en-GB-female">British Female (UK)</option>
+            <option value="en-GB-male">British Male (UK)</option>
+            <option value="en-US-female" selected>American Female (US)</option>
+            <option value="en-US-male">American Male (US)</option>
+          </select>
+        </div>
+
+        <!-- Dictionary Button -->
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 bg-[#15B7B4] hover:bg-[#129e9b] text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition shadow-sm">
+          <span>📖</span>
+          <span>Dictionary</span>
+        </a>
+
+        <!-- Help Button -->
+        <button type="button" onclick="openHelpModal()"
+                class="inline-flex items-center gap-1.5 bg-[#FFC329] hover:bg-[#eab01e] text-[#0B2E59] font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition shadow-sm cursor-pointer">
+          <span>❓</span>
+          <span>Help</span>
+        </button>
+
+        <!-- Home Button -->
+        <a href="index.html"
+           class="inline-flex items-center gap-1.5 bg-white hover:bg-[#D9EEF4] text-[#0B2E59] font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-xl transition shadow-sm">
+          <span>🏠</span>
+          <span>Home</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- TABS BAR -->
+    <nav aria-label="Exercise Sections" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 mb-6">
+      <button type="button" onclick="switchTab('tab-reading')" id="btn-tab-reading" class="tab-btn active rounded-2xl px-3.5 py-3 text-left sm:text-center font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
+        <span class="bg-[#FFC329] text-[#0B2E59] w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-extrabold flex-shrink-0">1</span>
+        <span>Reading &amp; Past Simple</span>
+      </button>
+      <button type="button" onclick="switchTab('tab-comprehension')" id="btn-tab-comprehension" class="tab-btn rounded-2xl px-3.5 py-3 text-left sm:text-center font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
+        <span class="bg-[#15B7B4] text-white w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-extrabold flex-shrink-0">2</span>
+        <span>Comprehension Quiz</span>
+      </button>
+      <button type="button" onclick="switchTab('tab-spotting')" id="btn-tab-spotting" class="tab-btn rounded-2xl px-3.5 py-3 text-left sm:text-center font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
+        <span class="bg-[#15B7B4] text-white w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-extrabold flex-shrink-0">3</span>
+        <span>Past Simple Detective</span>
+      </button>
+      <button type="button" onclick="switchTab('tab-gaps')" id="btn-tab-gaps" class="tab-btn rounded-2xl px-3.5 py-3 text-left sm:text-center font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
+        <span class="bg-[#15B7B4] text-white w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-extrabold flex-shrink-0">4</span>
+        <span>Irregular Verbs Gaps</span>
+      </button>
+      <button type="button" onclick="switchTab('tab-dictation')" id="btn-tab-dictation" class="tab-btn rounded-2xl px-3.5 py-3 text-left sm:text-center font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer col-span-2 sm:col-span-1">
+        <span class="bg-[#15B7B4] text-white w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-extrabold flex-shrink-0">5</span>
+        <span>Dictation &amp; Context</span>
+      </button>
+    </nav>
+
+    <!-- =========================================================
+         TAB 1: READING PASSAGE & PAST SIMPLE / CONTINUOUS CARDS
+         ========================================================= -->
+    <section id="tab-reading" class="tab-panel space-y-6">
+      <!-- Intro Banner -->
+      <div class="bg-[#D9EEF4] border-l-4 border-[#15B7B4] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-[#0B2E59] bg-[#FFC329] px-2.5 py-0.5 rounded-full mb-1">Step 1 • Biography &amp; Past Simple / Continuous Focus</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#0B2E59]">René Favaloro: The Doctor Who Put People First</h2>
+          <p class="text-sm text-[#0B2E59]/85 mt-1">Read the biography carefully or listen to the audio narration. Pay attention to how <strong>Past Simple</strong> and <strong>Past Continuous</strong> tell the story of his life.</p>
+        </div>
+
+        <!-- Audio Player Controls -->
+        <div class="flex flex-wrap items-center gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-[#15B7B4]/40 shadow-sm flex-shrink-0">
+          <button type="button" id="btn-read-play" onclick="togglePassageAudio()"
+                  class="inline-flex items-center gap-1.5 bg-[#0B2E59] hover:bg-[#14437c] text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-lg transition cursor-pointer">
+            <span id="read-play-icon">🔊</span>
+            <span id="read-play-label">Listen</span>
+          </button>
+          <button type="button" onclick="stopPassageAudio()"
+                  class="inline-flex items-center gap-1.5 bg-slate-200 hover:bg-slate-300 text-[#0B2E59] font-bold text-xs sm:text-sm px-3 py-2 rounded-lg transition cursor-pointer">
+            <span>⏹️</span>
+            <span>Stop</span>
+          </button>
+          <span id="read-audio-status" class="text-xs font-bold text-[#15B7B4] px-1.5">Ready to play</span>
+        </div>
+      </div>
+
+      <!-- Reading Card with Photo -->
+      <article class="bg-white rounded-3xl shadow-md border border-slate-200/80 p-5 sm:p-8">
+        <div class="flex flex-col md:flex-row gap-6 lg:gap-8 items-start">
+          <!-- Portrait Column -->
+          <div class="w-full md:w-64 lg:w-72 flex-shrink-0 mx-auto md:mx-0">
+            <div class="bg-[#F8F6EF] p-3 rounded-2xl border-2 border-[#15B7B4] shadow-md">
+              <img src="data:image/png;base64,/9j/4AAQSkZJRgABAQEAkACQAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAD/AQcDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD8z18RaqRzc/8AkNP8KlTxBqX8Vxn/AIAv+FUYowcZqdYvmHFTzM1suxoRa1qDkfv/APxxf8Ktpqd4wGZuf91f8Kz41xjFXoYt4zRzMfKi2l7cswBl/wDHR/hVjzrgnAk/QVRSNg4BPFaUCDgjmlzyHZdhytOcZb9BU8e8nDGhYiW4qzDFzz1pcz7hZdhBDwSeOO9LFCHXOM+9WlVWBGMn3qW3tgvfj0o5n3Cy7FE257ZJp4szjpzitYRIBx1prxEkUcz7mnLHsY0ls6sBwPpUws/k96uTQYcMDmll2QxNI7hFUZLHoKOZ9w5Y9jP+ykkqD81J5SJHvc7QByx6VhX/AIuaa4WKxQGNm2C4cdW9h/jXQ6D8M9T8R3tirTzSyXN4sBySUVdpdicd8cgDsKUpuO7GoJ9DHk16yiEjOHWNDjfxzxnjmq48W6dg5jnJH91R/jXdH4JajcXsthFEzXDzw2yoQcvITnA7/dI59G9qml+B72/ltDaKzSAFNxIDKArFs8c/NtwOrKQORWarp9SvZLscVa+IdNuQpPmRKTjdIpx+YNbltZwXCo6ESRtyGU8GtOT4RapZMlrHCk0k2XlaJg4RBztAzyfcHvisHUPC+oeEVS4ty6YTzZLSbgup7he4HPzDPbPJwHGpfqHs7dDW/su3258vP4mmrpULH7nH1NP0jV7bVLESwnDA7ZEPVD6f/XrTgi3jI5zWnM+5HLHsUE0i22ZMWT/vH/GkOkWxOAnPb5j/AI1qx2zspAHNRJb7HG45Y0cz7hyx7Gb/AGJGSSF4+ppp0mHOAn6mt0KdowKYYBnjrRzPuHLHsYZ0mIH7h/M0h0qJeqkfia3/ALKxc4HFLLa7hjOT9MUcz7hyx7HPHTIem05+pqu2nDPAroGtSGzjNRtbK3bBo5n3DlXY5qa1Kg4+WqEnnL0bH4CurmtRj2qjNYgcgUcz7i5F2Oaa5nQnkH6iitKe1CE8cGinzS7k8sexwccXqPxqdIzxxT0Q4HFWFiY1IkRxp83H41owYAxUEUIXnv6VajQBueDQVZj1iMjVoW8OB0qnCxSUcZFaET5YdhQFh3KsMCrsKk4ytVFYq4JrQhJUgkdaARMLcZ9KdBEWZuvB6VIr+lPil5wD+lA7DhESeBwOtK6+lSM5VevJqLPPXNBYjKoGTwFGcmvOvEOsTa5e+RBzaI2E2HDP/tYPX2Fdv4hbGiXu04YxkDHvxVT4NaPa+JPFtlpUoWFn4UZO2X/Z5IG49untUt2Ha5P4N+Hs15pjyTAYGo2UiORkSRsZA7Dv1Zcj1GDgjFfcXwe+G+jQJaW3lBbpxGYpJmyEcI0coweCcsOR2Ax94V5ff+GIZtSfT7WEQ2dpGY2RQqoD1+bktknJ5C89efmr074T3MsKPZXLO0L4fccqQ/OGU/TGR0+teZVxEU7M9Wlg5yjzGrq+gtZeNNUvLbT2ZsTzW0hTmOVoRDG+cdVDnjrlBio9Q8Car4niS0js/s1pH5m045ZmMmCO+1RJkAfxEmvXtOb+1Ld2aMyn+KTqSR612mjWaJBG/lyMNu1WA4A/yKmDc3ob+xhTWu58+L8DZbjTbWGGJIRF+5LRLubbwGdiepIUAZ45OR2ry74p/CqPT7PWmEc8LyHN0ly4RpUQfIdwLO4/2fYnHSvtq4torYMIdoYfMQO4FeW/F3StMZVvDawSSlGWTz7dJUcMpU5UkFuvYrT1jLczkoyWiPyvupZfD3iX7SLN7TT7iQrsKthl4Gct3GQT9a9EsgmxXTDRsMgg8YqP43eD5nvLiaO78mOLcRa3l0wcMedyxlcKpAAHzGsj4fXklx4bhjmUpLbu0BB64ByP0Ir0oS5keVOLizoJJGzhODSRwHfnvU6QBn+XrU3kiMHJ5rQzKyQBevSjyAX9alI3OADUsYKN0oAiCbKglJLgEYz39KuygZO2oJEDEEjJoAg2se1ElvnbtHNXUiGaljhy4xyKAMZ7MEYxmqUtrhiNvFdNJbqCSeKz5rfk44oA5ae2DE8YorZubcN9aKCWjyGKMsRxxVuMbSKS1GRyKtpBu6DmgERKoDDNTYGc5qTyT3FEaITQUKnuM1YjyBkCkWJce9Squ04oE1clicEgt61pI3Ax2qjboOQ1XEK4xnmghos5LdKeqbSDTIV+XIbNSj0oBA/b3pFGT6U4nJH5U4cAE0GhneIwV0O9IPPlEivP9L1q40/Z5cssU4bOUdlwfqDn8q9H1+Pfod3jk+Ua8mRSkzA9jUy2LhufUvwf1q4niQz3QuhGyeY91NgYJ+UFmznnNfSfh6+tbW94vYVhaMCLyYw+0Y5G4Me/+z3r4p+F1y06QiJvLW22zTuV3bV3gbhyMdevvX6AeD5pPFNlpaRagLw3Vt8pQ4JIPfHfIH5185Xi1M+vo1V7NG34b1+41G8NlFbzzwoAyy3DeQpxxxwSR3+7Xpmiz38yeW0dhHCvQFnkx6/3fzrxWynSxuLjVbq6LaWk6Q7dp2biSSGA5POfau4Pxw8HeDrz7Hqkws95IXELCPdwAowMH65rSg7PVnPXjfbU9MWylZTzCV/vRgqPyya4P4iW8dlb+ZOI52GPLDsyAHnow6enPXPfodzSPi14Z194xp95HIxUE7XDhfY46cVZ1fytVZlPzwurKwz1B7iuqTS2d2cKXRo+LPGOqyC8vbPUjtguSyLbywKyMHxjCrjDfd5U85454rx3QvhZ4js9E1TW7bRb2Xw6sglW/wBgKAFRkkfeCj+8Rj3r6Y8cfCZdZ8TyaRMCkYkDQkgtmIt0x3wWDcc9cYr1DV/Ad/pHw5tHtpLixv8ARzLNHHFOxt7tPvMsifddGXcvzAkZ+uXGq42Yvq0arabPhK3Ty13MDzTnPmDng10fxEsLXRPHXiCytE2WcF9NHDGf4FDHC/h0rmpWB6V6id1c8aScXZjUgLNlRk1aYc9OarQlic9BVlHJYnHaqJIX+9jGaa8QVuKsoMtyOaYCN/TNAESoGbqRViIbDxTxGCAaeAokGOmKAGSjKjjmqUkIcnHWtVsMcgYA4qtcqpfKqQfegDKNsSTkUVoOdikkdaKAPDIECY9auRy7TUMYBYZq1sXaaCFoP3BqSOFefWkQfNkjipRkHPagtO4gTawqckEgAVHjL07ODQBbhX+8amVVD+1VVmBGD1qZGOB6UCexejTYuR3py7hyRUMU4Ix6VZikAPPNBkPQHGTT1XPXFJ5m7jGBT4xubAGaDZBdWn2y1lt84EiFOPcYryK7ga1v5IZBtkBZSD6gmvZtox1rzPxvpZtNYafdvEjCUcc9cEfrUy2Ki7M6f4eaH4kv9KvbvS0n/swMsM5tvvyE8hBxk9Ace3tXoXhb9pG9+H+v6Tc3EE8F9p8oYv8Ad81Syl1YdOVz+JFeTeGfFeoaXbyaPZXK20d9IokkllCKi4IbBJAG4HBJ7DGcE5t/Eiw1GHwvanU9ds9SZJi9vFbOXYbgAdxA2ALtGNp6s2e1cLpKc7yPWjVcad4dD9MvCixeMvCut3enPusru9bUrXIyhSbc+0+2Xb6Aj0r5W+JnibxF4k8bLoFlokk+sxzFcO5ER4JCqpUBmZVJBIYcjGc5Hpn/AATb16TXfAetaJeTPKIHPlLI2dgIOAPxr174ofA7UNejhvND1VtM1e3UxwyMWRZowSwQsvQgscN05wfWuCVJxne1z0qdZTjrpc8l+Bfi3x1qegKmmfDyC1tRMkEv9rfuJJJWLhhGAoDbQFJYgYL4xwc/V/hrTr97OU31ktvNGo3RrLuwfQYGCPcZ/CvE/hzq+peD7mCz1/SdSTVI18qee+y/sSj5IIOB93tX0b4eeGLTC2/E8vzlCckD0q6dpzulY56t4RXXzOR8Q+G7e7ukuZHdHDKSFOBwePpwSPoTXnF54J1HwD8T47Sx1afUdC8SPPftp88pd7ZW/wBYBnohLgr0xgjtXqOqzG5O3cchyT71ZsbBXjnvXkZnby1kZj92NBjaPQHBz7mtGlL3R0qnsXzM/On4nuLn4i+K5F+62rXZGOmPObFc0q7iBitO9uTf311dSEb55WlY57kkmqr7IxkGvWjorHz85c0myFxsQhR81PgJcA7ee4oyGUkVYtlGDkY9KogaFIfrS+Tlt3ajd5bBvv8Asal+0/LxHjPHSgCKJQBzzVgqrhSp2471VGdvrSpKwOCMg9qALZgAiznrUTJuGTTZpmCKAT+NNDsBjrQJEMoOMMc/hRUkg3qaKBnhiYLAVYJKEgjiq8SEHIzVtm3ADpQQxPM+bA4HvUyOTjniq7KCfWkXch46elA0XmIblfypM461WBZTnPXtU6zfKARQUOBwcgVbjBMYPaqoBLcDGatIMLjcDz2oE1clhTrViJipxjNQQklsHAGO1WYuCePzoFyosRnNOU80R7SfSnkYORjFBRYTDJjnNc14404yaWLpE3mBvn452Hg/kcGugjfAwTU+9ShVlDAjBB6EUmroaOE8J+E7PxZcy2z34sLoIHt5W5jkOfut6Z9aofEET2V1HpVz/rYOHw5YZrQNs/hzUm8oMqqD5Z65H1rnNWuX1i+lnkBaZj9a47NT1PWXL7Llj1Pu3/gn2W03wu6WwQzXlwwLH+EcKB9a+z9YeXT5fKuiWWNwC4OCDnHNfl7+y/8AHZvAOoW+gJpd3qFxfXMaQLbug/ek7R94jaDkZyeMZr9APC1rN4/GkeL4vEN79hu4QJNIkKeUjA9NoXcGyCCSxHHSudc0ZNdzrThKMX2R6Jf2dj4vihklVZPKchGzwemenv0osdPNjeFGbIIwGycH61haTNDoOrTqjYtJfvqTgxvyM4PY/pXXw3IU5dgwwcEDNVCz957kzTWnQ5/UUWC8mIyRgBT6VheMPCnjHWvhZ4qvvBvl396wa1exbKzBDGPMaIg/M5VhhTjkZGScHb1p2kaTaPkADBhwc88fyr0n9n0Z0TWo3G50vxuB5wTDGf5EU6STqHJipOFK6PyNlgaKV4pEeGRDtaN1Ksp7gg8g+xqtISZFBHA6iv1o+L/7Jfw++LWoS6xqljc2GsOu1r3TJRE0n+1ICCrN7lc44zXx98V/2CfF/hKR7zwlL/wmGl5A8pQIryP6oThx7qc/7Nem0zxVU7nzPawAsvPvVzy134UVt638M/GHheQjUvC2taeAMlrnT5o1A+pXFc+rTKJXMbqEIDZBGD6UWLvfYd5A9KHQkd8DmnxykgHI/Go3u8khVwfc5pEpvoEcajOaeq7zwoFCIHRcgoT1yakQbOM/j3oHzDPIViCRn2z0pkoxyF4qZMwjLEnPeo5nOSKA5kRYLYPaipYojt/xooDnR4LH8pAqYrlD3NRJjp3qSOQAEHkmgkQEqOlSxjIzgUx8tjHQ0+MFRg0FJDmAGDjNPTBYDbz9KNo4OTmpFU7s0Fkh5jBHFESsnJ70BiKlU7scUAWbdRjPepd3bFNiG0YxUwGKAFiPzDtVkkY4qqUI5HrUqkgUATLgnnpVhNpTOfwIqbRdGk1QPLJILW0j+/MwJyf7qgdW/wAkirya7p+l+alnahpA+FuJ8O+PoeB+ArNzSLSuYXiDRJbnQ3uTHtTOUY9WI67R1OK5TwPpKXOvyB4/MKwySIhH3mVSVH4mui1PxBLevNJJLI7nj5nJBrU+CyWEvxI0uS7cJaq5SdT1ww4PuM8VyVJPlbR6GGaU0mVFtNP+GnjvwxqdxKiw2k8N3MVYBtuRnAznOM8Cvs34b/Gbw9pt3q2meEl1PxDpd/qUl9Y+XGkX2ZJQrvG3mMvAlMmMdFIr428c6dbeMvijfahYQg2mVKoBkKFBHT3r6L+CWoz6re2/9kX6WCoMGRIVOcDkEkZrjqTtFdz2aME5SutD2XX7T4jaulxrGhW2lQW8Skrb6hNIkk+eylUIH1PHvWn8CfideeMNAvtN1e3k03XdNnMNzZT/AH4x2wR1Hoa75X1F7CBbhmudxAaXP3uO/wCtcL4h0iDRPEa620KQXaRiKW4RiC8eeFY9+TxWEpOCuhtKaseiXOqxmMZG/HQ5r2r4D6X9k8FyXpUBtRunuQR3UARqfoVjB/GvmCe+nurKOCyBF7ezxWtkrDrLK4RMj0ywJ9ga+1fD2kw6DolhptuP3FnAkCe4VQAf0r0MJebcmeHj2oxUO5Zv+LR/TFZ8AaGINyAeMVo3QDxspOPrXK+IvE7Jfw6PpkQub8jLnPywj+8x/KvYWx4Jf1fVLfTYRNODIWbCp1Zm9AO5rlW8O2fjG21SPXrOK+tNShFudKZS8KRDJGexck5LewweKh8OkeJvEF7OLk3Wnabut5bw/clnB+dY+wVOQTzlsg/drr9OvY7+2aa2xa6UpwJVxum7ZU9l46/limUtD4o+KP8AwT8u0upb3wHqSyW5BZdH1R9si98JL0PtuA9yetfKnjb4f+Ifh9qhsPEOi3ek3X8IuI8LIPVG+6w9wTX7CpcROv7uPy42OFDHJf8Axqj4r8C6P430SbS9f0231XT5gQ0FyucH+8D1U+hHNQ4Jsakz8bo12x9cn1qZQCgJya+kv2mv2RLj4UQTeJPC5lv/AAwG/f28mWmscngk/wAUfbdjI4znrXzajbBjioasbXTHsPOG1unvURQNISeR6U4liTjH1qFyRyDikQTszDHSio1ck+v1ooA+fwxBGTUpAOMYyaiRdx9ql25IxQatEoYghatBCVHPNV4wC3I596sqwPHNBN7CpHkjvVlY8ZzUMfyknHAqYHdjPeg0EZRj5Tz605BtZTmkZCvC/U09IumeuKALEbHPQmrMQ3E1BEpHHJ+lWYVxnrmgCwY/kBFXdI0Vrt1nuN0dih/eODgt/sr6np9M1TtYZbqaOCJWklkYIiL1ZiQAK930n4SP4g+EFhrlnumMEktq4VcfMkrbjj6Adfaok2loNJPc8X1PXhdXIgiiW3tkUpHEvRR1/P3rkFuG+2zoT0G79a7vxB4Gu9K1a1DIwWSZYsle7ZX+ZriJtOuI9SDtE26WBz07rIFP8q5mbLaxk3NyElRc/fkIx7c1Wsbu40u/F3C5ScEkfT0NXTo811qYbymKQ5JCjnce35U290i9jBnktZUiyAXK8UFJ2d0dRoV5J9p+0aW5ifUUaOW1kYEkjGQjdxx06445r334T2/9n+Db5ILhLHWrcSTWqTDaHYZwp6den415l8OvgF4i+KNrDbaTBFsijDM8zELubJxwKXxD4a8YfDrV5/Cniqymuruyi8+2Wdy3mwZADRMT8yjgH09ucctak3HmR6OHxLjKzPqbwj+03YWfhuGTxDdR2FzCMNFI25yeuFQZJ6+netfRvHEHxdZb61R49Bt5MKZxgzSDHzEe2QAM96+PdPaw8SpDpdxZtaXF3L9kUuhDRSEHafpuxXpvwY+J4+Gfwp1a68QRMsensXtl6G4myyhPflevYE1wTUnHTU9BTuz7G+CFpH47+PMMFuD/AGX4Otvtl4QPla+mRkgQH1SIzOfd09K+xug6V86/sP8Aw6u/Bvwbs9T1hD/wkHiSZ9b1FnPzCSYKVQ/7qhVx7V9EzsIYWcn7ozzX0FCl7Kmo9T5TE1fa1XI4n4neL5vC+gXMtnELjUZCsNtCTjLswUE+wyWPspry/wAY32oeCfCOkeF9Iu2k8e+L52to7rPzwJjdPc+wiQ/L23FR3rqry/tvFHxCjtrllNtYKbxC4x86cfl8xP4VxXwknb4lfEnxV8T73jSbYPo+hlidq2sTZlmH+/IDz6ItdFjJLlV2dr/ZtrpKeHfhtoJaGFLbzbtlOXjtEwDubrukchc9T856jNdP4r1qz0grauyWljZwebOw4VABhV/HHArhP2c76TxhH4s+Il1uMOuXrR6ezrjZYQEpEMdgTvf/AIHUHg55Pi/8S9UviCfC2j3O3DLkXl0v3R7pGOf94j0rUTR6d4XhnurZNWvomhknG63tn4MMZ6bh/ePf0ziuiUA98mqc1z5twcHKrxjtTzdJEoy+3AyWpGRHrNhZ6lZva3sUc0NyGheGQZSRWBBUjuCM1+YH7UXwHb4LeMt9kxl8O6o0ktixPzQlSC0Lf7oZcHuCO+a/T2K2kvbwXU427AVhi/uA9WP+0f06etfJf/BQixWXwF4buVQNLb6s6EjqFkjc/r5Q/KpkroqLs7Hwb5m0YoSNjgkgilEe9gO4p21gx5GKyLFZOnAB9qKkUAfe5ooA+fVXCj1qeNMDJ4NQwnI5PPvUjctgHig1kTBMHINSQyKrYbkmo1BAAphU+Zmgg0RjBK85PSkViT06VXhlwcHgVbVlZDjFBqtiWHnr+tPIwc5qFB6Zoy4bk8AY60AWkLDByMVZR9y1SXLY57VZU7VGMnPpQB7r8A/hJL4s8GeLPGiBpLjw5Jay20I537ZFkuGHqViH/j+a+2/hz8Nrbwtr3jTwmEEmk6hdf8JNpBI+UwXA2Txj12SDOPSVfWvOf2OPC+r+BtDk8Oazp+yLVYhrujzMcpcyLGY7y3b0bynQgdwM9jj68i8P2jnR7iFB5umq0cTHr5TKFZSe4IC/iorRRW5jKTufLXxW+DFnF4ckcWubhdRto4iMAIEkWXcD7hCK83079mzTtc+ImnqLfdYyWWo3DYH/AE/YUflivrr9ol18L/B/xXqqRhzaW4uY1I6srrgf0pfgl4ft7zwVoepFWkn/ALPSFWkHITcW/Mk81DppyDnaWh8QP8LPCXgPxdL4b8Q+bp188m6C8u4iLa7DcqUkGQp7ENgAjGTXXfEv4CWV74BkstKtY5ppZYgJYsNgBsvyPYH8xXvP7W3w/n8ZeEtK0bSbZJtfudSje1jLYO1eXkJ7IowWPpgdSAer0b4d6Za6pd61HZ2517UFhS7vY4gHkEcflqM9cADp3JJNQqSvZlupojF/Zv8Ag9b+CPCNkksKpdSHMpxzkcY/QVzf/BQH4Xyax8F7XxXo+nLc634U1CO9jaNf3n2V8xXCD1BVlYj/AGBX0VY262TW8Q6jjmoPitbi7+F/iiM5yunzShh/CVQsD+YFaVIKNNpE03+9i/M/KrW/Gmja14K0DUoNOSDWNOuopxORguI+QjHvlgv05rnvhb4Z/wCF+fH3wb4AtYlfw/az/bdRZORJHEoaVm/3j8v/AG0rm/jQYvCmrX1haXLNbmQyIqgKFz2I7YOa+uf+CTvwlaDSfE3xHvI8z6hMdNsmYc+ShzKw/wB58D/tnXj4SjzSuz6LHVPZQajufolpNpHp9lDBGoVY12gAcCqHivUnhsJIbfLTOMLjrk1qs3lIewAzWFcKss7XLnhVJ56cc17iVz5U+bPjGNZ8L2dvbQ3nl+IvEudKsrKJcvEshBlmZgeyDaB7mrv7Q2ow/A/9ma38K6J/o19qCw6FZBGwxaTIkbjnITec0/4fM3xe/aB1rxVKu/SPDif2fp/O5DKx+dx/L6EVx3xw1EfE79rv4eeBU/e6foCf2rdxjlRKxO0n3Cq3/fVBu336HpPxS1tvgV+zdoOg2I+z6nPbQaXAiHBWRlJkYfQbjXovw08NxfDL4Z6HpQGLhIEMrDq9zL8z59cEmvMPjhpzeO/2hPh74aIElhpkL6ncREcbmYImfwjcfjXsPjXWbHQTNeX8i2umaVbm5mfr8zZVVA7tjAA6ksoGSQKEyJaJIlv9Yh0S2i8zdLcSuEjhTLPI5/hUd/8A9dbejWEiIs97tNyeRGpysf8Aie2a4TwbHc3t5/wkOsIY9TnUi1s2YEWNuTkIMf8ALQ8F29eBwoJ9Ct5XmbliP1zTILhcu3+NfJf7fEGfhfuKBmTVrdxuOMDy5APw+f8AWvrQIeMV85ftnaLLrPwq12OKIyTQwJdLxnAjkV2P4KrUnsOO5+a0Um0/MOakaRR3qu2N3JPHYU4RBznJH1rBO5oWQQw6UUnIGBRTA+ec4qaE+tVwpGATmrMJCdaDdk4fPGcCkBIY9SKYQCQc1IJBjgUEAAd2e3pVuFwhwfyqor7jUythgf50FI0oxkAqPyqR0BYHFVI7jZ0/SphOWPJx9aBko+XopOTgcV7n8C/gHr3iTxn4Vu9V0l49Eu0GpL5jDMsCuQpKg5AZlIGcZCntg15X4J8PXfifWoLeKF5LSOSNrqVP+WURkVCxPblxiv1n1PSh8G/Euk3EMP8AxbiaOGwuEDFv7Jl+7HMM9I2yqsf4SASMEkNasiTsjufCHgq10/wxp2llMfYCr2sh+9CwBwQfxI+hrsLC1WNRmJcY2umMAew9qDLbacVSWRLfJ2qZCFDewJ61oKvfGM1utrGB4V+1yzJ8FNa0xXLS3TRwxA/xoWzg/wDfOK7b4GQLD8NtFTIwLVeT6Yryv9tXUrjS9K8DGBlZLnXoLWaA9Hjc7T+IOP1r1v4LKY/AWkLk8W0fI/3RWf2i38KRsarptpNHJqMCxyzTxKouRgkx9VUN/d5zgcc5rB8OndK6nqD1rhPDPjvUvBPxZ1jwBr+k3tp4d1W6mufDGsXEY8lm+VpbQsCQPnZmizglTtwNoJ7OzlNjq9xGRgbuK1i7ktOO5sy3B/tSJATyRV7x3Zyah4B8R20JxLPptxGmDjkxMB/OsMzF9dh9O1dJ4m1KLS/DN9cz/wCqjhYvnpjBz+lFRXi0wjpJM/BTxvqlz4w12CC2WW6vbt0hgjAJZ2YgKMHqSTiv3B/Zv+Gdv8Jfg/4Y8MQqA2n2UcczgAb5SN0jfi5Y/jX5O/sM/DEfEP8AaujMiedpfhuWfUHGMrvRikI+u8hh/uGv2pskEVuq4AwMYFclCCgjrxVZ1JakWoyHyyFzk8Vj3b+Xbk8Bh0JrXvBk1zHiS4MVs4QbnPyqMZyT6V0nAct4B1Pwp4V1TW/DmlwR6ZeIjarNaoNqsrMQzgZwPmGcDgAjHpXzj+x/E/xK/aP+Inj65G9Jbh4bRmGQse7YgH4KfwNelfG3yvhN8I/FXiKchfE2r2/2NZs5aMMcLEp+pyff6VB+wt4STw38MJdSddsl3MxLHrhPl/8AQt351Nm3ZGv2b9zuPDuljXP2jvFOqNh49OtYLONvQFMkfmSfxqj8RvEEereLwJ3B0fS5ln8s9J7wgGMY7iJNrDr8756oK2/h95lpY+O/EzoHkuri5mix1KRqVUZ/4DXjl+0974istJMxlTTxvuHH/LS4Jy7fiSapaBI928FtJej7TISWfnB6V6LZx8A5rhPAUbS2Sso+QcZ967mGUIixqdz98VcjIvrkYGea4j4h6BB4lt5dPnXdFe28tqwJxw0bA/oa7ZBjgmsTVSt1q0EYBxEpdjjjngf1qRp2Z+MtzbPZ3EsEqFZ42KSBuoYcEVG0mUGPlb3rsPjNaJpfxe8a2cK4SDWb1FXGPlE74rjVjZ3HmAY65HU1z2sbsuRRsygHGR3oqMSOqYHH1ooFofPgwQDTlcHFQRncBUo4GaDYmHSlBHOTUauNoHenEkDA60CsSR4B65qbbgVWU4I45NWYzxigFoIszK+0scVbWQFRk9xVN0y3HU19wfso/svR2PgIeNfGNkj23iRP7OslkiDvYxSNtFx8w4MnKAjlVfcMEihK4nJIf+yd8GdW0zwJdeMDGrfaogZbOVd4nhDr8mOxCb3+pA7V+jtslp4g0GNZoo7uzvbULLFIoZJEZcFSD1GDjFcd4M8F2/hbQYNKjiBtoYhGuB8rZHJArqPCcLafayWJX93Ef3Zxxt9K0UeU53K7JfC9jJotk2hyyNc2tqoS1km+Zng/hVic5K/dyeSACea3I7WOFR5IEQ6bR938v8MVGY8yK+OQMfhUitjGTxVom58pfttziTxD8MLV5FWb+2kkWJjgSBWDfL6kAHj05r3f4PNjwXpKEbCLWHI9PkFfNX7aWoNJ8a/hbY5UxmaWYjqV2wynP44r6U+GJ8jQbKHHKwRDn2UCs4/EzWWyD42+DI/Gfge4i27ruykF5auDgo6jnH1GefpXEeCvEr69p6/a2zqtogjnJPMmOjgd89/evcLyITW0sbAMrKQQa+RfHl9N8MviXY3sAxaygq6Z4dOjL/X64rTmUdWKJ7pDKzX6TdORXP8A7VHi3/hF/gZr91G4SV7dooye7MMD+ddFpbw6jpsV/bP5sEyCRH9jzzXzX+3X46z4C0/w9HKC88+91P8AdUZ/niiq7RuOCvJHPf8ABLf4dJZaV458VvAok1HWHt45O5jjAIH/AH08lfoGAAOuO1eC/sV+Cj4K/Z18JQSoI7i9hfUZP7xM0jSAn/gLCvd3ljiXc7BR71K0SM5O8mVdQnS1glnnkSGCJS7ySNtVFAySSegArlvC2uWfjALqliDPp5ybe5Iwso7Oo9D1BPUV85ftL+K9a+KvxB074eaTcSW3h5ZIzqKwH5rk5ztkI/hABO3oT16V9NeF9Ki0LQbe2iHlxxRheewAwKadwcbJHyX+3j4gXUNb8L+G/PK28JfUrsdgiDjNeqfD7xNa+CvhNoOm2xWdkkEV5IrHZEpb53LAHk5yAOu4ds180/HjTbj4l/HWWNif7O2/ZpAOrBiRsB9135+or7H8DeCbDSvDlpFb6ZBAyoikLGOcBCOP+2a/lSju2aP4UQaz4ht/C/wmv57NWlRLYRnchjPnSuE7gd3Ax614F4PvbjXfHf8AZltl727lZpJO0can5mP5V7R+1FfHS/APhuwLbFv/ABDZQlM43LEWuG/SDP4VxvwR8Lt4c0691y7BOo6kT80nBSMdFHtVJ6iv7p7tpappdnDYWfzyAbS/v6mt+3MGkR4kIlupO3UmuI0vWRokTTXK+Z5vEEScySN/dUV13hzS7l86hqBH2yX5vKH3Yh2Uf41o0ZGxGrrGZGYl2GQvpVK5jEUsJIwzK24/rz+tapHAzVHUU80kY64X86gD8pf2mNIfTP2gPGSNgGS/89iPSVFk/wDZ682jgBavfP229O+wftA6rKVyLu1tZhu9ogn80NeFLjgd6we51dBskOFop/LnBopEnzYnIFSLkEDtVaJiO/FWIpdwHpQaknlkZ5qSFOcE03zCFI7VYtzxQA1FXeQTUwU84HFLLFk7gK9i/Zv+Atz8ZvEqxyw3MulwtmZbYhCwB+bMhBCDkDOCTngZ6Am7HK/BnwfY+LvH2iW2tTrZ6K95FHdTSHC7S3IJ9MZJ/D1r9pNc8N6dfeEItEs1RdPe3VLbysFVCgbCp9sKR9K8s8J/sp/CTS9BtrOTwfFE0bGRtt1OQHIAJDF9xyFHUn+dex+HdE0fw7pMOmaUkkNpbrtihEzyGNfT5yT3q4xabZzzkmWrGCW40m1Mw23KxKr/AFHH9K0bY7Yzxz3ogZGXMTiVOnB5FTrt28c1oZjGuUiUM5wPpSrcxyDcrhl9qhkQhWyeM5ryj4//ABu0X4JfD/UddvIZdQvYl2W2nW/WaZhhQzDhUycsx6DOATgUm0kNK+iPkL9oTxhbeK/27ND0q01ddQGnWc6y20bB0tnFtL8pxwG5zjqM84r7l8DTiKKBc/wgAeuBivx6/ZruLvVP2kbfVL7H2y++23EzgYBd42JwOwy3Sv108KXGJYOwDYxUQdzafRHqaDIx7V86/tF+CLjxJ4cvJrJS17p7NOgXqV6sPyFfRET5UVx+opGdbvY5BlHH3T3OBWjXMrEJ2Z8+fAT4romhyaXqEypDlQsjdITjHPop4z6dfWvnD9oK8m+Jnxst/DtsWc/aI7Jcc4Z2AZvwH8jXf/Fy3T4T/Ee4e0CJp99mXyz0BP3hj6/zrK+DHw6uPFfx7tdY05GuoAnnq7H5YmK8sT6KAR7lhXLJuXuM3Xu3kffWjmy8P6DY2VviO2tII7eGNOTtVQqj9BVPXtXfTtEvdUu+PLQ+XFnAX0/H3rSsNA+yqjTMWdeg7D8a80+N/iBZZ7PQYiQ0o82YqOig/wBa6bHMldnHfBjwq2r+LbrW7ld8xZpWJH8bYPX2XH517R498RQeFPDNxdTbtojY4QZJwMnFUPhnoS6Ro6MU2zSHzG9iea4j9qG9nTw7YW9uN8sjyLszjIaJ1x+ZB/CraVrlX5meHfCe1/4Snx9Y6vPCnl3bSXW113bWZSVGfYGvtLS4vKMfGAK+Yf2a9EeSP7TIqlYZPLGB1CqFGM+w/WvqS2TEYrNLQUmfN/7XtyviH4lfDPw6135Ftpklz4mvPVkjUW8SewZrhs+ytVjw34hj1S0N3KHFoJDFawDlpADgADuTiuQ/aD1K31j40auiTqws9M0+0kG7lWD3MhX8RLGT9BXY/A/Ro7q6W+uVxbWoIgUDjd3b9cURKaskeweC9Akyuq6qq/bWXbHGMlbdCPur7+p7120dw0j4QBRWJZyvfEPllgP3RjGRW5aptXH61rIyLnCdTVWUbpVPvn8qsMu2q16zeSyx8sf4uy+9SB+e37f1on/C3tGmQfvJdFjLn1xPMBXy47tvKgdK97/bW8Utr3x9v7QZEGk2dvZKx7kr5zfrMR+FeCyx+YeGI9vWsHudFrIljnLgY7UVWjjaIlTnPrmikI+cDyc1PA+ABiq6uVGKkhJ3cnig2NJF3f4UmdrelIkny4FBwTk1KVgLtu/nsqAZLELj1r9SP2ddS8PfCr4Q+HNH0O2N9ql3Etxd3DDb5tw43EZ9FztHbA96/Lzw/atdazYxL/HMo/DNfff7N00t9HDcTu0VtZxiNGPTPHA96alaViJq6PtDRJftlmk2pTTea4DFIRsQH68k/Wt61l0i2U7fLRzyzPncT9TzXJ6Ak15apK6HBGQJOePpWtquoaL4btoJ9a1ex0mGeVYI2vJEhV5GztRSxGScHgc8Gug59zTuNQtoXeeO4RjxkA8kVdlv1eyZ2TeQBxuwaxpbOC6lQ28oliUByykMMdufr79q1ZrMuMIWGfmAJyOlCdybNblK5na7hT+zXczOwVi8pAjHdiD1I9BXFfFf4a6b498Ny6DJbvMsiENJt+ZmOeSTjnNamqwXFncGSMFOc8HGK5T4mfFv/hW3w91jxHfTbksoCY4SeZZTxGg/3mI/DJ7UPYqLsz8+fBXgJvh3+1PZaNOy+dZTy2xCnO7cMLz9DX6MeGrxTccEZDg9a/NX4I65eeMP2hNI1fVpftF7e30l1cSkY3OQWJ+nt6Cvv+XU/wCw/G/k7tsUyq49zj/6xrCHVGzd2fR1nKJLdW9ga5LX3EPiKQsMbhEw+hyp/UVveHbwXGnxkc8Y+lcx49k+yeIdOlPAnt5IwT/eVgw/nW5kfI/7bWlSre6XdKvBMi/y/wAK9Z/Yw8P/APCG/Bm18Sz28lxc65cyElQWaOBHMcagehZWP/Ah6V1n7Q3wkj+IfgyS3ixBNEhngn2/dYL39j0qx8O9F1rw78HvhvDpka3j2FrbT3dqJVRpo3gbcEY4XcDLuG7gletZRi+e5o5e7Y9ZXxBbTwyGR/IMaGRklUqQAMnrXzv4ZupPiJ4rvNckBa3uJj9n5JxAjEL+DHn8K6/4nSve6BJpcRntZLn5JZnZfNCHIKgqSASOOD2zWn8MvCyaLplv+6EQCKqRgYCqBgAfQVrZmadj0PSYltrVUHRRivnb9pHXzdeJdP01CW8tHmYD1Awv6mvo1GWC3kYnGFLZ/CvkjxBcnxl8VbkqQyyXcdspxkBFYbj/AEobGu57B8CvDp0rwvaB1KyFSxr0LxN4jg8NaJc3kxAEKlySemBmqWjJHpemoh+TyxxXy5+2t8ebPwx4F1LSre5A1G7iaJEUkEA8E8e2amb5UKK5pHzN4Z8Z6j8RPH/xD8TTtNcLq2peVYwRqWJVBtJA68LsHFfafwE0PWNF8N263kFxYEZzb3bA7hgc4BOPocGvgn9keTWPGd3Y6E9l9m0Szvmu3vRgNdLuDPGO7YI7fKMjPOM/pHa+JfORnMJgjAyZGbGKik3a5pUaWh6ZYa9DLLFbB1SQjCqO/wBK6i3hkCLudtxGSB0FeD+GdN1bxP4307VHD2mj2JZ1aQ/PO2MAAf3ec5Ne621zgjcfk710bmBfCKe1Ur1SY8Cro5Gaq3OB94VIH5LftH3LXvx58ckurhdTlhDk8/J8mPw2152ZxHlRn8BXSfGi9jm+Mnjps5Vtevtp9jcOa49rhUjOGwR3rB7nRcR7jZggZPc+tFQsyyKSDyO9FID58UjIz0qcKNvHSqEV/A/HmKD6GrkVzG3AYEexoNblpMKetTKQ34VAjBiMdKnQBWxjNAHS/D61a68U26KCxVZCFHUnYQB+ZFfoh8HdLsvDsWj6XcwCe8TDeWnzIJMBmyB95gRj0HPpmvhf4GWlkniz7dfg/ZIQqMVyOWbrx9K+z9R1jw7BYwLpk8EV5HLGFERynl4O/cOcn7uPrXFVxCoyO2hhHiY3TsfVWi61b3F0VjlEsijLCJgEU+m7kE/TI968H/b5+Hnijxv8M9C8ReFkkvLvwreSX9xp9vuMksLJtaRR/EybRwOdrNjpVVtX02WWzNreWyRn5ZgrBGDdx271oa3o1k0SvLILm3ALAMS279azeOU1ax0Qy6VOSkpa+h5X8Af2uNI1zSotNv7u40m9EaqXtLhot5GeCucEjJr6Y0TWr5pWvNG8U3t7NtRyl/P9ojKtnHB6Z2npg188eLv2VfAniaW2urTQBpU7ESLdaLIbYyd84GVPXrtJzXjPxf8Ahb8WvhZpF5f+GNe1LV9GeLZdeRIy3cUIzwVU4KgE5Kc+oxWEKjWkGd86UJq81r5H6O6X8SbDVnkstWSG2mUlGmglWSLOcc4+ZOeu4Y96/Ob9rf49t8VPF7aJpYltvC+kTMI4pkKPczD5TMynkcZCg8gEnqa87+DnxA1WDVbVLnUrj7E/IiEp2nP4819feI/BPhH43eFoItSsUjv4ItsOo2vE6HH97uOfukEfTrW8MY0+SocdbLEoe1pv5Hyb+z1eiz+Lvh6Vm4WST/0U9fdHxo1gaFrvh2/Y+XHKoXPvwR/KvjHxL8HfEPwT8V6dqrE6joq3CqNSgQgIG+XEi87Dz15B7GvrH9pqP+0Pg1pGv253fZTDLkD+FgAf512KScW0zxZRcZcstD6g+FviGPVNLhZG3KyhqufFu2ZdAg1KIbnsLhZj/uE4b+Yr52/ZG+I8et6RFbmbdJEdm327fpX1lf21vq2l3FrOA8FxE0bA9MEYz+tdMHeN0YNWZiPqi638PtS8jLTLYyxgD/rm23+lVdFRvC3g/R9Ndi81jYQWxI5yyRqp5/CvOvhZql7da1qmmQXgaz0tvJu2AyJuSI1H1wSfZSO9egX0qBi0rBUFXcGrGZDZPq100064Uvn8K6y2SOBFUHAFcumuRvcx21oY5J3yEUuAWwMnAPsCfwrSt7O/lYPJJEg9Gbn9M0xEXxK8Sx+HfBeo3O/ZJ5RRDn+I8CvAPgpopvvEBvZcyLGucn/noGyx+uXFd78bfCPifxVY21rpRs5LaNgzvNc7BnPAwAT79Kq+CvBmp+FdHgtYZbf+01Db1VyUck5IOQMjoexyB+KtcDd+Kni9fC3hi8u1YARxlgD3OOK/Jf4i6jr3xn8dakyzqkELjz7y5k2Q24JIBZvwOAMk9h1x+rvif4NXPxGsmtPEd1cQ2Ui4eHTXCMwPbcVP6AVylj+wr8HtL065tYvDd5J9okE0jXGq3JLuBgHhwM8n86ynDmNYSsfJnwh13wj4Cu9EkmF7rl3ZQR23npMbWMRhQrBI0PfGfmbknOAa/QrwSfCXjPw1Z6xolvHJARnJdmaJu4IYnmvH1/YS+FwlEkVpqtmQcgQanIQP++91e0/DD4WeH/hXpc+n6Et1suWDStd3BlZiBjvwOPQU6akiZtS1RtX3h1obcPa3zxH/AG1yB+XasUa/q3hW4UanCLiyc4NzF0H+feu2YAo0LD5GGBVLQoyft2nXSiYIeFkG4Mp6V0mJraZqi3kEbwyCSF1BRh6UuoORED6HNYWjaSNClmhtnJsWOVhJJMLdwPb0rR8QXItdCv7gf8sbd3z6bVJz+lYvYaPxU8Wamdc8Va1qROWu7+e5Y+peRm/rWU9wJcg8HNAAjRvm3hjkjp1qBXQDkgZ9TWJ1FxJ9q4zRTIlWQE7c0UBynzWvGe9LkjkdajAwMA0hfaefzqiCdLmSNsh2X6HGKtx6zeRfdnL/AO8AazvMG3r+FKuGI5ABPU9qAO98AfEa80LV2S4jWa0nXbKAMHjkGup+Inj6bT/DektpF663d9NLKblJm3IiuygYzjn6fwe9Qx+C9B0bw7qelyxE+LrOfd9qE/mW97bHkPBgADA2k9SQQexA841Kwv7me3tUgnnEIZUSNS5UE5PT3zWDjGUrs6ISnGPumra+OPE104dtZvpJQflIlOc192/AprzSfCenrq/jPUrzVb9RJLFM0c0EA4woV1Jz64Ir4e0v4e+NLqaGXTvCeqyxp0/0NxuGPcV3Hgv4lahoOqeRctcQSwuBLbzDbJG2cHI/KvOxNNyXuJHtYSo037Ru/mfoDP8AEmT4SanaW3iW2t49LvgEttathttpW67HBJ8t8c4yQRkjoQPRbDxPpXimzL2k0MsTgPuRgQB6fSvnf4f/ABa0b4i+F30PxBbW+p6XqJ8lraQbt+O+OoYHJBHIxkV1HhXwFo/hJRbeG3n+zow/dvOzE4xwQxwM47YFeapOKserKEZq73E8Zfsk+GdX8Rx6xpZuNBuGk8yaCyCiGQ55IQghSfVceuK9L0zwZZaBp0UNmDsiHIY5YnuT613en6naXlvH5iESEdux7jH9KjljigJfako6Bl7DtxXZyKetzh9rJrlexyF9bxXFnNDcW6MroUZHTcrjGMEHqPauc8bzT658MNQ8JrawmFrdoYGVNoj4+QHHHGPavRfLiu490i+W+CWxzxmqV9YIIBsZORweh/GpvUp6xIcIVNJo+PPgnqnif4KeL4/7T0y4NhuHmSQYkXGcA8E19vXX7T2gTeCJ1sor6TU5bRhBELZuJdp2gnGOvv2615h4i8LwXihnt4pg42kgYbPf9P51zFvon2UyW5cvn7m/kAAgAfr+pqXj6tPRIn+z6M9bkf7L37RnhrSPiDefD/xJfXmh+INduDcQ3Wq2yRQvJhEjgVw7b2cu5B4HBHJIFfZ954CN7J+/1OV0H8CRY/rX5Y/th+Bf7Q8F22s2tutvd6E5mE8R2M0bMoO3HPVlbtjFfoN+w58aJfjx+zz4f1nUJTLr2n50rU2Y5Z54guJD/vo0b/VjXtYSt7ammeHjKLo1OXodP4u+DPhzxXp1pZanDfSfZLlLyCa3vZbWRJVyFYNEytxk96sabDfaKLfSdW1B7yF28q01OUBJGYjiObHG/jhwBuxjG773o95aCMebt471m6lpVrq9pLbXMSzW8owyN+YPsQQCD2IzXacL0MuPw4kbAmR5W9WPIoufDK3EsUjYSSMgh+5x61Z8LXyawt/ZPIXvdKuDaXGeGPyq6Mf95HRvqT6V0kWnbExz+NUnYVzPZAsWc4Hc1Fazxyqeav3luYQMc5qnG7AAYz+NSFxy2MUg6Hj0NWI9PjjfeMk9s9qimm8m3ZzllGM4qZyxswVbAYZDd6AuMuLXcQwJUg5yKagxcK7KVlUbCT0K+tOtJmmgXzOXXgt2NI3vyR0NU3cRT1qGS0uIb22bG75XBHUGuf8Aizqo0z4YeK7l5BEP7GvWDHsRA5H8q6yTFzYtGeqn8q8x+Pnh698bfD3V/DFjfNpkuoWTQ/asDAZuin/ZYBlb2apeodT8epJyygYxRCPmBqTXNNvND1W706/ga2vrOV4J4JOGjdSVZSPUEEfhVETDZwawO0111GHZjHT3orGMgK4ooA+fC5+lAmIz3qClBwCK0OZOxP5me1OSQZ5Bx7Gqy8U8S7TxRYfMfQv7NvhXRfFdjftrFo1/cW8oW2/eEGLjOQBx+le+fDOSTRtY1bQbmUyx29wAl1EQowpByy8BsqcfnXwv4e8Yat4bd/7MvZbXzsB0U8N+Fbp+IPiiOG4WTUZIPMHIQBScnPavKr4adSTfNoe5hcZShTUeXXqfo/pLy3N7GANjbQWjT+/3/Cvnz9rT4Vo3iG38Q2UXkTzIqysmE344z6Z9/avDPhJrmteJvHWiWN1ql9cQyXSJNCblwrJnpwa+2dd+GngD4s6M+mJbJZyJmOK5ikZSHBxk88/jXluLw1RXdz1oOOIjdI+Yfhbba3aPeT6VdWn2qC3YRxXF0kbuWxkxZOC4UEYOM5OMnAr7O+CXjq28QaBHLqANvcRxi32TjbIXH3jjrgYArxS5/YdudG0y61HSNRmg123hka2mVVeKd+ysGHyluV3AjGQSODn1fwf+zh4M8HQ2c8NpHY6pbCN3eO4eRmJVWycscqQwOD647VrNJ+8maRlq6bR7RJGb4nyypU4YAHOMd/1q4L280+2HmyhkZgqqfr3rirzxjaablVyoj27XxkcYHAoi8cPdofMiklQjd5jDZg9OlRGtGHXUl0pNHZHVJbe9gQxqUKEMR0U4x/SrNq5nUusDMoB8oE7Rk98+mAD+VeX2/jhormZHP2iNmwBn5gAMdfQ122kX0t1aRXLmSOEEARH39/6VUZqV9TOVPlRd1Fd2nmMKEdRgSNwSxGDj8a4+80S6kubO7hnRolDs6EjaOQ314244xwetdjdTGAJJIceZjdHjOCAcE/nVCQRy3EmZQsEwbaeBtywwvXr19KmUUxRk0eN/tCW8dx8I/FMe04ks3ijGc7Sy/Lx7kdPUYrtf+Ccnwr+J3wH8UeJNG8aaI2m+HNegWfTZWlTc88LMMmIHejPE+TvAbEShuRgVPF/hE6/8SfhloExcaRf+IYZbgeYCZFhPmiNjnI37HYf9cmHcV9r+J4jZXvhadF8wQaksbSFlBxJFJHkgcdXHSvTwCtFni5lNSnFHUPGJYyp71kYCucDpxW6i8ZyOnasu4UGeQY75r1zxm7nmumaPqXhb9oKbV4gX8OeKdKjtbhQOYdQtizRsfaSF3GfWAeor2AuAM5rmnvjHIqFMss0YUjpy4GfyNdC/3aEBS1aUiFpFUvt6gdagkhHkoyclhkVakHJHUEYNQxr5bCJ+VP3T2FAisJFnWSI9R8rKe1IkZERgJ/d4wvqtTzRJBdDIIl7MD94elTSpHKN3Q96AKGil/srRSH95CdpPr71NcsFXkUye8isJElJXqqsR3HqapeKPEGn+GNGuNW1S6hstPhBeS4uHCIg7kk8CgC3byLiQMwVdpJLcDj3rl/EcR1HTZ5E5KneoPoOn6CuB8K/E7QvihfSX2l6zZ3GlR8QJFdIzXDdd2wHIXpjOCeuMDn0iwCTweWxG0jrTA/N/9vD4fWmieJtH8XWg8mXWVaC9hA6zxBcSfVlYA+6Z53V8wRAbelfZH/BRq/ht73wXou4+YPtV44zghWMSJ+ex/wAq+MGlCdDWD3OqF7aku4Z6daKiSXf1opFnz9RXR/8ACCX/APz2tv8Avpv/AImj/hBL/wD57W3/AH03/wATW9mcl0c5RXR/8IJf/wDPa2/76b/4mj/hBL//AJ7W3/fTf/E0WYXRh2cy211FKyeYqMGK564NdhfaxpWsrGY82zL1WUfyI4rL/wCEEv8A/ntbf99N/wDE0o8C34/5bW3/AH03/wATWcqfMbUqzpbHVeHIl0vU7e+0zVraK7iYMjJMqkH8SK9o8I+Pb7QbiKSe6jVc5Yi4TB7+tfPcfg6UW6qzxLKOu0nB9+la+haddaTOnmNHcQBskMx3Ae3FcFXCc+p69DHRhoz9C/Cnx3k/sWOW3uEvo0wsiwkP9CcdPqa9F0zW9F8Q3bpc2kck0w3iWJ9hQAAH5vSvzTjuobO6+02V3e2dyWyZID5bY9MhuRXaeBvi9qvhvVIGv9Wv7zThgSxiNDKVHYMSD2HU1w/U60Horo9JY3DPd2Z9v/Ezwv8A8IVYQaqJ4n0+eQRbEmWRomIJGeBwenI61yU/iaWeyRLXAgPDzYI3HHQVyS/tZ/DK+0qez1fSvFWowy4H2eWG1MeAeCf3gyRXmPj347eG0EMvga01eA5Ky2WrKiwhexRlkdgc5yMY96ieAqSblGNjZZhh0rSnc+lvB+kxPMjXMewvyHc7skjuD1r0Aatp9k8dsJIhJGAAM9T3PoTxya/Oa9+Pvj+4R/KuLOCRz/rVd8qPRRjArOl+NHxGZNsGs29ocf61E3yfmwNXTwVePQ46mOw7d1I/Su41DTlZZ7y9jjUHILPwOKt2OqeGr+Ro01W2WQgnImUEe/NfkxrGr+NNeuDLfeKb+6Y8nfeSAfgBwK5688N6rdHJvEcnktJK5JP5V1rBTfxM4pY+HRH6B/tI/Gjwz8PZdLvNI8X2t14lsdWgukSGUXBjRSVcFF/hKPIpAwTk9+a7Lw//AMFM7D4tax4W8IW/hSa11W81zT4zqTagi28aJdIxlxtBPyLyOByea/L0+B9RP/La3z/vN/8AE05PBmpxkFLi3UjuHYH/ANBrspYb2S0Z51bE+2d2j+iHxF8TdJsrW3nt9e0aG1mcL9ruL5EjwRxtIyGP5Vq2tpf3lmJftEJMnzK65ZSO2D3r+e/wlq/jzwJMJNB8U3elYO4pbXkqox90xtP4g169f/ti/tCXvhiLQE+IH2Cwjj8pTYQxwS7e/wC8WMMPwIrr5Wcba6H67+N/iRonwngk1fx14u0fQdFgUukE8flzyyKRhly5L8DgKvJxX59/Ef8A4K6a1B4t1CLwVokV74fRyltc6s3lyyqD97Yi5UH0LZr4a8Qad4n8Wag19rety6xeN1uL66lmkP8AwJgTWUfAt/8A89rb/vpv/iadmF0fS/iH/gqR8dtZvmls9Y0zRbbOVtbTTY3UD0LS72P50+3/AOCp3x6gtxEdV0eUgf6x9LTd+hA/SvmT/hBL/wD57W3/AH03/wATR/wgl/8A89rb/vpv/iaLMd0fQ+p/8FMfj5qjBn8T2UOBjEOmQj+amqi/8FH/AI/448br+OnW3/xFeB/8IJf/APPa2/76b/4mlHgXUB/y2tv++m/+Joswuj2LV/29vjrrcUsVx49uo0lGG+z20ERx7FUBFeceLvjj4/8AiDYfYfEnjPXNbsgQRbX1/LJFnsdhO39Kxl8D346y2x/4E3/xNOHgm+H/AC1t/wDvpv8A4mocX0C6MqK4MT742Kt6qcH866/QPjR4/wDCpX+x/HHiLTFXolrqk0aj8A2Kxf8AhCb7/nrb/wDfTf8AxNOHgu+B5lt/++m/+JqeVlcyZ0Hiz43+OPHuoW9/4l8SXeu3lvCLeKa/xIyRhiwXOMnlmPPrWfD8Qr6PiWKGUe2Qf61S/wCEOvf+esH/AH03+FO/4RC8x9+3/wC+m/wpODfQrmXc3bf4iwkATWjp7o4P8wKKxIfBtwT+9niQf7GW/wAKKORhzruf/9k=" alt="Dr. René Gerónimo Favaloro" class="w-full h-auto rounded-xl object-cover shadow-sm">
+              <div class="mt-3 text-center">
+                <p class="font-display font-bold text-base text-[#0B2E59]">Dr. René G. Favaloro</p>
+                <p class="text-xs font-semibold text-slate-600">La Plata, 1923 – Buenos Aires, 2000</p>
+                <span class="inline-block mt-1.5 bg-[#D9EEF4] text-[#0B2E59] text-[11px] font-bold px-2.5 py-0.5 rounded-full">Pioneer of Coronary Bypass Surgery</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Unmarked Text Column -->
+          <div id="reading-passage-text" class="space-y-4 text-base sm:text-[17px] leading-relaxed text-slate-800">
+            <h3 class="text-2xl font-bold text-[#0B2E59] border-b-2 border-[#FFC329] pb-2 inline-block">René Favaloro: the doctor who put people first</h3>
+
+            <p>René Gerónimo Favaloro was born in La Plata in 1923. His father was a carpenter and his mother a dressmaker, so the family could not always afford luxuries. In his father's workshop, he developed manual skills that would later prove essential. He studied medicine at the National University of La Plata and soon committed himself to his patients.</p>
+
+            <p>In 1949 he applied for a post at the hospital where he had trained. However, he was required to sign a statement supporting the government of the time. Favaloro could not be persuaded: he withdrew rather than abandon his principles. Shortly afterwards, an opportunity arose in Jacinto Arauz, a small town in La Pampa, where the only doctor was seriously ill. Favaloro had planned to stay for a few months, but he remained there for twelve years.</p>
+
+            <p>Rural life was hard. With his brother Juan José, also a doctor, he sought to change it. They equipped a modest clinic with an operating room, organised a "living blood bank" of volunteers who were ready to donate, and encouraged local people to learn about hygiene and prevention. These efforts paid off: infant mortality, malnutrition and infections during childbirth fell considerably.</p>
+
+            <p>Favaloro, however, wanted to specialise in chest surgery, so in 1962 he undertook a new challenge at the Cleveland Clinic in the United States. He spoke very little English, but he overcame this obstacle and worked his way up from observer to member of staff. He spent hours studying images of coronary arteries, convinced that there had to be a better way to treat blocked ones.</p>
+
+            <p>The breakthrough occurred in May 1967. Favaloro operated on a 51-year-old woman whose right coronary artery was blocked. Using a vein taken from her leg, he created a new path for blood to reach her heart. It was a success. Although other surgeons claimed to have attempted similar procedures, it was Favaloro who developed the technique systematically and published the results. He never referred to it as a purely personal victory; he acknowledged that he had relied on a whole team.</p>
+
+            <p>He could have pursued a comfortable life abroad. Instead, he returned to Argentina in 1971. His dream was to build a centre combining care, teaching and research. The Favaloro Foundation was established in 1975, and its cardiology institute opened in 1992. There, he maintained that every patient, rich or poor, deserved to be treated with dignity.</p>
+
+            <p>His final years were extremely difficult. The Foundation was struck by a severe financial crisis, partly because large debts owed to it had not been paid. Favaloro asked the authorities for help, but no solution arrived in time. Deeply affected, he took his own life in July 2000, at the age of 77. The news upset the whole country.</p>
+
+            <p>Today, surgeons worldwide rely on bypass surgery. Yet Argentinians remember Favaloro for much more than a technique. He proved that talent should go hand in hand with honesty and social commitment.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Grammar Reference Cards (Focused ONLY on Past Simple & Past Continuous) -->
+      <div class="pt-2">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#15B7B4]">Grammar Spotlight • Past Simple &amp; Past Continuous</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-[#0B2E59]">How Past Simple &amp; Past Continuous Work</h3>
+          </div>
+        </div>
+
+        <div id="grammar-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Next Tab Footer -->
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="switchTab('tab-comprehension')"
+                class="inline-flex items-center gap-2 bg-[#0B2E59] hover:bg-[#14437c] text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition cursor-pointer">
+          <span>Next: Comprehension Quiz</span>
+          <span>➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: READING COMPREHENSION QUIZ (10 MULTIPLE CHOICE)
+         ========================================================= -->
+    <section id="tab-comprehension" class="tab-panel hidden space-y-6">
+      <div class="bg-[#D9EEF4] border-l-4 border-[#15B7B4] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-[#0B2E59] bg-[#FFC329] px-2.5 py-0.5 rounded-full mb-1">Exercise 1 • Reading Comprehension</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#0B2E59]">Reading Comprehension: Choose the Correct Option</h2>
+          <p class="text-sm text-[#0B2E59]/85 mt-1">Read every option carefully (<strong>a</strong>, <strong>b</strong>, <strong>c</strong>, or <strong>d</strong>) and check the details in the biography.</p>
+        </div>
+        <div class="bg-white px-4 py-2.5 rounded-xl border border-[#15B7B4]/40 text-center flex-shrink-0 shadow-sm">
+          <span class="text-xs font-bold text-slate-500 block uppercase">Progress</span>
+          <span id="comp-score-badge" class="font-display text-xl font-extrabold text-[#0B2E59]">0 / 10</span>
+        </div>
+      </div>
+
+      <div id="comprehension-container" class="space-y-4"></div>
+
+      <!-- Bottom Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-300">
+        <button type="button" onclick="resetComprehension(true)"
+                class="inline-flex items-center gap-2 bg-white hover:bg-[#FFC329] text-[#0B2E59] border-2 border-[#0B2E59] font-extrabold text-sm px-5 py-2.5 rounded-xl transition shadow-sm cursor-pointer">
+          <span>🔄</span>
+          <span>Reset &amp; Shuffle</span>
+        </button>
+        <button type="button" onclick="switchTab('tab-spotting')"
+                class="inline-flex items-center gap-2 bg-[#0B2E59] hover:bg-[#14437c] text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition cursor-pointer">
+          <span>Next: Past Simple Detective</span>
+          <span>➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: PAST SIMPLE DETECTIVE (ONLY PAST SIMPLE VERBS IN TEXT)
+         ========================================================= -->
+    <section id="tab-spotting" class="tab-panel hidden space-y-6">
+      <div class="bg-[#D9EEF4] border-l-4 border-[#15B7B4] rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-[#0B2E59] bg-[#FFC329] px-2.5 py-0.5 rounded-full mb-1">Exercise 2 • Past Simple Spotting</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#0B2E59]">Past Simple Detective: Spot Only the Past Simple Verbs</h2>
+          <p class="text-sm text-[#0B2E59]/85 mt-1">Click on every <strong>Past Simple</strong> verb in the biography (regular <em>-ed</em> verbs, irregular past forms, and <em>was / were</em>). Do <strong>not</strong> click Present Simple verbs, infinitives, or other verb structures.</p>
+        </div>
+        <div class="flex items-center gap-3 flex-shrink-0">
+          <div class="bg-white px-4 py-2 rounded-xl border border-[#15B7B4]/40 text-center shadow-sm">
+            <span class="text-xs font-bold text-slate-500 block uppercase">Past Simple Found</span>
+            <span id="spot-score-badge" class="font-display text-xl font-extrabold text-[#15B7B4]">0 / 0</span>
+          </div>
+          <button type="button" onclick="giveSpottingHint()"
+                  class="inline-flex items-center gap-1.5 bg-[#FFC329] hover:bg-[#eab01e] text-[#0B2E59] font-extrabold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition shadow-sm cursor-pointer">
+            <span>💡</span>
+            <span>Hint</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Text Container -->
+      <div id="spotting-text-container" class="bg-white rounded-3xl shadow-md border border-slate-200/80 p-5 sm:p-8 space-y-4 text-base sm:text-[17px] leading-loose text-slate-800"></div>
+
+      <!-- Bottom Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-300">
+        <button type="button" onclick="resetSpotting(true)"
+                class="inline-flex items-center gap-2 bg-white hover:bg-[#FFC329] text-[#0B2E59] border-2 border-[#0B2E59] font-extrabold text-sm px-5 py-2.5 rounded-xl transition shadow-sm cursor-pointer">
+          <span>🔄</span>
+          <span>Reset &amp; Shuffle</span>
+        </button>
+        <button type="button" onclick="switchTab('tab-gaps')"
+                class="inline-flex items-center gap-2 bg-[#0B2E59] hover:bg-[#14437c] text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition cursor-pointer">
+          <span>Next: Irregular Verbs Gaps</span>
+          <span>➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: FILL IN THE GAPS (10 IRREGULAR VERBS - PAST SIMPLE)
+         ========================================================= -->
+    <section id="tab-gaps" class="tab-panel hidden space-y-6">
+      <div class="bg-[#D9EEF4] border-l-4 border-[#15B7B4] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-[#0B2E59] bg-[#FFC329] px-2.5 py-0.5 rounded-full mb-1">Exercise 3 • Active Recall</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#0B2E59]">Fill in the Gaps: 10 Irregular Past Simple Verbs</h2>
+          <p class="text-sm text-[#0B2E59]/85 mt-1">Type the correct <strong>Past Simple</strong> form of the irregular verb in brackets. Verification is automatic as soon as you complete each gap!</p>
+        </div>
+        <div class="bg-white px-4 py-2.5 rounded-xl border border-[#15B7B4]/40 text-center flex-shrink-0 shadow-sm">
+          <span class="text-xs font-bold text-slate-500 block uppercase">Completed</span>
+          <span id="gaps-score-badge" class="font-display text-xl font-extrabold text-[#0B2E59]">0 / 10</span>
+        </div>
+      </div>
+
+      <div id="gaps-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Bottom Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-300">
+        <button type="button" onclick="resetGaps(true)"
+                class="inline-flex items-center gap-2 bg-white hover:bg-[#FFC329] text-[#0B2E59] border-2 border-[#0B2E59] font-extrabold text-sm px-5 py-2.5 rounded-xl transition shadow-sm cursor-pointer">
+          <span>🔄</span>
+          <span>Reset &amp; Shuffle</span>
+        </button>
+        <button type="button" onclick="switchTab('tab-dictation')"
+                class="inline-flex items-center gap-2 bg-[#0B2E59] hover:bg-[#14437c] text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition cursor-pointer">
+          <span>Next: Dictation &amp; Context</span>
+          <span>➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 5: DICTATION READING & CONTEXTUAL FOLLOW-UP QUESTIONS
+         (10 DIFFERENT BIOGRAPHY VERBS IN PAST SIMPLE / CONTINUOUS)
+         ========================================================= -->
+    <section id="tab-dictation" class="tab-panel hidden space-y-6">
+      <div class="bg-[#D9EEF4] border-l-4 border-[#15B7B4] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-[#0B2E59] bg-[#FFC329] px-2.5 py-0.5 rounded-full mb-1">Exercise 4 • Listening &amp; New Contexts</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#0B2E59]">Dictation Practice: 10 Biography Verbs in New Contexts</h2>
+          <p class="text-sm text-[#0B2E59]/85 mt-1">Listen to 10 brand-new sentences in <strong>Past Simple</strong> and <strong>Past Continuous</strong> using 10 different verbs from Favaloro's biography (excluding the 10 irregular verbs from Exercise 3). Type what you hear, then answer the context questions below!</p>
+        </div>
+        <div class="bg-white px-4 py-2.5 rounded-xl border border-[#15B7B4]/40 text-center flex-shrink-0 shadow-sm">
+          <span class="text-xs font-bold text-slate-500 block uppercase">Progress</span>
+          <span id="dict-score-badge" class="font-display text-xl font-extrabold text-[#0B2E59]">0 / 13</span>
+        </div>
+      </div>
+
+      <!-- Part A: 10 Dictation Sentences -->
+      <div class="space-y-3">
+        <h3 class="text-lg sm:text-xl font-bold text-[#0B2E59] flex items-center gap-2">
+          <span class="bg-[#0B2E59] text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">Part A</span>
+          <span>Listen &amp; Type the Sentences</span>
+        </h3>
+        <div id="dictation-container" class="space-y-4"></div>
+      </div>
+
+      <!-- Part B: Follow-up Context & Meaning Questions -->
+      <div class="space-y-3 pt-4">
+        <h3 class="text-lg sm:text-xl font-bold text-[#0B2E59] flex items-center gap-2">
+          <span class="bg-[#15B7B4] text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">Part B</span>
+          <span>Past Simple &amp; Past Continuous Context Check</span>
+        </h3>
+        <div id="dictation-questions-container" class="space-y-4"></div>
+      </div>
+
+      <!-- Bottom Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-300">
+        <button type="button" onclick="resetDictation(true)"
+                class="inline-flex items-center gap-2 bg-white hover:bg-[#FFC329] text-[#0B2E59] border-2 border-[#0B2E59] font-extrabold text-sm px-5 py-2.5 rounded-xl transition shadow-sm cursor-pointer">
+          <span>🔄</span>
+          <span>Reset &amp; Shuffle</span>
+        </button>
+        <button type="button" onclick="switchTab('tab-reading')"
+                class="inline-flex items-center gap-2 bg-[#15B7B4] hover:bg-[#129e9b] text-white font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition cursor-pointer">
+          <span>Back to Reading Passage</span>
+          <span>↺</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#0B2E59] text-[#D9EEF4] py-4 mt-10 border-t-4 border-[#FFC329]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
+      <p class="font-bold text-white">Merry Mery English • <span class="text-[#FFC329]">Learn English with confidence!</span></p>
+      <p class="text-[#D9EEF4]/80">Sources adapted from Cleveland Clinic Magazine &amp; Perfil • Past Simple &amp; Continuous Practice</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       HELP MODAL
+       ========================================================= -->
+  <div id="help-modal" class="fixed inset-0 bg-[#0B2E59]/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border-4 border-[#15B7B4] relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="bg-[#FFC329] text-[#0B2E59] w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-lg">❓</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-[#0B2E59]">How to Use This Activity</h3>
+        </div>
+        <button type="button" onclick="closeHelpModal()" class="text-slate-400 hover:text-[#0B2E59] font-extrabold text-xl px-2 cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-3.5 text-sm text-slate-700 leading-relaxed">
+        <div class="bg-[#F8F6EF] p-3.5 rounded-2xl border border-slate-200">
+          <p class="font-bold text-[#0B2E59] mb-1">🎙️ Accent &amp; Voice Selector</p>
+          <p>Use the top-right selector to switch between <strong>British (UK)</strong> and <strong>American (US)</strong> Female or Male voices. It controls all audio buttons across the 5 tabs.</p>
+        </div>
+
+        <div class="bg-[#F8F6EF] p-3.5 rounded-2xl border border-slate-200">
+          <p class="font-bold text-[#0B2E59] mb-1">⚡ Instant Automatic Verification</p>
+          <p>There is no "Check" button. Every exercise validates your answer immediately as you click, select, or finish typing, playing audio feedback and unlocking extra audio cues once solved.</p>
+        </div>
+
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Tab 1 — Reading &amp; Past Simple:</strong> Read or listen to Dr. René Favaloro's biography and review the rules for <em>Past Simple</em> and <em>Past Continuous</em>.</li>
+          <li><strong>Tab 2 — Comprehension Quiz:</strong> Answer 10 multiple-choice questions about the reading.</li>
+          <li><strong>Tab 3 — Past Simple Detective:</strong> Click on every <strong>Past Simple</strong> verb in the unmarked biography (regular <em>-ed</em>, irregular past forms, and <em>was / were</em>).</li>
+          <li><strong>Tab 4 — Irregular Verbs Gaps:</strong> Type the exact Past Simple form of 10 irregular verbs from the text. Use <strong>💡 Hint</strong> if needed.</li>
+          <li><strong>Tab 5 — Dictation &amp; Context:</strong> Listen to 10 new sentences in Past Simple and Past Continuous using 10 different verbs from the reading, type what you hear (with <strong>+1 Letter</strong> support), and answer 3 follow-up context questions.</li>
+        </ul>
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button type="button" onclick="closeHelpModal()" class="bg-[#0B2E59] hover:bg-[#14437c] text-white font-bold px-6 py-2.5 rounded-xl transition cursor-pointer">
+          Got it, let's start!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CONGRATULATIONS MODAL
+       ========================================================= -->
+  <div id="congrats-modal" class="fixed inset-0 bg-[#0B2E59]/75 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border-4 border-[#FFC329] relative">
+      <div class="w-20 h-20 mx-auto rounded-full bg-[#D9EEF4] border-4 border-[#15B7B4] flex items-center justify-center text-4xl mb-4 shadow-md">
+        🏆
+      </div>
+      <span class="inline-block bg-[#FFC329] text-[#0B2E59] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2">Section Completed!</span>
+      <h3 id="congrats-title" class="text-2xl sm:text-3xl font-bold text-[#0B2E59] mb-2">Outstanding Work!</h3>
+      <p id="congrats-message" class="text-sm sm:text-base text-slate-700 mb-4 leading-relaxed"></p>
+
+      <div id="congrats-stats" class="bg-[#F8F6EF] border border-slate-200 rounded-2xl p-3.5 mb-6 text-sm font-bold text-[#0B2E59]"></div>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <button type="button" onclick="closeCongratsModal()" class="bg-slate-200 hover:bg-slate-300 text-[#0B2E59] font-bold px-5 py-2.5 rounded-xl transition cursor-pointer">
+          Review Answers
+        </button>
+        <button type="button" id="congrats-next-btn" onclick="goNextFromModal()" class="bg-[#0B2E59] hover:bg-[#14437c] text-white font-bold px-5 py-2.5 rounded-xl transition shadow-md cursor-pointer">
+          Next Exercise ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       WEB AUDIO SOUND EFFECTS (SUCCESS / ERROR / FANFARE)
+       ========================================================= */
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new AudioCtx();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      try {
+        ensureAudioCtx();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else if (type === 'error') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(185, now + 0.1);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.27);
+        } else if (type === 'fanfare') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'sine';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.1);
+            g.gain.setValueAtTime(0.15, now + idx * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.35);
+            o.start(now + idx * 0.1);
+            o.stop(now + idx * 0.1 + 0.36);
+          });
+        }
+      } catch (e) {
+        // Ignore audio restrictions if blocked
+      }
+    }
+
+    /* =========================================================
+       SPEECH SYNTHESIS (UK / US FEMALE & MALE)
+       ========================================================= */
+    let availableVoices = [];
+    function loadVoices() {
+      if ('speechSynthesis' in window) {
+        availableVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    loadVoices();
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function getConfiguredUtterance(text) {
+      const utter = new SpeechSynthesisUtterance(text);
+      const choice = document.getElementById('voice-select').value;
+      const isUK = choice.startsWith('en-GB');
+      const isFemale = choice.endsWith('female');
+
+      utter.lang = isUK ? 'en-GB' : 'en-US';
+      utter.rate = 0.94;
+      utter.pitch = isFemale ? 1.08 : 0.90;
+
+      if (availableVoices.length > 0) {
+        const langPrefix = isUK ? 'en-GB' : 'en-US';
+        const femaleHints = ['female', 'hazel', 'susan', 'libby', 'sonia', 'zira', 'samantha', 'victoria', 'aria', 'jenny', 'google uk english female', 'google us english'];
+        const maleHints = ['male', 'daniel', 'george', 'ryan', 'david', 'mark', 'alex', 'guy', 'google uk english male'];
+
+        const langVoices = availableVoices.filter(v => v.lang.toLowerCase().startsWith(langPrefix.toLowerCase()));
+        let matched = null;
+
+        if (langVoices.length > 0) {
+          const hints = isFemale ? femaleHints : maleHints;
+          matched = langVoices.find(v => hints.some(h => v.name.toLowerCase().includes(h))) || langVoices[0];
+        } else {
+          const enVoices = availableVoices.filter(v => v.lang.toLowerCase().startsWith('en'));
+          if (enVoices.length > 0) matched = enVoices[0];
+        }
+        if (matched) utter.voice = matched;
+      }
+      return utter;
+    }
+
+    function speakText(text, onEndCallback) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      passageAudioState = 'stopped';
+      updatePassageAudioUI();
+
+      const utter = getConfiguredUtterance(text);
+      if (onEndCallback) {
+        utter.onend = onEndCallback;
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    /* =========================================================
+       PASSAGE NARRATION (PLAY / PAUSE / RESUME / STOP)
+       ========================================================= */
+    let passageAudioState = 'stopped'; // 'stopped' | 'playing' | 'paused'
+
+    function updatePassageAudioUI() {
+      const iconEl = document.getElementById('read-play-icon');
+      const labelEl = document.getElementById('read-play-label');
+      const statusEl = document.getElementById('read-audio-status');
+      if (!iconEl) return;
+
+      if (passageAudioState === 'playing') {
+        iconEl.textContent = '⏸️';
+        labelEl.textContent = 'Pause';
+        statusEl.textContent = 'Reading passage aloud...';
+      } else if (passageAudioState === 'paused') {
+        iconEl.textContent = '▶️';
+        labelEl.textContent = 'Resume';
+        statusEl.textContent = 'Paused';
+      } else {
+        iconEl.textContent = '🔊';
+        labelEl.textContent = 'Listen';
+        statusEl.textContent = 'Ready to play';
+      }
+    }
+
+    function togglePassageAudio() {
+      if (!('speechSynthesis' in window)) return;
+
+      if (passageAudioState === 'playing') {
+        window.speechSynthesis.pause();
+        passageAudioState = 'paused';
+        updatePassageAudioUI();
+        return;
+      }
+
+      if (passageAudioState === 'paused') {
+        window.speechSynthesis.resume();
+        passageAudioState = 'playing';
+        updatePassageAudioUI();
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const rawText = document.getElementById('reading-passage-text').innerText;
+      const utter = getConfiguredUtterance(rawText);
+      utter.onend = () => {
+        passageAudioState = 'stopped';
+        updatePassageAudioUI();
+      };
+      utter.onerror = () => {
+        passageAudioState = 'stopped';
+        updatePassageAudioUI();
+      };
+      passageAudioState = 'playing';
+      updatePassageAudioUI();
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopPassageAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      passageAudioState = 'stopped';
+      updatePassageAudioUI();
+    }
+
+    /* =========================================================
+       TAB SWITCHING & MODALS
+       ========================================================= */
+    let currentTabId = 'tab-reading';
+    let nextTabAfterModal = 'tab-comprehension';
+
+    function switchTab(tabId) {
+      stopPassageAudio();
+      currentTabId = tabId;
+
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+        const badge = btn.querySelector('span:first-child');
+        if (badge) {
+          badge.classList.remove('bg-[#FFC329]', 'text-[#0B2E59]');
+          badge.classList.add('bg-[#15B7B4]', 'text-white');
+        }
+      });
+
+      const activeBtn = document.getElementById('btn-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.add('active');
+        const badge = activeBtn.querySelector('span:first-child');
+        if (badge) {
+          badge.classList.remove('bg-[#15B7B4]', 'text-white');
+          badge.classList.add('bg-[#FFC329]', 'text-[#0B2E59]');
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openHelpModal() {
+      const m = document.getElementById('help-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeHelpModal() {
+      const m = document.getElementById('help-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function showCongratsModal(title, message, statsText, nextTabId) {
+      nextTabAfterModal = nextTabId;
+      document.getElementById('congrats-title').textContent = title;
+      document.getElementById('congrats-message').textContent = message;
+      document.getElementById('congrats-stats').textContent = statsText;
+
+      const nextBtn = document.getElementById('congrats-next-btn');
+      if (nextTabId) {
+        nextBtn.style.display = 'inline-flex';
+      } else {
+        nextBtn.style.display = 'none';
+      }
+
+      const m = document.getElementById('congrats-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      playSound('fanfare');
+      launchConfetti();
+    }
+
+    function closeCongratsModal() {
+      const m = document.getElementById('congrats-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function goNextFromModal() {
+      closeCongratsModal();
+      if (nextTabAfterModal) {
+        switchTab(nextTabAfterModal);
+      }
+    }
+
+    /* =========================================================
+       CONFETTI ANIMATION ON CANVAS
+       ========================================================= */
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#0B2E59', '#15B7B4', '#FFC329', '#10B981', '#F43F5E'];
+      const pieces = [];
+      for (let i = 0; i < 130; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 10 + 6,
+          h: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: Math.random() * 3.5 + 2.2,
+          speedX: (Math.random() - 0.5) * 2.5,
+          angle: Math.random() * 360,
+          spin: (Math.random() - 0.5) * 8
+        });
+      }
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += p.spin;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 160) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animate();
+    }
+
+    /* =========================================================
+       TAB 1 DATA: GRAMMAR REFERENCE CARDS
+       (FOCUSED ONLY ON PAST SIMPLE & PAST CONTINUOUS)
+       ========================================================= */
+    const grammarCardsData = [
+      {
+        num: 1,
+        title: "Past Simple: Regular Verbs",
+        pill: "Subject + verb + -ed",
+        desc: "Used for finished actions and events in the past. Regular verbs add -ed, -d, or -ied.",
+        example: "He <strong>studied</strong> medicine at the National University of La Plata and <strong>remained</strong> in Jacinto Arauz for twelve years."
+      },
+      {
+        num: 2,
+        title: "Past Simple: Irregular Verbs",
+        pill: "Subject + V2 (past form)",
+        desc: "Many common verbs have a special past form that does not end in -ed.",
+        example: "In 1962 he <strong>undertook</strong> a new challenge. He <strong>spoke</strong> very little English, but he <strong>overcame</strong> this obstacle."
+      },
+      {
+        num: 3,
+        title: "Past Simple of 'Be'",
+        pill: "was / were",
+        desc: "Used to describe states, professions, and situations in the past (was for I/he/she/it; were for you/we/they).",
+        example: "His father <strong>was</strong> a carpenter, rural life <strong>was</strong> hard, and his final years <strong>were</strong> extremely difficult."
+      },
+      {
+        num: 4,
+        title: "Past Continuous: Action in Progress",
+        pill: "was / were + verb-ing",
+        desc: "Describes an action that was in progress at a specific moment in the past.",
+        example: "While he <strong>was studying</strong> images of coronary arteries, Favaloro looked for a better treatment."
+      },
+      {
+        num: 5,
+        title: "Past Continuous + Past Simple",
+        pill: "was/were + -ing  +  V2",
+        desc: "Shows a longer background action in progress (Past Continuous) interrupted or followed by a completed action (Past Simple).",
+        example: "Doctors <strong>were searching</strong> for a solution when Favaloro <strong>created</strong> a new path for blood to reach the heart."
+      },
+      {
+        num: 6,
+        title: "Past Simple: Negative & Questions",
+        pill: "did not (didn't) + base verb",
+        desc: "In negative sentences and questions, we use 'did' + the base form of the main verb (except with 'was / were').",
+        example: "He <strong>never referred</strong> to it as a personal victory, and no solution <strong>arrived</strong> in time."
+      }
+    ];
+
+    function renderGrammarCards() {
+      const grid = document.getElementById('grammar-cards-grid');
+      grid.innerHTML = grammarCardsData.map(card => {
+        const plainSpeech = `${card.title}. ${card.desc} Example: ${card.example.replace(/<[^>]+>/g, '')}`;
+        return `
+          <div class="bg-white rounded-2xl p-5 border-2 border-[#D9EEF4] hover:border-[#15B7B4] shadow-sm transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-8 h-8 rounded-xl bg-[#D9EEF4] text-[#0B2E59] font-display font-extrabold text-sm flex items-center justify-center">${card.num}</span>
+                <button type="button" onclick="speakText('${plainSpeech.replace(/'/g, "\\'")}')"
+                        title="Listen to explanation and example"
+                        class="w-9 h-9 rounded-full bg-[#F8F6EF] hover:bg-[#FFC329] text-[#0B2E59] flex items-center justify-center transition shadow-sm cursor-pointer">
+                  🔊
+                </button>
+              </div>
+              <h4 class="font-bold text-lg text-[#0B2E59] mb-1.5">${card.title}</h4>
+              <span class="inline-block font-mono text-xs font-bold bg-[#D9EEF4] text-[#0B2E59] border border-[#15B7B4]/40 px-2.5 py-1 rounded-lg mb-2.5">${card.pill}</span>
+              <p class="text-sm text-slate-600 leading-relaxed mb-3">${card.desc}</p>
+            </div>
+            <div class="bg-[#F8F6EF] border border-slate-200 rounded-xl p-3 text-xs sm:text-sm italic text-[#0B2E59]">
+              ${card.example}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================
+       TAB 2 DATA & LOGIC: READING COMPREHENSION QUIZ
+       (EXPLANATIONS FOCUSED ON PAST SIMPLE / CONTINUOUS & MEANING)
+       ========================================================= */
+    const comprehensionQuestionsBase = [
+      {
+        id: 1,
+        question: "When Favaloro went to Jacinto Arauz, he",
+        options: [
+          { key: "a", text: "had been planning to settle there for twelve years." },
+          { key: "b", text: "had intended to stay briefly, but ended up staying much longer." },
+          { key: "c", text: "intended to stay for twelve years, but had to leave after a few months." },
+          { key: "d", text: "has stayed there for a few months before moving abroad." }
+        ],
+        correct: "b",
+        explanation: "He originally planned to stay for a few months, but in the end he remained in Jacinto Arauz for twelve years."
+      },
+      {
+        id: 2,
+        question: "What happened with the hospital post in La Plata?",
+        options: [
+          { key: "a", text: "He was rejected because he had not signed the statement." },
+          { key: "b", text: "He had signed the statement before he decided to withdraw." },
+          { key: "c", text: "He withdrew because he would not sign a statement of political support." },
+          { key: "d", text: "He would have withdrawn if he had been required to sign a statement." }
+        ],
+        correct: "c",
+        explanation: "In Past Simple, the text tells us he 'withdrew' voluntarily because he refused to sign the political statement."
+      },
+      {
+        id: 3,
+        question: "The \"living blood bank\" was",
+        options: [
+          { key: "a", text: "a place where donated blood had been stored for a long time." },
+          { key: "b", text: "a group of people who were prepared to give blood when it was needed." },
+          { key: "c", text: "a group of patients who had been receiving blood from the two brothers." },
+          { key: "d", text: "a group of people who had to give blood before they could be treated." }
+        ],
+        correct: "b",
+        explanation: "The volunteers 'were ready to donate' whenever a patient needed blood."
+      },
+      {
+        id: 4,
+        question: "What does the text say about Favaloro's English?",
+        options: [
+          { key: "a", text: "His limited English was a difficulty that he managed to overcome." },
+          { key: "b", text: "He had mastered English before he undertook the trip." },
+          { key: "c", text: "He used to speak English well, but he had forgotten most of it." },
+          { key: "d", text: "His English would have been a problem if he had not improved it before travelling." }
+        ],
+        correct: "a",
+        explanation: "'He spoke very little English, but he overcame this obstacle' — two Past Simple verbs showing the problem and how he solved it."
+      },
+      {
+        id: 5,
+        question: "While he was studying images of coronary arteries, Favaloro",
+        options: [
+          { key: "a", text: "was sure that a better treatment must be possible." },
+          { key: "b", text: "was sure that a better treatment must have existed in the past." },
+          { key: "c", text: "had already found a better treatment." },
+          { key: "d", text: "was convinced that blocked arteries had been treated in the best possible way." }
+        ],
+        correct: "a",
+        explanation: "While he was studying the images (action in progress), he was convinced that a better treatment was possible."
+      },
+      {
+        id: 6,
+        question: "In the 1967 operation, Favaloro",
+        options: [
+          { key: "a", text: "replaced a blocked vein in the woman's leg with one of her arteries." },
+          { key: "b", text: "had the woman's artery replaced with a vein taken from a donor." },
+          { key: "c", text: "had cleared the blocked artery before he took a vein from her leg." },
+          { key: "d", text: "used a vein from the woman's leg to take blood around the blockage." }
+        ],
+        correct: "d",
+        explanation: "He took a vein from the woman's leg and 'created a new path for blood to reach her heart'."
+      },
+      {
+        id: 7,
+        question: "Which statement about other surgeons is true?",
+        options: [
+          { key: "a", text: "None of them had ever attempted a similar operation." },
+          { key: "b", text: "They had developed the technique systematically before Favaloro published his results." },
+          { key: "c", text: "Some said they had tried similar procedures, but it was Favaloro who developed the method systematically." },
+          { key: "d", text: "Some said they would attempt it after Favaloro had published his results." }
+        ],
+        correct: "c",
+        explanation: "Other surgeons 'claimed' they tried similar procedures, but Favaloro 'developed' the technique systematically and 'published' the results."
+      },
+      {
+        id: 8,
+        question: "\"He could have pursued a comfortable life abroad\" means that he",
+        options: [
+          { key: "a", text: "had the chance to do so, but chose not to." },
+          { key: "b", text: "was able to live comfortably abroad until he retired." },
+          { key: "c", text: "should have stayed abroad, but he did not." },
+          { key: "d", text: "may have lived comfortably abroad for some years after 1971." }
+        ],
+        correct: "a",
+        explanation: "He had the opportunity to stay abroad comfortably, but instead he 'returned' to Argentina in 1971."
+      },
+      {
+        id: 9,
+        question: "Which sentence about the Foundation is correct?",
+        options: [
+          { key: "a", text: "Both the Foundation and its institute were established in 1975." },
+          { key: "b", text: "The Foundation had been established before Favaloro returned to Argentina." },
+          { key: "c", text: "The institute had been operating for 17 years when the Foundation was created." },
+          { key: "d", text: "The Foundation had existed for 17 years when its institute opened." }
+        ],
+        correct: "d",
+        explanation: "The Foundation started in 1975 and its cardiology institute 'opened' in 1992 — 17 years later."
+      },
+      {
+        id: 10,
+        question: "According to the last paragraph, Argentinians",
+        options: [
+          { key: "a", text: "remember Favaloro only for a technique that surgeons used to rely on." },
+          { key: "b", text: "remember Favaloro for his values as well as for his medical work." },
+          { key: "c", text: "would remember Favaloro if he had changed the history of medicine." },
+          { key: "d", text: "remembered Favaloro for his honesty until bypass surgery became popular." }
+        ],
+        correct: "b",
+        explanation: "He 'proved' that medical talent should go together with honesty and social commitment."
+      }
+    ];
+
+    let compQuestions = [];
+    let compSolvedCount = 0;
+    let compMistakes = 0;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function resetComprehension(doShuffle = false) {
+      compQuestions = doShuffle ? shuffleArray(comprehensionQuestionsBase) : [...comprehensionQuestionsBase];
+      compSolvedCount = 0;
+      compMistakes = 0;
+      updateCompScore();
+      renderComprehension();
+    }
+
+    function updateCompScore() {
+      document.getElementById('comp-score-badge').textContent = `${compSolvedCount} / ${compQuestions.length}`;
+    }
+
+    function renderComprehension() {
+      const container = document.getElementById('comprehension-container');
+      container.innerHTML = compQuestions.map((q, idx) => {
+        const qNum = idx + 1;
+        const total = compQuestions.length;
+        const optionsHtml = q.options.map(opt => `
+          <button type="button"
+                  id="comp-opt-${q.id}-${opt.key}"
+                  onclick="selectCompOption(${q.id}, '${opt.key}')"
+                  class="comp-opt-btn-${q.id} w-full text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-[#15B7B4] hover:bg-[#F8F6EF] transition flex items-start gap-3 cursor-pointer">
+            <span class="w-7 h-7 rounded-lg bg-[#D9EEF4] text-[#0B2E59] font-extrabold text-xs flex items-center justify-center flex-shrink-0 uppercase mt-0.5">${opt.key}</span>
+            <span class="text-sm sm:text-base text-slate-800 font-medium">${opt.text}</span>
+          </button>
+        `).join('');
+
+        return `
+          <div id="comp-card-${q.id}" class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 transition">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-block bg-[#D9EEF4] text-[#0B2E59] text-xs font-extrabold px-3 py-1 rounded-full">Question ${qNum} of ${total}</span>
+              <button type="button" id="comp-listen-${q.id}" onclick="speakCompQuestion(${q.id})"
+                      style="display:none;"
+                      class="inline-flex items-center gap-1.5 bg-[#15B7B4] hover:bg-[#129e9b] text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
+                <span>🔊</span>
+                <span>Listen</span>
+              </button>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-[#0B2E59] mb-4">${q.question}</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${optionsHtml}
+            </div>
+            <div id="comp-feedback-${q.id}" class="hidden mt-4 p-3.5 rounded-xl text-sm font-semibold"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function speakCompQuestion(qId) {
+      const q = compQuestions.find(item => item.id === qId);
+      if (!q) return;
+      const correctOpt = q.options.find(o => o.key === q.correct);
+      speakText(`${q.question} ${correctOpt.text}`);
+    }
+
+    function selectCompOption(qId, chosenKey) {
+      const card = document.getElementById(`comp-card-${qId}`);
+      if (card.dataset.solved === 'true') return;
+
+      const q = compQuestions.find(item => item.id === qId);
+      const btn = document.getElementById(`comp-opt-${qId}-${chosenKey}`);
+      const feedbackEl = document.getElementById(`comp-feedback-${qId}`);
+
+      if (chosenKey === q.correct) {
+        card.dataset.solved = 'true';
+        card.classList.remove('border-slate-200');
+        card.classList.add('border-emerald-500', 'bg-emerald-50/20');
+
+        document.querySelectorAll(`.comp-opt-btn-${qId}`).forEach(b => {
+          b.disabled = true;
+          b.classList.remove('hover:border-[#15B7B4]', 'hover:bg-[#F8F6EF]', 'cursor-pointer');
+          b.classList.add('opacity-70');
+        });
+
+        btn.classList.remove('opacity-70', 'border-slate-200');
+        btn.classList.add('border-emerald-600', 'bg-emerald-100/80');
+        btn.querySelector('span:first-child').classList.remove('bg-[#D9EEF4]', 'text-[#0B2E59]');
+        btn.querySelector('span:first-child').classList.add('bg-emerald-600', 'text-white');
+
+        feedbackEl.classList.remove('hidden', 'bg-red-50', 'text-red-800', 'border', 'border-red-200');
+        feedbackEl.classList.add('bg-emerald-100', 'text-emerald-900', 'border', 'border-emerald-300');
+        feedbackEl.innerHTML = `✅ <strong>Correct!</strong> ${q.explanation}`;
+
+        const listenBtn = document.getElementById(`comp-listen-${qId}`);
+        if (listenBtn) listenBtn.style.display = 'inline-flex';
+
+        playSound('success');
+        compSolvedCount++;
+        updateCompScore();
+
+        if (compSolvedCount === compQuestions.length) {
+          const totalAttempts = compQuestions.length + compMistakes;
+          const accuracy = Math.round((compQuestions.length / totalAttempts) * 100);
+          const msg = compMistakes === 0
+            ? "100% Flawless First Try! You answered all 10 reading comprehension questions correctly."
+            : `You completed all 10 comprehension questions with ${compMistakes} incorrect attempt${compMistakes === 1 ? '' : 's'}.`;
+          setTimeout(() => {
+            showCongratsModal("Comprehension Mastered!", msg, `Accuracy Score: ${accuracy}% • Mistakes: ${compMistakes}`, "tab-spotting");
+          }, 450);
+        }
+      } else {
+        compMistakes++;
+        playSound('error');
+        btn.classList.add('border-red-500', 'bg-red-50', 'shake-card');
+        btn.querySelector('span:first-child').classList.remove('bg-[#D9EEF4]', 'text-[#0B2E59]');
+        btn.querySelector('span:first-child').classList.add('bg-red-600', 'text-white');
+        setTimeout(() => btn.classList.remove('shake-card'), 400);
+
+        feedbackEl.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900');
+        feedbackEl.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200');
+        feedbackEl.innerHTML = `❌ Not quite — check the details in the biography and try another option.`;
+      }
+    }
+
+    /* =========================================================
+       TAB 3 DATA & LOGIC: PAST SIMPLE DETECTIVE
+       (ONLY PAST SIMPLE VERBS MARKED IN THE TEXT)
+       ========================================================= */
+    const spottingParagraphs = [
+      "René Gerónimo Favaloro [was] born in La Plata in 1923. His father [was] a carpenter and his mother a dressmaker, so the family could not always afford luxuries. In his father's workshop, he [developed] manual skills that would later prove essential. He [studied] medicine at the National University of La Plata and soon [committed] himself to his patients.",
+      "In 1949 he [applied] for a post at the hospital where he had trained. However, he [was] required to sign a statement supporting the government of the time. Favaloro could not be persuaded: he [withdrew] rather than abandon his principles. Shortly afterwards, an opportunity [arose] in Jacinto Arauz, a small town in La Pampa, where the only doctor [was] seriously ill. Favaloro had planned to stay for a few months, but he [remained] there for twelve years.",
+      "Rural life [was] hard. With his brother Juan José, also a doctor, he [sought] to change it. They [equipped] a modest clinic with an operating room, [organised] a \"living blood bank\" of volunteers who [were] ready to donate, and [encouraged] local people to learn about hygiene and prevention. These efforts [paid] off: infant mortality, malnutrition and infections during childbirth [fell] considerably.",
+      "Favaloro, however, [wanted] to specialise in chest surgery, so in 1962 he [undertook] a new challenge at the Cleveland Clinic in the United States. He [spoke] very little English, but he [overcame] this obstacle and [worked] his way up from observer to member of staff. He [spent] hours studying images of coronary arteries, convinced that there [had] to be a better way to treat blocked ones.",
+      "The breakthrough [occurred] in May 1967. Favaloro [operated] on a 51-year-old woman whose right coronary artery [was] blocked. Using a vein taken from her leg, he [created] a new path for blood to reach her heart. It [was] a success. Although other surgeons [claimed] to have attempted similar procedures, it [was] Favaloro who [developed] the technique systematically and [published] the results. He never [referred] to it as a purely personal victory; he [acknowledged] that he had relied on a whole team.",
+      "He could have pursued a comfortable life abroad. Instead, he [returned] to Argentina in 1971. His dream [was] to build a centre combining care, teaching and research. The Favaloro Foundation [was] established in 1975, and its cardiology institute [opened] in 1992. There, he [maintained] that every patient, rich or poor, [deserved] to be treated with dignity.",
+      "His final years [were] extremely difficult. The Foundation [was] struck by a severe financial crisis, partly because large debts owed to it had not been paid. Favaloro [asked] the authorities for help, but no solution [arrived] in time. Deeply affected, he [took] his own life in July 2000, at the age of 77. The news [upset] the whole country.",
+      "Today, surgeons worldwide rely on bypass surgery. Yet Argentinians remember Favaloro for much more than a technique. He [proved] that talent should go hand in hand with honesty and social commitment."
+    ];
+
+    let totalSpotTargets = 0;
+    let foundSpotTargets = 0;
+    let spotMistakes = 0;
+
+    function buildSpottingPassage() {
+      const container = document.getElementById('spotting-text-container');
+      totalSpotTargets = 0;
+      foundSpotTargets = 0;
+      spotMistakes = 0;
+
+      let wordIdCounter = 0;
+      const htmlParagraphs = spottingParagraphs.map(para => {
+        const tokens = para.split(/\s+/);
+        const renderedTokens = tokens.map(tok => {
+          const isTarget = tok.startsWith('[') && tok.includes(']');
+          let cleanDisplay = tok;
+          let trailingPunct = '';
+
+          if (isTarget) {
+            const closeIdx = tok.indexOf(']');
+            cleanDisplay = tok.slice(1, closeIdx);
+            trailingPunct = tok.slice(closeIdx + 1);
+            totalSpotTargets++;
+          }
+
+          wordIdCounter++;
+          const wid = `spot-w-${wordIdCounter}`;
+          return `<span id="${wid}" data-target="${isTarget ? 'true' : 'false'}" onclick="handleSpotClick('${wid}')" class="spot-word">${cleanDisplay}</span>${trailingPunct}`;
+        });
+        return `<p>${renderedTokens.join(' ')}</p>`;
+      });
+
+      container.innerHTML = htmlParagraphs.join('');
+      updateSpotScore();
+    }
+
+    function updateSpotScore() {
+      document.getElementById('spot-score-badge').textContent = `${foundSpotTargets} / ${totalSpotTargets}`;
+    }
+
+    function handleSpotClick(wid) {
+      const el = document.getElementById(wid);
+      if (!el || el.classList.contains('found')) return;
+
+      if (el.dataset.target === 'true') {
+        el.classList.add('found');
+        foundSpotTargets++;
+        updateSpotScore();
+        playSound('success');
+
+        if (foundSpotTargets === totalSpotTargets) {
+          const totalClicks = totalSpotTargets + spotMistakes;
+          const accuracy = Math.round((totalSpotTargets / totalClicks) * 100);
+          const msg = spotMistakes === 0
+            ? "100% Flawless First Try! You spotted every single Past Simple verb across the entire biography."
+            : `You found all ${totalSpotTargets} Past Simple verbs with ${spotMistakes} extra click${spotMistakes === 1 ? '' : 's'}.`;
+          setTimeout(() => {
+            showCongratsModal("Past Simple Detective!", msg, `Spotting Accuracy: ${accuracy}% • Extra Clicks: ${spotMistakes}`, "tab-gaps");
+          }, 400);
+        }
+      } else {
+        spotMistakes++;
+        playSound('error');
+        el.classList.add('wrong-flash');
+        setTimeout(() => el.classList.remove('wrong-flash'), 400);
+      }
+    }
+
+    function giveSpottingHint() {
+      const unfound = Array.from(document.querySelectorAll('.spot-word[data-target="true"]:not(.found)'));
+      if (unfound.length === 0) return;
+      const target = unfound[0];
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      target.style.outline = '3px solid #FFC329';
+      target.style.backgroundColor = '#FEF08A';
+      setTimeout(() => {
+        if (!target.classList.contains('found')) {
+          target.style.outline = 'none';
+          target.style.backgroundColor = '';
+        }
+      }, 2200);
+    }
+
+    function resetSpotting() {
+      buildSpottingPassage();
+    }
+
+    /* =========================================================
+       TAB 4 DATA & LOGIC: 10 IRREGULAR VERBS FILL IN THE GAPS
+       (10 Irregular Past Simple verbs from the text:
+        withdraw, arise, seek, fall, undertake,
+        speak, overcome, spend, pay, take)
+       ========================================================= */
+    const irregularGapsBase = [
+      {
+        id: 1,
+        before: "Refusing to compromise his ethical values, Favaloro",
+        baseVerb: "withdraw",
+        after: "his application from the hospital in La Plata.",
+        answer: "withdrew",
+        hint: "Past Simple of 'withdraw' (starts with w-i-t-h-d-r...)."
+      },
+      {
+        id: 2,
+        before: "Soon after he left the hospital, an unexpected opportunity",
+        baseVerb: "arise",
+        after: "in the rural town of Jacinto Arauz.",
+        answer: "arose",
+        hint: "Follows the same pattern as 'rise → rose' (5 letters)."
+      },
+      {
+        id: 3,
+        before: "Together with his brother Juan José, he",
+        baseVerb: "seek",
+        after: "to improve healthcare conditions in La Pampa.",
+        answer: "sought",
+        hint: "Rhymes with 'bought' and 'thought' (6 letters)."
+      },
+      {
+        id: 4,
+        before: "Thanks to preventive medicine and hygiene campaigns, infant mortality",
+        baseVerb: "fall",
+        after: "dramatically in the region.",
+        answer: "fell",
+        hint: "Past Simple of 'fall' (4 letters, starts with f-e...)."
+      },
+      {
+        id: 5,
+        before: "In 1962, Favaloro moved to the United States and",
+        baseVerb: "undertake",
+        after: "a demanding specialization in chest surgery.",
+        answer: "undertook",
+        hint: "Compound verb with 'take → took' (9 letters)."
+      },
+      {
+        id: 6,
+        before: "When he first arrived at the Cleveland Clinic, he",
+        baseVerb: "speak",
+        after: "very little English.",
+        answer: "spoke",
+        hint: "Past Simple of 'speak' (5 letters, s-p-o-k-e)."
+      },
+      {
+        id: 7,
+        before: "Through persistence and daily study, he quickly",
+        baseVerb: "overcome",
+        after: "the language barrier.",
+        answer: "overcame",
+        hint: "Compound verb with 'come → came' (8 letters)."
+      },
+      {
+        id: 8,
+        before: "He",
+        baseVerb: "spend",
+        after: "countless hours examining coronary artery images before his 1967 breakthrough.",
+        answer: "spent",
+        hint: "Ends in '-t' instead of '-d' (5 letters)."
+      },
+      {
+        id: 9,
+        before: "All their hard work in hygiene and prevention finally",
+        baseVerb: "pay",
+        after: "off when infections fell considerably.",
+        answer: "paid",
+        hint: "Past Simple of 'pay' (4 letters, p-a-i-d)."
+      },
+      {
+        id: 10,
+        before: "Overwhelmed by the financial crisis, the cardiologist tragically",
+        baseVerb: "take",
+        after: "his own life in July 2000.",
+        answer: "took",
+        hint: "Past Simple of 'take' (4 letters)."
+      }
+    ];
+
+    let gapsItems = [];
+    let gapsSolvedCount = 0;
+    let gapsMistakes = 0;
+
+    function resetGaps(doShuffle = false) {
+      gapsItems = doShuffle ? shuffleArray(irregularGapsBase) : [...irregularGapsBase];
+      gapsSolvedCount = 0;
+      gapsMistakes = 0;
+      updateGapsScore();
+      renderGaps();
+    }
+
+    function updateGapsScore() {
+      document.getElementById('gaps-score-badge').textContent = `${gapsSolvedCount} / ${gapsItems.length}`;
+    }
+
+    function renderGaps() {
+      const container = document.getElementById('gaps-container');
+      container.innerHTML = gapsItems.map((item, idx) => {
+        const num = idx + 1;
+        const total = gapsItems.length;
+        return `
+          <div id="gap-card-${item.id}" class="bg-white rounded-2xl p-5 shadow-sm border-2 border-slate-200 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-block bg-[#D9EEF4] text-[#0B2E59] text-xs font-extrabold px-3 py-1 rounded-full">Sentence ${num} of ${total}</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="toggleGapHint(${item.id})"
+                          class="inline-flex items-center gap-1 bg-[#FFC329] hover:bg-[#eab01e] text-[#0B2E59] text-xs font-extrabold px-2.5 py-1 rounded-lg transition cursor-pointer">
+                    <span>💡</span>
+                    <span>Hint</span>
+                  </button>
+                  <button type="button" id="gap-listen-${item.id}" onclick="speakGapSentence(${item.id})"
+                          style="display:none;"
+                          class="inline-flex items-center gap-1 bg-[#15B7B4] hover:bg-[#129e9b] text-white text-xs font-bold px-2.5 py-1 rounded-lg transition cursor-pointer">
+                    <span>🔊</span>
+                    <span>Listen</span>
+                  </button>
+                </div>
+              </div>
+
+              <p class="text-base text-slate-800 leading-relaxed font-medium">
+                ${item.before}
+                <span class="inline-flex items-center gap-1.5 my-1">
+                  <input type="text"
+                         id="gap-input-${item.id}"
+                         autocomplete="off"
+                         spellcheck="false"
+                         placeholder="..."
+                         oninput="checkGapInput(${item.id}, false)"
+                         onblur="checkGapInput(${item.id}, true)"
+                         class="w-32 sm:w-36 px-2.5 py-1 text-center font-bold text-[#0B2E59] bg-[#F8F6EF] border-2 border-[#15B7B4] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0B2E59] transition" />
+                  <span class="text-xs font-extrabold text-[#15B7B4] bg-[#D9EEF4] px-2 py-0.5 rounded-md">(${item.baseVerb})</span>
+                </span>
+                ${item.after}
+              </p>
+            </div>
+
+            <div id="gap-hint-${item.id}" class="hidden mt-3 text-xs font-semibold text-[#0B2E59] bg-[#F8F6EF] border border-[#FFC329] rounded-xl px-3 py-2">
+              💡 ${item.hint}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleGapHint(id) {
+      const el = document.getElementById(`gap-hint-${id}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function speakGapSentence(id) {
+      const item = gapsItems.find(i => i.id === id);
+      if (!item) return;
+      speakText(`${item.before} ${item.answer} ${item.after}`);
+    }
+
+    function checkGapInput(id, isBlur) {
+      const card = document.getElementById(`gap-card-${id}`);
+      if (card.dataset.solved === 'true') return;
+
+      const item = gapsItems.find(i => i.id === id);
+      const inputEl = document.getElementById(`gap-input-${id}`);
+      const val = inputEl.value.trim().toLowerCase();
+      const target = item.answer.toLowerCase();
+
+      if (val === target) {
+        card.dataset.solved = 'true';
+        card.classList.remove('border-slate-200');
+        card.classList.add('border-emerald-500', 'bg-emerald-50/20');
+
+        inputEl.value = item.answer;
+        inputEl.disabled = true;
+        inputEl.classList.remove('bg-[#F8F6EF]', 'border-[#15B7B4]', 'border-red-500', 'bg-red-50', 'text-red-700');
+        inputEl.classList.add('bg-emerald-100', 'border-emerald-600', 'text-emerald-900');
+
+        const listenBtn = document.getElementById(`gap-listen-${id}`);
+        if (listenBtn) listenBtn.style.display = 'inline-flex';
+
+        playSound('success');
+        gapsSolvedCount++;
+        updateGapsScore();
+
+        if (gapsSolvedCount === gapsItems.length) {
+          const totalAttempts = gapsItems.length + gapsMistakes;
+          const accuracy = Math.round((gapsItems.length / totalAttempts) * 100);
+          const msg = gapsMistakes === 0
+            ? "100% Flawless First Try! You recalled all 10 irregular Past Simple verbs accurately."
+            : `You completed all 10 irregular verbs with ${gapsMistakes} spelling or form correction${gapsMistakes === 1 ? '' : 's'}.`;
+          setTimeout(() => {
+            showCongratsModal("Irregular Verbs Mastered!", msg, `Accuracy Score: ${accuracy}% • Corrections: ${gapsMistakes}`, "tab-dictation");
+          }, 450);
+        }
+      } else if (val.length >= target.length || (isBlur && val.length > 0)) {
+        if (inputEl.dataset.lastWrong !== val) {
+          inputEl.dataset.lastWrong = val;
+          gapsMistakes++;
+          playSound('error');
+        }
+        inputEl.classList.remove('border-[#15B7B4]', 'bg-[#F8F6EF]');
+        inputEl.classList.add('border-red-500', 'bg-red-50', 'text-red-700');
+      } else {
+        inputEl.classList.remove('border-red-500', 'bg-red-50', 'text-red-700');
+        inputEl.classList.add('border-[#15B7B4]', 'bg-[#F8F6EF]');
+      }
+    }
+
+    /* =========================================================
+       TAB 5 DATA & LOGIC: DICTATION PRACTICE (10 NEW CONTEXT
+       SENTENCES IN PAST SIMPLE & PAST CONTINUOUS WITH 10 OTHER
+       BIOGRAPHY VERBS + 3 CONTEXT QUESTIONS)
+       10 Biography Verbs used here (NOT in Tab 4's 10 irregulars):
+       1. study      2. develop   3. remain    4. equip      5. encourage
+       6. operate    7. create    8. publish   9. return    10. prove
+       ========================================================= */
+    const dictationItemsBase = [
+      {
+        id: 1,
+        verb: "study",
+        sentence: "While Clara was studying architecture in Córdoba, she worked part-time.",
+        hint: "Past Continuous ('was studying') + Past Simple ('worked') (10 words)."
+      },
+      {
+        id: 2,
+        verb: "develop",
+        sentence: "The young software team developed a useful app for local farmers.",
+        hint: "Past Simple of 'develop' + noun phrase (11 words)."
+      },
+      {
+        id: 3,
+        verb: "remain",
+        sentence: "Despite the heavy storm, hundreds of volunteers remained at the shelter.",
+        hint: "Starts with 'Despite the heavy storm,' + Past Simple of 'remain' (11 words)."
+      },
+      {
+        id: 4,
+        verb: "equip",
+        sentence: "Local engineers equipped the rural school with new solar panels.",
+        hint: "Past Simple of 'equip' (double 'p' in 'equipped') + 'with' (10 words)."
+      },
+      {
+        id: 5,
+        verb: "encourage",
+        sentence: "Our science teacher always encouraged students to ask good questions.",
+        hint: "Adverb 'always' + Past Simple of 'encourage' (10 words)."
+      },
+      {
+        id: 6,
+        verb: "operate",
+        sentence: "The veterinary surgeon operated on the injured horse last night.",
+        hint: "Past Simple 'operated on' + time expression 'last night' (10 words)."
+      },
+      {
+        id: 7,
+        verb: "create",
+        sentence: "While the musicians were rehearsing, the artist created a colourful poster.",
+        hint: "Past Continuous ('were rehearsing') + Past Simple ('created') (11 words)."
+      },
+      {
+        id: 8,
+        verb: "publish",
+        sentence: "She published her first travel book after visiting Patagonia.",
+        hint: "Past Simple of 'publish' + 'her first travel book' (9 words)."
+      },
+      {
+        id: 9,
+        verb: "return",
+        sentence: "After two years in Madrid, Martín returned to his hometown.",
+        hint: "Starts with 'After two years in Madrid,' + Past Simple of 'return' (10 words)."
+      },
+      {
+        id: 10,
+        verb: "prove",
+        sentence: "The emergency plan proved essential when the power went out.",
+        hint: "Past Simple of 'prove' + 'when' + irregular Past Simple 'went' (10 words)."
+      }
+    ];
+
+    const dictationContextQuestions = [
+      {
+        id: 101,
+        question: "In Sentence 1 ('While Clara was studying architecture in Córdoba, she worked part-time'), why is 'was studying' in Past Continuous?",
+        options: [
+          { key: "a", text: "Because her university studies were an ongoing background situation during that period." },
+          { key: "b", text: "Because she finished studying before she moved to Córdoba." },
+          { key: "c", text: "Because she is still studying architecture right now." }
+        ],
+        correct: "a",
+        explanation: "Past Continuous ('was studying') describes the longer period in progress in the past."
+      },
+      {
+        id: 102,
+        question: "Look at Sentence 7 ('While the musicians were rehearsing, the artist created a colourful poster'). Which verb describes a completed action?",
+        options: [
+          { key: "a", text: "were rehearsing (Past Continuous)" },
+          { key: "b", text: "created (Past Simple)" },
+          { key: "c", text: "Neither of them happened in the past." }
+        ],
+        correct: "b",
+        explanation: "'Created' is in Past Simple and expresses a completed action while the rehearsal was in progress."
+      },
+      {
+        id: 103,
+        question: "In Sentence 10 ('The emergency plan proved essential when the power went out'), what is the base form of 'went'?",
+        options: [
+          { key: "a", text: "want" },
+          { key: "b", text: "win" },
+          { key: "c", text: "go" }
+        ],
+        correct: "c",
+        explanation: "'Went' is the irregular Past Simple form of 'go' ('go out' = stop working / turn off)."
+      }
+    ];
+
+    let dictItems = [];
+    let dictSolvedCount = 0;
+    let dictContextSolvedCount = 0;
+    let dictMistakes = 0;
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .replace(/[.,!?;:"'’“”]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function resetDictation(doShuffle = false) {
+      dictItems = doShuffle ? shuffleArray(dictationItemsBase) : [...dictationItemsBase];
+      dictSolvedCount = 0;
+      dictContextSolvedCount = 0;
+      dictMistakes = 0;
+      updateDictScore();
+      renderDictation();
+      renderDictationContextQuestions();
+    }
+
+    function updateDictScore() {
+      const total = dictItems.length + dictationContextQuestions.length;
+      const done = dictSolvedCount + dictContextSolvedCount;
+      document.getElementById('dict-score-badge').textContent = `${done} / ${total}`;
+    }
+
+    function renderDictation() {
+      const container = document.getElementById('dictation-container');
+      container.innerHTML = dictItems.map((item, idx) => {
+        const num = idx + 1;
+        const total = dictItems.length;
+        return `
+          <div id="dict-card-${item.id}" class="bg-white rounded-2xl p-5 shadow-sm border-2 border-slate-200 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="inline-block bg-[#D9EEF4] text-[#0B2E59] text-xs font-extrabold px-3 py-1 rounded-full">Sentence ${num} of ${total}</span>
+                <span class="inline-block bg-[#F8F6EF] border border-slate-300 text-[#0B2E59] text-xs font-bold px-2.5 py-0.5 rounded-md">Biography verb: <em>${item.verb}</em></span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="speakDictation(${item.id})"
+                        class="inline-flex items-center gap-1.5 bg-[#0B2E59] hover:bg-[#14437c] text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
+                  <span>🔊</span>
+                  <span>Listen</span>
+                </button>
+                <button type="button" onclick="toggleDictHint(${item.id})"
+                        class="inline-flex items-center gap-1 bg-[#FFC329] hover:bg-[#eab01e] text-[#0B2E59] text-xs font-extrabold px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+                  <span>💡</span>
+                  <span>Hint</span>
+                </button>
+                <button type="button" onclick="revealNextDictLetter(${item.id})"
+                        class="inline-flex items-center gap-1 bg-[#15B7B4] hover:bg-[#129e9b] text-white text-xs font-extrabold px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+                  <span>+1 Letter</span>
+                </button>
+              </div>
+            </div>
+
+            <input type="text"
+                   id="dict-input-${item.id}"
+                   autocomplete="off"
+                   spellcheck="false"
+                   placeholder="Type what you hear..."
+                   oninput="checkDictationInput(${item.id}, false)"
+                   onblur="checkDictationInput(${item.id}, true)"
+                   class="w-full px-4 py-2.5 text-sm sm:text-base font-semibold text-[#0B2E59] bg-[#F8F6EF] border-2 border-[#15B7B4] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0B2E59] transition" />
+
+            <div id="dict-hint-${item.id}" class="hidden mt-2.5 text-xs font-semibold text-[#0B2E59] bg-[#F8F6EF] border border-[#FFC329] rounded-xl px-3 py-2">
+              💡 ${item.hint}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function speakDictation(id) {
+      const item = dictItems.find(i => i.id === id);
+      if (item) speakText(item.sentence);
+    }
+
+    function toggleDictHint(id) {
+      const el = document.getElementById(`dict-hint-${id}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function revealNextDictLetter(id) {
+      const card = document.getElementById(`dict-card-${id}`);
+      if (card.dataset.solved === 'true') return;
+
+      const item = dictItems.find(i => i.id === id);
+      const inputEl = document.getElementById(`dict-input-${id}`);
+      const current = inputEl.value;
+      const target = item.sentence;
+
+      let matchLen = 0;
+      while (matchLen < current.length && matchLen < target.length && current[matchLen].toLowerCase() === target[matchLen].toLowerCase()) {
+        matchLen++;
+      }
+
+      if (matchLen < target.length) {
+        inputEl.value = target.slice(0, matchLen + 1);
+        inputEl.focus();
+        checkDictationInput(id, false);
+      }
+    }
+
+    function checkDictationInput(id, isBlur) {
+      const card = document.getElementById(`dict-card-${id}`);
+      if (card.dataset.solved === 'true') return;
+
+      const item = dictItems.find(i => i.id === id);
+      const inputEl = document.getElementById(`dict-input-${id}`);
+      const userNorm = normalizeText(inputEl.value);
+      const targetNorm = normalizeText(item.sentence);
+
+      if (userNorm === targetNorm) {
+        card.dataset.solved = 'true';
+        card.classList.remove('border-slate-200');
+        card.classList.add('border-emerald-500', 'bg-emerald-50/20');
+
+        inputEl.value = item.sentence;
+        inputEl.disabled = true;
+        inputEl.classList.remove('bg-[#F8F6EF]', 'border-[#15B7B4]', 'border-red-500', 'bg-red-50', 'text-red-700');
+        inputEl.classList.add('bg-emerald-100', 'border-emerald-600', 'text-emerald-900');
+
+        playSound('success');
+        dictSolvedCount++;
+        updateDictScore();
+        checkAllDictationCompleted();
+      } else if (isBlur && userNorm.length > 0) {
+        if (inputEl.dataset.lastWrong !== userNorm) {
+          inputEl.dataset.lastWrong = userNorm;
+          dictMistakes++;
+          playSound('error');
+        }
+        inputEl.classList.remove('border-[#15B7B4]', 'bg-[#F8F6EF]');
+        inputEl.classList.add('border-red-500', 'bg-red-50', 'text-red-700');
+      } else {
+        inputEl.classList.remove('border-red-500', 'bg-red-50', 'text-red-700');
+        inputEl.classList.add('border-[#15B7B4]', 'bg-[#F8F6EF]');
+      }
+    }
+
+    function renderDictationContextQuestions() {
+      const container = document.getElementById('dictation-questions-container');
+      container.innerHTML = dictationContextQuestions.map((q, idx) => {
+        const num = idx + 1;
+        const total = dictationContextQuestions.length;
+        const optsHtml = q.options.map(opt => `
+          <button type="button"
+                  id="dctx-opt-${q.id}-${opt.key}"
+                  onclick="selectDictContextOption(${q.id}, '${opt.key}')"
+                  class="dctx-opt-btn-${q.id} w-full text-left p-3 rounded-xl border-2 border-slate-200 hover:border-[#15B7B4] hover:bg-[#F8F6EF] transition flex items-start gap-2.5 cursor-pointer">
+            <span class="w-6 h-6 rounded-md bg-[#D9EEF4] text-[#0B2E59] font-extrabold text-xs flex items-center justify-center flex-shrink-0 uppercase mt-0.5">${opt.key}</span>
+            <span class="text-sm text-slate-800 font-medium">${opt.text}</span>
+          </button>
+        `).join('');
+
+        return `
+          <div id="dctx-card-${q.id}" class="bg-white rounded-2xl p-5 shadow-sm border-2 border-slate-200 transition">
+            <div class="mb-2.5">
+              <span class="inline-block bg-[#D9EEF4] text-[#0B2E59] text-xs font-extrabold px-3 py-1 rounded-full">Question ${num} of ${total}</span>
+            </div>
+            <h4 class="text-base font-bold text-[#0B2E59] mb-3">${q.question}</h4>
+            <div class="space-y-2">${optsHtml}</div>
+            <div id="dctx-feedback-${q.id}" class="hidden mt-3 p-3 rounded-xl text-xs sm:text-sm font-semibold"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectDictContextOption(qId, chosenKey) {
+      const card = document.getElementById(`dctx-card-${qId}`);
+      if (card.dataset.solved === 'true') return;
+
+      const q = dictationContextQuestions.find(item => item.id === qId);
+      const btn = document.getElementById(`dctx-opt-${qId}-${chosenKey}`);
+      const feedbackEl = document.getElementById(`dctx-feedback-${qId}`);
+
+      if (chosenKey === q.correct) {
+        card.dataset.solved = 'true';
+        card.classList.remove('border-slate-200');
+        card.classList.add('border-emerald-500', 'bg-emerald-50/20');
+
+        document.querySelectorAll(`.dctx-opt-btn-${qId}`).forEach(b => {
+          b.disabled = true;
+          b.classList.remove('hover:border-[#15B7B4]', 'hover:bg-[#F8F6EF]', 'cursor-pointer');
+          b.classList.add('opacity-70');
+        });
+
+        btn.classList.remove('opacity-70', 'border-slate-200');
+        btn.classList.add('border-emerald-600', 'bg-emerald-100/80');
+        btn.querySelector('span:first-child').classList.remove('bg-[#D9EEF4]', 'text-[#0B2E59]');
+        btn.querySelector('span:first-child').classList.add('bg-emerald-600', 'text-white');
+
+        feedbackEl.classList.remove('hidden', 'bg-red-50', 'text-red-800');
+        feedbackEl.classList.add('bg-emerald-100', 'text-emerald-900', 'border', 'border-emerald-300');
+        feedbackEl.innerHTML = `✅ <strong>Spot on!</strong> ${q.explanation}`;
+
+        playSound('success');
+        dictContextSolvedCount++;
+        updateDictScore();
+        checkAllDictationCompleted();
+      } else {
+        dictMistakes++;
+        playSound('error');
+        btn.classList.add('border-red-500', 'bg-red-50', 'shake-card');
+        setTimeout(() => btn.classList.remove('shake-card'), 400);
+
+        feedbackEl.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900');
+        feedbackEl.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200');
+        feedbackEl.innerHTML = `❌ Not quite — listen again to the Past Simple / Continuous forms and choose another option.`;
+      }
+    }
+
+    function checkAllDictationCompleted() {
+      const total = dictItems.length + dictationContextQuestions.length;
+      const done = dictSolvedCount + dictContextSolvedCount;
+      if (done === total) {
+        const totalAttempts = total + dictMistakes;
+        const accuracy = Math.round((total / totalAttempts) * 100);
+        const msg = dictMistakes === 0
+          ? "100% Flawless First Try! You completed all 10 dictations and context questions without a single mistake."
+          : `You completed the entire Dictation & Context section with ${dictMistakes} correction${dictMistakes === 1 ? '' : 's'}.`;
+        setTimeout(() => {
+          showCongratsModal("Full Activity Completed!", msg, `Final Accuracy: ${accuracy}% • Corrections: ${dictMistakes}`, null);
+        }, 450);
+      }
+    }
+
+    /* =========================================================
+       INITIALIZE ALL EXERCISES ON PAGE LOAD
+       ========================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderGrammarCards();
+      resetComprehension(false);
+      buildSpottingPassage();
+      resetGaps(false);
+      resetDictation(false);
+    });
+  </script>
+</body>
+</html>
