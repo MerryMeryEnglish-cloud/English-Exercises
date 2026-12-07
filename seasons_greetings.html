@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Season's Greetings | Merry Mery English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --navy: #0B2E59;
+            --turquoise: #15B7B4;
+            --yellow: #FFC329;
+            --ivory: #F8F6EF;
+            --sky: #D9EEF4;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --error: #dc2626;
+            --error-bg: #fee2e2;
+        }
+
+        body {
+            font-family: 'Nunito Sans', 'Poppins', sans-serif;
+            background-color: var(--ivory);
+            color: var(--navy);
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: 'Fredoka', 'Baloo 2', sans-serif;
+        }
+
+        /* Header */
+        .brand-header {
+            background: linear-gradient(135deg, #0B2E59 0%, #12437d 100%);
+            color: #ffffff;
+            border-bottom: 4px solid var(--turquoise);
+        }
+
+        .logo-img {
+            width: 56px;
+            height: 56px;
+            border-radius: 9999px;
+            border: 3px solid var(--turquoise);
+            background-color: #ffffff;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .header-control-box {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            padding: 6px 10px;
+        }
+
+        .header-btn {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 8px 14px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .header-btn:hover {
+            background: var(--turquoise);
+            border-color: var(--turquoise);
+            color: var(--navy);
+        }
+
+        /* Tabs */
+        .tabs-bar {
+            background: #ffffff;
+            border-bottom: 2px solid var(--sky);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 2px 8px rgba(11, 46, 89, 0.06);
+        }
+
+        .tab-btn {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.65rem 1.1rem;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            background: var(--ivory);
+            color: var(--navy);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            background: var(--sky);
+        }
+
+        .tab-btn.active {
+            background: var(--navy);
+            color: #ffffff;
+            border-color: var(--turquoise);
+            box-shadow: 0 3px 8px rgba(11, 46, 89, 0.2);
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Listen Buttons */
+        .listen-btn {
+            background: var(--sky);
+            color: var(--navy);
+            border: 1.5px solid var(--turquoise);
+            border-radius: 9999px;
+            padding: 0.4rem 0.95rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .listen-btn:hover {
+            background: var(--turquoise);
+            color: #ffffff;
+        }
+
+        .listen-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 9999px;
+            background: var(--sky);
+            border: 1.5px solid var(--turquoise);
+            color: var(--navy);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .listen-circle:hover {
+            background: var(--turquoise);
+            color: #ffffff;
+            transform: scale(1.06);
+        }
+
+        /* Cards */
+        .mme-card {
+            background: #ffffff;
+            border: 2px solid var(--sky);
+            border-radius: 18px;
+            box-shadow: 0 4px 14px rgba(11, 46, 89, 0.05);
+        }
+
+        /* Word Bank Sticky */
+        .sticky-bank {
+            position: -webkit-sticky;
+            position: sticky;
+            top: var(--tabs-height, 68px);
+            z-index: 35;
+            background: #ffffff;
+            border: 2px solid var(--turquoise);
+            border-radius: 16px;
+            padding: 0.9rem 1rem;
+            box-shadow: 0 8px 22px rgba(11, 46, 89, 0.14);
+        }
+
+        .word-chip {
+            background: var(--ivory);
+            border: 2px solid var(--navy);
+            color: var(--navy);
+            font-weight: 700;
+            padding: 0.4rem 0.9rem;
+            border-radius: 9999px;
+            cursor: grab;
+            user-select: none;
+            transition: all 0.15s ease;
+            font-size: 0.92rem;
+        }
+
+        .word-chip:hover:not(.used) {
+            background: var(--yellow);
+            transform: translateY(-1px);
+        }
+
+        .word-chip.selected-chip {
+            background: var(--turquoise);
+            color: #ffffff;
+            border-color: var(--navy);
+            transform: scale(1.05);
+        }
+
+        .word-chip.used {
+            text-decoration: line-through;
+            opacity: 0.42;
+            cursor: not-allowed;
+            background: #e2e8f0;
+            border-color: #94a3b8;
+            color: #64748b;
+        }
+
+        .drop-input {
+            border: 2px dashed var(--turquoise);
+            background: var(--ivory);
+            color: var(--navy);
+            font-weight: 700;
+            border-radius: 8px;
+            padding: 0.25rem 0.6rem;
+            min-width: 135px;
+            text-align: center;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .drop-input:focus {
+            border-style: solid;
+            border-color: var(--navy);
+            background: #ffffff;
+        }
+
+        .drop-input.correct-state {
+            border: 2px solid var(--success);
+            background: var(--success-bg);
+            color: #14532d;
+        }
+
+        .drop-input.error-state {
+            border: 2px solid var(--error);
+            background: var(--error-bg);
+            color: #7f1d1d;
+            animation: shake 0.3s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Quiz & Select options */
+        .quiz-opt {
+            border: 2px solid var(--sky);
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            width: 100%;
+        }
+
+        .quiz-opt:hover:not(:disabled) {
+            border-color: var(--turquoise);
+            background: var(--ivory);
+        }
+
+        .quiz-opt.opt-correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: #14532d;
+        }
+
+        .quiz-opt.opt-wrong {
+            border-color: var(--error);
+            background: var(--error-bg);
+            color: #7f1d1d;
+            animation: shake 0.3s ease;
+        }
+
+        .mme-select {
+            border: 2px solid var(--turquoise);
+            border-radius: 10px;
+            padding: 0.5rem 0.75rem;
+            background: #ffffff;
+            color: var(--navy);
+            font-weight: 600;
+            width: 100%;
+            outline: none;
+        }
+
+        .mme-select.sel-correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: #14532d;
+        }
+
+        .mme-select.sel-wrong {
+            border-color: var(--error);
+            background: var(--error-bg);
+            color: #7f1d1d;
+            animation: shake 0.3s ease;
+        }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 46, 89, 0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 110;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- HEADER -->
+<header class="brand-header px-4 py-4 md:px-8">
+    <div class="max-w-6xl mx-auto w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Left: Logo & Title -->
+        <div class="flex items-center gap-3.5">
+            <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.style.display='none'">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="font-heading text-xl md:text-2xl font-bold tracking-wide text-white">Merry Mery English</span>
+                    <span class="hidden sm:inline-block text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#FFC329] text-[#0B2E59]">Season's Greetings</span>
+                </div>
+                <p class="text-sm text-[#D9EEF4] font-medium">Interactive Communication, Register &amp; Listening • Festive Messages</p>
+            </div>
+        </div>
+
+        <!-- Right: Voice Selector + Dictionary + Help + Home -->
+        <div class="flex flex-wrap items-center gap-2.5 lg:ml-auto justify-end">
+            <div class="header-control-box flex items-center gap-2">
+                <label for="voice-select" class="text-sm font-bold text-white whitespace-nowrap">🎙️ Voice:</label>
+                <select id="voice-select" class="bg-white text-[#0B2E59] font-semibold text-sm rounded-lg px-2.5 py-1 outline-none cursor-pointer">
+                    <option value="uk-f">British Female (UK)</option>
+                    <option value="uk-m">British Male (UK)</option>
+                    <option value="us-f">American Female (US)</option>
+                    <option value="us-m">American Male (US)</option>
+                </select>
+            </div>
+            <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="header-btn">
+                📖 Dictionary
+            </a>
+            <button type="button" onclick="openHelpModal()" class="header-btn">
+                ❓ Help
+            </button>
+            <a href="index.html" class="header-btn">
+                🏠 Home
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- TABS NAVIGATION -->
+<nav class="tabs-bar px-4 py-3">
+    <div class="max-w-6xl mx-auto flex flex-wrap justify-center gap-2">
+        <button type="button" class="tab-btn active" data-tab="tab-examples" onclick="switchTab('tab-examples')">1. Examples &amp; Audio</button>
+        <button type="button" class="tab-btn" data-tab="tab-closings" onclick="switchTab('tab-closings')">2. Sign-offs &amp; Chunks</button>
+        <button type="button" class="tab-btn" data-tab="tab-ex1" onclick="switchTab('tab-ex1')">3. Practice 1: Context</button>
+        <button type="button" class="tab-btn" data-tab="tab-ex2" onclick="switchTab('tab-ex2')">4. Practice 2: Tone Makeover</button>
+        <button type="button" class="tab-btn" data-tab="tab-ex3" onclick="switchTab('tab-ex3')">5. Practice 3: Collocations &amp; Order</button>
+        <button type="button" class="tab-btn" data-tab="tab-ex4" onclick="switchTab('tab-ex4')">6. Practice 4: Dictation</button>
+    </div>
+</nav>
+
+<!-- MAIN CONTAINER -->
+<main class="max-w-6xl mx-auto px-4 py-7">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: EXAMPLES & AUDIO                                   -->
+    <!-- ========================================================= -->
+    <section id="tab-examples" class="tab-panel active space-y-8">
+        
+        <!-- SECTION 1: FORMAL EMAIL -->
+        <div class="mme-card p-6 md:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#D9EEF4] text-[#0B2E59]">Part 1 • Professional &amp; Corporate</span>
+                <span class="text-xs font-bold text-[#15B7B4]">UK &amp; US Standard</span>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-bold text-[#0B2E59] mb-1">✉️ Formal Greetings for Email</h2>
+            <p class="text-slate-600 mb-6">Ideal for clients, managers, directors, or corporate contacts where warmth must stay polished and respectful.</p>
+
+            <!-- Featured Screenshot + Model Example -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-[#F8F6EF] border-2 border-[#D9EEF4] rounded-2xl p-5 mb-6">
+                <div class="lg:col-span-6">
+                    <img src="Correo navideño con cálidos deseos.png" alt="Formal Christmas Email Example to John" class="w-full max-h-80 object-contain rounded-xl shadow-md bg-white border border-slate-200 mx-auto">
+                </div>
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="inline-flex items-center gap-2 bg-[#FFC329] text-[#0B2E59] text-xs font-extrabold uppercase px-3 py-1 rounded-lg">
+                        ★ Model Example • Formal Email
+                    </div>
+                    <p class="text-lg font-semibold text-[#0B2E59] leading-relaxed bg-white p-4 rounded-xl border border-[#15B7B4]">
+                        "Wishing you a very Happy Christmas and a prosperous New Year filled with peace, health, and continued success."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <button type="button" class="listen-btn" onclick="speakText('Wishing you a very Happy Christmas and a prosperous New Year filled with peace, health, and continued success.')">
+                            🔊 Listen Example
+                        </button>
+                        <span class="text-xs text-slate-500 font-semibold">Sign-off used: <em>Warm regards,</em></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other 4 Formal Examples -->
+            <h3 class="text-lg font-bold text-[#0B2E59] mb-3">More Formal Email Greetings (Click Listen to practise pronunciation):</h3>
+            <div class="space-y-3" id="formal-list"></div>
+        </div>
+
+        <!-- SECTION 2: INFORMAL EMAIL -->
+        <div class="mme-card p-6 md:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#D9EEF4] text-[#0B2E59]">Part 2 • Friendly &amp; Approachable</span>
+                <span class="text-xs font-bold text-[#15B7B4]">Colleagues, Students &amp; Regular Clients</span>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-bold text-[#0B2E59] mb-1">💌 Informal Greetings for Email</h2>
+            <p class="text-slate-600 mb-6">Warm, relaxed, and upbeat—ideal for coworkers you know well, adult students, or friendly business contacts.</p>
+
+            <!-- Featured Screenshot + Model Example -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-[#F8F6EF] border-2 border-[#D9EEF4] rounded-2xl p-5 mb-6">
+                <div class="lg:col-span-6">
+                    <img src="Correo de felices fiestas de Mery.png" alt="Informal Christmas Email Example to Tom" class="w-full max-h-80 object-contain rounded-xl shadow-md bg-white border border-slate-200 mx-auto">
+                </div>
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="inline-flex items-center gap-2 bg-[#FFC329] text-[#0B2E59] text-xs font-extrabold uppercase px-3 py-1 rounded-lg">
+                        ★ Model Example • Informal Email
+                    </div>
+                    <p class="text-lg font-semibold text-[#0B2E59] leading-relaxed bg-white p-4 rounded-xl border border-[#15B7B4]">
+                        "Season’s greetings! Wishing you a wonderful time to slow down, enjoy your loved ones, and kick off the new year with great energy."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <button type="button" class="listen-btn" onclick="speakText('Season’s greetings! Wishing you a wonderful time to slow down, enjoy your loved ones, and kick off the new year with great energy.')">
+                            🔊 Listen Example
+                        </button>
+                        <span class="text-xs text-slate-500 font-semibold">Sign-off used: <em>All the best,</em></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other 4 Informal Email Examples -->
+            <h3 class="text-lg font-bold text-[#0B2E59] mb-3">More Informal Email Greetings:</h3>
+            <div class="space-y-3" id="informal-email-list"></div>
+        </div>
+
+        <!-- SECTION 3: WHATSAPP -->
+        <div class="mme-card p-6 md:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#D9EEF4] text-[#0B2E59]">Part 3 • Instant Messaging</span>
+                <span class="text-xs font-bold text-[#15B7B4]">Close Contacts, Friends &amp; Family</span>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-bold text-[#0B2E59] mb-1">📱 Informal Greetings for WhatsApp</h2>
+            <p class="text-slate-600 mb-6">Short, natural, and heartfelt messages designed to accompany a festive card or photo in a chat.</p>
+
+            <!-- Featured Screenshot + Model Example -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-[#F8F6EF] border-2 border-[#D9EEF4] rounded-2xl p-5 mb-6">
+                <div class="lg:col-span-5 flex justify-center">
+                    <img src="Chat de WhatsApp con Lucy.png" alt="WhatsApp Christmas Chat Example with Lucy" class="max-h-96 object-contain rounded-2xl shadow-md bg-white border border-slate-200">
+                </div>
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex items-center gap-2 bg-[#FFC329] text-[#0B2E59] text-xs font-extrabold uppercase px-3 py-1 rounded-lg">
+                        ★ Model Example • WhatsApp Chat
+                    </div>
+                    <p class="text-lg font-semibold text-[#0B2E59] leading-relaxed bg-white p-4 rounded-xl border border-[#15B7B4]">
+                        "Merry everything and a happy always! Sending you a huge hug this festive season—enjoy every moment with your loved ones ❤️🥂"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <button type="button" class="listen-btn" onclick="speakText('Merry everything and a happy always! Sending you a huge hug this festive season—enjoy every moment with your loved ones.')">
+                            🔊 Listen Example
+                        </button>
+                        <span class="text-xs text-slate-500 font-semibold">No formal sign-off needed in chat!</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other 4 WhatsApp Examples -->
+            <h3 class="text-lg font-bold text-[#0B2E59] mb-3">More WhatsApp Greetings:</h3>
+            <div class="space-y-3" id="whatsapp-list"></div>
+        </div>
+
+        <div class="flex justify-end">
+            <button type="button" onclick="switchTab('tab-closings')" class="bg-[#0B2E59] hover:bg-[#15B7B4] text-white hover:text-[#0B2E59] font-heading font-bold px-6 py-3 rounded-xl shadow transition">
+                Next: Sign-offs &amp; Chunks ➔
+            </button>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: SIGN-OFFS & ESSENTIAL CHUNKS (CARDS)               -->
+    <!-- ========================================================= -->
+    <section id="tab-closings" class="tab-panel space-y-8">
+        <div>
+            <h2 class="text-2xl md:text-3xl font-bold text-[#0B2E59] mb-2">✍️ How to Close Your Email: Choosing the Right Sign-off</h2>
+            <p class="text-slate-600 mb-6">In English, every closing carries a clear professional or emotional weight. Never use <strong>"Love,"</strong> in work or student emails!</p>
+
+            <!-- Grid Cards for Sign-offs (MME Style) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="signoff-cards-grid"></div>
+        </div>
+
+        <div>
+            <h2 class="text-2xl md:text-3xl font-bold text-[#0B2E59] mb-2">🔑 Essential Festive Chunks &amp; Vocabulary</h2>
+            <p class="text-slate-600 mb-6">Learn these natural multi-word blocks (<em>chunks</em>) so you never have to translate word for word.</p>
+
+            <!-- Grid Cards for Key Vocabulary (MME Style) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="vocab-cards-grid"></div>
+        </div>
+
+        <div class="flex justify-end">
+            <button type="button" onclick="switchTab('tab-ex1')" class="bg-[#0B2E59] hover:bg-[#15B7B4] text-white hover:text-[#0B2E59] font-heading font-bold px-6 py-3 rounded-xl shadow transition">
+                Next: Practice 1 (Context) ➔
+            </button>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: PRACTICE 1 - CONTEXT & RECIPIENT (8 ITEMS)         -->
+    <!-- ========================================================= -->
+    <section id="tab-ex1" class="tab-panel space-y-6">
+        <div class="mme-card p-6 md:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h2 class="text-2xl md:text-3xl font-bold text-[#0B2E59]">🎯 Practice 1: Who Gets Which Message?</h2>
+                <span id="ex1-progress" class="text-sm font-extrabold px-3 py-1 rounded-full bg-[#D9EEF4] text-[#0B2E59]">0 / 8 Completed</span>
+            </div>
+            <p class="text-slate-600 mb-6">Select the best greeting or sign-off for each real-life adult scenario. Items 1 &amp; 2 use your exact model examples to build confidence, followed by practical variations.</p>
+            
+            <div id="ex1-list" class="space-y-5"></div>
+
+            <div class="mt-8 pt-5 border-t-2 border-[#D9EEF4] flex flex-wrap items-center justify-between gap-4">
+                <button type="button" onclick="initEx1(true)" class="px-5 py-2.5 rounded-xl border-2 border-[#0B2E59] text-[#0B2E59] font-bold hover:bg-[#D9EEF4] transition cursor-pointer">
+                    🔄 Reset &amp; Shuffle
+                </button>
+                <button type="button" onclick="switchTab('tab-ex2')" class="bg-[#0B2E59] hover:bg-[#15B7B4] text-white hover:text-[#0B2E59] font-heading font-bold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">
+                    Next Exercise: Tone Makeover ➔
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: PRACTICE 2 - TONE MAKEOVER DRAG & DROP (8 ITEMS)   -->
+    <!-- ========================================================= -->
+    <section id="tab-ex2" class="tab-panel space-y-6">
+        <div class="mme-card p-6 md:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h2 class="text-2xl md:text-3xl font-bold text-[#0B2E59]">🔄 Practice 2: Tone Makeover (Drag &amp; Drop)</h2>
+                <span id="ex2-progress" class="text-sm font-extrabold px-3 py-1 rounded-full bg-[#D9EEF4] text-[#0B2E59]">0 / 8 Completed</span>
+            </div>
+            <p class="text-slate-600 mb-4">Drag a word or expression from the sticky Word Bank into the blank (or tap a chip and tap the blank). Audio unlocks automatically once each sentence is solved!</p>
+
+            <!-- Sticky Word Bank -->
+            <div class="sticky-bank mb-6">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-[#15B7B4] mb-2">Word Bank (Drag or Tap to Fill)</div>
+                <div id="ex2-word-bank" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div id="ex2-list" class="space-y-4"></div>
+
+            <div class="mt-8 pt-5 border-t-2 border-[#D9EEF4] flex flex-wrap items-center justify-between gap-4">
+                <button type="button" onclick="initEx2(true)" class="px-5 py-2.5 rounded-xl border-2 border-[#0B2E59] text-[#0B2E59] font-bold hover:bg-[#D9EEF4] transition cursor-pointer">
+                    🔄 Reset &amp; Shuffle
+                </button>
+                <button type="button" onclick="switchTab('tab-ex3')" class="bg-[#0B2E59] hover:bg-[#15B7B4] text-white hover:text-[#0B2E59] font-heading font-bold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">
+                    Next Exercise: Collocations &amp; Order ➔
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: PRACTICE 3 - COLLOCATIONS & MESSAGE ORDER (8 ITEMS)-->
+    <!-- ========================================================= -->
+    <section id="tab-ex3" class="tab-panel space-y-6">
+        <div class="mme-card p-6 md:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h2 class="text-2xl md:text-3xl font-bold text-[#0B2E59]">🧩 Practice 3: Collocations &amp; Message Order</h2>
+                <span id="ex3-progress" class="text-sm font-extrabold px-3 py-1 rounded-full bg-[#D9EEF4] text-[#0B2E59]">0 / 8 Completed</span>
+            </div>
+            <p class="text-slate-600 mb-6"><strong>Items 1–4:</strong> Match the natural English collocation halves. <strong>Items 5–8:</strong> Put the scrambled parts of each email or WhatsApp message into the right order (1st to 4th).</p>
+
+            <div id="ex3-list" class="space-y-6"></div>
+
+            <div class="mt-8 pt-5 border-t-2 border-[#D9EEF4] flex flex-wrap items-center justify-between gap-4">
+                <button type="button" onclick="initEx3(true)" class="px-5 py-2.5 rounded-xl border-2 border-[#0B2E59] text-[#0B2E59] font-bold hover:bg-[#D9EEF4] transition cursor-pointer">
+                    🔄 Reset &amp; Shuffle
+                </button>
+                <button type="button" onclick="switchTab('tab-ex4')" class="bg-[#0B2E59] hover:bg-[#15B7B4] text-white hover:text-[#0B2E59] font-heading font-bold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">
+                    Next Exercise: Dictation Practice ➔
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 6: PRACTICE 4 - DICTATION PRACTICE (8 ITEMS)          -->
+    <!-- ========================================================= -->
+    <section id="tab-ex4" class="tab-panel space-y-6">
+        <div class="mme-card p-6 md:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h2 class="text-2xl md:text-3xl font-bold text-[#0B2E59]">🎧 Practice 4: Listening &amp; Dictation</h2>
+                <span id="ex4-progress" class="text-sm font-extrabold px-3 py-1 rounded-full bg-[#D9EEF4] text-[#0B2E59]">0 / 8 Completed</span>
+            </div>
+            <p class="text-slate-600 mb-6">Click <strong>🔊 Listen</strong> and type the sentence you hear. Use <strong>💡 Hint</strong> for a vocabulary clue or <strong>+1 Letter</strong> if you get stuck. Validation is automatic!</p>
+
+            <div id="ex4-list" class="space-y-5"></div>
+
+            <div class="mt-8 pt-5 border-t-2 border-[#D9EEF4] flex flex-wrap items-center justify-between gap-4">
+                <button type="button" onclick="initEx4(true)" class="px-5 py-2.5 rounded-xl border-2 border-[#0B2E59] text-[#0B2E59] font-bold hover:bg-[#D9EEF4] transition cursor-pointer">
+                    🔄 Reset &amp; Shuffle
+                </button>
+                <button type="button" onclick="switchTab('tab-examples')" class="bg-[#0B2E59] hover:bg-[#15B7B4] text-white hover:text-[#0B2E59] font-heading font-bold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">
+                    Back to Examples ↺
+                </button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- HELP MODAL -->
+<div id="help-modal" class="modal-backdrop" onclick="if(event.target===this) closeHelpModal()">
+    <div class="bg-white border-4 border-[#15B7B4] rounded-2xl max-w-lg w-full p-6 md:p-7 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+            <h3 class="text-2xl font-bold text-[#0B2E59]">❓ How to Use This Lesson</h3>
+            <button type="button" onclick="closeHelpModal()" class="text-slate-400 hover:text-[#0B2E59] font-bold text-xl cursor-pointer">✕</button>
+        </div>
+        <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+            <li><strong>🎙️ Voice Selector:</strong> Switch anytime between British (UK) and American (US) Female/Male voices in the top bar. All audio buttons adapt immediately.</li>
+            <li><strong>⚡ Instant Feedback:</strong> There is no "Check" button! Every answer is evaluated automatically as soon as you select, drop, or finish typing it.</li>
+            <li><strong>🔊 Smart Audio Unlock:</strong> In gap-fill and ordering tasks, the <em>Listen</em> button unlocks once you solve the item correctly so you can focus on thinking first.</li>
+            <li><strong>💡 Hint &amp; +1 Letter:</strong> In Dictation Practice, use <em>Hint</em> for a clue or <em>+1 Letter</em> to reveal the next correct character.</li>
+        </ul>
+        <div class="pt-2 text-right">
+            <button type="button" onclick="closeHelpModal()" class="bg-[#0B2E59] text-white font-bold px-5 py-2 rounded-xl hover:bg-[#15B7B4] hover:text-[#0B2E59] transition cursor-pointer">Got it!</button>
+        </div>
+    </div>
+</div>
+
+<!-- CONGRATULATIONS MODAL -->
+<div id="congrats-modal" class="modal-backdrop" onclick="if(event.target===this) closeCongratsModal()">
+    <div class="bg-white border-4 border-[#FFC329] rounded-2xl max-w-md w-full p-7 text-center shadow-2xl space-y-4">
+        <div class="text-5xl">🎉🥂</div>
+        <h3 class="text-2xl md:text-3xl font-bold text-[#0B2E59]" id="congrats-title">Exercise Complete!</h3>
+        <p class="text-slate-600 font-medium" id="congrats-msg"></p>
+        <div class="bg-[#F8F6EF] border border-[#D9EEF4] rounded-xl p-3 text-sm font-bold text-[#0B2E59]" id="congrats-stats"></div>
+        <button type="button" onclick="closeCongratsModal()" class="bg-[#0B2E59] text-white font-heading font-bold px-6 py-2.5 rounded-xl hover:bg-[#15B7B4] hover:text-[#0B2E59] transition cursor-pointer">
+            Continue
+        </button>
+    </div>
+</div>
+
+<script>
+    // =========================================================
+    // 1. AUDIO SYNTHESIS & SOUND EFFECTS
+    // =========================================================
+    let availableVoices = [];
+    function loadVoices() {
+        if ('speechSynthesis' in window) {
+            availableVoices = window.speechSynthesis.getVoices();
+        }
+    }
+    if ('speechSynthesis' in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakText(text) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const cleanText = text.replace(/[\u{1F300}-\u{1FAFF}]/gu, '').trim();
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        const mode = document.getElementById('voice-select').value;
+        const isUK = mode.startsWith('uk');
+        const isFemale = mode.endsWith('f');
+
+        utter.lang = isUK ? 'en-GB' : 'en-US';
+        utter.rate = 0.93;
+        utter.pitch = isFemale ? 1.08 : 0.9;
+
+        const langPrefix = isUK ? 'en-GB' : 'en-US';
+        const langVoices = availableVoices.filter(v => v.lang.replace('_', '-').startsWith(langPrefix));
+        let chosen = null;
+        if (langVoices.length > 0) {
+            if (isFemale) {
+                chosen = langVoices.find(v => /female|libby|sonia|hazel|kate|serena|samantha|victoria|zira|aria|jenny/i.test(v.name)) || langVoices[0];
+            } else {
+                chosen = langVoices.find(v => /male|ryan|daniel|george|arthur|david|mark|guy|alex/i.test(v.name)) || langVoices[langVoices.length - 1];
+            }
+        }
+        if (chosen) utter.voice = chosen;
+        window.speechSynthesis.speak(utter);
+    }
+
+    // Web Audio API subtle feedback tones
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playSound(type) {
+        try {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            const now = audioCtx.currentTime;
+            if (type === 'success') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, now);
+                osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                osc.start(now);
+                osc.stop(now + 0.26);
+            } else {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.linearRampToValueAtTime(165, now + 0.18);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                osc.start(now);
+                osc.stop(now + 0.23);
+            }
+        } catch (e) {}
+    }
+
+    // =========================================================
+    // 2. TABS & MODALS & CONFETTI
+    // =========================================================
+    function switchTab(tabId) {
+        syncStickyOffset();
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        const activeBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+        if (activeBtn) activeBtn.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openHelpModal() { document.getElementById('help-modal').classList.add('open'); }
+    function closeHelpModal() { document.getElementById('help-modal').classList.remove('open'); }
+    function closeCongratsModal() { document.getElementById('congrats-modal').classList.remove('open'); }
+
+    function triggerCongrats(title, totalItems, mistakes) {
+        const totalAttempts = totalItems + mistakes;
+        const accuracy = Math.max(1, Math.round((totalItems / totalAttempts) * 100));
+        document.getElementById('congrats-title').textContent = title;
+        document.getElementById('congrats-msg').textContent = mistakes === 0
+            ? "100% Flawless First Try! Every greeting and tone choice was spot on."
+            : "Great job! You completed all 8 items and mastered the expressions.";
+        document.getElementById('congrats-stats').textContent = `Accuracy: ${accuracy}% • Mistakes corrected: ${mistakes}`;
+        document.getElementById('congrats-modal').classList.add('open');
+        launchConfetti();
+    }
+
+    function launchConfetti() {
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ['#0B2E59', '#15B7B4', '#FFC329', '#16a34a', '#ec4899'];
+        const pieces = Array.from({ length: 90 }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            w: Math.random() * 9 + 5,
+            h: Math.random() * 5 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            vy: Math.random() * 3 + 2.5,
+            vx: (Math.random() - 0.5) * 2.5,
+            rot: Math.random() * 360
+        }));
+        let frame = 0;
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            pieces.forEach(p => {
+                p.y += p.vy;
+                p.x += p.vx;
+                p.rot += 4;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot * Math.PI / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+            });
+            frame++;
+            if (frame < 130) requestAnimationFrame(animate);
+            else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        animate();
+    }
+
+    // =========================================================
+    // 3. TAB 1 & TAB 2 CONTENT RENDERING
+    // =========================================================
+    const formalGreetings = [
+        "Thank you sincerely for your trust and support throughout this year. May the festive season bring you rest and renewal for the year ahead.",
+        "May the warmth of the holiday season and the promise of a fresh start stay with you and your team throughout the coming year.",
+        "Please accept our warmest wishes for peace, well-being, and professional success during this festive season.",
+        "As we bring this year to a close, we send you our warmest seasonal greetings and very best wishes for 2027."
+    ];
+
+    const informalEmailGreetings = [
+        "Thank you for being part of such a busy and rewarding year. Wishing you a warm, joyful Christmas and a brilliant start to 2027!",
+        "Happy Christmas! Hope you get plenty of rest, good food, laughter, and everything that makes you happy.",
+        "Wrapping up another year with so much to be grateful for. Sending you a big hug and my warmest wishes for the holidays!",
+        "Happy holidays! May the new year bring exciting projects, good health, and plenty of reasons to celebrate."
+    ];
+
+    const whatsappGreetings = [
+        "Happy Christmas! Hope you have a wonderful time, eat lots of good food, and toast to a year full of great things 🎄✨",
+        "Wishing you a lovely Christmas! May your days be filled with laughter, rest, and great memories. Catch up soon! 🌟🎄",
+        "Happy holidays! So grateful to have you in my life this year. Wishing you all the very best for 2027! 🎉✨",
+        "Happy Christmas! Hope you have a magical night and that the new year brings all the good things you deserve 💫🎄"
+    ];
+
+    function renderPhraseList(containerId, items, startNum) {
+        const el = document.getElementById(containerId);
+        el.innerHTML = items.map((txt, i) => {
+            const escaped = txt.replace(/'/g, "\\'");
+            return `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[#F8F6EF] border border-[#D9EEF4] hover:border-[#15B7B4] transition">
+                    <p class="text-[#0B2E59] font-medium"><span class="font-extrabold text-[#15B7B4] mr-1.5">${startNum + i}.</span> "${txt}"</p>
+                    <button type="button" class="listen-btn self-start sm:self-center" onclick="speakText('${escaped}')">🔊 Listen</button>
+                </div>
+            `;
+        }).join('');
+    }
+
+    const signoffCards = [
+        {
+            num: 1,
+            title: "Corporate Client / Manager",
+            pill: "Warmest regards, / Kind regards,",
+            desc: "The gold standard in UK & US business communication. Respectful, polished, and seasonally warm.",
+            example: "Wishing you a prosperous New Year. Warmest regards, Mery"
+        },
+        {
+            num: 2,
+            title: "Colleague / Regular Supplier",
+            pill: "Best regards, / Warm wishes,",
+            desc: "Slightly lighter and more approachable while keeping clear professional boundaries.",
+            example: "Thank you for your support this year. Warm wishes, Mery"
+        },
+        {
+            num: 3,
+            title: "Friendly Coworker / Acquaintance",
+            pill: "All the best, / Cheers,",
+            desc: "Relaxed, upbeat, and friendly. 'Cheers' is widely used in the UK among colleagues with good rapport.",
+            example: "Have a wonderful time to slow down! All the best, Mery"
+        },
+        {
+            num: 4,
+            title: "Close Friend / Family Only",
+            pill: "Lots of love, / Love,",
+            desc: "Carries genuine emotional intimacy. Strictly avoid it in work, client, or academic emails.",
+            example: "Enjoy every moment with your loved ones. Lots of love, Mery"
+        }
+    ];
+
+    const vocabChunks = [
+        {
+            num: 1,
+            word: "A prosperous New Year",
+            tag: "formal collocation",
+            def: "A polite, professional way to wish someone success and good fortune in the coming year.",
+            ex: "Wishing you a very Happy Christmas and a prosperous New Year."
+        },
+        {
+            num: 2,
+            word: "Rest and renewal",
+            tag: "noun phrase • formal",
+            def: "Time to recover your energy and feel refreshed before starting new projects.",
+            ex: "May the festive season bring you rest and renewal for the year ahead."
+        },
+        {
+            num: 3,
+            word: "Slow down",
+            tag: "phrasal verb • informal",
+            def: "To relax, take things calmly, and step back from a busy work routine.",
+            ex: "Wishing you a wonderful time to slow down and recharge."
+        },
+        {
+            num: 4,
+            word: "Your loved ones",
+            tag: "noun phrase • warm",
+            def: "Your family members and the closest, most important people in your life.",
+            ex: "Enjoy every moment with your loved ones this festive season."
+        },
+        {
+            num: 5,
+            word: "Kick off the new year",
+            tag: "phrasal verb • informal",
+            def: "To start or launch the new year actively and positively.",
+            ex: "Hope you kick off the new year with great energy!"
+        },
+        {
+            num: 6,
+            word: "Wrapping up another year",
+            tag: "phrasal verb • informal",
+            def: "Finishing or bringing the current year to a close.",
+            ex: "Wrapping up another year with so much to be grateful for."
+        },
+        {
+            num: 7,
+            word: "This festive season",
+            tag: "noun phrase • UK/US",
+            def: "The Christmas and New Year holiday period.",
+            ex: "Sending you a huge hug this festive season!"
+        },
+        {
+            num: 8,
+            word: "Catch up soon!",
+            tag: "informal expression",
+            def: "A warm way to say 'let's talk or meet soon and share our latest news'.",
+            ex: "May your days be filled with laughter. Catch up soon!"
+        },
+        {
+            num: 9,
+            word: "Throughout the coming year",
+            tag: "prepositional phrase • formal",
+            def: "During the entire next year, from beginning to end.",
+            ex: "May the promise of a fresh start stay with your team throughout the coming year."
+        }
+    ];
+
+    function renderGridCards() {
+        document.getElementById('signoff-cards-grid').innerHTML = signoffCards.map(c => {
+            const audioTxt = `${c.title}. ${c.pill}. ${c.desc} Example: ${c.example}`.replace(/'/g, "\\'");
+            return `
+                <div class="mme-card p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-8 h-8 rounded-lg bg-[#D9EEF4] text-[#0B2E59] font-heading font-bold flex items-center justify-center">${c.num}</span>
+                            <button type="button" class="listen-circle" title="Listen" onclick="speakText('${audioTxt}')">🔊</button>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#0B2E59] mb-1.5">${c.title}</h3>
+                        <span class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-[#D9EEF4] text-[#0B2E59] mb-3">${c.pill}</span>
+                        <p class="text-sm text-slate-600 mb-4">${c.desc}</p>
+                    </div>
+                    <div class="bg-[#F8F6EF] border border-[#D9EEF4] rounded-xl p-3 text-sm italic text-[#0B2E59]">
+                        "${c.example}"
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        document.getElementById('vocab-cards-grid').innerHTML = vocabChunks.map(v => {
+            const audioTxt = `${v.word}. ${v.def} Example: ${v.ex}`.replace(/'/g, "\\'");
+            return `
+                <div class="mme-card p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-8 h-8 rounded-lg bg-[#FFC329] text-[#0B2E59] font-heading font-bold flex items-center justify-center">${v.num}</span>
+                            <button type="button" class="listen-circle" title="Listen" onclick="speakText('${audioTxt}')">🔊</button>
+                        </div>
+                        <h3 class="text-lg font-bold text-[#0B2E59] mb-1">${v.word}</h3>
+                        <span class="inline-block font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-[#D9EEF4] text-[#0B2E59] mb-2.5">${v.tag}</span>
+                        <p class="text-sm text-slate-600 mb-3">${v.def}</p>
+                    </div>
+                    <div class="bg-[#F8F6EF] border border-[#D9EEF4] rounded-xl p-3 text-sm italic text-[#0B2E59]">
+                        "${v.ex}"
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // =========================================================
+    // 4. PRACTICE 1: CONTEXT & RECIPIENT (8 ITEMS, AUTO-CHECK)
+    // =========================================================
+    const ex1Source = [
+        {
+            model: true,
+            q: "You are emailing an important corporate client named John. Which greeting matches your formal model email?",
+            options: [
+                "Wishing you a very Happy Christmas and a prosperous New Year filled with peace, health, and continued success.",
+                "Merry everything and a happy always! Sending you a huge hug this festive season!",
+                "Hope you eat lots of good food and toast to great things!"
+            ],
+            answer: 0
+        },
+        {
+            model: true,
+            q: "You are writing an informal email to your friendly colleague Tom. Which closing matches your informal model email?",
+            options: [
+                "Lots of love, Mery",
+                "All the best, Mery",
+                "Yours faithfully, Mery"
+            ],
+            answer: 1
+        },
+        {
+            model: false,
+            q: "Your manager in London sends you a festive email. Which sign-off is the safest and most professional?",
+            options: [
+                "Love, [Your Name]",
+                "Warmest regards, [Your Name]",
+                "Catch up soon! [Your Name]"
+            ],
+            answer: 1
+        },
+        {
+            model: false,
+            q: "You want to send a warm WhatsApp message to your close friend Lucy. Which option fits best?",
+            options: [
+                "Please accept our warmest wishes for professional success.",
+                "Merry everything and a happy always! Sending you a huge hug this festive season.",
+                "Thank you sincerely for your trust and support throughout this year."
+            ],
+            answer: 1
+        },
+        {
+            model: false,
+            q: "You are emailing a regular supplier you worked with all year. You want to sound polite and appreciative:",
+            options: [
+                "Thank you sincerely for your trust and support throughout this year. Best regards,",
+                "Sending you a huge hug! Lots of love,",
+                "Have a magical night! Cheers,"
+            ],
+            answer: 0
+        },
+        {
+            model: false,
+            q: "A teammate you have a great relationship with emails you before the holidays. How do you reply?",
+            options: [
+                "Please accept my warmest seasonal greetings. Kind regards,",
+                "Season’s greetings! Wishing you a wonderful time to slow down and enjoy your loved ones. Cheers!",
+                "May the promise of a fresh start stay with your team. Warmest regards,"
+            ],
+            answer: 1
+        },
+        {
+            model: false,
+            q: "Which sign-off should you strictly AVOID in business, client, or student emails in English?",
+            options: [
+                "Kind regards,",
+                "Warm wishes,",
+                "Love,"
+            ],
+            answer: 2
+        },
+        {
+            model: false,
+            q: "You want to wish a friendly adult student or regular client a great start to 2027 without sounding stiff:",
+            options: [
+                "Thank you for being part of such a busy and rewarding year. Wishing you a brilliant start to 2027!",
+                "As we bring this year to a close, we send our corporate seasonal greetings.",
+                "Merry everything and a happy always! Lots of love,"
+            ],
+            answer: 0
+        }
+    ];
+
+    let ex1Solved = new Set();
+    let ex1Mistakes = 0;
+
+    function initEx1(shuffleVariants = false) {
+        ex1Solved.clear();
+        ex1Mistakes = 0;
+        document.getElementById('ex1-progress').textContent = '0 / 8 Completed';
+        const firstTwo = ex1Source.slice(0, 2);
+        const rest = ex1Source.slice(2);
+        if (shuffleVariants) rest.sort(() => Math.random() - 0.5);
+        const items = [...firstTwo, ...rest];
+
+        document.getElementById('ex1-list').innerHTML = items.map((item, idx) => `
+            <div class="p-5 rounded-2xl border-2 ${item.model ? 'border-[#FFC329] bg-[#F8F6EF]' : 'border-[#D9EEF4] bg-white'}" id="ex1-card-${idx}">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-md bg-[#0B2E59] text-white">Question ${idx + 1} of 8</span>
+                    ${item.model ? '<span class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-[#FFC329] text-[#0B2E59]">★ Model Example</span>' : ''}
+                </div>
+                <p class="font-bold text-[#0B2E59] mb-3">${item.q}</p>
+                <div class="grid grid-cols-1 gap-2.5">
+                    ${item.options.map((opt, oIdx) => `
+                        <button type="button" class="quiz-opt" id="ex1-btn-${idx}-${oIdx}" onclick="handleEx1(${idx}, ${oIdx}, ${item.answer})">${opt}</button>
+                    `).join('')}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function handleEx1(idx, chosen, correct) {
+        if (ex1Solved.has(idx)) return;
+        const btn = document.getElementById(`ex1-btn-${idx}-${chosen}`);
+        if (chosen === correct) {
+            btn.classList.add('opt-correct');
+            playSound('success');
+            ex1Solved.add(idx);
+            document.querySelectorAll(`[id^="ex1-btn-${idx}-"]`).forEach(b => b.disabled = true);
+            document.getElementById('ex1-progress').textContent = `${ex1Solved.size} / 8 Completed`;
+            if (ex1Solved.size === 8) {
+                triggerCongrats("Practice 1 Complete!", 8, ex1Mistakes);
+            }
+        } else {
+            btn.classList.remove('opt-wrong');
+            void btn.offsetWidth;
+            btn.classList.add('opt-wrong');
+            playSound('error');
+            ex1Mistakes++;
+        }
+    }
+
+    // =========================================================
+    // 5. PRACTICE 2: TONE MAKEOVER DRAG & DROP (8 ITEMS)
+    // =========================================================
+    const ex2Source = [
+        { model: true, before: "Wishing you a very Happy Christmas and a ", answer: "prosperous", after: " New Year filled with peace, health, and continued success." },
+        { model: true, before: "Wishing you a wonderful time to slow down, enjoy your ", answer: "loved ones", after: ", and kick off the new year with great energy." },
+        { model: false, before: "Sending you a ", answer: "huge hug", after: " this festive season—enjoy every moment!" },
+        { model: false, before: "Thank you sincerely for your trust and ", answer: "support", after: " throughout this year." },
+        { model: false, before: "May the ", answer: "festive season", after: " bring you rest and renewal for the year ahead." },
+        { model: false, before: "", answer: "Wrapping up", after: " another year with so much to be grateful for." },
+        { model: false, before: "Hope you get plenty of rest, good food, ", answer: "laughter", after: ", and everything that makes you happy." },
+        { model: false, before: "As we bring this year to a close, please accept our ", answer: "warmest", after: " wishes for 2027." }
+    ];
+
+    let ex2Items = [];
+    let ex2Solved = new Set();
+    let ex2Mistakes = 0;
+    let activeChipId = null;
+
+    function initEx2(shuffleVariants = false) {
+        ex2Solved.clear();
+        ex2Mistakes = 0;
+        activeChipId = null;
+        document.getElementById('ex2-progress').textContent = '0 / 8 Completed';
+
+        const firstTwo = ex2Source.slice(0, 2);
+        const rest = ex2Source.slice(2);
+        if (shuffleVariants) rest.sort(() => Math.random() - 0.5);
+        ex2Items = [...firstTwo, ...rest];
+
+        const chips = ex2Items.map((item, i) => ({ id: `chip-${i}`, word: item.answer })).sort(() => Math.random() - 0.5);
+        document.getElementById('ex2-word-bank').innerHTML = chips.map(c => `
+            <span class="word-chip" id="${c.id}" draggable="true" data-word="${c.word}"
+                  ondragstart="onDragChip(event)" onclick="onClickChip('${c.id}')">${c.word}</span>
+        `).join('');
+
+        document.getElementById('ex2-list').innerHTML = ex2Items.map((item, idx) => {
+            const fullSentence = `${item.before}${item.answer}${item.after}`.replace(/'/g, "\\'");
+            return `
+                <div class="p-4 rounded-2xl border-2 ${item.model ? 'border-[#FFC329] bg-[#F8F6EF]' : 'border-[#D9EEF4] bg-white'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-md bg-[#0B2E59] text-white">Sentence ${idx + 1} of 8</span>
+                            ${item.model ? '<span class="text-xs font-bold px-2 py-0.5 rounded-md bg-[#FFC329] text-[#0B2E59]">★ Model Example</span>' : ''}
+                        </div>
+                        <p class="text-base font-medium text-[#0B2E59] leading-relaxed">
+                            ${item.before}<input type="text" class="drop-input" id="ex2-in-${idx}" placeholder="..."
+                                ondragover="event.preventDefault()" ondrop="onDropBlank(event, ${idx})"
+                                onclick="onClickBlank(${idx})" onchange="validateEx2(${idx})">${item.after}
+                        </p>
+                    </div>
+                    <button type="button" id="ex2-audio-${idx}" class="listen-btn hidden" onclick="speakText('${fullSentence}')">🔊 Listen</button>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function onDragChip(e) {
+        if (e.target.classList.contains('used')) {
+            e.preventDefault();
+            return;
+        }
+        e.dataTransfer.setData('text/plain', e.target.id);
+    }
+
+    function onClickChip(chipId) {
+        const chip = document.getElementById(chipId);
+        if (!chip || chip.classList.contains('used')) return;
+        document.querySelectorAll('.word-chip').forEach(c => c.classList.remove('selected-chip'));
+        if (activeChipId === chipId) {
+            activeChipId = null;
+        } else {
+            activeChipId = chipId;
+            chip.classList.add('selected-chip');
+        }
+    }
+
+    function onDropBlank(e, idx) {
+        e.preventDefault();
+        if (ex2Solved.has(idx)) return;
+        const chipId = e.dataTransfer.getData('text/plain');
+        const chip = document.getElementById(chipId);
+        if (chip && !chip.classList.contains('used')) {
+            const input = document.getElementById(`ex2-in-${idx}`);
+            input.value = chip.dataset.word;
+            validateEx2(idx, chipId);
+        }
+    }
+
+    function onClickBlank(idx) {
+        if (ex2Solved.has(idx)) return;
+        if (activeChipId) {
+            const chip = document.getElementById(activeChipId);
+            if (chip && !chip.classList.contains('used')) {
+                const input = document.getElementById(`ex2-in-${idx}`);
+                input.value = chip.dataset.word;
+                const usedId = activeChipId;
+                activeChipId = null;
+                document.querySelectorAll('.word-chip').forEach(c => c.classList.remove('selected-chip'));
+                validateEx2(idx, usedId);
+            }
+        }
+    }
+
+    function validateEx2(idx, preferredChipId = null) {
+        if (ex2Solved.has(idx)) return;
+        const input = document.getElementById(`ex2-in-${idx}`);
+        const val = input.value.trim().toLowerCase();
+        const expected = ex2Items[idx].answer.toLowerCase();
+        if (!val) return;
+
+        if (val === expected) {
+            input.classList.remove('error-state');
+            input.classList.add('correct-state');
+            input.readOnly = true;
+            playSound('success');
+            ex2Solved.add(idx);
+
+            // Cross out a single matching chip
+            let chipToMark = preferredChipId ? document.getElementById(preferredChipId) : null;
+            if (!chipToMark || chipToMark.classList.contains('used') || chipToMark.dataset.word.toLowerCase() !== expected) {
+                chipToMark = Array.from(document.querySelectorAll('.word-chip')).find(
+                    c => !c.classList.contains('used') && c.dataset.word.toLowerCase() === expected
+                );
+            }
+            if (chipToMark) chipToMark.classList.add('used');
+
+            // Unlock Listen button
+            document.getElementById(`ex2-audio-${idx}`).classList.remove('hidden');
+            document.getElementById('ex2-progress').textContent = `${ex2Solved.size} / 8 Completed`;
+
+            if (ex2Solved.size === 8) {
+                triggerCongrats("Tone Makeover Complete!", 8, ex2Mistakes);
+            }
+        } else {
+            input.classList.remove('error-state');
+            void input.offsetWidth;
+            input.classList.add('error-state');
+            playSound('error');
+            ex2Mistakes++;
+        }
+    }
+
+    // =========================================================
+    // 6. PRACTICE 3: COLLOCATIONS (1-4) & ORDER (5-8)
+    // =========================================================
+    const ex3Collocations = [
+        {
+            prefix: "Kick off the new year...",
+            answer: "...with great energy.",
+            options: ["...with great energy.", "...throughout the coming team.", "...sincerely for your trust."]
+        },
+        {
+            prefix: "Wrapping up another year...",
+            answer: "...with so much to be grateful for.",
+            options: ["...with so much to be grateful for.", "...filled with continued success.", "...and a prosperous always."]
+        },
+        {
+            prefix: "Merry everything...",
+            answer: "...and a happy always!",
+            options: ["...and a happy always!", "...and kind regards!", "...for peace and well-being."]
+        },
+        {
+            prefix: "May the festive season bring you...",
+            answer: "...rest and renewal for the year ahead.",
+            options: ["...rest and renewal for the year ahead.", "...lots of good food on WhatsApp.", "...a huge hug and cheers."]
+        }
+    ];
+
+    const ex3Orders = [
+        {
+            label: "Formal Email Structure (Model Example)",
+            parts: ["Dear John,", "Wishing you a very Happy Christmas and a prosperous New Year.", "Warm regards,", "Mery"]
+        },
+        {
+            label: "Informal Email Structure (Model Example)",
+            parts: ["Dear Tom,", "Season’s greetings! Wishing you a wonderful time to slow down.", "All the best,", "Mery"]
+        },
+        {
+            label: "WhatsApp Festive Message",
+            parts: ["Merry everything and a happy always!", "Sending you a huge hug this festive season—", "enjoy every moment with your loved ones ❤️🥂", "Catch up soon! 🌟"]
+        },
+        {
+            label: "Corporate Appreciation Email",
+            parts: ["Dear Ms. Taylor,", "Thank you sincerely for your trust and support throughout this year.", "Kind regards,", "Alex"]
+        }
+    ];
+
+    let ex3Solved = new Set();
+    let ex3Mistakes = 0;
+
+    function initEx3(shuffle = false) {
+        ex3Solved.clear();
+        ex3Mistakes = 0;
+        document.getElementById('ex3-progress').textContent = '0 / 8 Completed';
+
+        let html = '';
+
+        // Items 1-4: Collocations
+        ex3Collocations.forEach((col, idx) => {
+            const opts = [...col.options].sort(() => Math.random() - 0.5);
+            const fullPhrase = `${col.prefix.replace('...', ' ')}${col.answer.replace('...', '')}`.replace(/'/g, "\\'");
+            html += `
+                <div class="p-5 rounded-2xl border-2 border-[#D9EEF4] bg-white space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-md bg-[#0B2E59] text-white">Sentence ${idx + 1} of 8 • Collocation Match</span>
+                        <button type="button" id="ex3-audio-${idx}" class="listen-btn hidden" onclick="speakText('${fullPhrase}')">🔊 Listen</button>
+                    </div>
+                    <p class="font-bold text-[#0B2E59] text-lg">${col.prefix}</p>
+                    <select class="mme-select" id="ex3-col-sel-${idx}" onchange="checkEx3Col(${idx})">
+                        <option value="">-- Select the natural ending --</option>
+                        ${opts.map(o => `<option value="${o}">${o}</option>`).join('')}
+                    </select>
+                </div>
+            `;
+        });
+
+        // Items 5-8: Put Message in Order (1st to 4th Part selectors)
+        ex3Orders.forEach((ord, oIdx) => {
+            const itemIdx = 4 + oIdx;
+            const indexedParts = ord.parts.map((text, pos) => ({ text, pos })).sort(() => Math.random() - 0.5);
+            const letters = ['A', 'B', 'C', 'D'];
+            const fullMsg = ord.parts.join(' ').replace(/'/g, "\\'");
+
+            html += `
+                <div class="p-5 rounded-2xl border-2 border-[#D9EEF4] bg-[#F8F6EF] space-y-3" id="ex3-ord-card-${itemIdx}">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-md bg-[#0B2E59] text-white">Sentence ${itemIdx + 1} of 8 • ${ord.label}</span>
+                        <button type="button" id="ex3-audio-${itemIdx}" class="listen-btn hidden" onclick="speakText('${fullMsg}')">🔊 Listen</button>
+                    </div>
+                    <div class="space-y-2.5">
+                        ${indexedParts.map((p, pIdx) => `
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white p-3 rounded-xl border border-[#D9EEF4]">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-7 h-7 rounded-md bg-[#D9EEF4] text-[#0B2E59] font-bold text-sm flex items-center justify-center flex-shrink-0">${letters[pIdx]}</span>
+                                    <span class="font-medium text-[#0B2E59]">${p.text}</span>
+                                </div>
+                                <select class="mme-select sm:w-44" data-expected="${p.pos}" id="ex3-ord-${itemIdx}-${pIdx}" onchange="checkEx3Order(${itemIdx}, ${pIdx})">
+                                    <option value="">-- Position --</option>
+                                    <option value="0">1st Part</option>
+                                    <option value="1">2nd Part</option>
+                                    <option value="2">3rd Part</option>
+                                    <option value="3">4th Part</option>
+                                </select>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        });
+
+        document.getElementById('ex3-list').innerHTML = html;
+    }
+
+    function checkEx3Col(idx) {
+        if (ex3Solved.has(idx)) return;
+        const sel = document.getElementById(`ex3-col-sel-${idx}`);
+        if (!sel.value) return;
+        if (sel.value === ex3Collocations[idx].answer) {
+            sel.classList.remove('sel-wrong');
+            sel.classList.add('sel-correct');
+            sel.disabled = true;
+            playSound('success');
+            ex3Solved.add(idx);
+            document.getElementById(`ex3-audio-${idx}`).classList.remove('hidden');
+            document.getElementById('ex3-progress').textContent = `${ex3Solved.size} / 8 Completed`;
+            if (ex3Solved.size === 8) triggerCongrats("Collocations & Structure Complete!", 8, ex3Mistakes);
+        } else {
+            sel.classList.remove('sel-wrong');
+            void sel.offsetWidth;
+            sel.classList.add('sel-wrong');
+            playSound('error');
+            ex3Mistakes++;
+        }
+    }
+
+    function checkEx3Order(itemIdx, partIdx) {
+        if (ex3Solved.has(itemIdx)) return;
+        const sel = document.getElementById(`ex3-ord-${itemIdx}-${partIdx}`);
+        if (sel.value === '') return;
+
+        if (sel.value === sel.dataset.expected) {
+            sel.classList.remove('sel-wrong');
+            sel.classList.add('sel-correct');
+            sel.disabled = true;
+            playSound('success');
+
+            const allSelects = Array.from(document.querySelectorAll(`[id^="ex3-ord-${itemIdx}-"]`));
+            const allDone = allSelects.every(s => s.disabled);
+            if (allDone) {
+                ex3Solved.add(itemIdx);
+                document.getElementById(`ex3-audio-${itemIdx}`).classList.remove('hidden');
+                document.getElementById('ex3-progress').textContent = `${ex3Solved.size} / 8 Completed`;
+                if (ex3Solved.size === 8) triggerCongrats("Collocations & Structure Complete!", 8, ex3Mistakes);
+            }
+        } else {
+            sel.classList.remove('sel-wrong');
+            void sel.offsetWidth;
+            sel.classList.add('sel-wrong');
+            playSound('error');
+            ex3Mistakes++;
+        }
+    }
+
+    // =========================================================
+    // 7. PRACTICE 4: DICTATION WITH HINT & +1 LETTER (8 ITEMS)
+    // =========================================================
+    const ex4Source = [
+        { text: "Wishing you a very Happy Christmas and a prosperous New Year.", hint: "Formal greeting wishing peace and a 'prosperous' year ahead." },
+        { text: "Season's greetings! Wishing you a wonderful time to slow down.", hint: "Starts with 'Season's greetings!' and uses the phrasal verb 'slow down'." },
+        { text: "Merry everything and a happy always!", hint: "Short, cheerful WhatsApp greeting (6 words)." },
+        { text: "Thank you sincerely for your trust and support throughout this year.", hint: "Formal appreciation sentence using 'sincerely' and 'throughout'." },
+        { text: "Sending you a huge hug this festive season.", hint: "Warm message mentioning a 'huge hug' and 'festive season'." },
+        { text: "Kick off the new year with great energy.", hint: "Starts with the phrasal verb 'Kick off' (to start)." },
+        { text: "Wrapping up another year with so much to be grateful for.", hint: "Starts with 'Wrapping up' (finishing) and ends with 'grateful for'." },
+        { text: "Warmest regards and very best wishes for 2027.", hint: "Classic end-of-year closing mentioning 2027." }
+    ];
+
+    let ex4Items = [];
+    let ex4Solved = new Set();
+    let ex4Mistakes = 0;
+
+    function normalizeSentence(str) {
+        return str.toLowerCase()
+            .replace(/[’']/g, "'")
+            .replace(/[.,!?;:—-]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+
+    function initEx4(shuffle = false) {
+        ex4Solved.clear();
+        ex4Mistakes = 0;
+        document.getElementById('ex4-progress').textContent = '0 / 8 Completed';
+        ex4Items = [...ex4Source];
+        if (shuffle) ex4Items.sort(() => Math.random() - 0.5);
+
+        document.getElementById('ex4-list').innerHTML = ex4Items.map((item, idx) => {
+            const escaped = item.text.replace(/'/g, "\\'");
+            return `
+                <div class="p-5 rounded-2xl border-2 border-[#D9EEF4] bg-white space-y-3" id="ex4-card-${idx}">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-md bg-[#0B2E59] text-white">Sentence ${idx + 1} of 8</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" class="listen-btn" onclick="speakText('${escaped}')">🔊 Listen</button>
+                            <button type="button" class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#F8F6EF] border border-[#0B2E59] text-[#0B2E59] hover:bg-[#FFC329] transition cursor-pointer" onclick="toggleHint(${idx})">💡 Hint</button>
+                            <button type="button" id="ex4-plus-${idx}" class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#D9EEF4] text-[#0B2E59] hover:bg-[#15B7B4] hover:text-white transition cursor-pointer" onclick="revealNextLetter(${idx})">+1 Letter</button>
+                        </div>
+                    </div>
+                    <p id="ex4-hint-${idx}" class="hidden text-xs font-semibold text-[#0B2E59] bg-[#F8F6EF] border-l-4 border-[#FFC329] px-3 py-2 rounded">
+                        💡 Clue: ${item.hint}
+                    </p>
+                    <input type="text" id="ex4-in-${idx}" class="w-full border-2 border-[#15B7B4] rounded-xl px-4 py-2.5 text-base font-semibold text-[#0B2E59] bg-[#F8F6EF] focus:bg-white outline-none transition"
+                        placeholder="Type what you hear..." oninput="checkEx4Live(${idx})" onblur="checkEx4Blur(${idx})">
+                </div>
+            `;
+        }).join('');
+    }
+
+    function toggleHint(idx) {
+        document.getElementById(`ex4-hint-${idx}`).classList.toggle('hidden');
+    }
+
+    function revealNextLetter(idx) {
+        if (ex4Solved.has(idx)) return;
+        const input = document.getElementById(`ex4-in-${idx}`);
+        const target = ex4Items[idx].text;
+        const current = input.value;
+        let matchLen = 0;
+        while (matchLen < current.length && matchLen < target.length && current[matchLen].toLowerCase() === target[matchLen].toLowerCase()) {
+            matchLen++;
+        }
+        if (matchLen < target.length) {
+            input.value = target.slice(0, matchLen + 1);
+            input.focus();
+            checkEx4Live(idx);
+        }
+    }
+
+    function checkEx4Live(idx) {
+        if (ex4Solved.has(idx)) return;
+        const input = document.getElementById(`ex4-in-${idx}`);
+        const target = ex4Items[idx].text;
+        if (normalizeSentence(input.value) === normalizeSentence(target)) {
+            input.value = target;
+            input.readOnly = true;
+            input.classList.remove('border-[#15B7B4]', 'border-red-500', 'bg-red-50');
+            input.classList.add('border-green-600', 'bg-green-50', 'text-green-900');
+            document.getElementById(`ex4-plus-${idx}`).disabled = true;
+            playSound('success');
+            ex4Solved.add(idx);
+            document.getElementById('ex4-progress').textContent = `${ex4Solved.size} / 8 Completed`;
+            if (ex4Solved.size === 8) triggerCongrats("Dictation Practice Complete!", 8, ex4Mistakes);
+        }
+    }
+
+    function checkEx4Blur(idx) {
+        if (ex4Solved.has(idx)) return;
+        const input = document.getElementById(`ex4-in-${idx}`);
+        if (!input.value.trim()) return;
+        if (normalizeSentence(input.value) !== normalizeSentence(ex4Items[idx].text)) {
+            input.classList.add('border-red-500', 'bg-red-50');
+            playSound('error');
+            ex4Mistakes++;
+        }
+    }
+
+    // =========================================================
+    // INIT ALL ON LOAD
+    // =========================================================
+    function syncStickyOffset() {
+        const tabsBar = document.querySelector('.tabs-bar');
+        if (tabsBar) {
+            document.documentElement.style.setProperty('--tabs-height', tabsBar.offsetHeight + 'px');
+        }
+    }
+    window.addEventListener('resize', syncStickyOffset);
+
+    window.addEventListener('DOMContentLoaded', () => {
+        syncStickyOffset();
+        renderPhraseList('formal-list', formalGreetings, 2);
+        renderPhraseList('informal-email-list', informalEmailGreetings, 2);
+        renderPhraseList('whatsapp-list', whatsappGreetings, 2);
+        renderGridCards();
+        initEx1(false);
+        initEx2(false);
+        initEx3(false);
+        initEx4(false);
+    });
+</script>
+</body>
+</html>
