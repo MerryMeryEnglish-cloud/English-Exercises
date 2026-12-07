@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OMG! Where's my passport? | Merry Mery English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B2E59;
+      --navy-dark: #071F3D;
+      --turquoise: #15B7B4;
+      --turquoise-dark: #0E8E8B;
+      --yellow: #FFC329;
+      --yellow-light: #FFF5D6;
+      --ivory: #F8F6EF;
+      --sky: #D9EEF4;
+      --sky-light: #EDF7FA;
+      --white: #FFFFFF;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --error: #DC2626;
+      --error-bg: #FEE2E2;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border-soft: #CBD5E1;
+      --shadow-sm: 0 2px 8px rgba(11, 46, 89, 0.06);
+      --shadow-md: 0 8px 24px rgba(11, 46, 89, 0.10);
+      --shadow-lg: 0 14px 34px rgba(11, 46, 89, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito Sans', 'Poppins', sans-serif;
+      background-color: var(--ivory);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy) 0%, #103F78 100%);
+      color: var(--white);
+      padding: 14px 24px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 4px solid var(--turquoise);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 1024px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-wrapper {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 3px solid var(--turquoise);
+      background-color: var(--white);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 3px rgba(255, 195, 41, 0.35);
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .logo-fallback {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--navy);
+      display: none;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .brand-text h1 {
+      font-family: 'Fredoka', 'Baloo 2', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+      color: var(--white);
+    }
+
+    .brand-text p {
+      font-size: 0.88rem;
+      color: var(--sky);
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (min-width: 1024px) {
+      .header-controls {
+        margin-left: auto;
+        justify-content: flex-end;
+      }
+    }
+
+    .voice-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 6px 10px;
+    }
+
+    .voice-box label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--yellow);
+      white-space: nowrap;
+    }
+
+    .voice-select {
+      background-color: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .header-btn:hover {
+      background-color: var(--turquoise);
+      border-color: var(--turquoise);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1040px;
+      width: 100%;
+      margin: 26px auto 48px;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    /* Tabs Navigation */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+      background: var(--white);
+      padding: 10px;
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(11, 46, 89, 0.08);
+    }
+
+    .tab-btn {
+      flex: 1 1 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background-color: var(--sky-light);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background-color: var(--sky);
+    }
+
+    .tab-btn.active {
+      background-color: var(--navy);
+      color: var(--white);
+      border-color: var(--turquoise);
+      box-shadow: 0 4px 12px rgba(11, 46, 89, 0.2);
+    }
+
+    .tab-badge {
+      background-color: var(--turquoise);
+      color: var(--white);
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tab-btn.active .tab-badge {
+      background-color: var(--yellow);
+      color: var(--navy);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Card Surface */
+    .content-card {
+      background-color: var(--white);
+      border-radius: 22px;
+      padding: 28px 32px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(11, 46, 89, 0.08);
+    }
+
+    @media (max-width: 640px) {
+      .content-card {
+        padding: 20px 18px;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--sky);
+    }
+
+    .section-title-group h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.65rem;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .section-subtitle {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Audio Bar for Reading */
+    .audio-player-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--sky-light) 0%, var(--sky) 100%);
+      border: 1px solid rgba(21, 183, 180, 0.35);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+    }
+
+    .audio-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-audio-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 11px;
+      padding: 9px 18px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-audio-main:hover {
+      background-color: var(--turquoise-dark);
+    }
+
+    .btn-audio-stop {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background-color: var(--white);
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+      border-radius: 11px;
+      padding: 8px 15px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-audio-stop:hover {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .audio-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      background-color: rgba(255, 255, 255, 0.78);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--turquoise);
+    }
+
+    .status-dot.playing {
+      background-color: var(--success);
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.2);
+      animation: pulseDot 1.2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    /* Reading Passage (Clean unmarked text) */
+    .story-container {
+      background-color: var(--ivory);
+      border-radius: 18px;
+      padding: 26px 28px;
+      border: 1px solid rgba(11, 46, 89, 0.08);
+    }
+
+    .story-paragraph {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed rgba(11, 46, 89, 0.12);
+    }
+
+    .story-paragraph:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .para-audio-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--turquoise);
+      background-color: var(--white);
+      color: var(--navy);
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 3px;
+      transition: all 0.2s ease;
+    }
+
+    .para-audio-btn:hover {
+      background-color: var(--turquoise);
+      color: var(--white);
+      transform: scale(1.06);
+    }
+
+    .story-paragraph p {
+      font-size: 1.07rem;
+      line-height: 1.78;
+      color: #1E293B;
+      font-weight: 400;
+    }
+
+    /* Comprehension Quiz */
+    .quiz-progress-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: var(--sky-light);
+      padding: 12px 18px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(21, 183, 180, 0.3);
+    }
+
+    .progress-label {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    .progress-bar-wrap {
+      flex: 1;
+      min-width: 180px;
+      max-width: 340px;
+      height: 11px;
+      background-color: var(--white);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(11, 46, 89, 0.12);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--turquoise) 0%, var(--navy) 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .question-card {
+      background-color: var(--ivory);
+      border: 2px solid rgba(11, 46, 89, 0.09);
+      border-radius: 18px;
+      padding: 20px 22px;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .question-card.solved {
+      border-color: var(--success);
+      background-color: #F4FDF7;
+    }
+
+    .question-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .q-badge {
+      display: inline-block;
+      background-color: var(--sky);
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+
+    .question-card.solved .q-badge {
+      background-color: var(--success-bg);
+      color: var(--success);
+    }
+
+    .q-listen-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--turquoise);
+      background-color: var(--white);
+      color: var(--navy);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .q-listen-btn:hover {
+      background-color: var(--turquoise);
+      color: var(--white);
+    }
+
+    .question-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.14rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .options-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      text-align: left;
+      background-color: var(--white);
+      border: 2px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 12px 15px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.97rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--turquoise);
+      background-color: var(--sky-light);
+      transform: translateY(-1px);
+    }
+
+    .option-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background-color: var(--sky);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.correct {
+      background-color: var(--success-bg);
+      border-color: var(--success);
+      color: #14532D;
+    }
+
+    .option-btn.correct .option-letter {
+      background-color: var(--success);
+      color: var(--white);
+    }
+
+    .option-btn.wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: #7F1D1D;
+      animation: shake 0.32s ease;
+    }
+
+    .option-btn.wrong .option-letter {
+      background-color: var(--error);
+      color: var(--white);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .feedback-note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback-note.show-success {
+      display: block;
+      background-color: var(--success-bg);
+      color: #14532D;
+      border-left: 4px solid var(--success);
+    }
+
+    .feedback-note.show-error {
+      display: block;
+      background-color: var(--error-bg);
+      color: #7F1D1D;
+      border-left: 4px solid var(--error);
+    }
+
+    /* Footer Actions */
+    .tab-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 2px solid var(--sky);
+    }
+
+    .btn-reset {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      border-radius: 12px;
+      padding: 11px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reset:hover {
+      background-color: var(--yellow-light);
+      border-color: var(--yellow);
+    }
+
+    .btn-next {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--turquoise);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.04rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(21, 183, 180, 0.3);
+      transition: all 0.2s ease;
+      margin-left: auto;
+    }
+
+    .btn-next:hover {
+      background-color: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(7, 31, 61, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .modal-box {
+      background-color: var(--white);
+      border-radius: 24px;
+      max-width: 520px;
+      width: 100%;
+      padding: 28px 30px;
+      box-shadow: var(--shadow-lg);
+      border-top: 6px solid var(--turquoise);
+      position: relative;
+      z-index: 1001;
+    }
+
+    .modal-box h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .modal-box p, .modal-box li {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .modal-box ul {
+      padding-left: 20px;
+      margin-bottom: 16px;
+    }
+
+    .modal-stats {
+      background-color: var(--sky-light);
+      border: 1.5px solid var(--turquoise);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      text-align: center;
+    }
+
+    .modal-stats .score-big {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .modal-stats .score-sub {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--turquoise-dark);
+      margin-top: 4px;
+    }
+
+    .modal-close-btn {
+      width: 100%;
+      background-color: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      background-color: var(--turquoise-dark);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="logo-wrapper">
+          <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';">
+          <span id="logo-fallback" class="logo-fallback">MME</span>
+        </div>
+        <div class="brand-text">
+          <h1>Merry Mery English</h1>
+          <p>Reading Comprehension &amp; Listening &bull; OMG! Where's my passport?</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="voice-box">
+          <label for="voice-select">&#127897;&#65039; Voice:</label>
+          <select id="voice-select" class="voice-select" aria-label="Select voice accent and gender">
+            <option value="uk-female">British Female (UK)</option>
+            <option value="uk-male">British Male (UK)</option>
+            <option value="us-female">American Female (US)</option>
+            <option value="us-male">American Male (US)</option>
+          </select>
+        </div>
+
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="header-btn">
+          &#128214; Dictionary
+        </a>
+
+        <button type="button" class="header-btn" onclick="openHelpModal()">
+          &#10067; Help
+        </button>
+
+        <a href="index.html" class="header-btn">
+          &#127968; Home
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- Tabs Navigation -->
+    <nav class="tabs-bar" role="tablist" aria-label="Exercise sections">
+      <button type="button" class="tab-btn active" id="tab-btn-reading" role="tab" aria-selected="true" aria-controls="panel-reading" onclick="switchTab('reading')">
+        &#128214; Reading Passage <span class="tab-badge">Story</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-btn-questions" role="tab" aria-selected="false" aria-controls="panel-questions" onclick="switchTab('questions')">
+        &#9997;&#65039; Comprehension Questions <span class="tab-badge" id="tab-score-badge">0 / 8</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: READING PASSAGE -->
+    <section id="panel-reading" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-reading">
+      <div class="content-card">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2>OMG! Where's my passport?</h2>
+            <p class="section-subtitle">Read the story carefully or listen to the audio narration before answering the questions.</p>
+          </div>
+        </div>
+
+        <!-- Audio Player Bar -->
+        <div class="audio-player-bar">
+          <div class="audio-buttons">
+            <button type="button" id="btn-read-all" class="btn-audio-main" onclick="toggleReadAll()">
+              <span id="read-all-icon">&#128266;</span>
+              <span id="read-all-text">Listen</span>
+            </button>
+            <button type="button" class="btn-audio-stop" onclick="stopAudio()">
+              <span>&#9209;&#65039;</span> Stop
+            </button>
+          </div>
+          <div class="audio-status">
+            <span id="status-dot" class="status-dot"></span>
+            <span id="audio-status-text">Ready to play</span>
+          </div>
+        </div>
+
+        <!-- Clean Story Text (No highlighted words) -->
+        <div class="story-container" id="story-container"></div>
+
+        <!-- Bottom Navigation -->
+        <div class="tab-footer-actions">
+          <button type="button" class="btn-next" onclick="switchTab('questions')">
+            Next: Comprehension Questions &#10132;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: COMPREHENSION QUESTIONS -->
+    <section id="panel-questions" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-questions">
+      <div class="content-card">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2>Comprehension Questions</h2>
+            <p class="section-subtitle">Read each question carefully and choose the correct answer. Instant feedback will appear automatically.</p>
+          </div>
+        </div>
+
+        <div class="quiz-progress-strip">
+          <span class="progress-label" id="progress-text">Completed: 0 of 8 questions</span>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="progress-bar-fill"></div>
+          </div>
+          <span class="progress-label" id="mistakes-text">Mistakes: 0</span>
+        </div>
+
+        <div class="questions-list" id="questions-list"></div>
+
+        <!-- Bottom Navigation -->
+        <div class="tab-footer-actions">
+          <button type="button" class="btn-reset" onclick="resetAndShuffleQuiz()">
+            &#128260; Reset &amp; Shuffle
+          </button>
+          <button type="button" class="btn-next" onclick="switchTab('reading')">
+            &#11013;&#65039; Back to Reading Passage
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Merry Mery English &bull; Learn English with confidence!
+  </footer>
+
+  <!-- Help Modal -->
+  <div id="help-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="modal-box">
+      <h3 id="help-modal-title">&#10067; How to Use This Activity</h3>
+      <ul>
+        <li><strong>Voice Selector:</strong> Choose between British (UK) or American (US) female and male voices in the top bar for all audio buttons.</li>
+        <li><strong>Reading Passage Tab:</strong> Read the story at your own pace or click <em>Listen</em> to hear the full text. You can also click the speaker button next to any paragraph.</li>
+        <li><strong>Comprehension Questions Tab:</strong> Select an option for each question. Correct answers turn green immediately; incorrect choices turn red so you can try again.</li>
+        <li><strong>Reset &amp; Shuffle:</strong> Click <em>Reset &amp; Shuffle</em> at the bottom of the quiz to restart and mix the answer options.</li>
+      </ul>
+      <button type="button" class="modal-close-btn" onclick="closeHelpModal()">Got it!</button>
+    </div>
+  </div>
+
+  <!-- Congratulations Modal -->
+  <div id="congrats-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="congrats-modal-title">
+    <div class="modal-box">
+      <h3 id="congrats-modal-title">&#127881; Fantastic Job!</h3>
+      <p>You have completed all comprehension questions for <strong>OMG! Where's my passport?</strong></p>
+      <div class="modal-stats">
+        <div class="score-big" id="modal-accuracy-text">100% Accuracy</div>
+        <div class="score-sub" id="modal-details-text">8 out of 8 questions solved with 0 mistakes!</div>
+      </div>
+      <button type="button" class="modal-close-btn" onclick="closeCongratsModal()">Continue</button>
+    </div>
+  </div>
+
+  <script>
+    const STORY_PARAGRAPHS = [
+      "Last June, Laura decided to go abroad for the first time. She worked in a small office in Buenos Aires, and she needed a holiday. Although she didn't have much money, she booked a flight to Lisbon with her best friend, Sofia. They also reserved a cheap accommodation near the old town because the hotels in the centre were very expensive.",
+      "The trip was on a Saturday, and Laura was very excited. On Friday night she packed her luggage. She put two dresses, a hat and some sunscreen in her suitcase because she wanted to sunbathe on the beach. She also bought a guidebook, so she knew the best places for sightseeing. At eleven o'clock she went to bed, but she couldn't sleep.",
+      "On Saturday morning, the taxi arrived at six o'clock. Laura was drinking coffee in the kitchen when she remembered something terrible. \"My passport!\" she shouted. \"OMG! Where's my passport?\" Her heart was beating fast.",
+      "First she looked in her handbag, but it wasn't there. Then she checked the drawer in her bedroom, the table in the living room and even the fridge! While she was searching under the sofa, her brother Mart\u00edn came in. He was wearing his pyjamas and he was eating a toast. \"What are you doing?\" he asked. \"I'm looking for my passport!\" she answered. Mart\u00edn laughed, but then he started to help her.",
+      "Meanwhile, the taxi driver was waiting outside. He was listening to the radio when Laura's phone rang. It was Sofia. \"Where are you? We're at the airport and the check-in desk closes soon!\" Sofia said. Laura almost cried.",
+      "Suddenly, Mart\u00edn shouted from the hall: \"Laura! I found it!\" The passport was in the pocket of her old blue coat. She remembered that she put it there two weeks before, when she was coming back from the bank in the rain. She hugged her brother, grabbed her suitcase and ran to the taxi.",
+      "The traffic was terrible, so Laura arrived at the airport at eight fifteen. Sofia was standing in front of the check-in desk and she looked angry, although she smiled when she saw her friend. They passed security quickly and sat at the gate. The plane took off at nine o'clock, fifteen minutes late, so they were lucky.",
+      "In Lisbon, the weather was sunny and warm. On the first day they walked around the city and took photos of the colourful buildings. In the afternoon they went to the beach, and Laura sunbathed for three hours. At night they had dinner in a small restaurant on a quiet street, and they laughed about the morning.",
+      "\"Next time,\" Laura said, \"I'm going to check my documents on Friday night, not Saturday morning!\" Since that trip, she keeps her passport in a special box on her desk, and she never forgets it again. Now she tells this story to everyone."
+    ];
+
+    const QUESTIONS_DATA = [
+      {
+        id: 1,
+        question: "Why did Laura and Sofia choose accommodation near the old town?",
+        options: [
+          { text: "Sofia's family lived there.", correct: false, hint: "Look at the end of the first paragraph for the real reason." },
+          { text: "The hotels in the centre were too expensive.", correct: true, explanation: "Correct! They booked cheap accommodation near the old town because the hotels in the centre were very expensive." },
+          { text: "It was close to the beach.", correct: false, hint: "The beach is not mentioned as the reason for choosing their accommodation." },
+          { text: "Laura didn't have a credit card.", correct: false, hint: "The text mentions she didn't have much money, not a credit card." }
+        ]
+      },
+      {
+        id: 2,
+        question: "What was Laura doing when she remembered the passport?",
+        options: [
+          { text: "She was packing her suitcase.", correct: false, hint: "She packed her suitcase on Friday night, not Saturday morning." },
+          { text: "She was talking to the taxi driver.", correct: false, hint: "The taxi arrived at six o'clock, and the driver waited outside." },
+          { text: "She was drinking coffee in the kitchen.", correct: true, explanation: "Correct! She was drinking coffee in the kitchen at six o'clock when she suddenly remembered her passport." },
+          { text: "She was searching under the sofa.", correct: false, hint: "She searched under the sofa later, after she realized the passport was missing." }
+        ]
+      },
+      {
+        id: 3,
+        question: "Which place did Laura NOT check before Mart\u00edn found the passport?",
+        options: [
+          { text: "The drawer in her bedroom", correct: false, hint: "She checked the drawer in her bedroom right after her handbag." },
+          { text: "The fridge", correct: false, hint: "She even checked the fridge in her panic!" },
+          { text: "Under the sofa", correct: false, hint: "She was searching under the sofa when Mart\u00edn came in." },
+          { text: "The pocket of her blue coat", correct: true, explanation: "Correct! Laura didn't look in her old blue coat; her brother Mart\u00edn found the passport there." }
+        ]
+      },
+      {
+        id: 4,
+        question: "How did Mart\u00edn react when Laura told him about the problem?",
+        options: [
+          { text: "He got angry and went back to bed.", correct: false, hint: "He didn't get angry; he stayed in the room." },
+          { text: "He laughed, but then he helped her.", correct: true, explanation: "Correct! Mart\u00edn laughed at first, but then he started to help her look for it." },
+          { text: "He laughed and continued eating breakfast.", correct: false, hint: "He was eating toast when he walked in, but he stopped to help her." },
+          { text: "He called the taxi driver.", correct: false, hint: "Nobody called the taxi driver; Sofia called Laura." }
+        ]
+      },
+      {
+        id: 5,
+        question: "Why was the passport in the coat?",
+        options: [
+          { text: "Laura put it there after coming back from the bank.", correct: true, explanation: "Correct! She remembered putting it in her coat pocket two weeks earlier when coming back from the bank in the rain." },
+          { text: "Mart\u00edn hid it there as a joke.", correct: false, hint: "Mart\u00edn didn't hide it; he helped her find it." },
+          { text: "Laura put it there on Friday night when she was packing.", correct: false, hint: "Check paragraph 6 carefully: when did she put it in the coat?" },
+          { text: "Sofia left it there two weeks before.", correct: false, hint: "It was Laura's own coat and passport." }
+        ]
+      },
+      {
+        id: 6,
+        question: "Why did Laura arrive at the airport at eight fifteen?",
+        options: [
+          { text: "The taxi driver was late.", correct: false, hint: "The taxi arrived on time at six o'clock." },
+          { text: "She spent a long time looking for her passport and missed the check-in.", correct: false, hint: "She arrived at 8:15 and they still passed security and caught the flight." },
+          { text: "The traffic was terrible.", correct: true, explanation: "Correct! Paragraph 7 states: 'The traffic was terrible, so Laura arrived at the airport at eight fifteen.'" },
+          { text: "Her phone rang on the way.", correct: false, hint: "Sofia called while Laura was still at home." }
+        ]
+      },
+      {
+        id: 7,
+        question: "How did Sofia feel when she saw Laura at the airport?",
+        options: [
+          { text: "She was angry and didn't speak to Laura.", correct: false, hint: "Look closely at what Sofia did when she saw her friend." },
+          { text: "She was happy from the beginning.", correct: false, hint: "At first, she looked angry because Laura arrived late." },
+          { text: "She looked angry at first, but then she smiled.", correct: true, explanation: "Correct! Sofia looked angry in front of the check-in desk, although she smiled when she saw Laura." },
+          { text: "She was worried because the plane was late.", correct: false, hint: "The plane took off fifteen minutes late, which actually helped them." }
+        ]
+      },
+      {
+        id: 8,
+        question: "What is true about Laura at the end of the story?",
+        options: [
+          { text: "She decided never to travel abroad again.", correct: false, hint: "She says 'Next time...' so she definitely plans to travel again!" },
+          { text: "She bought a new passport and left the old one in her coat.", correct: false, hint: "She found her passport and still uses it." },
+          { text: "She now packs her luggage on Saturday morning.", correct: false, hint: "She promised to check her documents on Friday night, not Saturday morning." },
+          { text: "She keeps her passport in a special place and tells the story to people.", correct: true, explanation: "Correct! Now she keeps her passport in a special box on her desk and tells the story to everyone." }
+        ]
+      }
+    ];
+
+    let solvedCount = 0;
+    let mistakeCount = 0;
+    let currentQuestions = [];
+    let isReadingAll = false;
+    let isPaused = false;
+    let currentParaIndex = 0;
+    let availableVoices = [];
+
+    // Load Speech Synthesis Voices
+    function loadVoices() {
+      availableVoices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function getSelectedVoiceConfig() {
+      const val = document.getElementById('voice-select').value;
+      const isUK = val.startsWith('uk');
+      const isFemale = val.endsWith('female');
+      const targetLang = isUK ? 'en-GB' : 'en-US';
+
+      if (!availableVoices.length) {
+        loadVoices();
+      }
+
+      const langVoices = availableVoices.filter(v => v.lang.toLowerCase().startsWith(targetLang.toLowerCase()));
+      let chosen = null;
+
+      if (langVoices.length > 0) {
+        const femaleKeywords = ['female', 'hazel', 'susan', 'libby', 'sonia', 'kate', 'serena', 'samantha', 'zira', 'aria', 'jenny', 'victoria', 'google uk english female'];
+        const maleKeywords = ['male', 'george', 'daniel', 'ryan', 'arthur', 'oliver', 'david', 'mark', 'guy', 'alex', 'google uk english male'];
+        const keywords = isFemale ? femaleKeywords : maleKeywords;
+
+        chosen = langVoices.find(v => keywords.some(k => v.name.toLowerCase().includes(k)));
+        if (!chosen) {
+          chosen = langVoices[0];
+        }
+      }
+
+      return {
+        voice: chosen,
+        lang: targetLang,
+        pitch: isFemale ? 1.08 : 0.92,
+        rate: 0.96
+      };
+    }
+
+    function speakText(text, onEndCallback) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+
+      const cfg = getSelectedVoiceConfig();
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (cfg.voice) utterance.voice = cfg.voice;
+      utterance.lang = cfg.lang;
+      utterance.pitch = cfg.pitch;
+      utterance.rate = cfg.rate;
+
+      if (onEndCallback) {
+        utterance.onend = onEndCallback;
+      }
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function updateAudioStatus(text, isPlaying) {
+      document.getElementById('audio-status-text').textContent = text;
+      const dot = document.getElementById('status-dot');
+      if (isPlaying) {
+        dot.classList.add('playing');
+      } else {
+        dot.classList.remove('playing');
+      }
+    }
+
+    function toggleReadAll() {
+      if (!('speechSynthesis' in window)) return;
+
+      if (isReadingAll && !isPaused) {
+        window.speechSynthesis.pause();
+        isPaused = true;
+        document.getElementById('read-all-icon').innerHTML = '&#9654;&#65039;';
+        document.getElementById('read-all-text').textContent = 'Resume';
+        updateAudioStatus('Paused', false);
+        return;
+      }
+
+      if (isReadingAll && isPaused) {
+        window.speechSynthesis.resume();
+        isPaused = false;
+        document.getElementById('read-all-icon').innerHTML = '&#9208;&#65039;';
+        document.getElementById('read-all-text').textContent = 'Pause';
+        updateAudioStatus('Reading passage aloud...', true);
+        return;
+      }
+
+      isReadingAll = true;
+      isPaused = false;
+      currentParaIndex = 0;
+      document.getElementById('read-all-icon').innerHTML = '&#9208;&#65039;';
+      document.getElementById('read-all-text').textContent = 'Pause';
+      updateAudioStatus('Reading passage aloud...', true);
+      readNextParagraph();
+    }
+
+    function readNextParagraph() {
+      if (!isReadingAll) return;
+      if (currentParaIndex >= STORY_PARAGRAPHS.length) {
+        stopAudio();
+        return;
+      }
+      const text = STORY_PARAGRAPHS[currentParaIndex];
+      speakText(text, () => {
+        if (isReadingAll && !isPaused) {
+          currentParaIndex++;
+          readNextParagraph();
+        }
+      });
+    }
+
+    function speakSingleParagraph(index) {
+      stopAudio();
+      updateAudioStatus('Reading paragraph ' + (index + 1) + '...', true);
+      speakText(STORY_PARAGRAPHS[index], () => {
+        updateAudioStatus('Ready to play', false);
+      });
+    }
+
+    function stopAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isReadingAll = false;
+      isPaused = false;
+      currentParaIndex = 0;
+      document.getElementById('read-all-icon').innerHTML = '&#128266;';
+      document.getElementById('read-all-text').textContent = 'Listen';
+      updateAudioStatus('Ready to play', false);
+    }
+
+    // Web Audio API Feedback Sounds
+    function playSound(type) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.09);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.28);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.setValueAtTime(175, ctx.currentTime + 0.11);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.28);
+        }
+      } catch (e) {}
+    }
+
+    // Render Story
+    function renderStory() {
+      const container = document.getElementById('story-container');
+      container.innerHTML = '';
+      STORY_PARAGRAPHS.forEach((para, idx) => {
+        const row = document.createElement('div');
+        row.className = 'story-paragraph';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'para-audio-btn';
+        btn.title = 'Listen to this paragraph';
+        btn.innerHTML = '&#128266;';
+        btn.onclick = () => speakSingleParagraph(idx);
+
+        const p = document.createElement('p');
+        p.textContent = para;
+
+        row.appendChild(btn);
+        row.appendChild(p);
+        container.appendChild(row);
+      });
+    }
+
+    // Shuffle helper
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    // Render Questions
+    function renderQuestions(shuffleOptions) {
+      const list = document.getElementById('questions-list');
+      list.innerHTML = '';
+
+      currentQuestions = QUESTIONS_DATA.map(q => ({
+        ...q,
+        options: shuffleOptions ? shuffleArray(q.options) : q.options.slice()
+      }));
+
+      const letters = ['A', 'B', 'C', 'D'];
+
+      currentQuestions.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = 'q-card-' + qIdx;
+
+        const top = document.createElement('div');
+        top.className = 'question-top';
+
+        const badge = document.createElement('span');
+        badge.className = 'q-badge';
+        badge.textContent = 'Question ' + (qIdx + 1) + ' of ' + currentQuestions.length;
+
+        const audioBtn = document.createElement('button');
+        audioBtn.type = 'button';
+        audioBtn.className = 'q-listen-btn';
+        audioBtn.title = 'Listen to question';
+        audioBtn.innerHTML = '&#128266;';
+        audioBtn.onclick = () => {
+          stopAudio();
+          speakText(item.question);
+        };
+
+        top.appendChild(badge);
+        top.appendChild(audioBtn);
+
+        const qTitle = document.createElement('div');
+        qTitle.className = 'question-text';
+        qTitle.textContent = item.question;
+
+        const optionsGrid = document.createElement('div');
+        optionsGrid.className = 'options-grid';
+
+        const feedbackBox = document.createElement('div');
+        feedbackBox.className = 'feedback-note';
+        feedbackBox.id = 'q-feedback-' + qIdx;
+
+        item.options.forEach((opt, optIdx) => {
+          const optBtn = document.createElement('button');
+          optBtn.type = 'button';
+          optBtn.className = 'option-btn';
+
+          const letterSpan = document.createElement('span');
+          letterSpan.className = 'option-letter';
+          letterSpan.textContent = letters[optIdx];
+
+          const textSpan = document.createElement('span');
+          textSpan.textContent = opt.text;
+
+          optBtn.appendChild(letterSpan);
+          optBtn.appendChild(textSpan);
+
+          optBtn.onclick = () => handleOptionClick(qIdx, optBtn, opt, optionsGrid, card, feedbackBox);
+          optionsGrid.appendChild(optBtn);
+        });
+
+        card.appendChild(top);
+        card.appendChild(qTitle);
+        card.appendChild(optionsGrid);
+        card.appendChild(feedbackBox);
+        list.appendChild(card);
+      });
+
+      updateProgressUI();
+    }
+
+    function handleOptionClick(qIdx, btn, opt, optionsGrid, card, feedbackBox) {
+      if (card.classList.contains('solved') || btn.disabled) return;
+
+      if (opt.correct) {
+        playSound('success');
+        btn.classList.add('correct');
+        card.classList.add('solved');
+
+        const allBtns = optionsGrid.querySelectorAll('button');
+        allBtns.forEach(b => b.disabled = true);
+
+        feedbackBox.className = 'feedback-note show-success';
+        feedbackBox.textContent = opt.explanation;
+
+        solvedCount++;
+        updateProgressUI();
+
+        if (solvedCount === currentQuestions.length) {
+          setTimeout(openCongratsModal, 450);
+        }
+      } else {
+        playSound('error');
+        btn.classList.add('wrong');
+        btn.disabled = true;
+        mistakeCount++;
+        updateProgressUI();
+
+        feedbackBox.className = 'feedback-note show-error';
+        feedbackBox.textContent = opt.hint;
+      }
+    }
+
+    function updateProgressUI() {
+      const total = currentQuestions.length;
+      const pct = Math.round((solvedCount / total) * 100);
+      document.getElementById('progress-text').textContent = 'Completed: ' + solvedCount + ' of ' + total + ' questions';
+      document.getElementById('progress-bar-fill').style.width = pct + '%';
+      document.getElementById('mistakes-text').textContent = 'Mistakes: ' + mistakeCount;
+      document.getElementById('tab-score-badge').textContent = solvedCount + ' / ' + total;
+    }
+
+    function resetAndShuffleQuiz() {
+      stopAudio();
+      solvedCount = 0;
+      mistakeCount = 0;
+      renderQuestions(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Tab Switching
+    function switchTab(tabName) {
+      stopAudio();
+      const readingBtn = document.getElementById('tab-btn-reading');
+      const questionsBtn = document.getElementById('tab-btn-questions');
+      const readingPanel = document.getElementById('panel-reading');
+      const questionsPanel = document.getElementById('panel-questions');
+
+      if (tabName === 'reading') {
+        readingBtn.classList.add('active');
+        readingBtn.setAttribute('aria-selected', 'true');
+        questionsBtn.classList.remove('active');
+        questionsBtn.setAttribute('aria-selected', 'false');
+        readingPanel.classList.add('active');
+        questionsPanel.classList.remove('active');
+      } else {
+        questionsBtn.classList.add('active');
+        questionsBtn.setAttribute('aria-selected', 'true');
+        readingBtn.classList.remove('active');
+        readingBtn.setAttribute('aria-selected', 'false');
+        questionsPanel.classList.add('active');
+        readingPanel.classList.remove('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Modals
+    function openHelpModal() {
+      document.getElementById('help-modal').classList.add('open');
+    }
+
+    function closeHelpModal() {
+      document.getElementById('help-modal').classList.remove('open');
+    }
+
+    function openCongratsModal() {
+      const total = currentQuestions.length;
+      const totalAttempts = total + mistakeCount;
+      const accuracy = Math.round((total / totalAttempts) * 100);
+
+      document.getElementById('modal-accuracy-text').textContent = accuracy + '% Accuracy';
+      if (mistakeCount === 0) {
+        document.getElementById('modal-details-text').textContent = 'Flawless! All ' + total + ' questions solved on your first try!';
+      } else {
+        document.getElementById('modal-details-text').textContent = total + ' out of ' + total + ' questions solved with ' + mistakeCount + (mistakeCount === 1 ? ' mistake.' : ' mistakes.');
+      }
+
+      document.getElementById('congrats-modal').classList.add('open');
+      launchConfetti();
+    }
+
+    function closeCongratsModal() {
+      document.getElementById('congrats-modal').classList.remove('open');
+    }
+
+    // Confetti Animation
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#0B2E59', '#15B7B4', '#FFC329', '#16A34A', '#FF6B6B'];
+      const particles = [];
+
+      for (let i = 0; i < 130; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          w: Math.random() * 10 + 6,
+          h: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: Math.random() * 3.5 + 2.2,
+          speedX: (Math.random() - 0.5) * 2.5,
+          angle: Math.random() * 360,
+          spin: (Math.random() - 0.5) * 8
+        });
+      }
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += p.spin;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        frame++;
+        if (frame < 160) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animate();
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      renderStory();
+      renderQuestions(false);
+    });
+  </script>
+</body>
+</html>
