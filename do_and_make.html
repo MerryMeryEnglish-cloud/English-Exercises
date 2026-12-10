@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Mery English — Do &amp; Make Interactive Practice</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mmeNavy: '#0B2E59',
+            mmeTurquoise: '#15B7B4',
+            mmeYellow: '#FFC329',
+            mmeIvory: '#F8F6EF',
+            mmeSky: '#D9EEF4'
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Nunito Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8F6EF;
+      color: #0B2E59;
+      font-family: 'Nunito Sans', sans-serif;
+    }
+    h1, h2, h3, .font-fredoka {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      object-fit: cover;
+      border: 2.5px solid #15B7B4;
+      background-color: #FFFFFF;
+    }
+    .tab-btn {
+      transition: all 0.2s ease;
+      border-bottom: 3px solid transparent;
+    }
+    .tab-btn.active {
+      border-bottom-color: #15B7B4;
+      color: #0B2E59;
+      background-color: rgba(21, 183, 180, 0.08);
+    }
+    .card-shadow {
+      box-shadow: 0 6px 20px -6px rgba(11, 46, 89, 0.10);
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0.5; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out;
+    }
+    .noun-chip {
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+    }
+    .noun-chip:active {
+      cursor: grabbing;
+      transform: scale(0.97);
+    }
+    .noun-chip.selected-chip {
+      outline: 3px solid #FFC329;
+      box-shadow: 0 0 0 4px rgba(255, 195, 41, 0.35);
+      transform: translateY(-2px);
+    }
+    .drop-zone {
+      transition: all 0.2s ease;
+    }
+    .drop-zone.drag-over {
+      transform: scale(1.01);
+      box-shadow: 0 0 0 4px rgba(255, 195, 41, 0.55);
+    }
+    /* Custom scrollbar for sticky word bank */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(11, 46, 89, 0.2);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-mmeYellow selection:text-mmeNavy">
+
+  <!-- HEADER -->
+  <header class="bg-mmeNavy text-white sticky top-0 z-40 shadow-md border-b-4 border-mmeTurquoise">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Left: Logo & Title -->
+      <div class="flex items-center gap-3.5 cursor-pointer" onclick="switchTab('guide')">
+        <img src="logo.png" alt="Merry Mery English Logo" class="logo-img shadow-sm" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%230B2E59%22 stroke=%22%2315B7B4%22 stroke-width=%224%22/><text x=%2250%22 y=%2257%22 font-family=%22Arial,sans-serif%22 font-weight=%22bold%22 font-size=%2228%22 fill=%22%23FFC329%22 text-anchor=%22middle%22>MME</text></svg>';">
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Merry Mery <span class="text-mmeTurquoise">English</span></h1>
+            <span class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-mmeYellow text-mmeNavy">A2 Level</span>
+          </div>
+          <p class="text-xs sm:text-sm text-mmeSky/90 font-medium">Interactive Grammar &amp; Vocabulary &bull; Do &amp; Make</p>
+        </div>
+      </div>
+
+      <!-- Right: Voice Selector + Dictionary + Help + Home -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 lg:ml-auto justify-end">
+        <!-- Voice Box -->
+        <div class="flex items-center gap-2 bg-white/10 border border-white/20 rounded-xl px-2.5 py-1.5">
+          <label for="voiceSelect" class="text-xs sm:text-sm font-bold text-mmeYellow whitespace-nowrap">🎙️ Voice:</label>
+          <select id="voiceSelect" class="bg-white text-mmeNavy text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 focus:outline-none focus:ring-2 focus:ring-mmeTurquoise cursor-pointer">
+            <option value="uk-female">British Female (UK)</option>
+            <option value="uk-male">British Male (UK)</option>
+            <option value="us-female">American Female (US)</option>
+            <option value="us-male">American Male (US)</option>
+          </select>
+        </div>
+
+        <!-- Dictionary Button -->
+        <button onclick="openDictionary()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-mmeTurquoise hover:text-mmeNavy text-white border border-white/20 transition-all cursor-pointer">
+          <span>📖</span>
+          <span>Dictionary</span>
+        </button>
+
+        <!-- Help Button -->
+        <button onclick="toggleHelpModal(true)" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-mmeYellow hover:text-mmeNavy text-white border border-white/20 transition-all cursor-pointer">
+          <span>❓</span>
+          <span>Help</span>
+        </button>
+
+        <!-- Home Button -->
+        <a href="index.html" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-mmeTurquoise hover:bg-mmeYellow text-mmeNavy transition-all shadow-sm">
+          <span>🏠</span>
+          <span>Home</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="bg-white border-b border-slate-200 sticky top-[76px] lg:top-[84px] z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-1 sm:gap-4 overflow-x-auto custom-scroll">
+      <button id="tab-btn-guide" onclick="switchTab('guide')" class="tab-btn active py-3.5 px-3.5 font-bold text-sm sm:text-base flex items-center gap-2 whitespace-nowrap text-mmeNavy cursor-pointer">
+        <span>📚</span>
+        <span>1. Visual Guide (Do vs. Make)</span>
+      </button>
+
+      <button id="tab-btn-ex1" onclick="switchTab('ex1')" class="tab-btn py-3.5 px-3.5 font-bold text-sm sm:text-base flex items-center gap-2 whitespace-nowrap text-slate-600 hover:text-mmeNavy cursor-pointer">
+        <span>🎯</span>
+        <span>2. Multiple Choice</span>
+        <span id="badge-ex1" class="px-2 py-0.5 text-xs rounded-full bg-mmeSky text-mmeNavy font-extrabold">0/10</span>
+      </button>
+
+      <button id="tab-btn-ex2" onclick="switchTab('ex2')" class="tab-btn py-3.5 px-3.5 font-bold text-sm sm:text-base flex items-center gap-2 whitespace-nowrap text-slate-600 hover:text-mmeNavy cursor-pointer">
+        <span>✍️</span>
+        <span>3. Fill in the Gaps</span>
+        <span id="badge-ex2" class="px-2 py-0.5 text-xs rounded-full bg-mmeSky text-mmeNavy font-extrabold">0/10</span>
+      </button>
+
+      <button id="tab-btn-ex3" onclick="switchTab('ex3')" class="tab-btn py-3.5 px-3.5 font-bold text-sm sm:text-base flex items-center gap-2 whitespace-nowrap text-slate-600 hover:text-mmeNavy cursor-pointer">
+        <span>🧩</span>
+        <span>4. Noun Sorting (Drag &amp; Drop)</span>
+        <span id="badge-ex3" class="px-2 py-0.5 text-xs rounded-full bg-mmeSky text-mmeNavy font-extrabold">0/44</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: VISUAL GRAMMAR & COLLOCATION GUIDE                 -->
+    <!-- ========================================================= -->
+    <section id="tab-content-guide" class="tab-content space-y-8">
+      <!-- Core Golden Rule Banner -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-mmeNavy/10 card-shadow">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-mmeYellow/30 text-mmeNavy">
+              ✨ Golden Rule &bull; Do vs. Make
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-mmeNavy">Do or Make — Which is it?</h2>
+            <p class="text-slate-700 text-base leading-relaxed">
+              <strong>Do</strong> and <strong>make</strong> are two essential English verbs that learners often mix up. Use the colour-coded memory groups below to master every everyday collocation with confidence.
+            </p>
+          </div>
+          <button onclick="speakText('Do is used for actions, tasks, duties, and activities where you do not create a physical object. Make is used when your action creates, builds, or produces something you can see, hear, or notice.')" class="self-start lg:self-center flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-mmeNavy hover:bg-mmeTurquoise hover:text-mmeNavy text-white font-bold text-sm transition-all shadow-sm cursor-pointer shrink-0">
+            <span>🔊</span>
+            <span>Listen to Core Rule</span>
+          </button>
+        </div>
+
+        <!-- Two Master Comparison Pillars -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+          <!-- DO Master Box -->
+          <div class="rounded-2xl p-5 bg-sky-50/90 border-2 border-sky-400">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-3.5 py-1 rounded-xl bg-sky-600 text-white font-fredoka font-bold text-lg tracking-wide">DO &mdash; Actions, Duties &amp; Tasks</span>
+              <span class="text-2xl">⚡</span>
+            </div>
+            <p class="text-slate-800 text-sm sm:text-base leading-relaxed">
+              Think of <strong>DO</strong> as performing an activity, duty, work, or repetitive task where <strong>you do not create a physical object</strong>. It is also the auxiliary verb in present simple questions and negatives (<em>Do you need anything? He doesn&apos;t have a car.</em>) and replaces an obvious verb (<em>I&apos;ve got so much to do</em>).
+            </p>
+          </div>
+
+          <!-- MAKE Master Box -->
+          <div class="rounded-2xl p-5 bg-rose-50/90 border-2 border-rose-400">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-3.5 py-1 rounded-xl bg-rose-600 text-white font-fredoka font-bold text-lg tracking-wide">MAKE &mdash; Creation, Result &amp; Speech</span>
+              <span class="text-2xl">🎨</span>
+            </div>
+            <p class="text-slate-800 text-sm sm:text-base leading-relaxed">
+              Use <strong>MAKE</strong> when your action <strong>creates, builds, or produces something</strong> that you can see, taste, hear, or notice &mdash; including food, plans, decisions, sounds, relationships, and money.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION A: DO GROUPS (4 Distinct Cool/Vibrant Colours) -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-sky-600 text-white font-fredoka font-bold text-xl flex items-center justify-center shadow-sm">DO</span>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-mmeNavy">4 Colour-Coded Groups with <span class="text-sky-600">DO</span></h3>
+            <p class="text-xs sm:text-sm text-slate-600 font-semibold">Each topic has its own colour to boost visual memory. Click 🔊 on any card to hear examples.</p>
+          </div>
+        </div>
+
+        <div id="do-guide-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+
+      <!-- SECTION B: MAKE GROUPS (4 Distinct Warm/Vibrant Colours) -->
+      <div class="space-y-4 pt-2">
+        <div class="flex items-center gap-3">
+          <span class="px-3.5 h-10 rounded-2xl bg-rose-600 text-white font-fredoka font-bold text-xl flex items-center justify-center shadow-sm">MAKE</span>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-mmeNavy">4 Colour-Coded Groups with <span class="text-rose-600">MAKE</span></h3>
+            <p class="text-xs sm:text-sm text-slate-600 font-semibold">Warm colours help you connect MAKE with creation, communication, choices, and money.</p>
+          </div>
+        </div>
+
+        <div id="make-guide-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <div class="flex justify-end pt-4">
+        <button onclick="switchTab('ex1')" class="flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-mmeNavy hover:bg-mmeTurquoise hover:text-mmeNavy text-white font-bold text-base shadow-md transition-all cursor-pointer">
+          <span>Start Exercise 1: Multiple Choice</span>
+          <span>➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: EXERCISE 1 — 10 MULTIPLE CHOICE (LEVEL A2)         -->
+    <!-- ========================================================= -->
+    <section id="tab-content-ex1" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 border-2 border-mmeNavy/10 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-mmeSky text-mmeNavy mb-2">Exercise 1 &bull; Level A2</span>
+          <h2 class="text-2xl font-bold text-mmeNavy">Choose the Correct Option (Do or Make)</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1">Read each sentence carefully and click the correct form of <strong>do</strong> or <strong>make</strong>. Feedback is automatic!</p>
+        </div>
+        <div class="bg-mmeIvory border border-mmeNavy/15 rounded-2xl px-4 py-3 text-center shrink-0">
+          <div class="text-xs font-bold uppercase text-slate-500">Progress</div>
+          <div id="ex1-score-display" class="text-2xl font-fredoka font-bold text-mmeNavy">0 / 10</div>
+        </div>
+      </div>
+
+      <div id="ex1-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <!-- Footer Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200">
+        <button onclick="resetEx1()" class="flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-mmeYellow/30 text-mmeNavy border-2 border-mmeNavy/20 font-bold text-sm sm:text-base transition-all shadow-xs cursor-pointer">
+          <span>🔄</span>
+          <span>Reset &amp; Shuffle</span>
+        </button>
+        <button onclick="switchTab('ex2')" class="flex items-center gap-2 px-6 py-3 rounded-2xl bg-mmeNavy hover:bg-mmeTurquoise hover:text-mmeNavy text-white font-bold text-sm sm:text-base transition-all shadow-md cursor-pointer">
+          <span>Next Exercise: Fill in the Gaps</span>
+          <span>➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: EXERCISE 2 — 10 FILL IN THE GAPS (NEW ITEMS)       -->
+    <!-- ========================================================= -->
+    <section id="tab-content-ex2" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 border-2 border-mmeNavy/10 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-mmeYellow/40 text-mmeNavy mb-2">Exercise 2 &bull; Active Writing (A2)</span>
+          <h2 class="text-2xl font-bold text-mmeNavy">Fill in the Gaps with DO or MAKE</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1">
+            Type the correct form of <strong>do</strong> or <strong>make</strong> (present, past, continuous, or participle). These 10 sentences use different expressions from Exercise 1!
+          </p>
+        </div>
+        <div class="bg-mmeIvory border border-mmeNavy/15 rounded-2xl px-4 py-3 text-center shrink-0">
+          <div class="text-xs font-bold uppercase text-slate-500">Progress</div>
+          <div id="ex2-score-display" class="text-2xl font-fredoka font-bold text-mmeNavy">0 / 10</div>
+        </div>
+      </div>
+
+      <div id="ex2-container" class="space-y-4"></div>
+
+      <!-- Footer Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200">
+        <button onclick="resetEx2()" class="flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-mmeYellow/30 text-mmeNavy border-2 border-mmeNavy/20 font-bold text-sm sm:text-base transition-all shadow-xs cursor-pointer">
+          <span>🔄</span>
+          <span>Reset &amp; Shuffle</span>
+        </button>
+        <button onclick="switchTab('ex3')" class="flex items-center gap-2 px-6 py-3 rounded-2xl bg-mmeNavy hover:bg-mmeTurquoise hover:text-mmeNavy text-white font-bold text-sm sm:text-base transition-all shadow-md cursor-pointer">
+          <span>Next Exercise: Noun Sorting</span>
+          <span>➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: EXERCISE 3 — DRAG & DROP ALL NOUNS INTO DO / MAKE  -->
+    <!-- ========================================================= -->
+    <section id="tab-content-ex3" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 border-2 border-mmeNavy/10 card-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-mmeTurquoise/20 text-mmeNavy mb-2">Exercise 3 &bull; Complete Collocation Challenge</span>
+          <h2 class="text-2xl font-bold text-mmeNavy">Sort All Nouns &amp; Expressions: DO vs. MAKE</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1">
+            Drag each noun or phrase into the <strong>DO</strong> or <strong>MAKE</strong> group (or tap a chip and tap the target box). If it belongs to the other group, it will bounce back immediately!
+          </p>
+        </div>
+        <div class="bg-mmeIvory border border-mmeNavy/15 rounded-2xl px-4 py-3 text-center shrink-0">
+          <div class="text-xs font-bold uppercase text-slate-500">Sorted</div>
+          <div id="ex3-score-display" class="text-2xl font-fredoka font-bold text-mmeNavy">0 / 44</div>
+        </div>
+      </div>
+
+      <!-- Sticky Word Bank -->
+      <div class="sticky top-[132px] lg:top-[140px] z-20 bg-white/95 backdrop-blur-md rounded-2xl p-4 border-2 border-mmeNavy/15 shadow-md">
+        <div class="flex items-center justify-between mb-2.5">
+          <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-mmeNavy flex items-center gap-1.5">
+            <span>🏷️</span>
+            <span>Noun &amp; Expression Bank (<span id="remaining-chips-count">44</span> remaining)</span>
+          </span>
+          <span id="sorting-feedback-toast" class="text-xs sm:text-sm font-bold text-slate-500">Drag or click a chip to place it</span>
+        </div>
+        <div id="noun-bank" class="flex flex-wrap gap-2 max-h-40 overflow-y-auto custom-scroll p-1"></div>
+      </div>
+
+      <!-- Two Drop Groups: DO & MAKE -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- DO DROP ZONE -->
+        <div id="zone-do"
+             ondragover="handleDragOver(event, 'do')"
+             ondragleave="handleDragLeave(event, 'do')"
+             ondrop="handleDrop(event, 'do')"
+             onclick="handleZoneClick('do')"
+             class="drop-zone min-h-[340px] rounded-3xl p-5 bg-sky-50/95 border-3 border-dashed border-sky-500 flex flex-col cursor-pointer">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b-2 border-sky-200">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3.5 py-1 rounded-xl bg-sky-600 text-white font-fredoka font-bold text-xl">DO</span>
+              <div>
+                <h3 class="font-bold text-mmeNavy text-base sm:text-lg">Actions, Tasks &amp; Self-Care</h3>
+                <p class="text-xs text-sky-800 font-semibold">Study, work, housework, good/bad actions, sports</p>
+              </div>
+            </div>
+            <span id="count-do" class="px-3 py-1 rounded-full bg-sky-600 text-white text-xs font-extrabold">0 / 22</span>
+          </div>
+          <div id="placed-do" class="flex flex-wrap gap-2 content-start flex-1"></div>
+        </div>
+
+        <!-- MAKE DROP ZONE -->
+        <div id="zone-make"
+             ondragover="handleDragOver(event, 'make')"
+             ondragleave="handleDragLeave(event, 'make')"
+             ondrop="handleDrop(event, 'make')"
+             onclick="handleZoneClick('make')"
+             class="drop-zone min-h-[340px] rounded-3xl p-5 bg-rose-50/95 border-3 border-dashed border-rose-500 flex flex-col cursor-pointer">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b-2 border-rose-200">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3.5 py-1 rounded-xl bg-rose-600 text-white font-fredoka font-bold text-xl">MAKE</span>
+              <div>
+                <h3 class="font-bold text-mmeNavy text-base sm:text-lg">Creation, Plans, Speech &amp; Money</h3>
+                <p class="text-xs text-rose-800 font-semibold">Food, decisions, relationships, sounds, profit</p>
+              </div>
+            </div>
+            <span id="count-make" class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold">0 / 22</span>
+          </div>
+          <div id="placed-make" class="flex flex-wrap gap-2 content-start flex-1"></div>
+        </div>
+      </div>
+
+      <!-- Footer Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200">
+        <button onclick="resetEx3()" class="flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-mmeYellow/30 text-mmeNavy border-2 border-mmeNavy/20 font-bold text-sm sm:text-base transition-all shadow-xs cursor-pointer">
+          <span>🔄</span>
+          <span>Reset &amp; Shuffle</span>
+        </button>
+        <button onclick="switchTab('guide')" class="flex items-center gap-2 px-6 py-3 rounded-2xl bg-mmeNavy hover:bg-mmeTurquoise hover:text-mmeNavy text-white font-bold text-sm sm:text-base transition-all shadow-md cursor-pointer">
+          <span>Back to Visual Guide</span>
+          <span>➔</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-500">
+      <p class="font-bold text-mmeNavy">Merry Mery English &bull; <span class="text-mmeTurquoise font-semibold">Learn English with confidence!</span></p>
+      <p>Interactive Grammar Practice &bull; Do &amp; Make (A2)</p>
+    </div>
+  </footer>
+
+  <!-- HELP MODAL -->
+  <div id="helpModal" class="fixed inset-0 bg-mmeNavy/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border-2 border-mmeTurquoise animate-pop space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-xl sm:text-2xl font-bold text-mmeNavy flex items-center gap-2">
+          <span>❓</span>
+          <span>How to Use This Activity</span>
+        </h3>
+        <button onclick="toggleHelpModal(false)" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <ul class="space-y-2.5 text-sm sm:text-base text-slate-700">
+        <li class="flex items-start gap-2.5">
+          <span class="font-bold text-mmeTurquoise">1.</span>
+          <span><strong>Visual Guide:</strong> Study the 8 colour-coded groups for <strong>DO</strong> and <strong>MAKE</strong>. Click 🔊 on any card to listen to the pronunciation.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="font-bold text-mmeTurquoise">2.</span>
+          <span><strong>Multiple Choice:</strong> Choose the right option. Answers are checked automatically without a Check button, and 🔊 appears once you solve each sentence!</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="font-bold text-mmeTurquoise">3.</span>
+          <span><strong>Fill in the Gaps:</strong> Type the correct verb form (e.g., <em>do, does, did, doing, done, make, makes, made, making</em>). Use <strong>💡 Hint</strong> if you need a clue.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="font-bold text-mmeTurquoise">4.</span>
+          <span><strong>Noun Sorting:</strong> Drag each noun into <strong>DO</strong> or <strong>MAKE</strong> (or click the chip and click the group box). Wrong placements are rejected immediately!</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="font-bold text-mmeTurquoise">5.</span>
+          <span><strong>Voice Selector:</strong> Switch between British (UK) and American (US) Female/Male voices anytime in the top bar.</span>
+        </li>
+      </ul>
+      <div class="pt-2 flex justify-end">
+        <button onclick="toggleHelpModal(false)" class="px-5 py-2.5 rounded-xl bg-mmeNavy hover:bg-mmeTurquoise hover:text-mmeNavy text-white font-bold text-sm transition-all cursor-pointer">Got it!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONGRATULATIONS MODAL -->
+  <div id="congratsModal" class="fixed inset-0 bg-mmeNavy/65 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 text-center shadow-2xl border-4 border-mmeYellow animate-pop space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-mmeYellow/30 flex items-center justify-center text-4xl">🏆</div>
+      <h3 id="congrats-title" class="text-2xl sm:text-3xl font-bold text-mmeNavy">Fantastic Job!</h3>
+      <p id="congrats-subtitle" class="text-slate-700 text-base leading-relaxed"></p>
+      <div id="congrats-stats" class="bg-mmeIvory border border-mmeNavy/15 rounded-2xl p-4 text-sm font-bold text-mmeNavy"></div>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button onclick="closeCongratsModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-mmeNavy font-bold text-sm transition-all cursor-pointer">Stay Here</button>
+        <button id="congrats-next-btn" onclick="goNextFromCongrats()" class="px-5 py-2.5 rounded-xl bg-mmeNavy hover:bg-mmeTurquoise hover:text-mmeNavy text-white font-bold text-sm transition-all shadow-md cursor-pointer">Next Exercise ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. DATA: VISUAL GUIDE CARDS (DISTINCT COLOUR PER GROUP)
+    // =========================================================
+    const guideData = {
+      doGroups: [
+        {
+          num: 1,
+          title: 'Study & Work',
+          badgeText: 'DO + study / work tasks',
+          badgeBg: 'bg-blue-100 text-blue-800 border-blue-300',
+          cardBorder: 'border-blue-400',
+          headerBg: 'bg-blue-600 text-white',
+          pillBg: 'bg-blue-100 text-blue-900',
+          exampleBg: 'bg-blue-50/80 border-blue-200',
+          accentText: 'text-blue-700',
+          description: 'Used for academic tasks, jobs, courses, and professional responsibilities.',
+          items: [
+            { phrase: 'do homework', example: 'I will do my homework after dinner.' },
+            { phrase: 'do work', example: 'Joe does a lot of work in the evenings.' },
+            { phrase: 'do a report', example: 'He has not done his report yet.' },
+            { phrase: 'do an assignment', example: 'I have a few assignments to do.' },
+            { phrase: 'do business', example: 'I do some business in Japan.' },
+            { phrase: 'do a good job', example: 'You did a really good job.' },
+            { phrase: 'do a course', example: 'I am doing an English course.' },
+            { phrase: 'do an occupation', example: 'What do you do for a living?' }
+          ]
+        },
+        {
+          num: 2,
+          title: 'Housework & Repetitive Tasks',
+          badgeText: 'DO + daily chores (BUT: make your bed)',
+          badgeBg: 'bg-teal-100 text-teal-800 border-teal-300',
+          cardBorder: 'border-teal-400',
+          headerBg: 'bg-teal-600 text-white',
+          pillBg: 'bg-teal-100 text-teal-900',
+          exampleBg: 'bg-teal-50/80 border-teal-200',
+          accentText: 'text-teal-700',
+          description: 'Used for routine cleaning, errands, and favours at home. Watch out for the exception: make your bed!',
+          items: [
+            { phrase: 'do the dishes', example: 'I do the dishes every evening.' },
+            { phrase: 'do the laundry', example: 'Alice does the laundry when she gets home.' },
+            { phrase: 'do the shopping', example: 'I will do the shopping after work.' },
+            { phrase: 'do the ironing', example: 'Lee is doing the ironing right now.' },
+            { phrase: 'do housework', example: 'She does the housework at the weekends.' },
+            { phrase: 'do an errand', example: 'I have a lot of errands to do.' },
+            { phrase: 'do chores', example: 'I did my chores before school.' },
+            { phrase: 'do (someone) a favour', example: 'Can you do me a favour?' }
+          ],
+          exceptionNote: 'Exception: make your bed — "I will make my bed after breakfast."'
+        },
+        {
+          num: 3,
+          title: 'Good or Bad Actions',
+          badgeText: 'DO + performance / general pronouns',
+          badgeBg: 'bg-indigo-100 text-indigo-800 border-indigo-300',
+          cardBorder: 'border-indigo-400',
+          headerBg: 'bg-indigo-600 text-white',
+          pillBg: 'bg-indigo-100 text-indigo-900',
+          exampleBg: 'bg-indigo-50/80 border-indigo-200',
+          accentText: 'text-indigo-700',
+          description: 'Used to describe how well or badly someone performs, or with something, nothing, and anything.',
+          items: [
+            { phrase: 'do well', example: 'He did well in his exams.' },
+            { phrase: 'do badly', example: 'I did badly in the race.' },
+            { phrase: 'do something / nothing', example: 'They did something exciting last weekend.' },
+            { phrase: 'do your best', example: 'He did his best to pass the exam.' },
+            { phrase: 'do too much', example: 'Rita does too much for her children.' },
+            { phrase: 'do good', example: 'It will do you good to get outdoors.' },
+            { phrase: 'do harm', example: 'It will not do you any harm.' },
+            { phrase: 'do damage', example: 'The storm did a lot of damage to the school.' }
+          ]
+        },
+        {
+          num: 4,
+          title: 'Sports, Hobbies & Self-Care',
+          badgeText: 'DO + exercise & personal grooming',
+          badgeBg: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+          cardBorder: 'border-emerald-400',
+          headerBg: 'bg-emerald-600 text-white',
+          pillBg: 'bg-emerald-100 text-emerald-900',
+          exampleBg: 'bg-emerald-50/80 border-emerald-200',
+          accentText: 'text-emerald-700',
+          description: 'Used for non-ball exercises, martial arts, yoga, and caring for your hair or nails.',
+          items: [
+            { phrase: 'do some exercise', example: 'I need to do some exercise.' },
+            { phrase: 'do yoga', example: 'Anna does yoga twice a day.' },
+            { phrase: 'do pilates', example: 'We do pilates every Tuesday.' },
+            { phrase: 'do karate', example: 'Bill does karate in the evenings.' },
+            { phrase: 'do your hair', example: 'She is doing her hair right now.' },
+            { phrase: 'do your nails', example: 'Lara did my nails last weekend.' }
+          ]
+        }
+      ],
+      makeGroups: [
+        {
+          num: 5,
+          title: 'Food & Drink Preparation',
+          badgeText: 'MAKE + meals, baking & drinks',
+          badgeBg: 'bg-orange-100 text-orange-800 border-orange-300',
+          cardBorder: 'border-orange-400',
+          headerBg: 'bg-orange-600 text-white',
+          pillBg: 'bg-orange-100 text-orange-900',
+          exampleBg: 'bg-orange-50/80 border-orange-200',
+          accentText: 'text-orange-700',
+          description: 'Used whenever you prepare, cook, or bake food and hot or cold drinks.',
+          items: [
+            { phrase: 'make lunch / dinner', example: 'I will make lunch today.' },
+            { phrase: 'make a cake', example: 'He made a cake to take to the party.' },
+            { phrase: 'make coffee / a cup of tea', example: 'Tim has just made a cup of tea.' },
+            { phrase: 'make a sandwich', example: 'I made a sandwich to take to work.' },
+            { phrase: 'make a snack', example: 'Sid was hungry, so he made a snack.' }
+          ]
+        },
+        {
+          num: 6,
+          title: 'Arrangements & Decisions',
+          badgeText: 'MAKE + plans, choices & results',
+          badgeBg: 'bg-amber-100 text-amber-900 border-amber-300',
+          cardBorder: 'border-amber-400',
+          headerBg: 'bg-amber-500 text-mmeNavy',
+          pillBg: 'bg-amber-100 text-amber-900',
+          exampleBg: 'bg-amber-50/80 border-amber-200',
+          accentText: 'text-amber-700',
+          description: 'Used when organizing schedules, booking tables, deciding, or creating a mess or mistake.',
+          items: [
+            { phrase: 'make an appointment', example: 'I made an appointment to see the doctor.' },
+            { phrase: 'make plans', example: 'We are making plans for the weekend.' },
+            { phrase: 'make a reservation', example: 'I have made a reservation for 8:00.' },
+            { phrase: 'make a list', example: 'I made a list of things to buy.' },
+            { phrase: 'make a choice', example: 'Ian had to make a difficult choice.' },
+            { phrase: 'make a decision', example: 'It took me a long time to make a decision.' },
+            { phrase: 'make a mistake', example: 'I made a mistake in the exam.' },
+            { phrase: 'make a mess', example: 'Why are you making such a mess?' }
+          ]
+        },
+        {
+          num: 7,
+          title: 'Speaking, Sounds & Relationships',
+          badgeText: 'MAKE + communication & social bonds',
+          badgeBg: 'bg-rose-100 text-rose-800 border-rose-300',
+          cardBorder: 'border-rose-400',
+          headerBg: 'bg-rose-600 text-white',
+          pillBg: 'bg-rose-100 text-rose-900',
+          exampleBg: 'bg-rose-50/80 border-rose-200',
+          accentText: 'text-rose-700',
+          description: 'Used for verbal expressions, noises, apologies, complaints, and building friendships.',
+          items: [
+            { phrase: 'make a promise', example: 'Jess made a promise to her grandmother.' },
+            { phrase: 'make a phone call', example: 'I need to make a phone call.' },
+            { phrase: 'make a joke', example: 'He made a joke about his sister.' },
+            { phrase: 'make a suggestion', example: 'The teacher made a good suggestion.' },
+            { phrase: 'make an excuse', example: 'She made an excuse and left.' },
+            { phrase: 'make a noise', example: 'The neighbours were making a lot of noise.' },
+            { phrase: 'make a fuss', example: 'There is no need to make such a fuss.' },
+            { phrase: 'make an apology', example: 'James made an apology to his boss.' },
+            { phrase: 'make a complaint', example: 'We made a complaint to the manager.' },
+            { phrase: 'make friends', example: 'She made friends quickly at her new school.' },
+            { phrase: 'make contacts', example: 'I made a few contacts at the trade fair.' },
+            { phrase: 'make fun of someone', example: 'It is not nice to make fun of other people.' },
+            { phrase: 'make sure', example: 'I need to make sure he is okay.' }
+          ]
+        },
+        {
+          num: 8,
+          title: 'Money & Financial Outcomes',
+          badgeText: 'MAKE + income, profit & offers',
+          badgeBg: 'bg-purple-100 text-purple-800 border-purple-300',
+          cardBorder: 'border-purple-400',
+          headerBg: 'bg-purple-600 text-white',
+          pillBg: 'bg-purple-100 text-purple-900',
+          exampleBg: 'bg-purple-50/80 border-purple-200',
+          accentText: 'text-purple-700',
+          description: 'Used when earning wages, generating business profit, or presenting a financial offer.',
+          items: [
+            { phrase: 'make money', example: 'He makes more money than I do.' },
+            { phrase: 'make $10 (an hour)', example: 'Fred makes $10 an hour in his job.' },
+            { phrase: 'make a living', example: 'She makes a living as a yoga teacher.' },
+            { phrase: 'make a profit', example: 'We hope to make a profit from this project.' },
+            { phrase: 'make an offer', example: 'He made me an offer I could not refuse.' }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================
+    // 2. DATA: EXERCISE 1 — 10 MULTIPLE CHOICE (LEVEL A2)
+    // =========================================================
+    const ex1BaseItems = [
+      {
+        id: 1,
+        sentenceBefore: 'The nice necklace he got me for my birthday',
+        sentenceAfter: 'of gold.',
+        options: ['is done', 'is made'],
+        correct: 'is made',
+        fullSentence: 'The nice necklace he got me for my birthday is made of gold.',
+        explanation: 'We use "be made of" to describe the physical material something is created from.'
+      },
+      {
+        id: 2,
+        sentenceBefore: 'We',
+        sentenceAfter: 'anything interesting recently.',
+        options: ["haven't done", "haven't made"],
+        correct: "haven't done",
+        fullSentence: "We haven't done anything interesting recently.",
+        explanation: 'With indefinite pronouns like "anything", "something", or "nothing", we use DO.'
+      },
+      {
+        id: 3,
+        sentenceBefore: 'Alice always',
+        sentenceAfter: 'her chores after school.',
+        options: ['does', 'makes'],
+        correct: 'does',
+        fullSentence: 'Alice always does her chores after school.',
+        explanation: 'Routine household tasks and chores take DO ("do chores").'
+      },
+      {
+        id: 4,
+        sentenceBefore: 'Jerry had to',
+        sentenceAfter: 'a difficult decision.',
+        options: ['do', 'make'],
+        correct: 'make',
+        fullSentence: 'Jerry had to make a difficult decision.',
+        explanation: 'Arrangements, choices, and decisions always use MAKE ("make a decision").'
+      },
+      {
+        id: 5,
+        sentenceBefore: 'The relaxing music',
+        sentenceAfter: 'me sleepy.',
+        options: ['was making', 'was doing'],
+        correct: 'was making',
+        fullSentence: 'The relaxing music was making me sleepy.',
+        explanation: 'We use MAKE + object + adjective when something causes a feeling or state.'
+      },
+      {
+        id: 6,
+        sentenceBefore: 'Clara usually',
+        sentenceAfter: 'well in tests and exams.',
+        options: ['does', 'makes'],
+        correct: 'does',
+        fullSentence: 'Clara usually does well in tests and exams.',
+        explanation: 'Performance expressions like "do well" or "do badly" take DO.'
+      },
+      {
+        id: 7,
+        sentenceBefore: 'Last night, the girls',
+        sentenceAfter: 'their nails in front of the television.',
+        options: ['were making', 'were doing'],
+        correct: 'were doing',
+        fullSentence: 'Last night, the girls were doing their nails in front of the television.',
+        explanation: 'Personal care and grooming ("do your hair", "do your nails") use DO.'
+      },
+      {
+        id: 8,
+        sentenceBefore: 'This beautiful carpet',
+        sentenceAfter: 'in Morocco.',
+        options: ['was done', 'was made'],
+        correct: 'was made',
+        fullSentence: 'This beautiful carpet was made in Morocco.',
+        explanation: 'Manufacturing or crafting a physical object uses MAKE ("was made in...").'
+      },
+      {
+        id: 9,
+        sentenceBefore: 'The businessman',
+        sentenceAfter: 'a fortune by investing in property.',
+        options: ['made', 'did'],
+        correct: 'made',
+        fullSentence: 'The businessman made a fortune by investing in property.',
+        explanation: 'Money, profit, and wealth expressions use MAKE ("make a fortune").'
+      },
+      {
+        id: 10,
+        sentenceBefore: 'Why',
+        sentenceAfter: 'such a fuss about a small delay?',
+        options: ['are you making', 'are you doing'],
+        correct: 'are you making',
+        fullSentence: 'Why are you making such a fuss about a small delay?',
+        explanation: 'Showing annoyance or complaining uses MAKE ("make a fuss").'
+      }
+    ];
+
+    // =========================================================
+    // 3. DATA: EXERCISE 2 — 10 FILL IN THE GAPS (DISTINCT ITEMS!)
+    // None of the collocations from Ex 1 are repeated here.
+    // =========================================================
+    const ex2BaseItems = [
+      {
+        id: 1,
+        before: 'I have to',
+        after: 'an appointment with the dentist tomorrow morning.',
+        answers: ['make'],
+        hint: 'Verb in infinitive after "have to" — used for schedules and bookings.',
+        fullSentence: 'I have to make an appointment with the dentist tomorrow morning.'
+      },
+      {
+        id: 2,
+        before: 'My brother always',
+        after: 'the dishes right after dinner.',
+        answers: ['does'],
+        hint: 'Present simple (3rd person singular: he/she/it) for a daily kitchen chore.',
+        fullSentence: 'My brother always does the dishes right after dinner.'
+      },
+      {
+        id: 3,
+        before: 'Please be quiet! The baby is sleeping, so do not',
+        after: 'any noise.',
+        answers: ['make'],
+        hint: 'Imperative form after "do not" — used with sounds and voices.',
+        fullSentence: 'Please be quiet! The baby is sleeping, so do not make any noise.'
+      },
+      {
+        id: 4,
+        before: 'She',
+        after: 'yoga every morning before going to the office.',
+        answers: ['does'],
+        hint: 'Present simple (3rd person singular) for a fitness and relaxation activity.',
+        fullSentence: 'She does yoga every morning before going to the office.'
+      },
+      {
+        id: 5,
+        before: 'Yesterday I',
+        after: 'a big mistake in my English test.',
+        answers: ['made'],
+        hint: 'Past simple ("Yesterday") — used when you get an answer wrong.',
+        fullSentence: 'Yesterday I made a big mistake in my English test.'
+      },
+      {
+        id: 6,
+        before: 'Can you',
+        after: 'me a favour and close the window, please?',
+        answers: ['do'],
+        hint: 'Infinitive form after "Can you..." — used when asking someone for help.',
+        fullSentence: 'Can you do me a favour and close the window, please?'
+      },
+      {
+        id: 7,
+        before: 'Look! Mom is in the kitchen and she is',
+        after: 'a chocolate cake for my birthday.',
+        answers: ['making'],
+        hint: 'Present continuous (-ing) after "she is" — used for baking food.',
+        fullSentence: 'Look! Mom is in the kitchen and she is making a chocolate cake for my birthday.'
+      },
+      {
+        id: 8,
+        before: 'Tom already',
+        after: 'his bed before leaving for school.',
+        answers: ['made'],
+        hint: 'Past simple — remember the famous bedroom exception!',
+        fullSentence: 'Tom already made his bed before leaving for school.'
+      },
+      {
+        id: 9,
+        before: 'We are',
+        after: 'our homework together in the library right now.',
+        answers: ['doing'],
+        hint: 'Present continuous (-ing) after "We are" — used for schoolwork.',
+        fullSentence: 'We are doing our homework together in the library right now.'
+      },
+      {
+        id: 10,
+        before: 'Emma is very friendly, so she',
+        after: 'friends easily wherever she goes.',
+        answers: ['makes'],
+        hint: 'Present simple (3rd person singular) — used for building new relationships.',
+        fullSentence: 'Emma is very friendly, so she makes friends easily wherever she goes.'
+      }
+    ];
+
+    // =========================================================
+    // 4. DATA: EXERCISE 3 — ALL NOUNS FROM THE EXPLANATION
+    // =========================================================
+    const allSortingNouns = [
+      // DO (22 items from the explanation)
+      { id: 'n1', text: 'homework', group: 'do', category: 'Study & Work' },
+      { id: 'n2', text: 'work', group: 'do', category: 'Study & Work' },
+      { id: 'n3', text: 'a report', group: 'do', category: 'Study & Work' },
+      { id: 'n4', text: 'an assignment', group: 'do', category: 'Study & Work' },
+      { id: 'n5', text: 'business', group: 'do', category: 'Study & Work' },
+      { id: 'n6', text: 'a good job', group: 'do', category: 'Study & Work' },
+      { id: 'n7', text: 'a course', group: 'do', category: 'Study & Work' },
+      { id: 'n8', text: 'an occupation', group: 'do', category: 'Study & Work' },
+      { id: 'n9', text: 'the dishes', group: 'do', category: 'Housework & Tasks' },
+      { id: 'n10', text: 'the laundry', group: 'do', category: 'Housework & Tasks' },
+      { id: 'n11', text: 'the shopping', group: 'do', category: 'Housework & Tasks' },
+      { id: 'n12', text: 'the ironing', group: 'do', category: 'Housework & Tasks' },
+      { id: 'n13', text: 'housework', group: 'do', category: 'Housework & Tasks' },
+      { id: 'n14', text: 'an errand', group: 'do', category: 'Housework & Tasks' },
+      { id: 'n15', text: 'chores', group: 'do', category: 'Housework & Tasks' },
+      { id: 'n16', text: 'someone a favour', group: 'do', category: 'Housework & Tasks' },
+      { id: 'n17', text: 'your best', group: 'do', category: 'Good or Bad Actions' },
+      { id: 'n18', text: 'damage', group: 'do', category: 'Good or Bad Actions' },
+      { id: 'n19', text: 'harm', group: 'do', category: 'Good or Bad Actions' },
+      { id: 'n20', text: 'some exercise', group: 'do', category: 'Sports & Self-Care' },
+      { id: 'n21', text: 'yoga / pilates / karate', group: 'do', category: 'Sports & Self-Care' },
+      { id: 'n22', text: 'your hair / your nails', group: 'do', category: 'Sports & Self-Care' },
+
+      // MAKE (22 items from the explanation)
+      { id: 'n23', text: 'your bed', group: 'make', category: 'Exception (Bedroom)' },
+      { id: 'n24', text: 'lunch / dinner', group: 'make', category: 'Food & Drink' },
+      { id: 'n25', text: 'a cake', group: 'make', category: 'Food & Drink' },
+      { id: 'n26', text: 'coffee / a cup of tea', group: 'make', category: 'Food & Drink' },
+      { id: 'n27', text: 'a sandwich', group: 'make', category: 'Food & Drink' },
+      { id: 'n28', text: 'a snack', group: 'make', category: 'Food & Drink' },
+      { id: 'n29', text: 'an appointment', group: 'make', category: 'Arrangements & Decisions' },
+      { id: 'n30', text: 'plans', group: 'make', category: 'Arrangements & Decisions' },
+      { id: 'n31', text: 'a reservation', group: 'make', category: 'Arrangements & Decisions' },
+      { id: 'n32', text: 'a list', group: 'make', category: 'Arrangements & Decisions' },
+      { id: 'n33', text: 'a choice', group: 'make', category: 'Arrangements & Decisions' },
+      { id: 'n34', text: 'a decision', group: 'make', category: 'Arrangements & Decisions' },
+      { id: 'n35', text: 'a mistake', group: 'make', category: 'Arrangements & Decisions' },
+      { id: 'n36', text: 'a mess', group: 'make', category: 'Arrangements & Decisions' },
+      { id: 'n37', text: 'a promise', group: 'make', category: 'Speaking & Relationships' },
+      { id: 'n38', text: 'a phone call', group: 'make', category: 'Speaking & Relationships' },
+      { id: 'n39', text: 'a joke', group: 'make', category: 'Speaking & Relationships' },
+      { id: 'n40', text: 'a suggestion', group: 'make', category: 'Speaking & Relationships' },
+      { id: 'n41', text: 'an excuse', group: 'make', category: 'Speaking & Relationships' },
+      { id: 'n42', text: 'a noise / a fuss', group: 'make', category: 'Speaking & Relationships' },
+      { id: 'n43', text: 'an apology / a complaint', group: 'make', category: 'Speaking & Relationships' },
+      { id: 'n44', text: 'friends / contacts', group: 'make', category: 'Speaking & Relationships' },
+      { id: 'n45', text: 'fun of someone', group: 'make', category: 'Speaking & Relationships' },
+      { id: 'n46', text: 'money / $10 / a living', group: 'make', category: 'Money' },
+      { id: 'n47', text: 'a profit / an offer', group: 'make', category: 'Money' }
+    ];
+
+    // =========================================================
+    // 5. STATE MANAGEMENT
+    // =========================================================
+    let currentTab = 'guide';
+    let ex1Items = [];
+    let ex1Solved = new Set();
+    let ex1Errors = 0;
+
+    let ex2Items = [];
+    let ex2Solved = new Set();
+    let ex2Errors = 0;
+
+    let ex3Items = [];
+    let ex3Placed = { do: [], make: [] };
+    let ex3Errors = 0;
+    let draggedNounId = null;
+    let selectedNounId = null;
+
+    let lastCompletedTab = null;
+
+    // =========================================================
+    // 6. WEB AUDIO SOUND FEEDBACK
+    // =========================================================
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playSound(type) {
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      const now = audioCtx.currentTime;
+      if (type === 'success') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, now); // C5
+        osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+        osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      } else {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.linearRampToValueAtTime(140, now + 0.22);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      }
+    }
+
+    // =========================================================
+    // 7. SPEECH SYNTHESIS (UK / US FEMALE & MALE)
+    // =========================================================
+    let availableVoices = [];
+
+    function loadVoices() {
+      if ('speechSynthesis' in window) {
+        availableVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      const mode = document.getElementById('voiceSelect').value;
+
+      const isUK = mode.startsWith('uk');
+      const isMale = mode.endsWith('male');
+      utterance.lang = isUK ? 'en-GB' : 'en-US';
+
+      if (availableVoices.length > 0) {
+        const langPrefix = isUK ? 'en-GB' : 'en-US';
+        const matchingLang = availableVoices.filter(v => v.lang && v.lang.replace('_', '-').startsWith(langPrefix));
+        const pool = matchingLang.length > 0 ? matchingLang : availableVoices.filter(v => v.lang && v.lang.startsWith('en'));
+
+        let chosen = null;
+        if (isMale) {
+          chosen = pool.find(v => /male|daniel|david|george|james|arthur|oliver|ryan|mark|guy/i.test(v.name));
+        } else {
+          chosen = pool.find(v => /female|kate|serena|hazel|libby|sonia|samantha|victoria|zira|jenny|aria/i.test(v.name));
+        }
+        if (!chosen && pool.length > 0) chosen = pool[0];
+        if (chosen) utterance.voice = chosen;
+      }
+
+      utterance.pitch = isMale ? 0.92 : 1.08;
+      utterance.rate = 0.96;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // =========================================================
+    // 8. NAVIGATION & MODALS
+    // =========================================================
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active', 'text-mmeNavy');
+        btn.classList.add('text-slate-600');
+      });
+
+      document.getElementById('tab-content-' + tabId).classList.remove('hidden');
+      const activeBtn = document.getElementById('tab-btn-' + tabId);
+      activeBtn.classList.add('active', 'text-mmeNavy');
+      activeBtn.classList.remove('text-slate-600');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openDictionary() {
+      window.open('https://dictionary.cambridge.org/dictionary/english-spanish/', '_blank', 'noopener,noreferrer');
+    }
+
+    function toggleHelpModal(show) {
+      const modal = document.getElementById('helpModal');
+      if (show) modal.classList.remove('hidden');
+      else modal.classList.add('hidden');
+    }
+
+    function showCongrats(tabKey, title, subtitle, totalItems, errorsCount) {
+      lastCompletedTab = tabKey;
+      const totalAttempts = totalItems + errorsCount;
+      const accuracy = Math.round((totalItems / totalAttempts) * 100);
+
+      document.getElementById('congrats-title').textContent = title;
+      document.getElementById('congrats-subtitle').textContent = subtitle;
+
+      let perfText = errorsCount === 0
+        ? '🌟 100% Flawless First Try! (0 mistakes)'
+        : `🎯 Accuracy: ${accuracy}% (${totalItems}/${totalItems} completed • ${errorsCount} correction${errorsCount === 1 ? '' : 's'})`;
+
+      document.getElementById('congrats-stats').textContent = perfText;
+
+      const nextBtn = document.getElementById('congrats-next-btn');
+      if (tabKey === 'ex1') {
+        nextBtn.textContent = 'Go to Exercise 2: Fill in the Gaps ➔';
+      } else if (tabKey === 'ex2') {
+        nextBtn.textContent = 'Go to Exercise 3: Noun Sorting ➔';
+      } else {
+        nextBtn.textContent = 'Back to Visual Guide ➔';
+      }
+
+      document.getElementById('congratsModal').classList.remove('hidden');
+
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 110,
+          spread: 75,
+          origin: { y: 0.6 },
+          colors: ['#0B2E59', '#15B7B4', '#FFC329', '#F43F5E', '#10B981']
+        });
+      }
+    }
+
+    function closeCongratsModal() {
+      document.getElementById('congratsModal').classList.add('hidden');
+    }
+
+    function goNextFromCongrats() {
+      closeCongratsModal();
+      if (lastCompletedTab === 'ex1') switchTab('ex2');
+      else if (lastCompletedTab === 'ex2') switchTab('ex3');
+      else switchTab('guide');
+    }
+
+    // =========================================================
+    // 9. UTILITY: SHUFFLE & ESCAPE
+    // =========================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeForAttr(str) {
+      return str.split('\\').join('\\\\').split("'").join("\\'").split('"').join('&quot;');
+    }
+
+    // =========================================================
+    // 10. RENDER VISUAL GUIDE (TAB 1)
+    // =========================================================
+    function renderGuide() {
+      const doGrid = document.getElementById('do-guide-grid');
+      const makeGrid = document.getElementById('make-guide-grid');
+
+      const buildCardHTML = (group) => {
+        const speechSummary = `${group.title}. ${group.description} Examples: ` +
+          group.items.slice(0, 4).map(it => `${it.phrase}: ${it.example}`).join(' ');
+
+        const itemsListHTML = group.items.map(it => `
+          <div class="rounded-xl p-2.5 border ${group.exampleBg} flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+            <div>
+              <span class="font-extrabold ${group.accentText} text-sm">${it.phrase}</span>
+              <p class="text-xs sm:text-sm italic text-slate-700">"${it.example}"</p>
+            </div>
+            <button onclick="speakText('${escapeForAttr(it.phrase + '. ' + it.example)}')" title="Listen to example" class="self-end sm:self-center w-8 h-8 rounded-full bg-white hover:bg-mmeYellow text-mmeNavy border border-slate-200 flex items-center justify-center text-xs shadow-2xs shrink-0 cursor-pointer">
+              🔊
+            </button>
+          </div>
+        `).join('');
+
+        const exceptionHTML = group.exceptionNote ? `
+          <div class="mt-3 rounded-xl p-3 bg-rose-100/90 border border-rose-300 text-rose-900 text-xs sm:text-sm font-bold flex items-center justify-between gap-2">
+            <span>⚠️ ${group.exceptionNote}</span>
+            <button onclick="speakText('Exception: make your bed. I will make my bed after breakfast.')" class="w-7 h-7 rounded-full bg-white text-rose-700 flex items-center justify-center text-xs shrink-0 cursor-pointer">🔊</button>
+          </div>
+        ` : '';
+
+        return `
+          <article class="bg-white rounded-3xl p-5 sm:p-6 border-2 ${group.cardBorder} card-shadow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <span class="w-9 h-9 rounded-xl ${group.headerBg} font-fredoka font-bold text-lg flex items-center justify-center shadow-2xs">${group.num}</span>
+                <span class="font-mono text-xs font-bold px-3 py-1 rounded-full border ${group.badgeBg}">${group.badgeText}</span>
+                <button onclick="speakText('${escapeForAttr(speechSummary)}')" title="Listen to group" class="w-9 h-9 rounded-full bg-mmeIvory hover:bg-mmeTurquoise hover:text-white text-mmeNavy border border-slate-200 flex items-center justify-center text-sm transition-all cursor-pointer">
+                  🔊
+                </button>
+              </div>
+              <h4 class="text-xl font-bold text-mmeNavy mb-1">${group.title}</h4>
+              <p class="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">${group.description}</p>
+              <div class="space-y-2">
+                ${itemsListHTML}
+              </div>
+              ${exceptionHTML}
+            </div>
+          </article>
+        `;
+      };
+
+      doGrid.innerHTML = guideData.doGroups.map(buildCardHTML).join('');
+      makeGrid.innerHTML = guideData.makeGroups.map(buildCardHTML).join('');
+    }
+
+    // =========================================================
+    // 11. EXERCISE 1: MULTIPLE CHOICE (10 ITEMS)
+    // =========================================================
+    function initEx1() {
+      ex1Items = shuffleArray(ex1BaseItems).map(item => ({
+        ...item,
+        shuffledOptions: shuffleArray(item.options)
+      }));
+      ex1Solved = new Set();
+      ex1Errors = 0;
+      renderEx1();
+      updateEx1Score();
+    }
+
+    function resetEx1() {
+      initEx1();
+    }
+
+    function updateEx1Score() {
+      const count = ex1Solved.size;
+      document.getElementById('ex1-score-display').textContent = `${count} / 10`;
+      const badge = document.getElementById('badge-ex1');
+      badge.textContent = `${count}/10`;
+      if (count === 10) {
+        badge.classList.remove('bg-mmeSky', 'text-mmeNavy');
+        badge.classList.add('bg-emerald-500', 'text-white');
+      } else {
+        badge.classList.add('bg-mmeSky', 'text-mmeNavy');
+        badge.classList.remove('bg-emerald-500', 'text-white');
+      }
+    }
+
+    function renderEx1() {
+      const container = document.getElementById('ex1-container');
+      container.innerHTML = ex1Items.map((item, idx) => {
+        const isSolved = ex1Solved.has(item.id);
+        return `
+          <div id="ex1-card-${item.id}" class="bg-white rounded-3xl p-5 sm:p-6 border-2 ${isSolved ? 'border-emerald-400 bg-emerald-50/30' : 'border-mmeNavy/10'} card-shadow transition-all">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${isSolved ? 'bg-emerald-100 text-emerald-800' : 'bg-mmeSky text-mmeNavy'}">
+                Sentence ${idx + 1} of 10
+              </span>
+              <button id="ex1-listen-${item.id}" onclick="speakText('${escapeForAttr(item.fullSentence)}')" class="${isSolved ? 'flex' : 'hidden'} items-center gap-1.5 px-3 py-1 rounded-full bg-mmeNavy hover:bg-mmeTurquoise hover:text-mmeNavy text-white text-xs font-bold transition-all cursor-pointer">
+                <span>🔊</span>
+                <span>Listen</span>
+              </button>
+            </div>
+
+            <p class="text-base sm:text-lg font-semibold text-mmeNavy leading-relaxed mb-4">
+              ${item.sentenceBefore}
+              <span id="ex1-blank-${item.id}" class="inline-block min-w-[110px] text-center px-2.5 py-0.5 mx-1 rounded-lg border-b-2 ${isSolved ? 'bg-emerald-100 border-emerald-600 text-emerald-800 font-extrabold' : 'bg-mmeIvory border-mmeNavy/40 text-slate-400 font-bold'}">
+                ${isSolved ? item.correct : '________'}
+              </span>
+              ${item.sentenceAfter}
+            </p>
+
+            <div class="grid grid-cols-2 gap-3">
+              ${item.shuffledOptions.map(opt => `
+                <button id="ex1-opt-${item.id}-${opt.replace(/[^a-zA-Z0-9]/g, '_')}"
+                        onclick="checkEx1Option(${item.id}, '${escapeForAttr(opt)}', this)"
+                        ${isSolved ? 'disabled' : ''}
+                        class="py-2.5 px-4 rounded-2xl font-bold text-sm sm:text-base border-2 transition-all cursor-pointer ${
+                          isSolved && opt === item.correct
+                            ? 'bg-emerald-500 border-emerald-600 text-white shadow-xs'
+                            : isSolved
+                              ? 'bg-slate-100 border-slate-200 text-slate-400 opacity-60'
+                              : 'bg-mmeIvory hover:bg-mmeSky/60 border-mmeNavy/15 text-mmeNavy'
+                        }">
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+
+            <div id="ex1-feedback-${item.id}" class="${isSolved ? 'block' : 'hidden'} mt-3 text-xs sm:text-sm font-semibold text-emerald-800 bg-emerald-100/80 rounded-xl p-2.5">
+              ✅ ${item.explanation}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkEx1Option(itemId, chosenOpt, btnEl) {
+      if (ex1Solved.has(itemId)) return;
+      const item = ex1Items.find(i => i.id === itemId);
+      if (!item) return;
+
+      if (chosenOpt === item.correct) {
+        ex1Solved.add(itemId);
+        playSound('success');
+        renderEx1();
+        updateEx1Score();
+
+        if (ex1Solved.size === ex1Items.length) {
+          setTimeout(() => {
+            showCongrats(
+              'ex1',
+              'Multiple Choice Mastered!',
+              'You completed all 10 sentences using DO and MAKE accurately.',
+              ex1Items.length,
+              ex1Errors
+            );
+          }, 350);
+        }
+      } else {
+        ex1Errors++;
+        playSound('error');
+        btnEl.classList.remove('bg-mmeIvory', 'hover:bg-mmeSky/60', 'border-mmeNavy/15');
+        btnEl.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-800', 'animate-shake');
+        setTimeout(() => btnEl.classList.remove('animate-shake'), 400);
+      }
+    }
+
+    // =========================================================
+    // 12. EXERCISE 2: FILL IN THE GAPS (10 NEW ITEMS)
+    // =========================================================
+    function initEx2() {
+      ex2Items = shuffleArray(ex2BaseItems);
+      ex2Solved = new Set();
+      ex2Errors = 0;
+      renderEx2();
+      updateEx2Score();
+    }
+
+    function resetEx2() {
+      initEx2();
+    }
+
+    function updateEx2Score() {
+      const count = ex2Solved.size;
+      document.getElementById('ex2-score-display').textContent = `${count} / 10`;
+      const badge = document.getElementById('badge-ex2');
+      badge.textContent = `${count}/10`;
+      if (count === 10) {
+        badge.classList.remove('bg-mmeSky', 'text-mmeNavy');
+        badge.classList.add('bg-emerald-500', 'text-white');
+      } else {
+        badge.classList.add('bg-mmeSky', 'text-mmeNavy');
+        badge.classList.remove('bg-emerald-500', 'text-white');
+      }
+    }
+
+    function renderEx2() {
+      const container = document.getElementById('ex2-container');
+      container.innerHTML = ex2Items.map((item, idx) => {
+        const isSolved = ex2Solved.has(item.id);
+        return `
+          <div id="ex2-card-${item.id}" class="bg-white rounded-3xl p-5 sm:p-6 border-2 ${isSolved ? 'border-emerald-400 bg-emerald-50/30' : 'border-mmeNavy/10'} card-shadow transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${isSolved ? 'bg-emerald-100 text-emerald-800' : 'bg-mmeYellow/35 text-mmeNavy'}">
+                Sentence ${idx + 1} of 10
+              </span>
+              <div class="flex items-center gap-2">
+                <button onclick="toggleEx2Hint(${item.id})" class="px-3 py-1 rounded-full bg-mmeIvory hover:bg-mmeYellow/40 text-mmeNavy border border-mmeNavy/15 text-xs font-bold transition-all cursor-pointer">
+                  💡 Hint
+                </button>
+                <button id="ex2-listen-${item.id}" onclick="speakText('${escapeForAttr(item.fullSentence)}')" class="${isSolved ? 'flex' : 'hidden'} items-center gap-1.5 px-3 py-1 rounded-full bg-mmeNavy hover:bg-mmeTurquoise hover:text-mmeNavy text-white text-xs font-bold transition-all cursor-pointer">
+                  <span>🔊</span>
+                  <span>Listen</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="text-base sm:text-lg font-semibold text-mmeNavy leading-relaxed flex flex-wrap items-center gap-2">
+              <span>${item.before}</span>
+              <input type="text"
+                     id="ex2-input-${item.id}"
+                     value="${isSolved ? item.answers[0] : ''}"
+                     ${isSolved ? 'disabled' : ''}
+                     placeholder="do / make..."
+                     autocomplete="off"
+                     spellcheck="false"
+                     oninput="validateEx2Input(${item.id}, false)"
+                     onblur="validateEx2Input(${item.id}, true)"
+                     onkeydown="if(event.key==='Enter'){ validateEx2Input(${item.id}, true); }"
+                     class="w-36 sm:w-40 text-center font-extrabold rounded-xl px-3 py-1.5 border-2 transition-all focus:outline-none ${
+                       isSolved
+                         ? 'bg-emerald-100 border-emerald-500 text-emerald-800'
+                         : 'bg-mmeIvory border-mmeNavy/25 text-mmeNavy focus:border-mmeTurquoise focus:bg-white'
+                     }" />
+              <span>${item.after}</span>
+            </div>
+
+            <p id="ex2-hint-${item.id}" class="hidden mt-3 text-xs sm:text-sm font-semibold text-amber-900 bg-amber-100/80 border border-amber-300 rounded-xl px-3 py-2">
+              💡 ${item.hint}
+            </p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleEx2Hint(itemId) {
+      const hintEl = document.getElementById(`ex2-hint-${itemId}`);
+      hintEl.classList.toggle('hidden');
+    }
+
+    function validateEx2Input(itemId, isFinalCheck) {
+      if (ex2Solved.has(itemId)) return;
+      const item = ex2Items.find(i => i.id === itemId);
+      const inputEl = document.getElementById(`ex2-input-${itemId}`);
+      if (!item || !inputEl) return;
+
+      const rawVal = inputEl.value.trim().toLowerCase().replace(/\s+/g, ' ');
+      if (!rawVal) {
+        inputEl.classList.remove('border-rose-500', 'bg-rose-50', 'text-rose-800');
+        return;
+      }
+
+      if (item.answers.includes(rawVal)) {
+        ex2Solved.add(itemId);
+        playSound('success');
+        inputEl.value = item.answers[0];
+        inputEl.disabled = true;
+        inputEl.classList.remove('border-mmeNavy/25', 'border-rose-500', 'bg-rose-50', 'text-rose-800', 'bg-mmeIvory');
+        inputEl.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-800');
+
+        const cardEl = document.getElementById(`ex2-card-${itemId}`);
+        cardEl.classList.remove('border-mmeNavy/10');
+        cardEl.classList.add('border-emerald-400', 'bg-emerald-50/30');
+
+        const listenBtn = document.getElementById(`ex2-listen-${itemId}`);
+        listenBtn.classList.remove('hidden');
+        listenBtn.classList.add('flex');
+
+        updateEx2Score();
+
+        if (ex2Solved.size === ex2Items.length) {
+          setTimeout(() => {
+            showCongrats(
+              'ex2',
+              'Fill in the Gaps Completed!',
+              'You wrote all 10 DO and MAKE verb forms accurately!',
+              ex2Items.length,
+              ex2Errors
+            );
+          }, 350);
+        }
+      } else if (isFinalCheck) {
+        ex2Errors++;
+        playSound('error');
+        inputEl.classList.remove('border-mmeNavy/25', 'bg-mmeIvory');
+        inputEl.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-800', 'animate-shake');
+        setTimeout(() => inputEl.classList.remove('animate-shake'), 400);
+      }
+    }
+
+    // =========================================================
+    // 13. EXERCISE 3: DRAG & DROP NOUN SORTING (ALL NOUNS)
+    // =========================================================
+    function initEx3() {
+      ex3Items = shuffleArray(allSortingNouns);
+      ex3Placed = { do: [], make: [] };
+      ex3Errors = 0;
+      selectedNounId = null;
+      draggedNounId = null;
+      renderEx3();
+    }
+
+    function resetEx3() {
+      initEx3();
+    }
+
+    function renderEx3() {
+      const total = ex3Items.length;
+      const totalDo = ex3Items.filter(i => i.group === 'do').length;
+      const totalMake = ex3Items.filter(i => i.group === 'make').length;
+      const placedTotal = ex3Placed.do.length + ex3Placed.make.length;
+
+      document.getElementById('ex3-score-display').textContent = `${placedTotal} / ${total}`;
+      document.getElementById('remaining-chips-count').textContent = `${total - placedTotal}`;
+      document.getElementById('count-do').textContent = `${ex3Placed.do.length} / ${totalDo}`;
+      document.getElementById('count-make').textContent = `${ex3Placed.make.length} / ${totalMake}`;
+
+      const badge = document.getElementById('badge-ex3');
+      badge.textContent = `${placedTotal}/${total}`;
+      if (placedTotal === total) {
+        badge.classList.remove('bg-mmeSky', 'text-mmeNavy');
+        badge.classList.add('bg-emerald-500', 'text-white');
+      } else {
+        badge.classList.add('bg-mmeSky', 'text-mmeNavy');
+        badge.classList.remove('bg-emerald-500', 'text-white');
+      }
+
+      const placedIds = new Set([...ex3Placed.do.map(i => i.id), ...ex3Placed.make.map(i => i.id)]);
+      const remaining = ex3Items.filter(i => !placedIds.has(i.id));
+
+      const bankEl = document.getElementById('noun-bank');
+      if (remaining.length === 0) {
+        bankEl.innerHTML = `<p class="text-sm font-bold text-emerald-700 py-2">🎉 All nouns and expressions have been placed in their right group!</p>`;
+      } else {
+        bankEl.innerHTML = remaining.map(item => `
+          <div id="chip-${item.id}"
+               draggable="true"
+               ondragstart="handleDragStart(event, '${item.id}')"
+               onclick="selectNounChip(event, '${item.id}')"
+               class="noun-chip px-3 py-1.5 rounded-xl bg-mmeIvory hover:bg-mmeYellow/35 border-2 border-mmeNavy/20 text-mmeNavy font-bold text-xs sm:text-sm shadow-2xs ${selectedNounId === item.id ? 'selected-chip bg-mmeYellow/40' : ''}">
+            ${item.text}
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('placed-do').innerHTML = ex3Placed.do.map(item => `
+        <button onclick="speakText('do ${escapeForAttr(item.text)}')" title="Click to listen" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-2xs animate-pop cursor-pointer hover:bg-sky-700">
+          <span>✓</span>
+          <span>do ${item.text}</span>
+          <span class="text-[10px] opacity-85">🔊</span>
+        </button>
+      `).join('');
+
+      document.getElementById('placed-make').innerHTML = ex3Placed.make.map(item => `
+        <button onclick="speakText('make ${escapeForAttr(item.text)}')" title="Click to listen" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-2xs animate-pop cursor-pointer hover:bg-rose-700">
+          <span>✓</span>
+          <span>make ${item.text}</span>
+          <span class="text-[10px] opacity-85">🔊</span>
+        </button>
+      `).join('');
+    }
+
+    function handleDragStart(event, nounId) {
+      draggedNounId = nounId;
+      selectedNounId = nounId;
+      event.dataTransfer.setData('text/plain', nounId);
+    }
+
+    function handleDragOver(event, zoneGroup) {
+      event.preventDefault();
+      document.getElementById('zone-' + zoneGroup).classList.add('drag-over');
+    }
+
+    function handleDragLeave(event, zoneGroup) {
+      document.getElementById('zone-' + zoneGroup).classList.remove('drag-over');
+    }
+
+    function handleDrop(event, targetGroup) {
+      event.preventDefault();
+      document.getElementById('zone-' + targetGroup).classList.remove('drag-over');
+      const nounId = event.dataTransfer.getData('text/plain') || draggedNounId;
+      if (nounId) {
+        attemptPlaceNoun(nounId, targetGroup);
+      }
+    }
+
+    function selectNounChip(event, nounId) {
+      event.stopPropagation();
+      selectedNounId = (selectedNounId === nounId) ? null : nounId;
+      const toast = document.getElementById('sorting-feedback-toast');
+      if (selectedNounId) {
+        const item = ex3Items.find(i => i.id === selectedNounId);
+        toast.textContent = `Selected: "${item.text}" — now tap DO or MAKE below!`;
+        toast.className = 'text-xs sm:text-sm font-extrabold text-mmeNavy';
+      } else {
+        toast.textContent = 'Drag or click a chip to place it';
+        toast.className = 'text-xs sm:text-sm font-bold text-slate-500';
+      }
+      renderEx3();
+    }
+
+    function handleZoneClick(targetGroup) {
+      if (!selectedNounId) return;
+      attemptPlaceNoun(selectedNounId, targetGroup);
+    }
+
+    function attemptPlaceNoun(nounId, targetGroup) {
+      const item = ex3Items.find(i => i.id === nounId);
+      if (!item) return;
+
+      const toast = document.getElementById('sorting-feedback-toast');
+
+      if (item.group === targetGroup) {
+        ex3Placed[targetGroup].push(item);
+        selectedNounId = null;
+        draggedNounId = null;
+        playSound('success');
+        toast.textContent = `✅ Great! "${targetGroup.toUpperCase()} ${item.text}" (${item.category})`;
+        toast.className = 'text-xs sm:text-sm font-extrabold text-emerald-700';
+        renderEx3();
+
+        const totalPlaced = ex3Placed.do.length + ex3Placed.make.length;
+        if (totalPlaced === ex3Items.length) {
+          setTimeout(() => {
+            showCongrats(
+              'ex3',
+              'All Collocations Sorted!',
+              'You sorted every single noun and expression into DO and MAKE correctly!',
+              ex3Items.length,
+              ex3Errors
+            );
+          }, 350);
+        }
+      } else {
+        ex3Errors++;
+        playSound('error');
+        const chipEl = document.getElementById('chip-' + nounId);
+        const zoneEl = document.getElementById('zone-' + targetGroup);
+        if (chipEl) {
+          chipEl.classList.add('bg-rose-200', 'border-rose-600', 'text-rose-900', 'animate-shake');
+          setTimeout(() => chipEl.classList.remove('bg-rose-200', 'border-rose-600', 'text-rose-900', 'animate-shake'), 450);
+        }
+        if (zoneEl) {
+          zoneEl.classList.add('animate-shake');
+          setTimeout(() => zoneEl.classList.remove('animate-shake'), 450);
+        }
+        toast.textContent = `❌ Not quite! "${item.text}" does NOT go with ${targetGroup.toUpperCase()}. Try the other group!`;
+        toast.className = 'text-xs sm:text-sm font-extrabold text-rose-600';
+      }
+    }
+
+    // =========================================================
+    // 14. INITIALIZE APP
+    // =========================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderGuide();
+      initEx1();
+      initEx2();
+      initEx3();
+    });
+  </script>
+</body>
+</html>
