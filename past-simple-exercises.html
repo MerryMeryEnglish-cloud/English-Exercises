@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Irregular Past Simple Verbs – Merry Mery English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B2E59;
+      --turquoise: #15B7B4;
+      --yellow: #FFC329;
+      --ivory: #F8F6EF;
+      --sky: #D9EEF4;
+      --emerald: #10B981;
+      --rose: #EF4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--ivory);
+      color: var(--navy);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Fredoka', 'Trebuchet MS', sans-serif;
+      margin: 0;
+    }
+
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .gap-5 { gap: 20px; }
+
+    /* Header */
+    .brand-header {
+      background: linear-gradient(135deg, #0B2E59 0%, #103F79 100%);
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--turquoise);
+      box-shadow: 0 4px 16px rgba(11, 46, 89, 0.14);
+      padding: 16px 24px;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-img, .logo-fallback {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 3px solid var(--turquoise);
+      background-color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .logo-img { object-fit: cover; }
+
+    .logo-fallback {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title-row h1 {
+      font-size: 1.75rem;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+
+    .brand-pill {
+      background-color: var(--yellow);
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .brand-subtitle {
+      margin: 4px 0 0 0;
+      font-size: 0.92rem;
+      color: var(--sky);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .header-control-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 12px;
+      padding: 6px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .header-control-box select {
+      background: #FFFFFF;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+
+    .header-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .header-btn:hover {
+      background: var(--turquoise);
+      border-color: var(--turquoise);
+      color: var(--navy);
+    }
+
+    /* Main Layout */
+    .main-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+
+    /* Tabs Bar directly at the top right below Header (matching reference screenshot) */
+    .tabs-wrapper {
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 10px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 14px rgba(11, 46, 89, 0.06);
+    }
+
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .tabs-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tab-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background-color: var(--ivory);
+      color: var(--navy);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--turquoise);
+      background-color: var(--sky);
+    }
+
+    .tab-btn.active {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--turquoise);
+      box-shadow: 0 4px 12px rgba(11, 46, 89, 0.22);
+    }
+
+    .tab-badge {
+      background-color: var(--turquoise);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .tab-btn.active .tab-badge {
+      background-color: var(--yellow);
+      color: var(--navy);
+    }
+
+    /* Compact Title & Progress Bar below Tabs */
+    .page-banner {
+      background: #FFFFFF;
+      border: 2px solid var(--sky);
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(11, 46, 89, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .banner-tag {
+      display: inline-block;
+      background-color: var(--sky);
+      color: var(--navy);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .page-banner h2 {
+      font-size: 1.55rem;
+      color: var(--navy);
+    }
+
+    .progress-box {
+      background-color: var(--ivory);
+      border: 1.5px solid var(--turquoise);
+      border-radius: 14px;
+      padding: 10px 16px;
+      text-align: right;
+    }
+
+    .progress-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748B;
+    }
+
+    .progress-value {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    /* Instruction Banner */
+    .instruction-box {
+      background-color: rgba(217, 238, 244, 0.65);
+      border-left: 5px solid var(--turquoise);
+      border-radius: 0 14px 14px 0;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+
+    .instruction-box h3 {
+      font-size: 1.18rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .instruction-box p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--navy);
+    }
+
+    /* Grid for Odd One Out */
+    .odd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .error-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Exercise Cards */
+    .exercise-card {
+      background: #FFFFFF;
+      border: 2px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(11, 46, 89, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .exercise-card.solved {
+      border-color: var(--emerald);
+      background-color: #F0FDF4;
+    }
+
+    .exercise-card.error-shake {
+      border-color: var(--rose);
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    .q-badge {
+      background-color: var(--sky);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .verb-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 15px;
+      border-radius: 10px;
+      background-color: var(--sky);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 1rem;
+      border: 1.5px solid #B8E0EC;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .verb-pill:hover {
+      background-color: #BAE6FD;
+      border-color: var(--turquoise);
+    }
+
+    .verb-pill.pill-wrong {
+      background-color: #FEE2E2;
+      border-color: var(--rose);
+      color: #991B1B;
+    }
+
+    .verb-pill.pill-correct {
+      background-color: #DCFCE7;
+      border-color: var(--emerald);
+      color: #065F46;
+    }
+
+    .text-input {
+      border: 2px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      background-color: #FFFFFF;
+      outline: none;
+      width: 175px;
+    }
+
+    .text-input:focus {
+      border-color: var(--turquoise);
+      box-shadow: 0 0 0 3px rgba(21, 183, 180, 0.2);
+    }
+
+    .text-input.input-correct {
+      border-color: var(--emerald) !important;
+      background-color: #DCFCE7 !important;
+      color: #065F46 !important;
+    }
+
+    .text-input.input-wrong {
+      border-color: var(--rose) !important;
+      background-color: #FEE2E2 !important;
+      color: #991B1B !important;
+    }
+
+    .gap-input {
+      display: inline-block;
+      width: 125px;
+      padding: 3px 10px;
+      margin: 0 4px;
+      border: 2px solid #94A3B8;
+      border-bottom-width: 3px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-align: center;
+      color: var(--navy);
+      background-color: #F8FAFC;
+      outline: none;
+    }
+
+    .gap-input:focus {
+      border-color: var(--turquoise);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(21, 183, 180, 0.2);
+    }
+
+    .gap-input.input-correct {
+      border-color: var(--emerald) !important;
+      background-color: #DCFCE7 !important;
+      color: #065F46 !important;
+    }
+
+    .gap-input.input-wrong {
+      border-color: var(--rose) !important;
+      background-color: #FEE2E2 !important;
+      color: #991B1B !important;
+    }
+
+    /* Buttons */
+    .btn-hint {
+      background-color: #FEF3C7;
+      color: #92400E;
+      border: 1.5px solid #F59E0B;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-hint:hover:not(:disabled) { background-color: #FDE68A; }
+
+    .btn-letter {
+      background-color: #E0F2FE;
+      color: #075985;
+      border: 1.5px solid #38BDF8;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-letter:hover:not(:disabled) { background-color: #BAE6FD; }
+
+    .btn-audio {
+      background-color: var(--turquoise);
+      color: var(--navy);
+      border: none;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-audio:hover {
+      background-color: #119E9B;
+      color: #FFFFFF;
+    }
+
+    .tf-btn {
+      padding: 8px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 2px solid #CBD5E1;
+      background-color: #FFFFFF;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .tf-btn:hover:not(:disabled) {
+      border-color: var(--turquoise);
+      background-color: var(--sky);
+    }
+
+    .tf-btn.tf-selected-correct {
+      background-color: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .tf-btn.tf-selected-false {
+      background-color: var(--yellow);
+      border-color: #D97706;
+      color: var(--navy);
+    }
+
+    .tf-btn.tf-selected-wrong {
+      background-color: var(--rose);
+      border-color: var(--rose);
+      color: #FFFFFF;
+    }
+
+    .fix-box {
+      background-color: var(--ivory);
+      border: 1.5px solid var(--turquoise);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hint-banner {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #78350F;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 600;
+    }
+
+    /* Sticky Word Bank */
+    .sticky-bank {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.97);
+      border: 2px solid var(--turquoise);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 20px rgba(11, 46, 89, 0.1);
+    }
+
+    .bank-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background-color: var(--sky);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1.5px solid var(--turquoise);
+    }
+
+    .bank-chip.used {
+      text-decoration: line-through;
+      opacity: 0.45;
+      background-color: #E2E8F0;
+      border-color: #CBD5E1;
+    }
+
+    .story-text p {
+      font-size: 1.08rem;
+      line-height: 2.25;
+      color: #1E293B;
+      margin: 0 0 18px 0;
+    }
+
+    /* Footer Nav */
+    .footer-nav {
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 2px solid #E2E8F0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover { background-color: #154582; }
+
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: 2px solid var(--navy);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover { background-color: var(--sky); }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      border: 4px solid var(--turquoise);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- HEADER -->
+  <header class="brand-header">
+    <div class="header-inner">
+      <div class="brand-left">
+        <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" id="brand-logo" />
+        <div id="logo-fallback" class="logo-fallback">MM</div>
+        <div>
+          <div class="brand-title-row">
+            <h1>Merry Mery English</h1>
+            <span class="brand-pill">Grammar Lab</span>
+          </div>
+          <p class="brand-subtitle">Irregular Past Simple Verbs • Interactive Practice</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="header-control-box">
+          <label for="voice-select">🎙️ Voice:</label>
+          <select id="voice-select">
+            <option value="uk-f">British Female (UK)</option>
+            <option value="uk-m">British Male (UK)</option>
+            <option value="us-f">American Female (US)</option>
+            <option value="us-m">American Male (US)</option>
+          </select>
+        </div>
+
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="header-btn">
+          📖 Dictionary
+        </a>
+
+        <button type="button" id="open-help-btn" class="header-btn">
+          ❓ Help
+        </button>
+
+        <a href="index.html" class="header-btn">
+          🏠 Home
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="main-container">
+
+    <!-- NAVIGATION TABS AT THE VERY TOP -->
+    <div class="tabs-wrapper">
+      <nav class="tabs-nav" aria-label="Exercise Tabs">
+        <button type="button" id="tab-btn-1" class="tab-btn active" data-tab="1">
+          <span>1. Odd One Out</span>
+          <span id="badge-tab-1" class="tab-badge">0/8</span>
+        </button>
+        <button type="button" id="tab-btn-2" class="tab-btn" data-tab="2">
+          <span>2. Error Correction</span>
+          <span id="badge-tab-2" class="tab-badge">0/8</span>
+        </button>
+        <button type="button" id="tab-btn-3" class="tab-btn" data-tab="3">
+          <span>3. A Holiday in Rome</span>
+          <span id="badge-tab-3" class="tab-badge">0/10</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Page Title & Progress Summary -->
+    <div class="page-banner">
+      <div>
+        <span class="banner-tag">Past Simple Tense</span>
+        <h2>Irregular Past Simple Verbs</h2>
+      </div>
+      <div class="progress-box">
+        <div class="progress-label">Current Tab Progress</div>
+        <div id="tab-progress-text" class="progress-value">0 / 8 Completed</div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: ODD ONE OUT                                        -->
+    <!-- ========================================================= -->
+    <section id="tab-panel-1" class="tab-panel">
+      <div class="instruction-box">
+        <h3>Odd One Out</h3>
+        <p>
+          Look at each list of regular and irregular verbs. Three are irregular and one is regular <strong>OR</strong> three are regular and one is irregular.<br />
+          For each question, decide which one is different, which is the odd one out? <strong>Click a verb OR type the infinitive of the odd one out.</strong>
+        </p>
+      </div>
+
+      <div id="odd-list" class="odd-grid"></div>
+
+      <div class="footer-nav">
+        <button type="button" id="reset-tab-1" class="btn-secondary">
+          🔄 Reset &amp; Shuffle
+        </button>
+        <button type="button" class="btn-primary next-tab-btn" data-next="2">
+          Next: Error Correction ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: ERROR CORRECTION                                   -->
+    <!-- ========================================================= -->
+    <section id="tab-panel-2" class="tab-panel hidden">
+      <div class="instruction-box">
+        <h3>Error Correction</h3>
+        <p>
+          All these sentences contain examples of irregular verbs in the past simple. Are the sentences correct or not?<br />
+          Select <strong>True</strong> if the sentence is grammatically accurate, or <strong>False</strong> to unlock the correction box and write the verb properly.
+        </p>
+      </div>
+
+      <div id="error-list" class="error-stack"></div>
+
+      <div class="footer-nav">
+        <button type="button" id="reset-tab-2" class="btn-secondary">
+          🔄 Reset &amp; Shuffle
+        </button>
+        <button type="button" class="btn-primary next-tab-btn" data-next="3">
+          Next: A Holiday in Rome ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: FILL IN THE GAPS (TYPING)                          -->
+    <!-- ========================================================= -->
+    <section id="tab-panel-3" class="tab-panel hidden">
+      <div class="instruction-box">
+        <h3>Fill in the Gaps – Past Simple</h3>
+        <p>
+          Complete the story below by typing the <strong>Past Simple</strong> form of the most appropriate verb from the box. (Note: One verb is an extra distractor!)
+        </p>
+      </div>
+
+      <!-- Sticky Word Bank -->
+      <div class="sticky-bank">
+        <div class="flex items-center justify-between" style="margin-bottom: 10px;">
+          <span style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;">📌 Verb Bank (Infinitive Forms – Type in Past Simple)</span>
+          <span style="font-size: 0.78rem; font-weight: 600; color: #64748B;">11 verbs • 10 gaps</span>
+        </div>
+        <div id="rome-word-bank" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Story Card -->
+      <div class="exercise-card">
+        <div class="flex flex-wrap items-center justify-between gap-3" style="padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid #E2E8F0;">
+          <h4 style="font-size: 1.5rem; color: var(--navy);">A holiday in Rome</h4>
+          <button type="button" id="rome-listen-btn" class="hidden btn-audio">
+            🔊 Listen to Full Story
+          </button>
+        </div>
+
+        <div id="rome-story-body" class="story-text"></div>
+      </div>
+
+      <div class="footer-nav">
+        <button type="button" id="reset-tab-3" class="btn-secondary">
+          🔄 Reset &amp; Shuffle
+        </button>
+        <button type="button" class="btn-primary next-tab-btn" data-next="1">
+          Back to Exercise 1 ➔
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CONGRATULATIONS MODAL -->
+  <div id="congrats-modal" class="modal-overlay hidden">
+    <div class="modal-card" style="text-align: center;">
+      <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--yellow); color: var(--navy); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 14px;">
+        🏆
+      </div>
+      <h3 id="congrats-title" style="font-size: 1.75rem; color: var(--navy); margin-bottom: 8px;">Fantastic Work!</h3>
+      <p id="congrats-subtitle" style="color: #475569; margin: 0 0 18px 0;">You completed every item in this section.</p>
+
+      <div style="background: var(--ivory); border: 2px solid var(--sky); border-radius: 16px; padding: 16px; margin-bottom: 20px;">
+        <div style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #64748B;">Final Accuracy Score</div>
+        <div id="congrats-score" style="font-family: 'Fredoka', sans-serif; font-size: 2.5rem; font-weight: 700; color: var(--navy); margin: 4px 0;">100%</div>
+        <div id="congrats-breakdown" style="font-size: 0.85rem; color: #475569; font-weight: 600;"></div>
+      </div>
+
+      <div class="flex flex-wrap gap-3 justify-center">
+        <button type="button" id="close-congrats-btn" class="btn-secondary">
+          Review Answers
+        </button>
+        <button type="button" id="congrats-next-btn" class="btn-primary">
+          Next Exercise ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HELP MODAL -->
+  <div id="help-modal" class="modal-overlay hidden">
+    <div class="modal-card" style="border-color: var(--navy); max-width: 540px;">
+      <div class="flex items-center justify-between" style="padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid #E2E8F0;">
+        <h3 style="font-size: 1.4rem; color: var(--navy);">How to Use This Activity</h3>
+        <button type="button" id="close-help-x" style="background: none; border: none; font-size: 1.3rem; font-weight: 700; cursor: pointer; color: #64748B;">✕</button>
+      </div>
+      <div style="font-size: 0.95rem; line-height: 1.6; color: #334155;">
+        <p><strong>1. Instant Feedback:</strong> Every answer is checked automatically as you click or type. Correct answers turn green and unlock audio pronunciation.</p>
+        <p><strong>2. Exercise 1 – Odd One Out:</strong> Click the odd verb pill or type its <strong>infinitive</strong> form in the box.</p>
+        <p><strong>3. Exercise 2 – Error Correction:</strong> Select <em>True</em> or <em>False</em>. Clicking <em>False</em> opens the correction box to type the past simple verb. Using <strong>💡 Hint</strong> or <strong>+1 Letter</strong> deducts a percentage from your final score.</p>
+        <p><strong>4. Exercise 3 – A Holiday in Rome:</strong> Type the <strong>Past Simple</strong> form of the appropriate verb from the sticky bank into each gap.</p>
+      </div>
+      <div style="margin-top: 20px; text-align: right;">
+        <button type="button" id="close-help-btn" class="btn-primary">Got it!</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Logo fallback
+      const logoImg = document.getElementById('brand-logo');
+      if (logoImg) {
+        logoImg.addEventListener('error', function () {
+          logoImg.style.display = 'none';
+          const fb = document.getElementById('logo-fallback');
+          if (fb) fb.style.display = 'flex';
+        });
+      }
+
+      // Audio & Voice Engine
+      let availableVoices = [];
+      function loadVoices() {
+        try {
+          if ('speechSynthesis' in window) {
+            availableVoices = window.speechSynthesis.getVoices();
+          }
+        } catch (e) {}
+      }
+      loadVoices();
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+      } catch (e) {}
+
+      function speakText(text) {
+        try {
+          if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          const choice = document.getElementById('voice-select').value;
+          const isUK = choice.startsWith('uk');
+          const isFemale = choice.endsWith('f');
+          const targetLang = isUK ? 'en-GB' : 'en-US';
+          utterance.lang = targetLang;
+          utterance.rate = 0.95;
+          utterance.pitch = isFemale ? 1.08 : 0.92;
+          if (availableVoices.length > 0) {
+            const langVoices = availableVoices.filter(v => v.lang && v.lang.toLowerCase().includes(targetLang.toLowerCase()));
+            if (langVoices.length > 0) {
+              const femaleKeys = ['female', 'zira', 'hazel', 'susan', 'libby', 'sonia', 'samantha', 'victoria', 'karen', 'kate', 'serena'];
+              const maleKeys = ['male', 'david', 'george', 'ryan', 'daniel', 'mark', 'alex', 'arthur'];
+              const keys = isFemale ? femaleKeys : maleKeys;
+              const matched = langVoices.find(v => keys.some(k => v.name.toLowerCase().includes(k)));
+              utterance.voice = matched || langVoices[0];
+            }
+          }
+          window.speechSynthesis.speak(utterance);
+        } catch (e) {}
+      }
+
+      function playSound(type) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          if (type === 'success') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+            osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.09);
+            gain.gain.setValueAtTime(0.14, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.28);
+          } else {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(210, ctx.currentTime);
+            osc.frequency.setValueAtTime(175, ctx.currentTime + 0.1);
+            gain.gain.setValueAtTime(0.14, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.25);
+          }
+        } catch (e) {}
+      }
+
+      function launchConfetti() {
+        try {
+          const canvas = document.getElementById('confetti-canvas');
+          const ctx = canvas.getContext('2d');
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          const colors = ['#0B2E59', '#15B7B4', '#FFC329', '#10B981', '#38BDF8'];
+          const pieces = Array.from({ length: 110 }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            r: Math.random() * 6 + 4,
+            d: Math.random() * 120,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            tilt: Math.random() * 10 - 10,
+            tiltAngle: 0,
+            tiltAngleIncremental: Math.random() * 0.07 + 0.05
+          }));
+          let frame = 0;
+          function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            pieces.forEach(p => {
+              ctx.beginPath();
+              ctx.lineWidth = p.r;
+              ctx.strokeStyle = p.color;
+              ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+              ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+              ctx.stroke();
+              p.tiltAngle += p.tiltAngleIncremental;
+              p.y += (Math.cos(p.d) + 3 + p.r / 2) * 0.9;
+              p.tilt = Math.sin(p.tiltAngle) * 14;
+            });
+            frame++;
+            if (frame < 140) requestAnimationFrame(draw);
+            else ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+          draw();
+        } catch (e) {}
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      // Tab Navigation
+      let currentTab = 1;
+      function switchTab(tabNum) {
+        currentTab = tabNum;
+        [1, 2, 3].forEach(n => {
+          const panel = document.getElementById('tab-panel-' + n);
+          const btn = document.getElementById('tab-btn-' + n);
+          if (n === tabNum) {
+            panel.classList.remove('hidden');
+            btn.classList.add('active');
+          } else {
+            panel.classList.add('hidden');
+            btn.classList.remove('active');
+          }
+        });
+        updateProgressDisplay();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab(parseInt(btn.getAttribute('data-tab'), 10));
+        });
+      });
+
+      document.querySelectorAll('.next-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab(parseInt(btn.getAttribute('data-next'), 10));
+        });
+      });
+
+      // Modals
+      document.getElementById('open-help-btn').addEventListener('click', () => {
+        document.getElementById('help-modal').classList.remove('hidden');
+      });
+      document.getElementById('close-help-x').addEventListener('click', () => {
+        document.getElementById('help-modal').classList.add('hidden');
+      });
+      document.getElementById('close-help-btn').addEventListener('click', () => {
+        document.getElementById('help-modal').classList.add('hidden');
+      });
+
+      function openCongratsModal(title, subtitle, scorePct, breakdownText, nextTab) {
+        document.getElementById('congrats-title').textContent = title;
+        document.getElementById('congrats-subtitle').textContent = subtitle;
+        document.getElementById('congrats-score').textContent = scorePct + '%';
+        document.getElementById('congrats-breakdown').textContent = breakdownText;
+        const nextBtn = document.getElementById('congrats-next-btn');
+        nextBtn.setAttribute('data-next-tab', String(nextTab));
+        nextBtn.textContent = nextTab === 2 ? 'Next: Error Correction ➔' : (nextTab === 3 ? 'Next: A Holiday in Rome ➔' : 'Back to Exercise 1 ➔');
+        document.getElementById('congrats-modal').classList.remove('hidden');
+        launchConfetti();
+      }
+
+      document.getElementById('close-congrats-btn').addEventListener('click', () => {
+        document.getElementById('congrats-modal').classList.add('hidden');
+      });
+
+      document.getElementById('congrats-next-btn').addEventListener('click', function () {
+        const nextTab = parseInt(this.getAttribute('data-next-tab'), 10) || 1;
+        document.getElementById('congrats-modal').classList.add('hidden');
+        switchTab(nextTab);
+      });
+
+      // =========================================================
+      // EXERCISE 1: ODD ONE OUT
+      // =========================================================
+      const oddDataOriginal = [
+        { id: 1, verbs: ['go', 'buy', 'speak', 'play'], answer: 'play', hint: 'Three verbs change their root form completely in the past (went, bought, spoke), while one simply takes -ed.', audioSummary: 'play, played. Go, buy, and speak are irregular.' },
+        { id: 2, verbs: ['read', 'watch', 'be', 'write'], answer: 'watch', hint: 'Three verbs have irregular past forms (read, was/were, wrote), whereas one ends in -ed.', audioSummary: 'watch, watched. Read, be, and write are irregular.' },
+        { id: 3, verbs: ['clean', 'get', 'look', 'appear'], answer: 'get', hint: 'Three verbs follow the regular -ed pattern, while only one changes its vowel to form the past.', audioSummary: 'get, got. Clean, look, and appear are regular.' },
+        { id: 4, verbs: ['throw', 'take', 'sing', 'dance'], answer: 'dance', hint: 'Three verbs are irregular (threw, took, sang), while one is a regular verb ending in -e.', audioSummary: 'dance, danced. Throw, take, and sing are irregular.' },
+        { id: 5, verbs: ['put', 'wish', 'dry', 'want'], answer: 'put', hint: 'Three verbs take -ed (or -ied) in the past simple, while one stays exactly the same in the past.', audioSummary: 'put, put. Wish, dry, and want are regular.' },
+        { id: 6, verbs: ['ask', 'drive', 'catch', 'give'], answer: 'ask', hint: 'Three verbs are irregular (drove, caught, gave), while one forms its past tense with -ed.', audioSummary: 'ask, asked. Drive, catch, and give are irregular.' },
+        { id: 7, verbs: ['have', 'cry', 'do', 'wake'], answer: 'cry', hint: 'Three verbs are irregular (had, did, woke), while one changes -y to -ied in the past.', audioSummary: 'cry, cried. Have, do, and wake are irregular.' },
+        { id: 8, verbs: ['listen', 'become', 'like', 'love'], answer: 'become', hint: 'Three verbs are regular (-ed / -d), while only one changes an internal vowel in the past.', audioSummary: 'become, became. Listen, like, and love are regular.' }
+      ];
+
+      let oddItems = [];
+      let oddState = { solved: {}, mistakes: 0, hintsUsed: 0, lettersUsed: 0, completedShown: false };
+
+      function initTab1(shuffle) {
+        oddItems = shuffle ? shuffleArray(oddDataOriginal) : oddDataOriginal.slice();
+        oddState = { solved: {}, mistakes: 0, hintsUsed: 0, lettersUsed: 0, completedShown: false };
+
+        const container = document.getElementById('odd-list');
+        container.innerHTML = '';
+
+        oddItems.forEach((item, idx) => {
+          const displayVerbs = shuffle ? shuffleArray(item.verbs) : item.verbs;
+          const card = document.createElement('div');
+          card.id = 'odd-card-' + item.id;
+          card.className = 'exercise-card';
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-center justify-between';
+          topRow.style.marginBottom = '12px';
+
+          const badge = document.createElement('span');
+          badge.className = 'q-badge';
+          badge.textContent = `Question ${idx + 1} of ${oddItems.length}`;
+
+          const audioBtn = document.createElement('button');
+          audioBtn.type = 'button';
+          audioBtn.id = 'odd-audio-' + item.id;
+          audioBtn.className = 'hidden btn-audio';
+          audioBtn.textContent = '🔊 Listen';
+          audioBtn.addEventListener('click', () => speakText(item.audioSummary));
+
+          topRow.appendChild(badge);
+          topRow.appendChild(audioBtn);
+
+          const verbsRow = document.createElement('div');
+          verbsRow.className = 'flex flex-wrap gap-2';
+          verbsRow.style.marginBottom = '14px';
+
+          displayVerbs.forEach(v => {
+            const pill = document.createElement('button');
+            pill.type = 'button';
+            pill.className = 'verb-pill';
+            pill.textContent = v;
+            pill.addEventListener('click', () => {
+              if (oddState.solved[item.id]) return;
+              const inp = document.getElementById('odd-input-' + item.id);
+              inp.value = v;
+              if (v === item.answer) {
+                pill.classList.add('pill-correct');
+                handleOddInput(item.id);
+              } else {
+                pill.classList.add('pill-wrong');
+                markOddWrong(item.id);
+              }
+            });
+            verbsRow.appendChild(pill);
+          });
+
+          const actionRow = document.createElement('div');
+          actionRow.className = 'flex flex-wrap items-center gap-2';
+
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.id = 'odd-input-' + item.id;
+          input.className = 'text-input';
+          input.placeholder = 'Type infinitive...';
+          input.autocomplete = 'off';
+          input.spellcheck = false;
+          input.addEventListener('input', () => handleOddInput(item.id));
+          input.addEventListener('blur', () => handleOddBlur(item.id));
+
+          const hintBtn = document.createElement('button');
+          hintBtn.type = 'button';
+          hintBtn.id = 'odd-hint-btn-' + item.id;
+          hintBtn.className = 'btn-hint';
+          hintBtn.textContent = '💡 Hint';
+          hintBtn.addEventListener('click', () => showOddHint(item.id));
+
+          const letterBtn = document.createElement('button');
+          letterBtn.type = 'button';
+          letterBtn.id = 'odd-letter-btn-' + item.id;
+          letterBtn.className = 'btn-letter';
+          letterBtn.textContent = '+1 Letter';
+          letterBtn.addEventListener('click', () => revealOddLetter(item.id));
+
+          actionRow.appendChild(input);
+          actionRow.appendChild(hintBtn);
+          actionRow.appendChild(letterBtn);
+
+          const hintText = document.createElement('p');
+          hintText.id = 'odd-hint-text-' + item.id;
+          hintText.className = 'hint-banner hidden';
+
+          card.appendChild(topRow);
+          card.appendChild(verbsRow);
+          card.appendChild(actionRow);
+          card.appendChild(hintText);
+          container.appendChild(card);
+        });
+
+        updateProgressDisplay();
+      }
+
+      function handleOddInput(id) {
+        if (oddState.solved[id]) return;
+        const item = oddItems.find(x => x.id === id);
+        const input = document.getElementById('odd-input-' + id);
+        const val = input.value.trim().toLowerCase();
+        input.classList.remove('input-wrong');
+
+        if (val === item.answer) {
+          oddState.solved[id] = true;
+          input.value = item.answer;
+          input.disabled = true;
+          input.classList.add('input-correct');
+          const card = document.getElementById('odd-card-' + id);
+          card.classList.add('solved');
+          card.querySelectorAll('.verb-pill').forEach(p => {
+            if (p.textContent === item.answer) p.classList.add('pill-correct');
+          });
+          document.getElementById('odd-audio-' + id).classList.remove('hidden');
+          document.getElementById('odd-hint-btn-' + id).disabled = true;
+          document.getElementById('odd-letter-btn-' + id).disabled = true;
+          playSound('success');
+          updateProgressDisplay();
+          checkTab1Completion();
+        } else if (val.length >= item.answer.length && !item.answer.startsWith(val)) {
+          markOddWrong(id);
+        }
+      }
+
+      function handleOddBlur(id) {
+        if (oddState.solved[id]) return;
+        const item = oddItems.find(x => x.id === id);
+        const input = document.getElementById('odd-input-' + id);
+        const val = input.value.trim().toLowerCase();
+        if (val.length > 0 && val !== item.answer) {
+          markOddWrong(id);
+        }
+      }
+
+      function markOddWrong(id) {
+        const input = document.getElementById('odd-input-' + id);
+        const card = document.getElementById('odd-card-' + id);
+        if (!input.classList.contains('input-wrong')) {
+          oddState.mistakes++;
+        }
+        input.classList.add('input-wrong');
+        card.classList.remove('error-shake');
+        void card.offsetWidth;
+        card.classList.add('error-shake');
+        playSound('error');
+      }
+
+      function showOddHint(id) {
+        if (oddState.solved[id]) return;
+        const item = oddItems.find(x => x.id === id);
+        const hintEl = document.getElementById('odd-hint-text-' + id);
+        if (hintEl.classList.contains('hidden')) {
+          oddState.hintsUsed++;
+          hintEl.textContent = '💡 ' + item.hint;
+          hintEl.classList.remove('hidden');
+        }
+      }
+
+      function revealOddLetter(id) {
+        if (oddState.solved[id]) return;
+        const item = oddItems.find(x => x.id === id);
+        const input = document.getElementById('odd-input-' + id);
+        const current = input.value.trim().toLowerCase();
+        let prefixLen = 0;
+        while (prefixLen < current.length && prefixLen < item.answer.length && current[prefixLen] === item.answer[prefixLen]) {
+          prefixLen++;
+        }
+        if (prefixLen < item.answer.length) {
+          oddState.lettersUsed++;
+          input.value = item.answer.slice(0, prefixLen + 1);
+          input.focus();
+          handleOddInput(id);
+        }
+      }
+
+      function checkTab1Completion() {
+        const solvedCount = Object.keys(oddState.solved).length;
+        if (solvedCount === oddItems.length && !oddState.completedShown) {
+          oddState.completedShown = true;
+          const penalty = (oddState.mistakes * 4) + (oddState.hintsUsed * 3) + (oddState.lettersUsed * 6);
+          const score = Math.max(40, 100 - penalty);
+          const breakdown = `Mistakes: ${oddState.mistakes} • Hints used: ${oddState.hintsUsed} • +1 Letter assists: ${oddState.lettersUsed}`;
+          setTimeout(() => {
+            openCongratsModal('Odd One Out Completed!', 'You identified every regular and irregular verb correctly.', score, breakdown, 2);
+          }, 450);
+        }
+      }
+
+      document.getElementById('reset-tab-1').addEventListener('click', () => initTab1(true));
+
+      // =========================================================
+      // EXERCISE 2: ERROR CORRECTION
+      // =========================================================
+      const errorDataOriginal = [
+        { id: 1, sentence: 'The teacher spoke very loudly and the students were quiet.', isTrue: true, correction: null, hint: 'Check both past verbs: "spoke" (from speak) and "were" (from be). Both are accurate irregular forms.', audioSentence: 'The teacher spoke very loudly and the students were quiet.' },
+        { id: 2, sentence: 'I buyed a small musical box for my brother when I was in Paris.', isTrue: false, correction: 'bought', hint: 'The verb "buy" is irregular—it does not take -ed. Think of a word that rhymes with "thought".', audioSentence: 'I bought a small musical box for my brother when I was in Paris.' },
+        { id: 3, sentence: 'Alaska become a state in 1959.', isTrue: false, correction: 'became', hint: 'This sentence describes a finished event in 1959, so "become" must change its second vowel to the past simple.', audioSentence: 'Alaska became a state in 1959.' },
+        { id: 4, sentence: 'We had a huge turkey dinner on Christmas Day.', isTrue: true, correction: null, hint: 'Look at the main verb "had"—it is the standard past simple form of "have".', audioSentence: 'We had a huge turkey dinner on Christmas Day.' },
+        { id: 5, sentence: 'While Janine went shopping, I looked after her baby.', isTrue: true, correction: null, hint: '"Went" is the irregular past simple of "go", and "looked" is a regular past verb. Both are correct.', audioSentence: 'While Janine went shopping, I looked after her baby.' },
+        { id: 6, sentence: 'John heared the advert on the radio and went to buy the book immediately.', isTrue: false, correction: 'heard', hint: 'The verb "hear" is irregular: drop the "-ed" ending and simply add "-d" to the infinitive.', audioSentence: 'John heard the advert on the radio and went to buy the book immediately.' },
+        { id: 7, sentence: "I didn't say you could go out. I sayed that it was too late.", isTrue: false, correction: 'said', hint: 'Look at the second sentence: "say" does not take "-ed". Change "-ay" to "-aid".', audioSentence: "I didn't say you could go out. I said that it was too late." },
+        { id: 8, sentence: 'Martha blowed very hard, and all the candles on her cake went out.', isTrue: false, correction: 'blew', hint: 'The verb "blow" is irregular—change the "-ow" to "-ew" (just like "grew" or "flew").', audioSentence: 'Martha blew very hard, and all the candles on her cake went out.' }
+      ];
+
+      let errorItems = [];
+      let errorState = { solved: {}, mistakes: 0, hintsUsed: 0, lettersUsed: 0, completedShown: false };
+
+      function initTab2(shuffle) {
+        errorItems = shuffle ? shuffleArray(errorDataOriginal) : errorDataOriginal.slice();
+        errorState = { solved: {}, mistakes: 0, hintsUsed: 0, lettersUsed: 0, completedShown: false };
+
+        const container = document.getElementById('error-list');
+        container.innerHTML = '';
+
+        errorItems.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.id = 'err-card-' + item.id;
+          card.className = 'exercise-card';
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex flex-wrap items-center justify-between gap-2';
+          topRow.style.marginBottom = '10px';
+
+          const badge = document.createElement('span');
+          badge.className = 'q-badge';
+          badge.textContent = `Sentence ${idx + 1} of ${errorItems.length}`;
+
+          const audioBtn = document.createElement('button');
+          audioBtn.type = 'button';
+          audioBtn.id = 'err-audio-' + item.id;
+          audioBtn.className = 'hidden btn-audio';
+          audioBtn.textContent = '🔊 Listen';
+          audioBtn.addEventListener('click', () => speakText(item.audioSentence));
+
+          topRow.appendChild(badge);
+          topRow.appendChild(audioBtn);
+
+          const sentP = document.createElement('p');
+          sentP.style.fontSize = '1.08rem';
+          sentP.style.fontWeight = '700';
+          sentP.style.color = 'var(--navy)';
+          sentP.style.margin = '0 0 14px 0';
+          sentP.textContent = item.sentence;
+
+          const controlsRow = document.createElement('div');
+          controlsRow.className = 'flex flex-wrap items-center gap-3';
+
+          const trueBtn = document.createElement('button');
+          trueBtn.type = 'button';
+          trueBtn.id = 'err-true-btn-' + item.id;
+          trueBtn.className = 'tf-btn';
+          trueBtn.textContent = 'True';
+          trueBtn.addEventListener('click', () => handleErrorChoice(item.id, true));
+
+          const falseBtn = document.createElement('button');
+          falseBtn.type = 'button';
+          falseBtn.id = 'err-false-btn-' + item.id;
+          falseBtn.className = 'tf-btn';
+          falseBtn.textContent = 'False';
+          falseBtn.addEventListener('click', () => handleErrorChoice(item.id, false));
+
+          const fixBox = document.createElement('div');
+          fixBox.id = 'err-fix-box-' + item.id;
+          fixBox.className = 'fix-box hidden';
+
+          const lbl = document.createElement('label');
+          lbl.htmlFor = 'err-input-' + item.id;
+          lbl.style.fontSize = '0.88rem';
+          lbl.style.fontWeight = '700';
+          lbl.textContent = 'Correct verb:';
+
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.id = 'err-input-' + item.id;
+          inp.className = 'text-input';
+          inp.style.width = '145px';
+          inp.placeholder = 'Write past verb...';
+          inp.autocomplete = 'off';
+          inp.spellcheck = false;
+          inp.addEventListener('input', () => handleErrorTyping(item.id));
+          inp.addEventListener('blur', () => handleErrorBlur(item.id));
+
+          const hintBtn = document.createElement('button');
+          hintBtn.type = 'button';
+          hintBtn.id = 'err-hint-btn-' + item.id;
+          hintBtn.className = 'btn-hint';
+          hintBtn.textContent = '💡 Hint';
+          hintBtn.addEventListener('click', () => showErrorHint(item.id));
+
+          const letterBtn = document.createElement('button');
+          letterBtn.type = 'button';
+          letterBtn.id = 'err-letter-btn-' + item.id;
+          letterBtn.className = 'btn-letter';
+          letterBtn.textContent = '+1 Letter';
+          letterBtn.addEventListener('click', () => revealErrorLetter(item.id));
+
+          fixBox.appendChild(lbl);
+          fixBox.appendChild(inp);
+          fixBox.appendChild(hintBtn);
+          fixBox.appendChild(letterBtn);
+
+          controlsRow.appendChild(trueBtn);
+          controlsRow.appendChild(falseBtn);
+          controlsRow.appendChild(fixBox);
+
+          const hintText = document.createElement('p');
+          hintText.id = 'err-hint-text-' + item.id;
+          hintText.className = 'hint-banner hidden';
+
+          card.appendChild(topRow);
+          card.appendChild(sentP);
+          card.appendChild(controlsRow);
+          card.appendChild(hintText);
+          container.appendChild(card);
+        });
+
+        updateProgressDisplay();
+      }
+
+      function handleErrorChoice(id, chosenTrue) {
+        if (errorState.solved[id]) return;
+        const item = errorItems.find(x => x.id === id);
+        const trueBtn = document.getElementById('err-true-btn-' + id);
+        const falseBtn = document.getElementById('err-false-btn-' + id);
+        const card = document.getElementById('err-card-' + id);
+
+        trueBtn.classList.remove('tf-selected-wrong');
+        falseBtn.classList.remove('tf-selected-wrong');
+
+        if (item.isTrue) {
+          if (chosenTrue) {
+            errorState.solved[id] = true;
+            trueBtn.classList.add('tf-selected-correct');
+            trueBtn.disabled = true;
+            falseBtn.disabled = true;
+            card.classList.add('solved');
+            document.getElementById('err-audio-' + id).classList.remove('hidden');
+            playSound('success');
+            updateProgressDisplay();
+            checkTab2Completion();
+          } else {
+            errorState.mistakes++;
+            falseBtn.classList.add('tf-selected-wrong');
+            card.classList.remove('error-shake');
+            void card.offsetWidth;
+            card.classList.add('error-shake');
+            playSound('error');
+          }
+        } else {
+          if (!chosenTrue) {
+            falseBtn.classList.add('tf-selected-false');
+            falseBtn.disabled = true;
+            trueBtn.disabled = true;
+            const fixBox = document.getElementById('err-fix-box-' + id);
+            fixBox.classList.remove('hidden');
+            document.getElementById('err-input-' + id).focus();
+          } else {
+            errorState.mistakes++;
+            trueBtn.classList.add('tf-selected-wrong');
+            card.classList.remove('error-shake');
+            void card.offsetWidth;
+            card.classList.add('error-shake');
+            playSound('error');
+          }
+        }
+      }
+
+      function handleErrorTyping(id) {
+        if (errorState.solved[id]) return;
+        const item = errorItems.find(x => x.id === id);
+        const input = document.getElementById('err-input-' + id);
+        const val = input.value.trim().toLowerCase();
+        input.classList.remove('input-wrong');
+
+        if (val === item.correction) {
+          errorState.solved[id] = true;
+          input.value = item.correction;
+          input.disabled = true;
+          input.classList.add('input-correct');
+          document.getElementById('err-false-btn-' + id).classList.remove('tf-selected-false');
+          document.getElementById('err-false-btn-' + id).classList.add('tf-selected-correct');
+          document.getElementById('err-card-' + id).classList.add('solved');
+          document.getElementById('err-audio-' + id).classList.remove('hidden');
+          document.getElementById('err-hint-btn-' + id).disabled = true;
+          document.getElementById('err-letter-btn-' + id).disabled = true;
+          playSound('success');
+          updateProgressDisplay();
+          checkTab2Completion();
+        } else if (val.length >= item.correction.length && !item.correction.startsWith(val)) {
+          markErrorTypingWrong(id);
+        }
+      }
+
+      function handleErrorBlur(id) {
+        if (errorState.solved[id]) return;
+        const item = errorItems.find(x => x.id === id);
+        const input = document.getElementById('err-input-' + id);
+        const val = input.value.trim().toLowerCase();
+        if (val.length > 0 && val !== item.correction) {
+          markErrorTypingWrong(id);
+        }
+      }
+
+      function markErrorTypingWrong(id) {
+        const input = document.getElementById('err-input-' + id);
+        const card = document.getElementById('err-card-' + id);
+        if (!input.classList.contains('input-wrong')) {
+          errorState.mistakes++;
+        }
+        input.classList.add('input-wrong');
+        card.classList.remove('error-shake');
+        void card.offsetWidth;
+        card.classList.add('error-shake');
+        playSound('error');
+      }
+
+      function showErrorHint(id) {
+        if (errorState.solved[id]) return;
+        const item = errorItems.find(x => x.id === id);
+        const hintEl = document.getElementById('err-hint-text-' + id);
+        if (hintEl.classList.contains('hidden')) {
+          errorState.hintsUsed++;
+          hintEl.textContent = '💡 ' + item.hint;
+          hintEl.classList.remove('hidden');
+        }
+      }
+
+      function revealErrorLetter(id) {
+        if (errorState.solved[id]) return;
+        const item = errorItems.find(x => x.id === id);
+        const input = document.getElementById('err-input-' + id);
+        const current = input.value.trim().toLowerCase();
+        let prefixLen = 0;
+        while (prefixLen < current.length && prefixLen < item.correction.length && current[prefixLen] === item.correction[prefixLen]) {
+          prefixLen++;
+        }
+        if (prefixLen < item.correction.length) {
+          errorState.lettersUsed++;
+          input.value = item.correction.slice(0, prefixLen + 1);
+          input.focus();
+          handleErrorTyping(id);
+        }
+      }
+
+      function checkTab2Completion() {
+        const solvedCount = Object.keys(errorState.solved).length;
+        if (solvedCount === errorItems.length && !errorState.completedShown) {
+          errorState.completedShown = true;
+          const penalty = (errorState.mistakes * 4) + (errorState.hintsUsed * 4) + (errorState.lettersUsed * 8);
+          const score = Math.max(35, 100 - penalty);
+          const breakdown = `Mistakes: ${errorState.mistakes} (-${errorState.mistakes * 4}%) • Hints: ${errorState.hintsUsed} (-${errorState.hintsUsed * 4}%) • +1 Letter assists: ${errorState.lettersUsed} (-${errorState.lettersUsed * 8}%)`;
+          setTimeout(() => {
+            openCongratsModal('Error Correction Mastered!', 'You checked every sentence and fixed all irregular past verbs.', score, breakdown, 3);
+          }, 450);
+        }
+      }
+
+      document.getElementById('reset-tab-2').addEventListener('click', () => initTab2(true));
+
+      // =========================================================
+      // EXERCISE 3: A HOLIDAY IN ROME
+      // =========================================================
+      const romeWordBank = ['arrive', 'ask', 'fly', 'go', 'pay', 'say', 'stop', 'take', 'tell', 'think', 'want'];
+      const romeGaps = {
+        1: { base: 'go', answer: 'went' },
+        2: { base: 'fly', answer: 'flew' },
+        3: { base: 'want', answer: 'wanted' },
+        4: { base: 'arrive', answer: 'arrived' },
+        5: { base: 'take', answer: 'took' },
+        6: { base: 'tell', answer: 'told' },
+        7: { base: 'stop', answer: 'stopped' },
+        8: { base: 'say', answer: 'said' },
+        9: { base: 'think', answer: 'thought' },
+        10: { base: 'pay', answer: 'paid' }
+      };
+
+      const fullRomeText = "Three years ago, my family and I went on holiday to Italy. We flew from Dublin to Fiumicino Airport in Rome. The flight was quite tiring, but we were really happy; we live in a small town and we always wanted to see a famous capital city like Rome. As soon as we arrived there, we took a taxi to our guest house near the Colosseum. The driver was very friendly and told us many interesting facts about the city and its history. When he stopped the car outside the guest house, I asked him, 'How much do we owe you?' He said that it was 90 euros. I thought that there was a mistake, but there wasn't! For the first (and I hope the last) time in my life, I paid 90 euros for a taxi ride. I suppose that's one of the disadvantages of famous cities: they can be really expensive.";
+
+      let romeState = { solved: {}, mistakes: 0, completedShown: false };
+
+      function makeGapHTML(num) {
+        return `<span style="display:inline-flex;align-items:center;white-space:nowrap;"><span style="font-size:0.78rem;font-weight:800;color:var(--turquoise);margin-right:3px;">(${num})</span><input type="text" id="rome-gap-${num}" data-gap="${num}" class="gap-input" placeholder="..." autocomplete="off" spellcheck="false" /></span>`;
+      }
+
+      function initTab3(shuffle) {
+        romeState = { solved: {}, mistakes: 0, completedShown: false };
+        const bankList = shuffle ? shuffleArray(romeWordBank) : romeWordBank.slice();
+        const bankContainer = document.getElementById('rome-word-bank');
+        bankContainer.innerHTML = bankList.map(word => `<span id="bank-chip-${word}" class="bank-chip">${word}</span>`).join('');
+
+        document.getElementById('rome-listen-btn').classList.add('hidden');
+
+        const storyBody = document.getElementById('rome-story-body');
+        storyBody.innerHTML = `
+          <p>
+            Three years ago, my family and I ${makeGapHTML(1)} on holiday to Italy. We ${makeGapHTML(2)} from Dublin to Fiumicino Airport in Rome. The flight was quite tiring, but we were really happy; we live in a small town and we always ${makeGapHTML(3)} to see a famous capital city like Rome. As soon as we ${makeGapHTML(4)} there, we ${makeGapHTML(5)} a taxi to our guest house near the Colosseum. The driver was very friendly and ${makeGapHTML(6)} us many interesting facts about the city and its history.
+          </p>
+          <p>
+            When he ${makeGapHTML(7)} the car outside the guest house, I asked him, &ldquo;How much do we owe you?&rdquo; He ${makeGapHTML(8)} that it was 90 euros. I ${makeGapHTML(9)} that there was a mistake, but there wasn&rsquo;t! For the first (and I hope the last) time in my life, I ${makeGapHTML(10)} 90 euros for a taxi ride. I suppose that&rsquo;s one of the disadvantages of famous cities: they can be really expensive.
+          </p>
+        `;
+
+        storyBody.querySelectorAll('.gap-input').forEach(inp => {
+          const num = parseInt(inp.getAttribute('data-gap'), 10);
+          inp.addEventListener('input', () => handleRomeInput(num));
+          inp.addEventListener('blur', () => handleRomeBlur(num));
+        });
+
+        updateProgressDisplay();
+      }
+
+      function handleRomeInput(num) {
+        if (romeState.solved[num]) return;
+        const item = romeGaps[num];
+        const input = document.getElementById('rome-gap-' + num);
+        const val = input.value.trim().toLowerCase();
+        input.classList.remove('input-wrong');
+
+        if (val === item.answer) {
+          romeState.solved[num] = true;
+          input.value = item.answer;
+          input.disabled = true;
+          input.classList.add('input-correct');
+          const chip = document.getElementById('bank-chip-' + item.base);
+          if (chip) chip.classList.add('used');
+          playSound('success');
+          updateProgressDisplay();
+          checkTab3Completion();
+        } else if (val.length >= item.answer.length && !item.answer.startsWith(val)) {
+          markRomeWrong(num);
+        }
+      }
+
+      function handleRomeBlur(num) {
+        if (romeState.solved[num]) return;
+        const item = romeGaps[num];
+        const input = document.getElementById('rome-gap-' + num);
+        const val = input.value.trim().toLowerCase();
+        if (val.length > 0 && val !== item.answer) {
+          markRomeWrong(num);
+        }
+      }
+
+      function markRomeWrong(num) {
+        const input = document.getElementById('rome-gap-' + num);
+        if (!input.classList.contains('input-wrong')) {
+          romeState.mistakes++;
+        }
+        input.classList.add('input-wrong');
+        playSound('error');
+      }
+
+      function checkTab3Completion() {
+        const solvedCount = Object.keys(romeState.solved).length;
+        if (solvedCount === 10 && !romeState.completedShown) {
+          romeState.completedShown = true;
+          document.getElementById('rome-listen-btn').classList.remove('hidden');
+          const penalty = romeState.mistakes * 4;
+          const score = Math.max(40, 100 - penalty);
+          const breakdown = romeState.mistakes === 0
+            ? '100% Flawless First Try! Zero errors.'
+            : `All 10 gaps completed • Corrections needed: ${romeState.mistakes}`;
+          setTimeout(() => {
+            openCongratsModal('Story Completed!', 'You filled in all 10 Past Simple verbs in "A holiday in Rome".', score, breakdown, 1);
+          }, 450);
+        }
+      }
+
+      document.getElementById('rome-listen-btn').addEventListener('click', () => speakText(fullRomeText));
+      document.getElementById('reset-tab-3').addEventListener('click', () => initTab3(true));
+
+      // Progress Updater
+      function updateProgressDisplay() {
+        const s1 = Object.keys(oddState.solved || {}).length;
+        const s2 = Object.keys(errorState.solved || {}).length;
+        const s3 = Object.keys(romeState.solved || {}).length;
+        document.getElementById('badge-tab-1').textContent = `${s1}/8`;
+        document.getElementById('badge-tab-2').textContent = `${s2}/8`;
+        document.getElementById('badge-tab-3').textContent = `${s3}/10`;
+        const progressEl = document.getElementById('tab-progress-text');
+        if (currentTab === 1) progressEl.textContent = `${s1} / 8 Completed`;
+        if (currentTab === 2) progressEl.textContent = `${s2} / 8 Completed`;
+        if (currentTab === 3) progressEl.textContent = `${s3} / 10 Completed`;
+      }
+
+      // Initialize immediately
+      initTab1(false);
+      initTab2(false);
+      initTab3(false);
+    })();
+  </script>
+</body>
+</html>
