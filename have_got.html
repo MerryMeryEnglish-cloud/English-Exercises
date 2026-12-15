@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Mery English | Have Got (British vs. American English)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400;1,6..12,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B2E59;
+      --navy-light: #16447D;
+      --turquoise: #15B7B4;
+      --turquoise-dark: #0E9693;
+      --yellow: #FFC329;
+      --yellow-soft: #FFF5D6;
+      --ivory: #F8F6EF;
+      --sky: #D9EEF4;
+      --sky-soft: #EDF7FA;
+      --white: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --error: #DC2626;
+      --error-bg: #FEE2E2;
+      --border-soft: #CBD5E1;
+      --shadow-sm: 0 2px 8px rgba(11, 46, 89, 0.06);
+      --shadow-md: 0 8px 24px rgba(11, 46, 89, 0.10);
+      --shadow-lg: 0 14px 34px rgba(11, 46, 89, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background-color: var(--ivory);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      padding: 16px 24px;
+      box-shadow: var(--shadow-md);
+      border-bottom: 4px solid var(--turquoise);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 1024px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-wrapper {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 3px solid var(--turquoise);
+      background-color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(255, 195, 41, 0.35);
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--turquoise), var(--navy));
+      color: var(--yellow);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 0.9rem;
+      color: var(--sky);
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (min-width: 1024px) {
+      .header-controls {
+        margin-left: auto;
+        justify-content: flex-end;
+      }
+    }
+
+    .voice-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 6px 10px;
+      backdrop-filter: blur(4px);
+    }
+
+    .voice-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--yellow);
+      white-space: nowrap;
+    }
+
+    .voice-select {
+      background-color: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--turquoise);
+      border-color: var(--turquoise);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    /* MAIN CONTAINER */
+    main {
+      max-width: 1180px;
+      width: 100%;
+      margin: 26px auto 48px;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    /* TABS BAR */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      background: var(--white);
+      padding: 10px;
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid var(--sky);
+    }
+
+    .tab-btn {
+      flex: 1 1 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      background: var(--sky-soft);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--sky);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--turquoise);
+      box-shadow: 0 4px 12px rgba(11, 46, 89, 0.22);
+    }
+
+    .tab-badge {
+      background: var(--yellow);
+      color: var(--navy);
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tab-btn.active .tab-badge {
+      background: var(--turquoise);
+      color: var(--white);
+    }
+
+    /* TAB PANELS */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SECTION INTRO BANNER */
+    .intro-banner {
+      background: linear-gradient(135deg, var(--white) 0%, var(--sky-soft) 100%);
+      border-left: 6px solid var(--turquoise);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .intro-banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .intro-banner h2 {
+      font-size: 1.5rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .level-pill {
+      background: var(--yellow);
+      color: var(--navy);
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .intro-banner p {
+      color: var(--text-main);
+      font-size: 0.98rem;
+    }
+
+    /* GRAMMAR CARDS GRID (MERRY MERY ENGLISH STYLE) */
+    .grammar-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .grammar-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grammar-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .grammar-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid var(--sky);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .grammar-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--turquoise);
+    }
+
+    .grammar-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .num-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--sky);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--turquoise);
+    }
+
+    .grammar-card:nth-child(even) .num-badge {
+      background: var(--yellow-soft);
+      border-color: var(--yellow);
+    }
+
+    .audio-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--turquoise);
+      color: var(--white);
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(21, 183, 180, 0.35);
+      transition: all 0.18s ease;
+    }
+
+    .audio-circle-btn:hover {
+      background: var(--navy);
+      transform: scale(1.08);
+    }
+
+    .grammar-card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .structure-pill {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--turquoise-dark);
+      background: var(--sky-soft);
+      border: 1px solid var(--sky);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .grammar-card-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .example-box {
+      background: var(--ivory);
+      border: 1px solid #E2DFD5;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--text-main);
+    }
+
+    .example-box strong {
+      color: var(--navy);
+      font-weight: 800;
+      font-style: normal;
+      background: var(--yellow-soft);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* UK VS US COMPARISON CARDS IN EXPLANATION TAB */
+    .comparison-banner {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 22px;
+      border: 2px solid var(--yellow);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .comparison-banner h3 {
+      font-size: 1.3rem;
+      color: var(--navy);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .comparison-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .comp-card {
+      background: var(--sky-soft);
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--sky);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .comp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .comp-row strong {
+      color: var(--navy);
+    }
+
+    /* QUICK REFERENCE STRIP */
+    .quick-strip {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 16px 22px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-strip-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      color: var(--yellow);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .form-chip {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--turquoise);
+      color: var(--white);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* PROGRESS BAR */
+    .progress-wrapper {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 14px 20px;
+      margin-bottom: 20px;
+      border: 2px solid var(--sky);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .progress-label {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    .progress-track {
+      flex: 1 1 220px;
+      height: 12px;
+      background: var(--sky-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--sky);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--turquoise), var(--yellow));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-stats {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--turquoise-dark);
+    }
+
+    /* EXERCISE CARDS (US -> UK GAP FILL) */
+    .exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .item-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 20px 22px;
+      border: 2px solid var(--sky);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+    }
+
+    .item-card.solved {
+      border-color: var(--success);
+      background: #F4FDF7;
+    }
+
+    .item-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sentence-badge {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .item-card.solved .sentence-badge {
+      background: var(--success);
+    }
+
+    .topic-tag {
+      background: var(--yellow-soft);
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--yellow);
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hint-btn {
+      background: var(--yellow-soft);
+      color: var(--navy);
+      border: 1.5px solid var(--yellow);
+      border-radius: 10px;
+      padding: 5px 12px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .hint-btn:hover {
+      background: var(--yellow);
+    }
+
+    .listen-unlocked-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--turquoise);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 6px 13px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(21, 183, 180, 0.3);
+      animation: popIn 0.25s ease;
+    }
+
+    .listen-unlocked-btn.visible {
+      display: inline-flex;
+    }
+
+    .listen-unlocked-btn:hover {
+      background: var(--navy);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.88); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .us-source-box {
+      background: var(--sky-soft);
+      border-left: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+      color: var(--navy);
+    }
+
+    .flag-pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .flag-us {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .flag-uk {
+      background: var(--turquoise);
+      color: var(--white);
+    }
+
+    .uk-target-line {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.9;
+    }
+
+    .gap-input {
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      background: var(--ivory);
+      border: 2px dashed var(--turquoise);
+      border-radius: 10px;
+      padding: 4px 12px;
+      min-width: 145px;
+      max-width: 210px;
+      text-align: center;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .gap-input:focus {
+      background: var(--white);
+      border-style: solid;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(21, 183, 180, 0.22);
+    }
+
+    .gap-input.correct {
+      background: var(--success-bg);
+      border: 2px solid var(--success);
+      color: #14532D;
+    }
+
+    .gap-input.incorrect {
+      background: var(--error-bg);
+      border: 2px solid var(--error);
+      color: #7F1D1D;
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .hint-text {
+      display: none;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--navy);
+      background: var(--yellow-soft);
+      border-radius: 8px;
+      padding: 8px 12px;
+      border-left: 3px solid var(--yellow);
+    }
+
+    .hint-text.visible {
+      display: block;
+    }
+
+    /* DICTATION LISTENING */
+    .dictation-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .listen-primary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--turquoise);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(21, 183, 180, 0.32);
+      transition: all 0.18s ease;
+    }
+
+    .listen-primary-btn:hover {
+      background: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    .plus-letter-btn {
+      background: var(--sky);
+      color: var(--navy);
+      border: 1.5px solid var(--turquoise);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .plus-letter-btn:hover {
+      background: var(--turquoise);
+      color: var(--white);
+    }
+
+    .dictation-input {
+      width: 100%;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--ivory);
+      border: 2px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 16px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .dictation-input:focus {
+      background: var(--white);
+      border-color: var(--turquoise);
+      box-shadow: 0 0 0 3px rgba(21, 183, 180, 0.2);
+    }
+
+    .dictation-input.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532D;
+    }
+
+    .dictation-input.incorrect {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: #7F1D1D;
+    }
+
+    /* FOOTER ACTIONS AT BOTTOM OF EACH TAB */
+    .tab-footer-actions {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 2px dashed var(--sky);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .tab-footer-actions.only-next {
+      justify-content: flex-end;
+    }
+
+    .reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      border-radius: 12px;
+      padding: 11px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .reset-btn:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .next-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--turquoise);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(21, 183, 180, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .next-tab-btn:hover {
+      background: var(--navy);
+      transform: translateY(-1px);
+    }
+
+    /* MODALS (HELP & CONGRATS) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 46, 89, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .modal-card {
+      background: var(--white);
+      border-radius: 22px;
+      max-width: 540px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      border-top: 6px solid var(--turquoise);
+      position: relative;
+      z-index: 1002;
+    }
+
+    .modal-card h3 {
+      font-size: 1.55rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-card p, .modal-card li {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .modal-card ul {
+      padding-left: 20px;
+      margin-bottom: 18px;
+    }
+
+    .modal-metric-box {
+      background: var(--sky-soft);
+      border: 2px solid var(--turquoise);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      text-align: center;
+    }
+
+    .modal-metric-value {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .modal-metric-sub {
+      font-size: 0.9rem;
+      color: var(--turquoise-dark);
+      font-weight: 700;
+    }
+
+    .modal-close-btn {
+      width: 100%;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: var(--turquoise);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1001;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--sky);
+      background: var(--white);
+    }
+
+    footer strong {
+      color: var(--navy);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="logo-wrapper">
+          <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+          <div id="logoFallback" class="logo-fallback">MME</div>
+        </div>
+        <div>
+          <h1 class="brand-title">Merry Mery English</h1>
+          <p class="brand-subtitle">Interactive Grammar &amp; Listening &bull; Have Got (UK vs. US) &bull; Pre-Intermediate</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="voice-box">
+          <label for="voiceSelect" class="voice-label">🎙️ Voice:</label>
+          <select id="voiceSelect" class="voice-select" aria-label="Select voice accent and gender">
+            <option value="uk-female" selected>British Female (UK)</option>
+            <option value="uk-male">British Male (UK)</option>
+            <option value="us-female">American Female (US)</option>
+            <option value="us-male">American Male (US)</option>
+          </select>
+        </div>
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="nav-btn">📖 Dictionary</a>
+        <button type="button" id="openHelpBtn" class="nav-btn">❓ Help</button>
+        <a href="index.html" class="nav-btn">🏠 Home</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- TABS (3 SEPARATE TABS) -->
+    <nav class="tabs-nav" role="tablist" aria-label="Lesson and exercise sections">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-guide">
+        📚 Grammar Guide <span class="tab-badge">6 Rules</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-practice">
+        🇬🇧 US → UK Practice <span class="tab-badge" id="badge-tab1">0/10</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-dictation">
+        🎧 Dictation Listening <span class="tab-badge" id="badge-tab2">0/10</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1 (INITIAL): GRAMMAR GUIDE ONLY -->
+    <section id="tab-guide" class="tab-panel active" role="tabpanel">
+      <div class="intro-banner">
+        <div class="intro-banner-top">
+          <h2>✨ Grammar Guide: <em>Have Got</em> (British English)</h2>
+          <span class="level-pill">Pre-Intermediate</span>
+        </div>
+        <p>In everyday British English, speakers prefer <strong>have got</strong> instead of <em>have</em> to talk about possessions, pets, family, physical features, and daily schedules. Click <strong>🔊</strong> on each card to listen to the rules and examples.</p>
+      </div>
+
+      <!-- GRAMMAR EXPLANATION CARDS -->
+      <div class="grammar-grid" id="grammarCardsContainer"></div>
+
+      <!-- QUICK US vs UK COMPARISON BOX -->
+      <div class="comparison-banner">
+        <h3>🔄 Quick Comparison: American English (US) vs. British English (UK)</h3>
+        <div class="comparison-grid">
+          <div class="comp-card">
+            <div class="comp-row"><span>🇺🇸 <strong>US:</strong> I have a dog.</span><span>➔</span><span>🇬🇧 <strong>UK:</strong> I<strong>&#8216;ve got</strong> a dog.</span></div>
+            <div class="comp-row"><span>🇺🇸 <strong>US:</strong> She has a blue car.</span><span>➔</span><span>🇬🇧 <strong>UK:</strong> She<strong>&#8216;s got</strong> a blue car.</span></div>
+          </div>
+          <div class="comp-card">
+            <div class="comp-row"><span>🇺🇸 <strong>US:</strong> We don&#8217;t have time.</span><span>➔</span><span>🇬🇧 <strong>UK:</strong> We <strong>haven&#8217;t got</strong> time.</span></div>
+            <div class="comp-row"><span>🇺🇸 <strong>US:</strong> He doesn&#8217;t have a bike.</span><span>➔</span><span>🇬🇧 <strong>UK:</strong> He <strong>hasn&#8217;t got</strong> a bike.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GUIDE FOOTER -->
+      <div class="tab-footer-actions only-next">
+        <button type="button" class="next-tab-btn" id="guideToPracticeBtn">Start Exercise 1: US → UK Practice ➔</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: US -> UK GAP FILL EXERCISE -->
+    <section id="tab-practice" class="tab-panel" role="tabpanel">
+      <div class="intro-banner">
+        <div class="intro-banner-top">
+          <h2>🇬🇧 Exercise 1: Convert American to British English</h2>
+          <span class="level-pill">Pre-Intermediate</span>
+        </div>
+        <p>Read each American English sentence or question and rewrite the verb form in natural British English using <strong>&#8216;ve got</strong>, <strong>&#8216;s got</strong>, <strong>haven&#8217;t got</strong>, or <strong>hasn&#8217;t got</strong>. Your answer checks automatically as you type!</p>
+      </div>
+
+      <!-- TARGET FORMS REMINDER STRIP -->
+      <div class="quick-strip">
+        <div class="quick-strip-title">🎯 Target Short Forms:</div>
+        <div class="chips-row">
+          <span class="form-chip">&#8216;ve got</span>
+          <span class="form-chip">&#8216;s got</span>
+          <span class="form-chip">haven&#8217;t got</span>
+          <span class="form-chip">hasn&#8217;t got</span>
+        </div>
+      </div>
+
+      <!-- PROGRESS BAR TAB 1 -->
+      <div class="progress-wrapper">
+        <span class="progress-label">📝 US → UK Conversion Progress</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-tab1"></div>
+        </div>
+        <span class="progress-stats" id="stats-tab1">0 of 10 completed</span>
+      </div>
+
+      <!-- 10 GAP-FILL SENTENCES -->
+      <div class="exercise-list" id="tab1List"></div>
+
+      <!-- PRACTICE FOOTER -->
+      <div class="tab-footer-actions">
+        <button type="button" class="reset-btn" id="resetTab1Btn">🔄 Reset &amp; Shuffle</button>
+        <button type="button" class="next-tab-btn" id="practiceToDictationBtn">Next: Dictation Listening ➔</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: DICTATION LISTENING -->
+    <section id="tab-dictation" class="tab-panel" role="tabpanel">
+      <div class="intro-banner">
+        <div class="intro-banner-top">
+          <h2>🎧 Exercise 2: Dictation Listening</h2>
+          <span class="level-pill">Pre-Intermediate</span>
+        </div>
+        <p>Press <strong>🔊 Listen</strong> to hear each British English sentence or question about pets, colours, hobbies, and everyday life, and type exactly what you hear. Use <strong>💡 Hint</strong> or <strong>+1 Letter</strong> if you need extra support.</p>
+      </div>
+
+      <!-- PROGRESS BAR TAB 2 -->
+      <div class="progress-wrapper">
+        <span class="progress-label">🎧 Dictation Progress</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-tab2"></div>
+        </div>
+        <span class="progress-stats" id="stats-tab2">0 of 10 completed</span>
+      </div>
+
+      <!-- 10 DICTATION SENTENCES -->
+      <div class="exercise-list" id="tab2List"></div>
+
+      <!-- DICTATION FOOTER -->
+      <div class="tab-footer-actions">
+        <button type="button" class="reset-btn" id="resetTab2Btn">🔄 Reset &amp; Shuffle</button>
+        <button type="button" class="next-tab-btn" id="dictationToGuideBtn">⬅ Back to Grammar Guide</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- HELP MODAL -->
+  <div id="helpModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-card">
+      <h3 id="helpModalTitle">❓ How to Use This Activity</h3>
+      <ul>
+        <li><strong>Voice Selector (Top Right):</strong> Choose between British Female/Male (UK) or American Female/Male (US). British voices are selected by default to match <em>have got</em>!</li>
+        <li><strong>Tab 1 — Grammar Guide:</strong> Read and listen to the 6 colourful grammar cards and the US vs. UK comparison before practising.</li>
+        <li><strong>Tab 2 — US → UK Practice:</strong> Convert each American English sentence into British English by typing <code>'ve got</code>, <code>'s got</code>, <code>haven't got</code>, or <code>hasn't got</code>. When correct, the box turns green and unlocks <strong>🔊 Listen</strong>.</li>
+        <li><strong>Tab 3 — Dictation Listening:</strong> Click <strong>🔊 Listen</strong> to hear a sentence or question, then type what you hear. Use <strong>💡 Hint</strong> or <strong>+1 Letter</strong> whenever you need help.</li>
+      </ul>
+      <button type="button" class="modal-close-btn" id="closeHelpBtn">Got it, let&#8217;s practise!</button>
+    </div>
+  </div>
+
+  <!-- CONGRATULATIONS MODAL -->
+  <div id="congratsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="congratsTitle">
+    <div class="modal-card">
+      <h3 id="congratsTitle">🎉 Brilliant Work!</h3>
+      <p id="congratsMessage">You have completed every single item in this section!</p>
+      <div class="modal-metric-box">
+        <div class="modal-metric-value" id="congratsAccuracy">100% Accuracy</div>
+        <div class="modal-metric-sub" id="congratsDetails">Flawless performance!</div>
+      </div>
+      <button type="button" class="modal-close-btn" id="closeCongratsBtn">Continue Learning ✨</button>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Merry Mery English</strong> &bull; Learn English with confidence! &bull; Small steps, big progress.
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. GRAMMAR EXPLANATION CARDS DATA
+    // ==========================================
+    const grammarCardsData = [
+      {
+        num: 1,
+        title: "Affirmative (I / You / We / They)",
+        structure: "Subject + 've got (have got)",
+        desc: "Use 've got with I, you, we, and they for possessions, pets, family, and daily activities.",
+        exampleHtml: "We <strong>'ve got</strong> two playful ginger cats and a small garden.",
+        ttsText: "Affirmative for I, you, we, and they. Structure: Subject plus 've got. Example: We've got two playful ginger cats and a small garden."
+      },
+      {
+        num: 2,
+        title: "Affirmative (He / She / It)",
+        structure: "Subject + 's got (has got)",
+        desc: "Use 's got with he, she, it, or singular nouns. Be careful: 's means 'has' here, not 'is'!",
+        exampleHtml: "She <strong>'s got</strong> a bright yellow bicycle and a photography class today.",
+        ttsText: "Affirmative for he, she, and it. Structure: Subject plus 's got. Example: She's got a bright yellow bicycle and a photography class today."
+      },
+      {
+        num: 3,
+        title: "Negative (I / You / We / They)",
+        structure: "Subject + haven't got",
+        desc: "In British English, form the negative directly with haven't got instead of American 'don't have'.",
+        exampleHtml: "I <strong>haven't got</strong> enough time for tennis on Tuesday evenings.",
+        ttsText: "Negative for I, you, we, and they. Structure: Subject plus haven't got. Example: I haven't got enough time for tennis on Tuesday evenings."
+      },
+      {
+        num: 4,
+        title: "Negative (He / She / It)",
+        structure: "Subject + hasn't got",
+        desc: "Use hasn't got for third-person singular negatives instead of American 'doesn't have'.",
+        exampleHtml: "My dog <strong>hasn't got</strong> a blue collar; his collar is dark green.",
+        ttsText: "Negative for he, she, and it. Structure: Subject plus hasn't got. Example: My dog hasn't got a blue collar; his collar is dark green."
+      },
+      {
+        num: 5,
+        title: "Questions (Yes/No & Wh-)",
+        structure: "Have / Has + subject + got...?",
+        desc: "Invert Have or Has with the subject to ask questions. Never use 'do' or 'does' with got!",
+        exampleHtml: "<strong>Have</strong> you <strong>got</strong> any plans for the weekend?",
+        ttsText: "Questions. Structure: Have or Has plus subject plus got. Example: Have you got any plans for the weekend?"
+      },
+      {
+        num: 6,
+        title: "Short Answers",
+        structure: "Yes, I have. / No, she hasn't.",
+        desc: "In short answers, use only have, haven't, has, or hasn't. Never include 'got' at the end!",
+        exampleHtml: "Has he got a guitar? — Yes, he <strong>has</strong>. / No, he <strong>hasn't</strong>.",
+        ttsText: "Short answers. Use only have, haven't, has, or hasn't, never got. Example: Has he got a guitar? Yes, he has. No, he hasn't."
+      }
+    ];
+
+    // ==========================================
+    // 2. EXERCISE 1 DATA: 10 US -> UK CONVERSIONS
+    // ==========================================
+    const tab1RawData = [
+      {
+        id: 1,
+        topic: "Pets & Colours",
+        usSentence: "I have a friendly black Labrador and a white rabbit.",
+        ukBefore: "I",
+        ukAfter: "a friendly black Labrador and a white rabbit.",
+        acceptedAnswers: ["'ve got", "’ve got"],
+        fullUkSentence: "I've got a friendly black Labrador and a white rabbit.",
+        hint: "Subject is 'I' (affirmative) → use the short form for 'have got'."
+      },
+      {
+        id: 2,
+        topic: "Daily Activities",
+        usSentence: "She has a yoga class at half past six every Wednesday.",
+        ukBefore: "She",
+        ukAfter: "a yoga class at half past six every Wednesday.",
+        acceptedAnswers: ["'s got", "’s got"],
+        fullUkSentence: "She's got a yoga class at half past six every Wednesday.",
+        hint: "Subject is 'She' (3rd person singular, affirmative) → use the short form for 'has got'."
+      },
+      {
+        id: 3,
+        topic: "Hobbies & Sports",
+        usSentence: "We don't have our tennis rackets in the car today.",
+        ukBefore: "We",
+        ukAfter: "our tennis rackets in the car today.",
+        acceptedAnswers: ["haven't got", "haven’t got"],
+        fullUkSentence: "We haven't got our tennis rackets in the car today.",
+        hint: "Replace American 'don't have' with the negative British form for 'we'."
+      },
+      {
+        id: 4,
+        topic: "Clothes & Colours",
+        usSentence: "He doesn't have a dark blue jacket for the autumn trip.",
+        ukBefore: "He",
+        ukAfter: "a dark blue jacket for the autumn trip.",
+        acceptedAnswers: ["hasn't got", "hasn’t got"],
+        fullUkSentence: "He hasn't got a dark blue jacket for the autumn trip.",
+        hint: "Replace American 'doesn't have' with the 3rd person singular negative form."
+      },
+      {
+        id: 5,
+        topic: "Pets & Home",
+        usSentence: "They have two noisy green parrots in their living room.",
+        ukBefore: "They",
+        ukAfter: "two noisy green parrots in their living room.",
+        acceptedAnswers: ["'ve got", "’ve got"],
+        fullUkSentence: "They've got two noisy green parrots in their living room.",
+        hint: "Subject is 'They' (plural affirmative) → use 've got."
+      },
+      {
+        id: 6,
+        topic: "Everyday Objects",
+        usSentence: "My brother has a new silver mountain bike.",
+        ukBefore: "My brother",
+        ukAfter: "a new silver mountain bike.",
+        acceptedAnswers: ["'s got", "’s got"],
+        fullUkSentence: "My brother's got a new silver mountain bike.",
+        hint: "'My brother' equals 'he' (singular affirmative) → add 's got."
+      },
+      {
+        id: 7,
+        topic: "Daily Routine",
+        usSentence: "You don't have enough purple paint to finish the wall.",
+        ukBefore: "You",
+        ukAfter: "enough purple paint to finish the wall.",
+        acceptedAnswers: ["haven't got", "haven’t got"],
+        fullUkSentence: "You haven't got enough purple paint to finish the wall.",
+        hint: "Replace American 'don't have' for 'you' with haven't got."
+      },
+      {
+        id: 8,
+        topic: "Pets & Appearance",
+        usSentence: "Our neighbour's cat doesn't have a long tail.",
+        ukBefore: "Our neighbour's cat",
+        ukAfter: "a long tail.",
+        acceptedAnswers: ["hasn't got", "hasn’t got"],
+        fullUkSentence: "Our neighbour's cat hasn't got a long tail.",
+        hint: "'Our neighbour's cat' equals 'it' (singular negative) → use hasn't got."
+      },
+      {
+        id: 9,
+        topic: "Free Time",
+        usSentence: "I don't have any free time for video games tonight.",
+        ukBefore: "I",
+        ukAfter: "any free time for video games tonight.",
+        acceptedAnswers: ["haven't got", "haven’t got"],
+        fullUkSentence: "I haven't got any free time for video games tonight.",
+        hint: "Negative form with 'I' → use haven't got."
+      },
+      {
+        id: 10,
+        topic: "Music & Hobbies",
+        usSentence: "Lucy has an acoustic guitar and a red ukulele.",
+        ukBefore: "Lucy",
+        ukAfter: "an acoustic guitar and a red ukulele.",
+        acceptedAnswers: ["'s got", "’s got"],
+        fullUkSentence: "Lucy's got an acoustic guitar and a red ukulele.",
+        hint: "'Lucy' equals 'she' (singular affirmative) → use 's got."
+      }
+    ];
+
+    // ==========================================
+    // 3. EXERCISE 2 DATA: 10 DICTATION SENTENCES & QUESTIONS
+    // ==========================================
+    const tab2RawData = [
+      {
+        id: 1,
+        topic: "Pets & Colours",
+        sentence: "Have you got a brown puppy at home?",
+        hint: "Question starting with 'Have you got...' about a small brown dog."
+      },
+      {
+        id: 2,
+        topic: "Daily Activities",
+        sentence: "She's got a swimming lesson on Friday morning.",
+        hint: "Affirmative sentence with 'She's got' and a water sport activity."
+      },
+      {
+        id: 3,
+        topic: "Everyday Life",
+        sentence: "We haven't got any milk for our tea.",
+        hint: "Negative British form 'haven't got' + a common drink."
+      },
+      {
+        id: 4,
+        topic: "Questions & Hobbies",
+        sentence: "Has your sister got a yellow skateboard?",
+        hint: "Question with 'Has your sister got...' and a bright colour."
+      },
+      {
+        id: 5,
+        topic: "Pets & Appearance",
+        sentence: "My cat's got bright green eyes and soft grey fur.",
+        hint: "Contracted 'My cat's got' describing eye and fur colours."
+      },
+      {
+        id: 6,
+        topic: "School & Activities",
+        sentence: "He hasn't got his red notebook in his backpack.",
+        hint: "Negative 3rd-person singular 'hasn't got' + school item."
+      },
+      {
+        id: 7,
+        topic: "Plans & Questions",
+        sentence: "Have they got tickets for the concert tonight?",
+        hint: "Question with 'Have they got...' about an evening music event."
+      },
+      {
+        id: 8,
+        topic: "Possessions",
+        sentence: "I've got three pairs of colourful running shoes.",
+        hint: "First-person contraction 'I've got' + sports footwear."
+      },
+      {
+        id: 9,
+        topic: "Questions & Pets",
+        sentence: "How many pets have you got in your house?",
+        hint: "Wh- question starting with 'How many pets have you got...'."
+      },
+      {
+        id: 10,
+        topic: "Weekend Activities",
+        sentence: "Tom's got a photography workshop this Saturday.",
+        hint: "Proper name + 's got ('Tom's got') + a creative weekend activity."
+      }
+    ];
+
+    // ==========================================
+    // 4. STATE & AUDIO ENGINE
+    // ==========================================
+    let tab1Items = [];
+    let tab2Items = [];
+
+    const state = {
+      tab1: { solved: new Set(), mistakes: 0, attempts: 0, celebrated: false },
+      tab2: { solved: new Set(), mistakes: 0, attempts: 0, celebrated: false, revealedCounts: {} }
+    };
+
+    let availableVoices = [];
+    function loadVoices() {
+      if ('speechSynthesis' in window) {
+        availableVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+
+      const utter = new SpeechSynthesisUtterance(text);
+      const choice = document.getElementById('voiceSelect').value;
+
+      const isUK = choice.startsWith('uk');
+      const isFemale = choice.endsWith('female');
+      utter.lang = isUK ? 'en-GB' : 'en-US';
+      utter.rate = 0.94;
+      utter.pitch = isFemale ? 1.08 : 0.92;
+
+      if (availableVoices.length > 0) {
+        const langPrefix = isUK ? 'en-GB' : 'en-US';
+        const matchingLang = availableVoices.filter(v => v.lang.replace('_', '-').startsWith(langPrefix));
+        const pool = matchingLang.length > 0 ? matchingLang : availableVoices.filter(v => v.lang.startsWith('en'));
+
+        const femaleHints = ['female', 'hazel', 'libby', 'sonia', 'kate', 'serena', 'samantha', 'victoria', 'zira', 'jenny', 'aria', 'google uk english female'];
+        const maleHints = ['male', 'daniel', 'george', 'ryan', 'oliver', 'arthur', 'david', 'mark', 'guy', 'alex', 'google uk english male'];
+        const targetHints = isFemale ? femaleHints : maleHints;
+
+        const chosenVoice = pool.find(v => targetHints.some(h => v.name.toLowerCase().includes(h))) || pool[0];
+        if (chosenVoice) {
+          utter.voice = chosenVoice;
+        }
+      }
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Web Audio Sound Effects
+    let audioCtx = null;
+    function playSound(type) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.setValueAtTime(185, now + 0.12);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        }
+      } catch (e) {
+        // Ignore if audio blocked
+      }
+    }
+
+    // ==========================================
+    // 5. NORMALIZATION & SHUFFLE HELPERS
+    // ==========================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function normalizeGap(str) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[‘’ʼ`´]/g, "'")
+        .replace(/\s+/g, ' ');
+    }
+
+    function normalizeSentence(str) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[‘’ʼ`´]/g, "'")
+        .replace(/[.,!?;:"]/g, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    // ==========================================
+    // 6. RENDER GRAMMAR CARDS (TAB 1)
+    // ==========================================
+    function renderGrammarCards() {
+      const container = document.getElementById('grammarCardsContainer');
+      container.innerHTML = '';
+
+      grammarCardsData.forEach((card) => {
+        const el = document.createElement('article');
+        el.className = 'grammar-card';
+        el.innerHTML = `
+          <div>
+            <div class="grammar-card-header">
+              <span class="num-badge">${card.num}</span>
+              <button type="button" class="audio-circle-btn" aria-label="Listen to rule ${card.num}" title="Listen to explanation & example">🔊</button>
+            </div>
+            <h3 class="grammar-card-title">${card.title}</h3>
+            <div class="structure-pill">${card.structure}</div>
+            <p class="grammar-card-desc">${card.desc}</p>
+          </div>
+          <div class="example-box">${card.exampleHtml}</div>
+        `;
+        el.querySelector('.audio-circle-btn').addEventListener('click', () => speakText(card.ttsText));
+        container.appendChild(el);
+      });
+    }
+
+    // ==========================================
+    // 7. RENDER & LOGIC FOR TAB 2 (US -> UK GAP FILL)
+    // ==========================================
+    function renderTab1(shuffle = false) {
+      tab1Items = shuffle ? shuffleArray(tab1RawData) : [...tab1RawData];
+      state.tab1 = { solved: new Set(), mistakes: 0, attempts: 0, celebrated: false };
+      updateProgress('tab1');
+
+      const list = document.getElementById('tab1List');
+      list.innerHTML = '';
+
+      tab1Items.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.id = `tab1-card-${item.id}`;
+
+        card.innerHTML = `
+          <div class="item-top">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="sentence-badge">Sentence ${index + 1} of ${tab1Items.length}</span>
+              <span class="topic-tag">${item.topic}</span>
+            </div>
+            <div class="item-actions">
+              <button type="button" class="listen-unlocked-btn" id="tab1-listen-${item.id}">🔊 Listen</button>
+              <button type="button" class="hint-btn" id="tab1-hintbtn-${item.id}">💡 Hint</button>
+            </div>
+          </div>
+
+          <div class="us-source-box">
+            <span class="flag-pill flag-us">🇺🇸 US</span> ${item.usSentence}
+          </div>
+
+          <div class="uk-target-line">
+            <span class="flag-pill flag-uk">🇬🇧 UK</span>
+            <span>${item.ukBefore}</span>
+            <input
+              type="text"
+              class="gap-input"
+              id="tab1-input-${item.id}"
+              placeholder="type form..."
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              aria-label="British English have got form for sentence ${index + 1}"
+            />
+            <span>${item.ukAfter}</span>
+          </div>
+
+          <div class="hint-text" id="tab1-hint-${item.id}">💡 ${item.hint}</div>
+        `;
+
+        list.appendChild(card);
+
+        const inputEl = document.getElementById(`tab1-input-${item.id}`);
+        const hintBtn = document.getElementById(`tab1-hintbtn-${item.id}`);
+        const hintBox = document.getElementById(`tab1-hint-${item.id}`);
+        const listenBtn = document.getElementById(`tab1-listen-${item.id}`);
+
+        hintBtn.addEventListener('click', () => {
+          hintBox.classList.toggle('visible');
+        });
+
+        listenBtn.addEventListener('click', () => {
+          speakText(item.fullUkSentence);
+        });
+
+        const checkValue = (isBlur = false) => {
+          if (state.tab1.solved.has(item.id)) return;
+          const val = normalizeGap(inputEl.value);
+          if (!val) {
+            inputEl.classList.remove('incorrect');
+            return;
+          }
+
+          const isMatch = item.acceptedAnswers.some(ans => normalizeGap(ans) === val);
+          if (isMatch) {
+            state.tab1.solved.add(item.id);
+            state.tab1.attempts++;
+            inputEl.value = item.acceptedAnswers[0];
+            inputEl.classList.remove('incorrect');
+            inputEl.classList.add('correct');
+            inputEl.disabled = true;
+            card.classList.add('solved');
+            listenBtn.classList.add('visible');
+            playSound('success');
+            updateProgress('tab1');
+            checkSectionComplete('tab1', tab1Items.length);
+          } else if (isBlur) {
+            state.tab1.mistakes++;
+            state.tab1.attempts++;
+            inputEl.classList.remove('incorrect');
+            void inputEl.offsetWidth;
+            inputEl.classList.add('incorrect');
+            playSound('error');
+          } else {
+            const couldBePrefix = item.acceptedAnswers.some(ans => normalizeGap(ans).startsWith(val));
+            if (!couldBePrefix && val.length >= 4) {
+              inputEl.classList.add('incorrect');
+            } else {
+              inputEl.classList.remove('incorrect');
+            }
+          }
+        };
+
+        inputEl.addEventListener('input', () => checkValue(false));
+        inputEl.addEventListener('blur', () => checkValue(true));
+        inputEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            checkValue(true);
+          }
+        });
+      });
+    }
+
+    // ==========================================
+    // 8. RENDER & LOGIC FOR TAB 3 (DICTATION LISTENING)
+    // ==========================================
+    function renderTab2(shuffle = false) {
+      tab2Items = shuffle ? shuffleArray(tab2RawData) : [...tab2RawData];
+      state.tab2 = { solved: new Set(), mistakes: 0, attempts: 0, celebrated: false, revealedCounts: {} };
+      updateProgress('tab2');
+
+      const list = document.getElementById('tab2List');
+      list.innerHTML = '';
+
+      tab2Items.forEach((item, index) => {
+        state.tab2.revealedCounts[item.id] = 0;
+
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.id = `tab2-card-${item.id}`;
+
+        card.innerHTML = `
+          <div class="item-top">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="sentence-badge">Sentence ${index + 1} of ${tab2Items.length}</span>
+              <span class="topic-tag">${item.topic}</span>
+            </div>
+            <div class="item-actions">
+              <button type="button" class="hint-btn" id="tab2-hintbtn-${item.id}">💡 Hint</button>
+              <button type="button" class="plus-letter-btn" id="tab2-plusbtn-${item.id}">+1 Letter</button>
+            </div>
+          </div>
+
+          <div class="dictation-controls-row">
+            <button type="button" class="listen-primary-btn" id="tab2-listen-${item.id}">🔊 Listen</button>
+            <span style="font-size:0.86rem; color:var(--text-muted); font-weight:600;">Listen carefully and write the exact sentence or question below:</span>
+          </div>
+
+          <input
+            type="text"
+            class="dictation-input"
+            id="tab2-input-${item.id}"
+            placeholder="Type what you hear..."
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Dictation input for sentence ${index + 1}"
+          />
+
+          <div class="hint-text" id="tab2-hint-${item.id}">💡 ${item.hint}</div>
+        `;
+
+        list.appendChild(card);
+
+        const inputEl = document.getElementById(`tab2-input-${item.id}`);
+        const listenBtn = document.getElementById(`tab2-listen-${item.id}`);
+        const hintBtn = document.getElementById(`tab2-hintbtn-${item.id}`);
+        const hintBox = document.getElementById(`tab2-hint-${item.id}`);
+        const plusBtn = document.getElementById(`tab2-plusbtn-${item.id}`);
+
+        listenBtn.addEventListener('click', () => {
+          speakText(item.sentence);
+        });
+
+        hintBtn.addEventListener('click', () => {
+          hintBox.classList.toggle('visible');
+        });
+
+        plusBtn.addEventListener('click', () => {
+          if (state.tab2.solved.has(item.id)) return;
+          const target = item.sentence;
+          let count = state.tab2.revealedCounts[item.id] || 0;
+          if (count < target.length) {
+            count++;
+            while (count < target.length && target[count - 1] === ' ') {
+              count++;
+            }
+            state.tab2.revealedCounts[item.id] = count;
+            inputEl.value = target.slice(0, count);
+            inputEl.focus();
+            checkDictation(false);
+          }
+        });
+
+        const checkDictation = (isBlur = false) => {
+          if (state.tab2.solved.has(item.id)) return;
+          const userNorm = normalizeSentence(inputEl.value);
+          const targetNorm = normalizeSentence(item.sentence);
+
+          if (!userNorm) {
+            inputEl.classList.remove('incorrect');
+            return;
+          }
+
+          if (userNorm === targetNorm) {
+            state.tab2.solved.add(item.id);
+            state.tab2.attempts++;
+            inputEl.value = item.sentence;
+            inputEl.classList.remove('incorrect');
+            inputEl.classList.add('correct');
+            inputEl.disabled = true;
+            plusBtn.disabled = true;
+            plusBtn.style.opacity = '0.5';
+            card.classList.add('solved');
+            playSound('success');
+            updateProgress('tab2');
+            checkSectionComplete('tab2', tab2Items.length);
+          } else if (isBlur) {
+            state.tab2.mistakes++;
+            state.tab2.attempts++;
+            inputEl.classList.remove('incorrect');
+            void inputEl.offsetWidth;
+            inputEl.classList.add('incorrect');
+            playSound('error');
+          } else {
+            if (!targetNorm.startsWith(userNorm) && userNorm.length >= 6) {
+              inputEl.classList.add('incorrect');
+            } else {
+              inputEl.classList.remove('incorrect');
+            }
+          }
+        };
+
+        inputEl.addEventListener('input', () => checkDictation(false));
+        inputEl.addEventListener('blur', () => checkDictation(true));
+        inputEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            checkDictation(true);
+          }
+        });
+      });
+    }
+
+    // ==========================================
+    // 9. PROGRESS, CONGRATULATIONS MODAL & CONFETTI
+    // ==========================================
+    function updateProgress(tabKey) {
+      const total = tabKey === 'tab1' ? tab1Items.length : tab2Items.length;
+      const done = state[tabKey].solved.size;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById(`progress-${tabKey}`).style.width = `${pct}%`;
+      document.getElementById(`stats-${tabKey}`).textContent = `${done} of ${total} completed`;
+      document.getElementById(`badge-${tabKey}`).textContent = `${done}/${total}`;
+    }
+
+    function checkSectionComplete(tabKey, total) {
+      if (state[tabKey].solved.size === total && !state[tabKey].celebrated) {
+        state[tabKey].celebrated = true;
+        const mistakes = state[tabKey].mistakes;
+        const totalTries = total + mistakes;
+        const accuracy = Math.max(10, Math.round((total / totalTries) * 100));
+
+        const titleEl = document.getElementById('congratsTitle');
+        const msgEl = document.getElementById('congratsMessage');
+        const accEl = document.getElementById('congratsAccuracy');
+        const detEl = document.getElementById('congratsDetails');
+
+        if (tabKey === 'tab1') {
+          titleEl.textContent = '🎉 Spot On! British English Mastered!';
+          msgEl.textContent = 'You successfully converted all 10 American English sentences into natural British English using have got!';
+        } else {
+          titleEl.textContent = '🎧 Fantastic Listening Skills!';
+          msgEl.textContent = 'You completed all 10 dictation sentences and questions with have got!';
+        }
+
+        accEl.textContent = `${accuracy}% First-Try Accuracy`;
+        detEl.textContent = mistakes === 0
+          ? '100% Flawless First Try! Zero mistakes!'
+          : `Completed all ${total} items with ${mistakes} correction${mistakes === 1 ? '' : 's'}.`;
+
+        document.getElementById('congratsModal').classList.add('open');
+        launchConfetti();
+      }
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#0B2E59', '#15B7B4', '#FFC329', '#16A34A', '#38BDF8'];
+      const particles = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 3.5 + 2.2,
+        speedX: (Math.random() - 0.5) * 2.5,
+        angle: Math.random() * 360,
+        spin: (Math.random() - 0.5) * 8
+      }));
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += p.spin;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 170) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animate();
+    }
+
+    // ==========================================
+    // 10. TABS & MODAL EVENT LISTENERS
+    // ==========================================
+    function switchTab(targetTabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === targetTabId;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === targetTabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('guideToPracticeBtn').addEventListener('click', () => switchTab('tab-practice'));
+    document.getElementById('practiceToDictationBtn').addEventListener('click', () => switchTab('tab-dictation'));
+    document.getElementById('dictationToGuideBtn').addEventListener('click', () => switchTab('tab-guide'));
+
+    document.getElementById('resetTab1Btn').addEventListener('click', () => {
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      renderTab1(true);
+    });
+
+    document.getElementById('resetTab2Btn').addEventListener('click', () => {
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      renderTab2(true);
+    });
+
+    const helpModal = document.getElementById('helpModal');
+    document.getElementById('openHelpBtn').addEventListener('click', () => helpModal.classList.add('open'));
+    document.getElementById('closeHelpBtn').addEventListener('click', () => helpModal.classList.remove('open'));
+    helpModal.addEventListener('click', (e) => {
+      if (e.target === helpModal) helpModal.classList.remove('open');
+    });
+
+    const congratsModal = document.getElementById('congratsModal');
+    document.getElementById('closeCongratsBtn').addEventListener('click', () => congratsModal.classList.remove('open'));
+    congratsModal.addEventListener('click', (e) => {
+      if (e.target === congratsModal) congratsModal.classList.remove('open');
+    });
+
+    // ==========================================
+    // 11. INITIALIZE PAGE
+    // ==========================================
+    renderGrammarCards();
+    renderTab1(false);
+    renderTab2(false);
+  </script>
+</body>
+</html>
