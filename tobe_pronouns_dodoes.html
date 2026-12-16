@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Mery English — To Be, Pronouns & Do / Does</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B2E59;
+    --turquoise: #15B7B4;
+    --turquoise-dark: #0f8e8c;
+    --yellow: #FFC329;
+    --ivory: #F8F6EF;
+    --sky: #D9EEF4;
+    --white: #FFFFFF;
+    --success: #16A34A;
+    --success-bg: #DCFCE7;
+    --error: #DC2626;
+    --error-bg: #FEE2E2;
+    --shadow: 0 8px 24px rgba(11, 46, 89, 0.08);
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Nunito Sans', sans-serif;
+    background: linear-gradient(180deg, var(--sky) 0%, var(--ivory) 320px, var(--ivory) 100%);
+    color: var(--navy);
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  h1, h2, h3, .tab-btn, .badge-num {
+    font-family: 'Fredoka', sans-serif;
+  }
+
+  /* Header */
+  header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 14px 24px;
+    box-shadow: 0 4px 16px rgba(11, 46, 89, 0.18);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 3px solid var(--turquoise);
+    object-fit: cover;
+    background: var(--white);
+    flex-shrink: 0;
+  }
+  .brand-title {
+    margin: 0;
+    font-size: 1.55rem;
+    line-height: 1.1;
+    color: var(--white);
+  }
+  .brand-subtitle {
+    margin: 3px 0 0;
+    font-size: 0.9rem;
+    color: var(--sky);
+    opacity: 0.95;
+  }
+  .header-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-left: auto;
+  }
+  .voice-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 6px 10px;
+    font-size: 0.88rem;
+  }
+  .voice-box select {
+    background: var(--white);
+    color: var(--navy);
+    border: none;
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .ctrl-btn {
+    background: rgba(255,255,255,0.12);
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ctrl-btn:hover {
+    background: var(--turquoise);
+    border-color: var(--turquoise);
+    color: var(--white);
+  }
+
+  /* Main container */
+  main {
+    max-width: 1180px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+  }
+
+  /* Tabs */
+  .tabs-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+    justify-content: center;
+  }
+  .tab-btn {
+    background: var(--white);
+    color: var(--navy);
+    border: 2px solid var(--sky);
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 10px rgba(11, 46, 89, 0.05);
+  }
+  .tab-btn:hover {
+    border-color: var(--turquoise);
+    transform: translateY(-1px);
+  }
+  .tab-btn.active {
+    background: var(--turquoise);
+    border-color: var(--turquoise);
+    color: var(--white);
+    box-shadow: 0 6px 16px rgba(21, 183, 180, 0.3);
+  }
+
+  .tab-panel {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+  .tab-panel.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-banner {
+    background: var(--white);
+    border-left: 6px solid var(--yellow);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+  }
+  .section-banner h2 {
+    margin: 0 0 6px;
+    font-size: 1.4rem;
+    color: var(--navy);
+  }
+  .section-banner p {
+    margin: 0;
+    color: #334e6f;
+    line-height: 1.5;
+  }
+
+  /* Grids */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  /* Grammar & Vocab Cards */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(21, 183, 180, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .badge-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--sky);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .audio-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: var(--turquoise);
+    color: var(--white);
+    cursor: pointer;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .audio-circle:hover {
+    background: var(--turquoise-dark);
+    transform: scale(1.06);
+  }
+  .card-title {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .pill {
+    display: inline-block;
+    background: var(--sky);
+    color: var(--turquoise-dark);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    align-self: flex-start;
+  }
+  .pill-yellow {
+    background: #FFF3CC;
+    color: #8A6100;
+  }
+  .card-desc {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.5;
+    color: #2b4566;
+  }
+  .example-box {
+    background: var(--ivory);
+    border: 1px solid #E8E2CF;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-style: italic;
+    font-size: 0.92rem;
+    color: var(--navy);
+    line-height: 1.45;
+    margin-top: auto;
+  }
+  .listen-full-btn {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .listen-full-btn:hover {
+    background: var(--turquoise-dark);
+  }
+
+  .sub-heading {
+    margin: 26px 0 12px;
+    font-size: 1.25rem;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Sticky Word Bank */
+  .word-bank-sticky {
+    position: sticky;
+    top: 90px;
+    z-index: 50;
+    background: var(--white);
+    border: 2px solid var(--turquoise);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .word-bank-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    margin: 0 0 10px;
+    color: var(--navy);
+  }
+  .chips-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    background: var(--sky);
+    color: var(--navy);
+    border: 2px solid var(--turquoise);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: grab;
+    user-select: none;
+    transition: all 0.15s ease;
+  }
+  .chip:hover {
+    background: var(--yellow);
+    border-color: var(--yellow);
+  }
+  .chip.used {
+    opacity: 0.35;
+    text-decoration: line-through;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  /* Exercise Items */
+  .exercise-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    border-left: 5px solid var(--sky);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .exercise-card.solved {
+    border-left-color: var(--success);
+    background: #F4FDF6;
+  }
+  .exercise-card.wrong {
+    border-left-color: var(--error);
+    animation: shake 0.3s ease;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+  .item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .item-badge {
+    background: var(--navy);
+    color: var(--white);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .item-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .action-sm {
+    background: var(--ivory);
+    color: var(--navy);
+    border: 1px solid #D8D1BD;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .action-sm:hover {
+    background: var(--yellow);
+    border-color: var(--yellow);
+  }
+  .listen-after {
+    display: none;
+    background: var(--turquoise);
+    color: var(--white);
+    border-color: var(--turquoise);
+  }
+  .exercise-card.solved .listen-after {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .hint-text {
+    display: none;
+    margin-top: 8px;
+    font-size: 0.88rem;
+    color: #8A6100;
+    background: #FFF8E1;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border-left: 3px solid var(--yellow);
+  }
+  .hint-text.show {
+    display: block;
+  }
+
+  .gap-sentence {
+    font-size: 1.08rem;
+    line-height: 1.7;
+    color: var(--navy);
+  }
+  .gap-input {
+    width: 130px;
+    padding: 4px 10px;
+    font-size: 1rem;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 700;
+    color: var(--navy);
+    border: 2px dashed var(--turquoise);
+    border-radius: 8px;
+    background: var(--ivory);
+    text-align: center;
+    outline: none;
+    transition: all 0.2s;
+  }
+  .gap-input:focus {
+    border-style: solid;
+    background: var(--white);
+  }
+  .gap-input.correct {
+    border: 2px solid var(--success);
+    background: var(--success-bg);
+    color: #14532D;
+  }
+  .gap-input.incorrect {
+    border: 2px solid var(--error);
+    background: var(--error-bg);
+    color: #7F1D1D;
+  }
+
+  /* Quiz Options */
+  .quiz-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .quiz-btn {
+    background: var(--ivory);
+    color: var(--navy);
+    border: 2px solid var(--sky);
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .quiz-btn:hover:not(:disabled) {
+    border-color: var(--turquoise);
+    background: var(--sky);
+  }
+  .quiz-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532D;
+  }
+  .quiz-btn.incorrect {
+    background: var(--error-bg);
+    border-color: var(--error);
+    color: #7F1D1D;
+  }
+
+  /* Dictation Input */
+  .dict-input {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 1rem;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 600;
+    border: 2px solid var(--sky);
+    border-radius: 10px;
+    background: var(--ivory);
+    color: var(--navy);
+    outline: none;
+    margin-top: 8px;
+  }
+  .dict-input.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #14532D;
+  }
+  .dict-input.incorrect {
+    border-color: var(--error);
+    background: var(--error-bg);
+  }
+
+  /* Speaking Card */
+  .speaking-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--turquoise);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .speaking-q {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .speaking-starter {
+    background: var(--ivory);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 0.9rem;
+    color: #334e6f;
+    border: 1px solid #E8E2CF;
+  }
+
+  /* Footer Navigation */
+  .tab-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 2px dashed rgba(11, 46, 89, 0.14);
+  }
+  .btn-reset {
+    background: var(--white);
+    color: var(--navy);
+    border: 2px solid var(--navy);
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-reset:hover {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .btn-next {
+    background: var(--yellow);
+    color: var(--navy);
+    border: none;
+    border-radius: 12px;
+    padding: 11px 22px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255, 195, 41, 0.35);
+    transition: transform 0.15s;
+  }
+  .btn-next:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 46, 89, 0.55);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open {
+    display: flex;
+  }
+  .modal-box {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 28px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+    position: relative;
+  }
+  .modal-box h2 {
+    margin-top: 0;
+    color: var(--navy);
+  }
+  .modal-box p {
+    line-height: 1.55;
+    color: #2b4566;
+  }
+  .metric-pill {
+    display: inline-block;
+    background: var(--sky);
+    color: var(--navy);
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 999px;
+    margin: 10px 0 18px;
+    font-size: 1rem;
+  }
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  @media (max-width: 768px) {
+    .header-inner { flex-direction: column; align-items: flex-start; }
+    .header-controls { margin-left: 0; justify-content: flex-start; }
+    .word-bank-sticky { position: static; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-left">
+      <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.style.display='none'">
+      <div>
+        <h1 class="brand-title">Merry Mery English</h1>
+        <p class="brand-subtitle">Interactive Grammar &amp; Speaking &bull; To Be, Pronouns &amp; Do / Does</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="voice-box">
+        <span>&#127897;&#65039; Voice:</span>
+        <select id="voiceSelect" aria-label="Select voice accent and gender">
+          <option value="en-GB|female">British Female (UK)</option>
+          <option value="en-GB|male">British Male (UK)</option>
+          <option value="en-US|female">American Female (US)</option>
+          <option value="en-US|male">American Male (US)</option>
+        </select>
+      </div>
+      <a class="ctrl-btn" href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer">&#128214; Dictionary</a>
+      <button class="ctrl-btn" type="button" onclick="openHelp()">&#10067; Help</button>
+      <a class="ctrl-btn" href="index.html">&#127968; Home</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <nav class="tabs-nav" aria-label="Lesson tabs">
+    <button class="tab-btn active" type="button" data-tab="grammar">1. Grammar Guide</button>
+    <button class="tab-btn" type="button" data-tab="vocab">2. Vocabulary</button>
+    <button class="tab-btn" type="button" data-tab="drag">3. Drag &amp; Drop</button>
+    <button class="tab-btn" type="button" data-tab="quiz">4. Quick Quiz</button>
+    <button class="tab-btn" type="button" data-tab="dictation">5. Dictation</button>
+    <button class="tab-btn" type="button" data-tab="speaking">6. Let&rsquo;s Talk!</button>
+  </nav>
+
+  <!-- TAB 1: GRAMMAR GUIDE -->
+  <section id="tab-grammar" class="tab-panel active">
+    <div class="section-banner">
+      <h2>Grammar Foundations: To Be, Pronouns &amp; Do / Does</h2>
+      <p>Tap the speaker icon on any card to hear the rule and example aloud. Remember: <em>Small steps, big progress.</em></p>
+    </div>
+    <div id="grammarGrid" class="grid-3"></div>
+    <div class="tab-footer">
+      <span></span>
+      <button class="btn-next" type="button" onclick="switchTab('vocab')">Next: Vocabulary &#10132;</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: VOCABULARY -->
+  <section id="tab-vocab" class="tab-panel">
+    <div class="section-banner">
+      <h2>Essential Vocabulary Pack</h2>
+      <p>Every word you will see in the exercises, dictation, and speaking questions is right here. Tap <strong>Listen Word &amp; Example</strong> to practise pronunciation.</p>
+    </div>
+    <div id="vocabContainer"></div>
+    <div class="tab-footer">
+      <span></span>
+      <button class="btn-next" type="button" onclick="switchTab('drag')">Next: Drag &amp; Drop &#10132;</button>
+    </div>
+  </section>
+
+  <!-- TAB 3: DRAG & DROP -->
+  <section id="tab-drag" class="tab-panel">
+    <div class="section-banner">
+      <h2>Exercise 1: Complete the Sentences (Drag &amp; Drop)</h2>
+      <p>Drag a word from the sticky bank into each blank, or click a word to fill the active box. Answers are checked automatically!</p>
+    </div>
+    <div class="word-bank-sticky">
+      <div class="word-bank-title">Word Bank (drag or click):</div>
+      <div id="wordBank" class="chips-wrap"></div>
+    </div>
+    <div id="dragContainer"></div>
+    <div class="tab-footer">
+      <button class="btn-reset" type="button" onclick="resetDrag()">&#8635; Reset &amp; Shuffle</button>
+      <button class="btn-next" type="button" onclick="switchTab('quiz')">Next: Quick Quiz &#10132;</button>
+    </div>
+  </section>
+
+  <!-- TAB 4: QUICK QUIZ -->
+  <section id="tab-quiz" class="tab-panel">
+    <div class="section-banner">
+      <h2>Exercise 2: Choose the Correct Option</h2>
+      <p>Select the best form to complete each sentence. Listen unlocks automatically once you get the answer right.</p>
+    </div>
+    <div id="quizContainer"></div>
+    <div class="tab-footer">
+      <button class="btn-reset" type="button" onclick="resetQuiz()">&#8635; Reset &amp; Shuffle</button>
+      <button class="btn-next" type="button" onclick="switchTab('dictation')">Next: Dictation &#10132;</button>
+    </div>
+  </section>
+
+  <!-- TAB 5: DICTATION -->
+  <section id="tab-dictation" class="tab-panel">
+    <div class="section-banner">
+      <h2>Exercise 3: Dictation Practice</h2>
+      <p>Listen to these short, simple sentences using the lesson vocabulary. Use <strong>Hint</strong> or <strong>+1 Letter</strong> whenever you need help.</p>
+    </div>
+    <div id="dictationContainer"></div>
+    <div class="tab-footer">
+      <button class="btn-reset" type="button" onclick="resetDictation()">&#8635; Reset &amp; Shuffle</button>
+      <button class="btn-next" type="button" onclick="switchTab('speaking')">Next: Let&rsquo;s Talk! &#10132;</button>
+    </div>
+  </section>
+
+  <!-- TAB 6: SPEAKING -->
+  <section id="tab-speaking" class="tab-panel">
+    <div class="section-banner">
+      <h2>Personal Speaking Questions (Warm-Up Conversation)</h2>
+      <p>Simple questions to practise speaking with <strong>To Be</strong>, <strong>Pronouns</strong>, <strong>Do / Does</strong>, and the words from Tab 2. Tap the speaker icon to hear each question aloud.</p>
+    </div>
+    <div id="speakingGrid" class="grid-2"></div>
+    <div class="tab-footer">
+      <button class="btn-reset" type="button" onclick="switchTab('grammar')">&#8617; Back to Grammar</button>
+      <span></span>
+    </div>
+  </section>
+</main>
+
+<!-- Help Modal -->
+<div id="helpModal" class="modal-backdrop" onclick="if(event.target===this) closeHelp()">
+  <div class="modal-box">
+    <h2>How to Use This Lesson</h2>
+    <p>Choose your preferred accent in the top-right <strong>Voice</strong> menu (UK or US, Female or Male). All audio buttons across the tabs follow your selection.</p>
+    <p><strong>Automatic Checking:</strong> Exercises validate immediately as you type, drop, or select an option&mdash;no Check button needed.</p>
+    <p><strong>Audio Unlock:</strong> In Drag &amp; Drop and Quick Quiz, the Listen button appears only after you solve the item correctly, so you can practise reading first.</p>
+    <button class="btn-next" type="button" onclick="closeHelp()">Got it!</button>
+  </div>
+</div>
+
+<!-- Congrats Modal -->
+<div id="congratsModal" class="modal-backdrop" onclick="if(event.target===this) closeCongrats()">
+  <div class="modal-box">
+    <h2>&#127881; Brilliant Work!</h2>
+    <p id="congratsText">You completed this exercise!</p>
+    <div id="congratsMetric" class="metric-pill">100% Accuracy</div>
+    <br>
+    <button class="btn-next" type="button" onclick="closeCongrats()">Continue</button>
+  </div>
+</div>
+
+<script>
+// --- Audio & Voice Selection ---
+function getSelectedVoice() {
+  var sel = document.getElementById('voiceSelect').value.split('|');
+  var lang = sel[0];
+  var gender = sel[1];
+  var voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  var matching = voices.filter(function(v) {
+    return v.lang && v.lang.toLowerCase().indexOf(lang.toLowerCase()) === 0;
+  });
+  var picked = null;
+  if (gender === 'female') {
+    picked = matching.find(function(v) { return /female|kate|serena|martha|samantha|victoria|karen|zira|google uk english female|google us english/i.test(v.name); });
+  } else {
+    picked = matching.find(function(v) { return /male|daniel|arthur|oliver|george|alex|david|mark|google uk english male/i.test(v.name); });
+  }
+  return picked || matching[0] || voices[0] || null;
+}
+
+function speakText(text) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  var sel = document.getElementById('voiceSelect').value.split('|');
+  u.lang = sel[0];
+  u.rate = 0.94;
+  u.pitch = sel[1] === 'male' ? 0.9 : 1.05;
+  var v = getSelectedVoice();
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+
+// --- Feedback Sounds ---
+var audioCtx = null;
+function playSound(type) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (type === 'success') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.28);
+    } else {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+      osc.frequency.linearRampToValueAtTime(160, audioCtx.currentTime + 0.16);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.22);
+    }
+  } catch (e) {}
+}
+
+// --- Tabs ---
+function switchTab(tabId) {
+  var btns = document.querySelectorAll('.tab-btn');
+  var panels = document.querySelectorAll('.tab-panel');
+  btns.forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-tab') === tabId); });
+  panels.forEach(function(p) { p.classList.toggle('active', p.id === 'tab-' + tabId); });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('.tab-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() { switchTab(btn.getAttribute('data-tab')); });
+});
+
+// --- Data ---
+var grammarCards = [
+  {
+    num: 1,
+    title: 'Subject Pronouns',
+    pill: 'I · you · he · she · it · we · they',
+    desc: 'We use subject pronouns before a verb to show who does the action or who we are describing.',
+    example: 'I am a DJ. She is friendly. They are passengers on a huge cruise ship.'
+  },
+  {
+    num: 2,
+    title: 'Verb To Be (Affirmative)',
+    pill: 'am / is / are',
+    desc: 'Use To Be for identity, jobs, nationalities, ages, feelings, and describing people or things.',
+    example: 'I am Argentinian. He is excited today. The cabins are modern and quiet.'
+  },
+  {
+    num: 3,
+    title: 'Verb To Be (Negative & Questions)',
+    pill: 'am not / isn’t / aren’t · Are you...?',
+    desc: 'To make a negative, add not. To make a question, simply swap the subject and To Be.',
+    example: 'I am not tired. Is the lounge crowded? Yes, it is. Are you ready? Yes, I am.'
+  },
+  {
+    num: 4,
+    title: 'Present Simple (Affirmative)',
+    pill: 'verb / verb + -s (he, she, it)',
+    desc: 'We use Present Simple for habits, routines, and facts. Add -s or -es for he, she, and it.',
+    example: 'I travel for work. She plays electronic music at weekends.'
+  },
+  {
+    num: 5,
+    title: 'Do / Does (Questions)',
+    pill: 'Do + I/you/we/they · Does + he/she/it',
+    desc: 'Use Do or Does for questions with all other verbs (never with To Be!). Keep the main verb in base form.',
+    example: 'Do you work on cruise ships? Does she like late nights? Yes, she does.'
+  },
+  {
+    num: 6,
+    title: 'Don’t / Doesn’t (Negatives)',
+    pill: 'don’t / doesn’t + base verb',
+    desc: 'Use don’t with I, you, we, they and doesn’t with he, she, it to talk about what people do not do.',
+    example: 'We don’t play the same playlist every night. He doesn’t live in Spain.'
+  }
+];
+
+var vocabGroups = [
+  {
+    heading: 'Countries & Nationalities',
+    items: [
+      { word: 'Argentina / Argentinian', type: 'country & nationality', def: 'From Argentina, South America.', ex: 'I am from Argentina, so I am Argentinian.' },
+      { word: 'The UK / British', type: 'country & nationality', def: 'From the United Kingdom (England, Scotland, Wales, Northern Ireland).', ex: 'My favourite music comes from a British band.' },
+      { word: 'Spain / Spanish', type: 'country & nationality', def: 'From Spain, in Europe.', ex: 'Several guests on the ship are Spanish.' },
+      { word: 'Italy / Italian', type: 'country & nationality', def: 'From Italy, known for music and food.', ex: 'The cruise captain is Italian and very polite.' },
+      { word: 'The USA / American', type: 'country & nationality', def: 'From the United States of America.', ex: 'Many American tourists love live music.' },
+      { word: 'Brazil / Brazilian', type: 'country & nationality', def: 'From Brazil, Argentina’s neighbour.', ex: 'Brazilian audiences are always energetic!' }
+    ]
+  },
+  {
+    heading: 'Moods & Feelings',
+    items: [
+      { word: 'excited', type: 'adjective (feeling)', def: 'Very happy and enthusiastic about something coming soon.', ex: 'I am really excited about applying for cruise jobs.' },
+      { word: 'nervous', type: 'adjective (feeling)', def: 'A little worried or tense before a big moment.', ex: 'She is nervous before her online interview.' },
+      { word: 'exhausted', type: 'adjective (feeling)', def: 'Extremely tired after a lot of work.', ex: 'After a five-hour set, I am completely exhausted.' },
+      { word: 'energetic', type: 'adjective (feeling)', def: 'Full of energy and enthusiasm.', ex: 'The DJ is energetic and keeps the crowd dancing.' },
+      { word: 'confident', type: 'adjective (feeling)', def: 'Sure of your own abilities.', ex: 'With practice, you feel confident speaking English.' },
+      { word: 'stressed', type: 'adjective (feeling)', def: 'Feeling pressure or too much to do.', ex: 'Do you get stressed when the club is very busy?' }
+    ]
+  },
+  {
+    heading: 'Adjectives for People & Things',
+    items: [
+      { word: 'friendly', type: 'person adjective', def: 'Kind, warm, and easy to talk to.', ex: 'The crew members are friendly and helpful.' },
+      { word: 'reliable', type: 'person adjective', def: 'Someone you can trust to do a good job on time.', ex: 'Cruise companies look for reliable professionals.' },
+      { word: 'hard-working', type: 'person adjective', def: 'Putting a lot of effort into your work.', ex: 'She is organised and very hard-working.' },
+      { word: 'loud', type: 'thing / place adjective', def: 'Making a lot of noise or high volume.', ex: 'The speakers are loud on the main deck.' },
+      { word: 'crowded', type: 'place adjective', def: 'Full of too many people.', ex: 'The pool bar is crowded on sunny afternoons.' },
+      { word: 'modern', type: 'thing / place adjective', def: 'New, updated, and up-to-date in style or tech.', ex: 'The new cruise ship is huge and modern.' }
+    ]
+  },
+  {
+    heading: 'Work, Events & Cruise Ships',
+    items: [
+      { word: 'venue', type: 'noun', def: 'The place where an event, party, or show happens (club, bar, hall).', ex: 'This venue is big, modern, and very popular.' },
+      { word: 'safety briefing', type: 'noun', def: 'A short meeting to explain safety rules and emergencies.', ex: 'Every crew member goes to a safety briefing.' },
+      { word: 'cruise ship', type: 'noun', def: 'A large ship for holidays with rooms, bars, and music.', ex: 'The cruise ship travels to many countries.' },
+      { word: 'main deck', type: 'noun', def: 'The big open floor on a ship where guests meet and dance.', ex: 'There is live music on the main deck tonight.' },
+      { word: 'headphones', type: 'noun', def: 'Equipment you wear on your ears to listen to music.', ex: 'A DJ always carries good headphones.' },
+      { word: 'passengers', type: 'noun', def: 'The guests who travel on a ship, plane, or train.', ex: 'The passengers are friendly and ready to dance.' }
+    ]
+  }
+];
+
+var dragItemsData = [
+  { id: 1, before: '', after: ' you from Argentina or Brazil?', answer: 'Are', hint: 'Question with "you" and origin (no other verb → To Be).' },
+  { id: 2, before: '', after: ' you play music every weekend?', answer: 'Do', hint: 'Question with "you" and the action verb "play".' },
+  { id: 3, before: 'The cruise ship ', after: ' huge and very modern.', answer: 'is', hint: 'Singular noun ("The cruise ship" = it) + adjectives.' },
+  { id: 4, before: '', after: ' she work at night on the main deck?', answer: 'Does', hint: 'Question with "she" and the action verb "work".' },
+  { id: 5, before: 'I ', after: ' excited about this new opportunity.', answer: 'am', hint: 'First person singular ("I") + feeling adjective.' },
+  { id: 6, before: 'We ', after: ' play the same songs every night.', answer: 'don’t', hint: 'Negative routine with "we" and the verb "play".' },
+  { id: 7, before: 'He ', after: ' tired after the interview; he is energetic!', answer: 'isn’t', hint: 'Negative with "he" and the adjective "tired".' },
+  { id: 8, before: 'The passengers ', after: ' friendly and happy today.', answer: 'are', hint: 'Plural subject ("passengers" = they) + adjectives.' }
+];
+
+var quizItemsData = [
+  { id: 1, text: '______ she Italian or Spanish?', options: ['Is', 'Does', 'Are'], answer: 'Is', hint: 'No action verb here—only nationalities.' },
+  { id: 2, text: '______ your friends like electronic music?', options: ['Are', 'Do', 'Does'], answer: 'Do', hint: 'Plural subject + action verb "like".' },
+  { id: 3, text: 'He ______ nervous before a big show.', options: ['doesn’t', 'isn’t', 'aren’t'], answer: 'isn’t', hint: '"Nervous" is an adjective, so we need To Be.' },
+  { id: 4, text: 'Where ______ the DJ keep her headphones?', options: ['is', 'do', 'does'], answer: 'does', hint: 'Singular subject ("the DJ") + action verb "keep".' },
+  { id: 5, text: '______ they ready for the safety briefing?', options: ['Are', 'Do', 'Is'], answer: 'Are', hint: '"Ready" is an adjective with plural subject "they".' },
+  { id: 6, text: 'My colleagues ______ speak French, but they speak English.', options: ['aren’t', 'don’t', 'doesn’t'], answer: 'don’t', hint: 'Negative with plural subject + action verb "speak".' }
+];
+
+var dictItemsData = [
+  { id: 1, answer: 'Are you nervous today?', hint: 'Short To Be question with a feeling adjective from Vocabulary.' },
+  { id: 2, answer: 'The venue is very loud.', hint: 'Uses "venue" and a thing/place adjective from Vocabulary.' },
+  { id: 3, answer: 'Do you like Brazilian music?', hint: 'Simple question starting with Do + nationality.' },
+  { id: 4, answer: 'He is friendly and reliable.', hint: 'Two person adjectives from Vocabulary.' },
+  { id: 5, answer: 'We don’t feel stressed.', hint: 'Negative with don’t + a feeling adjective.' },
+  { id: 6, answer: 'Does she need her headphones?', hint: 'Simple Does question using a work item from Vocabulary.' }
+];
+
+var speakingQuestions = [
+  { q: 'Where are you from?', starter: 'I am from Argentina. I am Argentinian.' },
+  { q: 'How do you feel today? Are you excited or nervous?', starter: 'Today I feel... / I am...' },
+  { q: 'What do you do for work?', starter: 'I am a DJ.' },
+  { q: 'Do you work at weekends?', starter: 'Yes, I do. / No, I don’t.' },
+  { q: 'Are you friendly and hard-working?', starter: 'Yes, I am! I am also reliable.' },
+  { q: 'Is your favourite venue loud or quiet?', starter: 'It is loud / quiet / crowded / modern.' },
+  { q: 'Do you like British or American music?', starter: 'Yes, I do. I love... music.' },
+  { q: 'When do you feel exhausted?', starter: 'I feel exhausted after work / late at night.' }
+];
+
+// --- Utility ---
+function shuffle(arr) {
+  var copy = arr.slice();
+  for (var i = copy.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+function norm(str) {
+  return str.toLowerCase()
+    .replace(/\u2019/g, "'")
+    .replace(/[.,?!]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// --- Render Grammar ---
+function renderGrammar() {
+  var container = document.getElementById('grammarGrid');
+  container.innerHTML = grammarCards.map(function(c) {
+    var speakStr = (c.title + '. ' + c.desc + ' Example: ' + c.example).replace(/'/g, "\\'").replace(/\u2019/g, "'");
+    return '<div class="card">' +
+      '<div class="card-top">' +
+        '<span class="badge-num">' + c.num + '</span>' +
+        '<button class="audio-circle" type="button" title="Listen" onclick="speakText(\'' + speakStr + '\')">&#128266;</button>' +
+      '</div>' +
+      '<h3 class="card-title">' + c.title + '</h3>' +
+      '<span class="pill">' + c.pill + '</span>' +
+      '<p class="card-desc">' + c.desc + '</p>' +
+      '<div class="example-box">' + c.example + '</div>' +
+    '</div>';
+  }).join('');
+}
+
+// --- Render Vocab ---
+function renderVocab() {
+  var container = document.getElementById('vocabContainer');
+  container.innerHTML = vocabGroups.map(function(g) {
+    var cardsHtml = g.items.map(function(item) {
+      var speakStr = (item.word + '. ' + item.ex).replace(/'/g, "\\'").replace(/\u2019/g, "'");
+      return '<div class="card">' +
+        '<h3 class="card-title">' + item.word + '</h3>' +
+        '<span class="pill pill-yellow">' + item.type + '</span>' +
+        '<p class="card-desc">' + item.def + '</p>' +
+        '<div class="example-box">' + item.ex + '</div>' +
+        '<button class="listen-full-btn" type="button" onclick="speakText(\'' + speakStr + '\')">&#128266; Listen Word &amp; Example</button>' +
+      '</div>';
+    }).join('');
+    return '<h3 class="sub-heading">' + g.heading + '</h3><div class="grid-3">' + cardsHtml + '</div>';
+  }).join('');
+}
+
+// --- Tab 3: Drag & Drop ---
+var dragOrder = [];
+var dragStats = { solved: 0, errors: 0 };
+var activeInputId = null;
+
+function renderDrag() {
+  dragOrder = shuffle(dragItemsData);
+  dragStats = { solved: 0, errors: 0 };
+  var bankEl = document.getElementById('wordBank');
+  var words = shuffle(dragItemsData.map(function(d) { return d.answer; }));
+  bankEl.innerHTML = words.map(function(w, idx) {
+    return '<span class="chip" draggable="true" data-word="' + w + '" data-chip-idx="' + idx + '">' + w + '</span>';
+  }).join('');
+
+  var cont = document.getElementById('dragContainer');
+  cont.innerHTML = dragOrder.map(function(item, i) {
+    var full = (item.before + item.answer + item.after).replace(/'/g, "\\'").replace(/\u2019/g, "'");
+    return '<div class="exercise-card" id="drag-card-' + item.id + '">' +
+      '<div class="item-header">' +
+        '<span class="item-badge">Sentence ' + (i + 1) + ' of ' + dragOrder.length + '</span>' +
+        '<div class="item-actions">' +
+          '<button class="action-sm" type="button" onclick="toggleHint(\'drag-hint-' + item.id + '\')">&#128161; Hint</button>' +
+          '<button class="action-sm listen-after" type="button" onclick="speakText(\'' + full + '\')">&#128266; Listen</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="gap-sentence">' +
+        item.before +
+        '<input type="text" class="gap-input" id="drag-input-' + item.id + '" data-id="' + item.id + '" data-answer="' + item.answer + '" autocomplete="off" placeholder="...">' +
+        item.after +
+      '</div>' +
+      '<div class="hint-text" id="drag-hint-' + item.id + '">' + item.hint + '</div>' +
+    '</div>';
+  }).join('');
+
+  document.querySelectorAll('.chip').forEach(function(chip) {
+    chip.addEventListener('dragstart', function(e) {
+      e.dataTransfer.setData('text/plain', chip.getAttribute('data-word'));
+      e.dataTransfer.setData('chip-idx', chip.getAttribute('data-chip-idx'));
+    });
+    chip.addEventListener('click', function() {
+      if (chip.classList.contains('used')) return;
+      var target = activeInputId ? document.getElementById(activeInputId) : document.querySelector('.gap-input:not(.correct)');
+      if (!target || target.disabled) return;
+      target.value = chip.getAttribute('data-word');
+      checkDragInput(target, chip);
+    });
+  });
+
+  document.querySelectorAll('.gap-input').forEach(function(inp) {
+    inp.addEventListener('focus', function() { activeInputId = inp.id; });
+    inp.addEventListener('dragover', function(e) { e.preventDefault(); });
+    inp.addEventListener('drop', function(e) {
+      e.preventDefault();
+      if (inp.disabled) return;
+      var w = e.dataTransfer.getData('text/plain');
+      var cIdx = e.dataTransfer.getData('chip-idx');
+      var chip = document.querySelector('.chip[data-chip-idx="' + cIdx + '"]');
+      inp.value = w;
+      checkDragInput(inp, chip);
+    });
+    inp.addEventListener('blur', function() {
+      if (inp.value.trim() !== '' && !inp.disabled) checkDragInput(inp, null);
+    });
+    inp.addEventListener('input', function() {
+      if (norm(inp.value) === norm(inp.getAttribute('data-answer'))) {
+        checkDragInput(inp, null);
+      }
+    });
+  });
+}
+
+function checkDragInput(inp, chip) {
+  if (inp.disabled) return;
+  var card = document.getElementById('drag-card-' + inp.getAttribute('data-id'));
+  var expected = inp.getAttribute('data-answer');
+  if (norm(inp.value) === norm(expected)) {
+    inp.classList.remove('incorrect');
+    inp.classList.add('correct');
+    inp.value = expected;
+    inp.disabled = true;
+    card.classList.remove('wrong');
+    card.classList.add('solved');
+    if (chip) {
+      chip.classList.add('used');
+    } else {
+      var freeChip = Array.prototype.find.call(document.querySelectorAll('.chip:not(.used)'), function(c) {
+        return norm(c.getAttribute('data-word')) === norm(expected);
+      });
+      if (freeChip) freeChip.classList.add('used');
+    }
+    playSound('success');
+    dragStats.solved++;
+    if (dragStats.solved === dragOrder.length) {
+      showCongrats('Drag & Drop', dragOrder.length, dragStats.errors);
+    }
+  } else {
+    inp.classList.add('incorrect');
+    card.classList.add('wrong');
+    dragStats.errors++;
+    playSound('error');
+    setTimeout(function() { card.classList.remove('wrong'); }, 400);
+  }
+}
+
+function resetDrag() { renderDrag(); }
+
+// --- Tab 4: Quiz ---
+var quizOrder = [];
+var quizStats = { solved: 0, errors: 0 };
+
+function renderQuiz() {
+  quizOrder = shuffle(quizItemsData);
+  quizStats = { solved: 0, errors: 0 };
+  var cont = document.getElementById('quizContainer');
+  cont.innerHTML = quizOrder.map(function(item, i) {
+    var full = item.text.replace('______', item.answer).replace(/'/g, "\\'").replace(/\u2019/g, "'");
+    var opts = item.options.map(function(o) {
+      var oEsc = o.replace(/'/g, "\\'").replace(/\u2019/g, "'");
+      return '<button type="button" class="quiz-btn" onclick="checkQuiz(this, ' + item.id + ', \'' + oEsc + '\')">' + o + '</button>';
+    }).join('');
+    return '<div class="exercise-card" id="quiz-card-' + item.id + '">' +
+      '<div class="item-header">' +
+        '<span class="item-badge">Question ' + (i + 1) + ' of ' + quizOrder.length + '</span>' +
+        '<div class="item-actions">' +
+          '<button class="action-sm" type="button" onclick="toggleHint(\'quiz-hint-' + item.id + '\')">&#128161; Hint</button>' +
+          '<button class="action-sm listen-after" type="button" onclick="speakText(\'' + full + '\')">&#128266; Listen</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="gap-sentence">' + item.text + '</div>' +
+      '<div class="quiz-options">' + opts + '</div>' +
+      '<div class="hint-text" id="quiz-hint-' + item.id + '">' + item.hint + '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function checkQuiz(btn, id, chosen) {
+  var item = quizOrder.find(function(x) { return x.id === id; });
+  var card = document.getElementById('quiz-card-' + id);
+  if (card.classList.contains('solved')) return;
+  if (norm(chosen) === norm(item.answer)) {
+    btn.classList.add('correct');
+    card.classList.remove('wrong');
+    card.classList.add('solved');
+    card.querySelectorAll('.quiz-btn').forEach(function(b) { b.disabled = true; });
+    playSound('success');
+    quizStats.solved++;
+    if (quizStats.solved === quizOrder.length) {
+      showCongrats('Quick Quiz', quizOrder.length, quizStats.errors);
+    }
+  } else {
+    btn.classList.add('incorrect');
+    card.classList.add('wrong');
+    quizStats.errors++;
+    playSound('error');
+    setTimeout(function() { card.classList.remove('wrong'); }, 350);
+  }
+}
+
+function resetQuiz() { renderQuiz(); }
+
+// --- Tab 5: Dictation ---
+var dictOrder = [];
+var dictStats = { solved: 0, errors: 0 };
+
+function speakDict(id) {
+  var item = dictOrder.find(function(x) { return x.id === id; });
+  if (item) speakText(item.answer.replace(/\u2019/g, "'"));
+}
+
+function renderDictation() {
+  dictOrder = shuffle(dictItemsData);
+  dictStats = { solved: 0, errors: 0 };
+  var cont = document.getElementById('dictationContainer');
+  cont.innerHTML = dictOrder.map(function(item, i) {
+    return '<div class="exercise-card" id="dict-card-' + item.id + '">' +
+      '<div class="item-header">' +
+        '<span class="item-badge">Sentence ' + (i + 1) + ' of ' + dictOrder.length + '</span>' +
+        '<div class="item-actions">' +
+          '<button class="action-sm" type="button" onclick="speakDict(' + item.id + ')">&#128266; Listen</button>' +
+          '<button class="action-sm" type="button" onclick="toggleHint(\'dict-hint-' + item.id + '\')">&#128161; Hint</button>' +
+          '<button class="action-sm" type="button" onclick="revealNextLetter(' + item.id + ')">+1 Letter</button>' +
+        '</div>' +
+      '</div>' +
+      '<input type="text" class="dict-input" id="dict-input-' + item.id + '" data-id="' + item.id + '" placeholder="Type what you hear..." autocomplete="off">' +
+      '<div class="hint-text" id="dict-hint-' + item.id + '">' + item.hint + '</div>' +
+    '</div>';
+  }).join('');
+
+  document.querySelectorAll('.dict-input').forEach(function(inp) {
+    inp.addEventListener('input', function() { checkDict(inp, false); });
+    inp.addEventListener('blur', function() { if (inp.value.trim() !== '') checkDict(inp, true); });
+  });
+}
+
+function revealNextLetter(id) {
+  var item = dictOrder.find(function(x) { return x.id === id; });
+  var inp = document.getElementById('dict-input-' + id);
+  if (inp.disabled) return;
+  var target = item.answer;
+  var nextLen = Math.min(inp.value.length + 1, target.length);
+  inp.value = target.slice(0, nextLen);
+  checkDict(inp, false);
+  inp.focus();
+}
+
+function checkDict(inp, showError) {
+  if (inp.disabled) return;
+  var id = Number(inp.getAttribute('data-id'));
+  var item = dictOrder.find(function(x) { return x.id === id; });
+  var card = document.getElementById('dict-card-' + id);
+  if (norm(inp.value) === norm(item.answer)) {
+    inp.value = item.answer;
+    inp.classList.remove('incorrect');
+    inp.classList.add('correct');
+    inp.disabled = true;
+    card.classList.add('solved');
+    playSound('success');
+    dictStats.solved++;
+    if (dictStats.solved === dictOrder.length) {
+      showCongrats('Dictation Practice', dictOrder.length, dictStats.errors);
+    }
+  } else if (showError) {
+    inp.classList.add('incorrect');
+    dictStats.errors++;
+    playSound('error');
+  }
+}
+
+function resetDictation() { renderDictation(); }
+
+// --- Tab 6: Speaking ---
+function renderSpeaking() {
+  var grid = document.getElementById('speakingGrid');
+  grid.innerHTML = speakingQuestions.map(function(s, i) {
+    var speakStr = s.q.replace(/'/g, "\\'").replace(/\u2019/g, "'");
+    return '<div class="speaking-card">' +
+      '<div class="card-top">' +
+        '<span class="badge-num">' + (i + 1) + '</span>' +
+        '<button class="audio-circle" type="button" title="Listen to question" onclick="speakText(\'' + speakStr + '\')">&#128266;</button>' +
+      '</div>' +
+      '<p class="speaking-q">' + s.q + '</p>' +
+      '<div class="speaking-starter"><strong>Starter:</strong> <em>' + s.starter + '</em></div>' +
+    '</div>';
+  }).join('');
+}
+
+// --- Helpers & Modals ---
+function toggleHint(id) {
+  document.getElementById(id).classList.toggle('show');
+}
+function openHelp() { document.getElementById('helpModal').classList.add('open'); }
+function closeHelp() { document.getElementById('helpModal').classList.remove('open'); }
+function closeCongrats() { document.getElementById('congratsModal').classList.remove('open'); }
+
+function showCongrats(title, total, errors) {
+  var attempts = total + errors;
+  var acc = Math.round((total / attempts) * 100);
+  document.getElementById('congratsText').textContent = errors === 0
+    ? 'Flawless first try on ' + title + '!'
+    : 'You completed ' + title + ' with ' + errors + (errors === 1 ? ' correction.' : ' corrections.');
+  document.getElementById('congratsMetric').textContent = acc + '% Accuracy';
+  document.getElementById('congratsModal').classList.add('open');
+  launchConfetti();
+}
+
+// --- Confetti ---
+function launchConfetti() {
+  var canvas = document.getElementById('confettiCanvas');
+  var ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  var colors = ['#0B2E59', '#15B7B4', '#FFC329', '#16A34A', '#D9EEF4'];
+  var parts = [];
+  for (var i = 0; i < 110; i++) {
+    parts.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * -canvas.height * 0.4,
+      r: Math.random() * 6 + 4,
+      d: Math.random() * 4 + 2,
+      c: colors[Math.floor(Math.random() * colors.length)],
+      t: Math.random() * Math.PI
+    });
+  }
+  var frames = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    parts.forEach(function(p) {
+      p.y += p.d;
+      p.x += Math.sin(p.t) * 1.5;
+      p.t += 0.06;
+      ctx.fillStyle = p.c;
+      ctx.fillRect(p.x, p.y, p.r, p.r * 0.6);
+    });
+    frames++;
+    if (frames < 160) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+// Init
+renderGrammar();
+renderVocab();
+renderDrag();
+renderQuiz();
+renderDictation();
+renderSpeaking();
+</script>
+</body>
+</html>
