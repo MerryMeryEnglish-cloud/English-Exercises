@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Mery English • The Phone in the Drawer (Reading Comprehension)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B2E59;
+      --navy-light: #16437A;
+      --turquoise: #15B7B4;
+      --turquoise-dark: #0E9290;
+      --yellow: #FFC329;
+      --ivory: #F8F6EF;
+      --sky: #D9EEF4;
+      --white: #FFFFFF;
+      --emerald: #0F9D58;
+      --emerald-bg: #E6F6EE;
+      --coral: #E04F5F;
+      --coral-bg: #FDECEF;
+      --text: #1F2D3D;
+      --muted: #5A6B7C;
+      --border: #DCE6EE;
+      --shadow: 0 8px 24px rgba(11, 46, 89, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Nunito Sans", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--sky) 0%, var(--ivory) 32%, var(--ivory) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    h1, h2, h3, .brand-title, .tab-btn {
+      font-family: "Fredoka", "Nunito Sans", sans-serif;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2000;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 24px;
+      box-shadow: 0 4px 18px rgba(11, 46, 89, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-img {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--turquoise);
+      background: var(--white);
+      box-shadow: 0 0 0 2px var(--yellow);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
+    }
+
+    .brand-subtitle {
+      font-size: 0.88rem;
+      color: var(--sky);
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .voice-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .voice-box select {
+      background: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-family: "Nunito Sans", sans-serif;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-family: "Nunito Sans", sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .hdr-btn:hover {
+      background: var(--turquoise);
+      border-color: var(--turquoise);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 26px auto 0;
+      padding: 0 20px;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 10px;
+      background: var(--white);
+      padding: 10px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background: var(--ivory);
+      color: var(--navy);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--sky);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--turquoise);
+      box-shadow: 0 4px 12px rgba(11, 46, 89, 0.22);
+    }
+
+    .tab-badge {
+      background: var(--yellow);
+      color: var(--navy);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: "Nunito Sans", sans-serif;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Banner */
+    .section-banner {
+      background: var(--white);
+      border-left: 6px solid var(--turquoise);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-banner h2 {
+      color: var(--navy);
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .section-banner p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .progress-pill {
+      background: var(--sky);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--turquoise);
+    }
+
+    /* Audio Player Bar */
+    .audio-bar {
+      background: var(--white);
+      border: 2px solid var(--turquoise);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .audio-bar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .play-btn, .stop-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .play-btn {
+      background: var(--turquoise);
+      color: var(--white);
+    }
+
+    .play-btn:hover {
+      background: var(--turquoise-dark);
+      transform: translateY(-1px);
+    }
+
+    .stop-btn {
+      background: var(--ivory);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+
+    .stop-btn:hover {
+      background: var(--sky);
+    }
+
+    .audio-status {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Reading Passage Card */
+    .reading-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 30px 34px;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--navy);
+    }
+
+    .reading-card h3 {
+      font-size: 1.7rem;
+      color: var(--navy);
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .passage-para {
+      font-size: 1.07rem;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .passage-para:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Question Cards */
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ex-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--border);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .ex-card.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+    }
+
+    .ex-card.wrong {
+      border-color: var(--coral);
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .ex-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .item-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .ex-card.correct .item-badge {
+      background: var(--emerald);
+    }
+
+    .question-text {
+      font-size: 1.06rem;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .mc-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .mc-btn {
+      text-align: left;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--ivory);
+      color: var(--navy);
+      font-family: "Nunito Sans", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mc-btn:hover:not(:disabled) {
+      border-color: var(--turquoise);
+      background: var(--sky);
+    }
+
+    .mc-btn.mc-correct {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: var(--white);
+    }
+
+    .mc-btn.mc-wrong {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: var(--white);
+    }
+
+    .mc-btn:disabled {
+      cursor: default;
+    }
+
+    .feedback-line {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .feedback-line.ok {
+      color: var(--emerald);
+    }
+
+    .feedback-line.err {
+      color: var(--coral);
+    }
+
+    /* Footer Navigation */
+    .tab-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 2px dashed var(--border);
+    }
+
+    .btn-primary, .btn-secondary {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-family: "Fredoka", sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--turquoise);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(21, 183, 180, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--turquoise-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+
+    .btn-secondary:hover {
+      background: var(--sky);
+      transform: translateY(-1px);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 46, 89, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1500;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 22px;
+      max-width: 540px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(11, 46, 89, 0.3);
+      border-top: 7px solid var(--turquoise);
+      text-align: center;
+    }
+
+    .modal-box h3 {
+      font-size: 1.55rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .modal-box p, .modal-box li {
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .modal-box ul {
+      text-align: left;
+      padding-left: 20px;
+      margin: 12px 0 18px;
+    }
+
+    .score-box {
+      background: var(--ivory);
+      border: 2px solid var(--yellow);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 14px 0 18px;
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 1.05rem;
+    }
+
+    @media (max-width: 720px) {
+      .header-inner { flex-direction: column; align-items: flex-start; }
+      .header-controls { margin-left: 0; justify-content: flex-start; }
+      .reading-card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.style.display='none'" />
+        <div>
+          <div class="brand-title">Merry Mery English</div>
+          <div class="brand-subtitle">Reading Comprehension • The Phone in the Drawer</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="voice-box">
+          <span>🎙️ Voice:</span>
+          <select id="voice-select" aria-label="Select voice accent and gender">
+            <option value="uk-f" selected>British Female (UK)</option>
+            <option value="uk-m">British Male (UK)</option>
+            <option value="us-f">American Female (US)</option>
+            <option value="us-m">American Male (US)</option>
+          </select>
+        </div>
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="hdr-btn">📖 Dictionary</a>
+        <button type="button" class="hdr-btn" id="help-open-btn">❓ Help</button>
+        <a href="index.html" class="hdr-btn">🏠 Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs-bar" role="tablist" aria-label="Reading Comprehension Tabs">
+      <button type="button" class="tab-btn active" data-tab="reading">📖 Reading Passage</button>
+      <button type="button" class="tab-btn" data-tab="questions">✅ Comprehension Questions <span class="tab-badge" id="badge-q">0/10</span></button>
+    </nav>
+
+    <!-- TAB 1: READING PASSAGE -->
+    <section id="tab-reading" class="tab-panel active">
+      <div class="section-banner">
+        <div>
+          <h2>The Phone in the Drawer</h2>
+          <p>Read the story carefully or press <strong>Listen</strong> to hear it read aloud before moving to the comprehension questions.</p>
+        </div>
+      </div>
+
+      <div class="audio-bar">
+        <div class="audio-bar-controls">
+          <button type="button" class="play-btn" id="passage-play-btn">Listen</button>
+          <button type="button" class="stop-btn" id="passage-stop-btn">Stop</button>
+        </div>
+        <span class="audio-status" id="audio-status">Ready to play</span>
+      </div>
+
+      <article class="reading-card" id="passage-content">
+        <h3>The Phone in the Drawer</h3>
+        <p class="passage-para">Two years ago, Daniel's life looked perfect from the outside. He was a 38-year-old project manager in a large company in Rosario, and he earned a good salary. But he was always tired. Every night he lay in bed with his phone in his hand, and every morning he woke up feeling worse than the night before. He often answered work emails at midnight, and he rarely talked to his family at dinner.</p>
+        <p class="passage-para">One evening in March, something changed. Daniel was checking his messages while his daughter Lucía was telling him a story about school. Suddenly she stopped and said, "Dad, you're not listening." He looked up and saw her sad face. At that moment, he understood that the phone was taking his attention, and nobody was winning.</p>
+        <p class="passage-para">The next day, Daniel bought an alarm clock and put his phone in a kitchen drawer at nine o'clock. The first week was difficult. He felt nervous, and sometimes he opened the drawer just to look at the screen. His wife, Marta, laughed at him, but she decided to join the experiment. While they were sitting on the sofa without their phones, they started to talk like they did at the beginning of their relationship.</p>
+        <p class="passage-para">Today, Daniel's routine is very different. He wakes up at six, makes coffee and reads a paper book for twenty minutes. He doesn't answer emails after eight in the evening, and his team respects this rule. Surprisingly, his boss says Daniel is more productive now. He sleeps seven hours every night, and he doesn't feel exhausted anymore. "I'm not perfect," he says. "I'm still learning. Sometimes I forget the rule, but I try again the next day."</p>
+        <p class="passage-para">Right now, Daniel is writing a short guide for his colleagues. He is explaining simple ideas, for example charging the phone outside the bedroom, turning off notifications and planning one hour a day without screens. Many people in the office are following his advice, and a few of them are already feeling the difference.</p>
+        <p class="passage-para">Next month, Daniel is going to give a talk at a conference in Buenos Aires. He is nervous, but he is also excited. He thinks the topic is important because everyone is carrying a small computer in their pocket. "I won't tell people to throw their phones away," he explains. "Technology is useful. I will simply ask them one question: who is in control, you or the device?"</p>
+        <p class="passage-para">In July, the whole family is traveling to the mountains for two weeks. They are going to leave their phones at home, except one old phone for emergencies. Lucía is already planning the games, and she will be the "manager" of the trip. Marta is also happy about the trip. She is already packing three books, and she is not planning to check her email once. Daniel smiles when he talks about it. "Two years ago, I was missing the best moments of my life," he says. "Now I'm going to be there for them."</p>
+      </article>
+
+      <div class="tab-footer">
+        <div></div>
+        <button type="button" class="btn-primary" id="next-to-q-btn">Next: Comprehension Questions ➔</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: COMPREHENSION QUESTIONS -->
+    <section id="tab-questions" class="tab-panel">
+      <div class="section-banner">
+        <div>
+          <h2>Comprehension Questions</h2>
+          <p>Select the best answer for each question. Verification is automatic — no "Check" button needed.</p>
+        </div>
+        <div class="progress-pill" id="prog-q">Completed: 0 / 10</div>
+      </div>
+
+      <div class="items-list" id="q-list"></div>
+
+      <div class="tab-footer">
+        <button type="button" class="btn-secondary" id="reset-q-btn">🔄 Reset &amp; Shuffle</button>
+        <button type="button" class="btn-primary" id="back-to-read-btn">Back to Reading Passage ↩</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Help Modal -->
+  <div class="modal-backdrop" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-box">
+      <h3 id="help-title">How to Use This Page</h3>
+      <ul>
+        <li><strong>Voice Selector:</strong> Choose British or American, female or male voice in the top-right bar.</li>
+        <li><strong>Reading Passage:</strong> Use <strong>Listen</strong> (Play / Pause / Resume) and <strong>Stop</strong> to listen to the story at your own pace.</li>
+        <li><strong>Instant Checking:</strong> In the Comprehension Questions tab, click an option to check your answer immediately.</li>
+      </ul>
+      <button type="button" class="btn-primary" id="help-close-btn">Got it!</button>
+    </div>
+  </div>
+
+  <!-- Congratulations Modal -->
+  <div class="modal-backdrop" id="congrats-modal" role="dialog" aria-modal="true" aria-labelledby="congrats-title">
+    <div class="modal-box">
+      <h3 id="congrats-title">🎉 Great Job!</h3>
+      <p id="congrats-subtitle">You answered all comprehension questions!</p>
+      <div class="score-box" id="congrats-score">Accuracy: 100%</div>
+      <button type="button" class="btn-primary" id="congrats-close-btn">Continue</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let audioCtx = null;
+      let isReading = false;
+      let isPaused = false;
+
+      function playSound(type) {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          if (type === "success") {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+            osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08);
+            gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.3);
+          } else {
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(190, audioCtx.currentTime);
+            osc.frequency.setValueAtTime(150, audioCtx.currentTime + 0.1);
+            gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.24);
+          }
+        } catch (e) {}
+      }
+
+      function pickVoice() {
+        const sel = document.getElementById("voice-select").value;
+        const isUK = sel.startsWith("uk");
+        const wantFemale = sel.endsWith("f");
+        const voices = window.speechSynthesis.getVoices();
+        const langVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(isUK ? "en-gb" : "en-us"));
+        const femaleHints = ["female", "serena", "martha", "kate", "libby", "sonia", "samantha", "aria", "jenny", "zira", "susan"];
+        const maleHints = ["male", "daniel", "oliver", "ryan", "george", "david", "mark", "guy", "alex"];
+        const target = langVoices.find(v => {
+          const n = v.name.toLowerCase();
+          return (wantFemale ? femaleHints : maleHints).some(h => n.includes(h));
+        });
+        return { voice: target || langVoices[0] || null, lang: isUK ? "en-GB" : "en-US", pitch: wantFemale ? 1.06 : 0.9 };
+      }
+
+      function updateAudioUI(statusText, btnLabel) {
+        document.getElementById("audio-status").textContent = statusText;
+        document.getElementById("passage-play-btn").textContent = btnLabel;
+      }
+
+      function togglePassageAudio() {
+        if (!("speechSynthesis" in window)) return;
+        const synth = window.speechSynthesis;
+        if (isReading && !isPaused) {
+          synth.pause();
+          isPaused = true;
+          updateAudioUI("Paused", "Resume");
+          return;
+        }
+        if (isReading && isPaused) {
+          synth.resume();
+          isPaused = false;
+          updateAudioUI("Reading passage aloud...", "Pause");
+          return;
+        }
+        synth.cancel();
+        const paragraphs = Array.from(document.querySelectorAll("#passage-content h3, #passage-content .passage-para")).map(el => el.textContent.trim()).join(" ");
+        const utter = new SpeechSynthesisUtterance(paragraphs);
+        const cfg = pickVoice();
+        utter.lang = cfg.lang;
+        utter.rate = 0.93;
+        utter.pitch = cfg.pitch;
+        if (cfg.voice) utter.voice = cfg.voice;
+        utter.onstart = () => {
+          isReading = true;
+          isPaused = false;
+          updateAudioUI("Reading passage aloud...", "Pause");
+        };
+        utter.onend = () => {
+          isReading = false;
+          isPaused = false;
+          updateAudioUI("Ready to play", "Listen");
+        };
+        utter.onerror = () => {
+          isReading = false;
+          isPaused = false;
+          updateAudioUI("Ready to play", "Listen");
+        };
+        synth.speak(utter);
+      }
+
+      function stopPassageAudio() {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        isReading = false;
+        isPaused = false;
+        updateAudioUI("Ready to play", "Listen");
+      }
+
+      function switchTab(id) {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + id));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function launchConfetti() {
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ["#0B2E59", "#15B7B4", "#FFC329", "#0F9D58", "#E04F5F"];
+        const pieces = Array.from({ length: 110 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -canvas.height,
+          r: Math.random() * 6 + 4,
+          c: colors[Math.floor(Math.random() * colors.length)],
+          vy: Math.random() * 3 + 2.5,
+          vx: (Math.random() - 0.5) * 2
+        }));
+        let frames = 0;
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach(p => {
+            p.y += p.vy;
+            p.x += p.vx;
+            ctx.fillStyle = p.c;
+            ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
+          });
+          frames++;
+          if (frames < 130) requestAnimationFrame(draw);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        draw();
+      }
+
+      function showCongrats(mistakes, total) {
+        const attempts = total + mistakes;
+        const accuracy = Math.round((total / attempts) * 100);
+        document.getElementById("congrats-subtitle").textContent =
+          mistakes === 0
+            ? "100% Flawless First Try! Excellent reading comprehension."
+            : "Well done! You completed the quiz with " + mistakes + " correction" + (mistakes === 1 ? "" : "s") + ".";
+        document.getElementById("congrats-score").textContent = "Accuracy: " + accuracy + "% (" + total + "/" + total + " solved)";
+        document.getElementById("congrats-modal").classList.add("open");
+        launchConfetti();
+      }
+
+      const QUESTIONS = [
+        {
+          q: "Why did Daniel decide to change his habits?",
+          opts: [
+            "A) His boss complained about his work.",
+            "B) His doctor told him he was ill.",
+            "C) His daughter's reaction made him see the problem.",
+            "D) Marta asked him to stop using his phone."
+          ],
+          ans: 2
+        },
+        {
+          q: "What does \"nobody was winning\" suggest?",
+          opts: [
+            "A) Neither Daniel nor his daughter was getting anything good from the situation.",
+            "B) Daniel and Lucía were playing a game.",
+            "C) The phone was running out of battery.",
+            "D) Lucía's story was boring."
+          ],
+          ans: 0
+        },
+        {
+          q: "How did Marta react to the experiment?",
+          opts: [
+            "A) She refused to take part.",
+            "B) She was angry with Daniel.",
+            "C) She found it funny, but then joined.",
+            "D) She started it before Daniel."
+          ],
+          ans: 2
+        },
+        {
+          q: "What can we understand about Daniel's work today?",
+          opts: [
+            "A) He works fewer days than before.",
+            "B) He changed his job.",
+            "C) His team ignores his rule.",
+            "D) He sets limits on his working hours and still does well."
+          ],
+          ans: 3
+        },
+        {
+          q: "Which statement about Daniel's phone habits today is true?",
+          opts: [
+            "A) He never breaks his own rule.",
+            "B) He threw his phone away.",
+            "C) He sometimes fails, but he keeps trying.",
+            "D) He only uses his phone for emergencies."
+          ],
+          ans: 2
+        },
+        {
+          q: "What is Daniel doing at this moment in the story?",
+          opts: [
+            "A) Giving a talk at a conference.",
+            "B) Preparing advice for his colleagues.",
+            "C) Travelling to the mountains.",
+            "D) Buying a new alarm clock."
+          ],
+          ans: 1
+        },
+        {
+          q: "What is the most likely reason Daniel is nervous about next month?",
+          opts: [
+            "A) He is afraid of flying to Buenos Aires.",
+            "B) He thinks he will lose his job.",
+            "C) Marta isn't going to go with him.",
+            "D) He is going to speak in public about a personal experience."
+          ],
+          ans: 3
+        },
+        {
+          q: "What is Daniel's attitude to technology?",
+          opts: [
+            "A) He thinks it is dangerous and people should avoid it.",
+            "B) He thinks it is useful, but people need to control it.",
+            "C) He thinks it is useless for family life.",
+            "D) He thinks it is only good for work."
+          ],
+          ans: 1
+        },
+        {
+          q: "What can we infer about the family holiday?",
+          opts: [
+            "A) Nobody will have a phone at all.",
+            "B) Lucía will use Marta's phone for the games.",
+            "C) The family will have one phone for urgent situations.",
+            "D) Daniel will work from the mountains."
+          ],
+          ans: 2
+        },
+        {
+          q: "What does \"I was missing the best moments of my life\" mean?",
+          opts: [
+            "A) Daniel travelled too much for work.",
+            "B) He lost his memory after a bad experience.",
+            "C) He spent all day at the office.",
+            "D) He was present, but he was not really paying attention."
+          ],
+          ans: 3
+        }
+      ];
+
+      let state = { items: [], solved: new Set(), mistakes: 0 };
+
+      function updateProgress() {
+        const count = state.solved.size;
+        document.getElementById("badge-q").textContent = count + "/10";
+        document.getElementById("prog-q").textContent = "Completed: " + count + " / 10";
+      }
+
+      function renderQuestions() {
+        const listEl = document.getElementById("q-list");
+        listEl.innerHTML = "";
+        state.items = shuffle(QUESTIONS.map((q, i) => Object.assign({}, q, { orig: i })));
+
+        state.items.forEach((item, idx) => {
+          const card = document.createElement("div");
+          card.className = "ex-card";
+          card.id = "q-card-" + idx;
+
+          const top = document.createElement("div");
+          top.className = "ex-top";
+          const badge = document.createElement("span");
+          badge.className = "item-badge";
+          badge.textContent = "Question " + (idx + 1) + " of 10";
+          top.appendChild(badge);
+
+          const qEl = document.createElement("div");
+          qEl.className = "question-text";
+          qEl.textContent = item.q;
+
+          const optsWrap = document.createElement("div");
+          optsWrap.className = "mc-options";
+
+          const fb = document.createElement("div");
+          fb.className = "feedback-line";
+
+          item.opts.forEach((optText, oi) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "mc-btn";
+            btn.textContent = optText;
+            btn.addEventListener("click", () => {
+              if (state.solved.has(idx)) return;
+              if (oi === item.ans) {
+                btn.classList.add("mc-correct");
+                card.classList.remove("wrong");
+                card.classList.add("correct");
+                optsWrap.querySelectorAll("button").forEach(b => { b.disabled = true; });
+                fb.textContent = "✓ Correct!";
+                fb.className = "feedback-line ok";
+                playSound("success");
+                state.solved.add(idx);
+                updateProgress();
+                if (state.solved.size === state.items.length) showCongrats(state.mistakes, state.items.length);
+              } else {
+                state.mistakes++;
+                btn.classList.add("mc-wrong");
+                btn.disabled = true;
+                card.classList.add("wrong");
+                fb.textContent = "✗ Not quite — check the passage and try again.";
+                fb.className = "feedback-line err";
+                playSound("error");
+                setTimeout(() => card.classList.remove("wrong"), 320);
+              }
+            });
+            optsWrap.appendChild(btn);
+          });
+
+          card.appendChild(top);
+          card.appendChild(qEl);
+          card.appendChild(optsWrap);
+          card.appendChild(fb);
+          listEl.appendChild(card);
+        });
+
+        updateProgress();
+      }
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById("passage-play-btn").addEventListener("click", togglePassageAudio);
+      document.getElementById("passage-stop-btn").addEventListener("click", stopPassageAudio);
+      document.getElementById("next-to-q-btn").addEventListener("click", () => switchTab("questions"));
+      document.getElementById("back-to-read-btn").addEventListener("click", () => switchTab("reading"));
+      document.getElementById("reset-q-btn").addEventListener("click", () => {
+        state = { items: [], solved: new Set(), mistakes: 0 };
+        renderQuestions();
+      });
+      document.getElementById("help-open-btn").addEventListener("click", () => {
+        document.getElementById("help-modal").classList.add("open");
+      });
+      document.getElementById("help-close-btn").addEventListener("click", () => {
+        document.getElementById("help-modal").classList.remove("open");
+      });
+      document.getElementById("congrats-close-btn").addEventListener("click", () => {
+        document.getElementById("congrats-modal").classList.remove("open");
+      });
+
+      renderQuestions();
+    })();
+  </script>
+</body>
+</html>
