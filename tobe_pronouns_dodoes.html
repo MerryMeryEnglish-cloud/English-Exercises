@@ -838,7 +838,8 @@ function getSelectedVoice() {
 function speakText(text) {
   if (!window.speechSynthesis) return;
   window.speechSynthesis.cancel();
-  var u = new SpeechSynthesisUtterance(text);
+  var clean = String(text).replace(/\u2019/g, "'");
+  var u = new SpeechSynthesisUtterance(clean);
   var sel = document.getElementById('voiceSelect').value.split('|');
   u.lang = sel[0];
   u.rate = 0.94;
@@ -846,6 +847,15 @@ function speakText(text) {
   var v = getSelectedVoice();
   if (v) u.voice = v;
   window.speechSynthesis.speak(u);
+}
+
+// --- Safe escaping for inline JS inside HTML attributes ---
+function escJsAttr(str) {
+  return String(str)
+    .replace(/\u2019/g, "'")
+    .replace(/\\/g, '\\\\')
+    .replace(/'/g, "\\'")
+    .replace(/"/g, '&quot;');
 }
 
 // --- Feedback Sounds ---
@@ -1046,7 +1056,7 @@ function shuffle(arr) {
 }
 
 function norm(str) {
-  return str.toLowerCase()
+  return String(str).toLowerCase()
     .replace(/\u2019/g, "'")
     .replace(/[.,?!]/g, '')
     .replace(/\s+/g, ' ')
@@ -1057,7 +1067,7 @@ function norm(str) {
 function renderGrammar() {
   var container = document.getElementById('grammarGrid');
   container.innerHTML = grammarCards.map(function(c) {
-    var speakStr = (c.title + '. ' + c.desc + ' Example: ' + c.example).replace(/'/g, "\\'").replace(/\u2019/g, "'");
+    var speakStr = escJsAttr(c.title + '. ' + c.desc + ' Example: ' + c.example);
     return '<div class="card">' +
       '<div class="card-top">' +
         '<span class="badge-num">' + c.num + '</span>' +
@@ -1076,7 +1086,7 @@ function renderVocab() {
   var container = document.getElementById('vocabContainer');
   container.innerHTML = vocabGroups.map(function(g) {
     var cardsHtml = g.items.map(function(item) {
-      var speakStr = (item.word + '. ' + item.ex).replace(/'/g, "\\'").replace(/\u2019/g, "'");
+      var speakStr = escJsAttr(item.word + '. ' + item.ex);
       return '<div class="card">' +
         '<h3 class="card-title">' + item.word + '</h3>' +
         '<span class="pill pill-yellow">' + item.type + '</span>' +
@@ -1105,7 +1115,7 @@ function renderDrag() {
 
   var cont = document.getElementById('dragContainer');
   cont.innerHTML = dragOrder.map(function(item, i) {
-    var full = (item.before + item.answer + item.after).replace(/'/g, "\\'").replace(/\u2019/g, "'");
+    var full = escJsAttr(item.before + item.answer + item.after);
     return '<div class="exercise-card" id="drag-card-' + item.id + '">' +
       '<div class="item-header">' +
         '<span class="item-badge">Sentence ' + (i + 1) + ' of ' + dragOrder.length + '</span>' +
@@ -1204,9 +1214,9 @@ function renderQuiz() {
   quizStats = { solved: 0, errors: 0 };
   var cont = document.getElementById('quizContainer');
   cont.innerHTML = quizOrder.map(function(item, i) {
-    var full = item.text.replace('______', item.answer).replace(/'/g, "\\'").replace(/\u2019/g, "'");
+    var full = escJsAttr(item.text.replace('______', item.answer));
     var opts = item.options.map(function(o) {
-      var oEsc = o.replace(/'/g, "\\'").replace(/\u2019/g, "'");
+      var oEsc = escJsAttr(o);
       return '<button type="button" class="quiz-btn" onclick="checkQuiz(this, ' + item.id + ', \'' + oEsc + '\')">' + o + '</button>';
     }).join('');
     return '<div class="exercise-card" id="quiz-card-' + item.id + '">' +
@@ -1255,7 +1265,7 @@ var dictStats = { solved: 0, errors: 0 };
 
 function speakDict(id) {
   var item = dictOrder.find(function(x) { return x.id === id; });
-  if (item) speakText(item.answer.replace(/\u2019/g, "'"));
+  if (item) speakText(item.answer);
 }
 
 function renderDictation() {
@@ -1323,7 +1333,7 @@ function resetDictation() { renderDictation(); }
 function renderSpeaking() {
   var grid = document.getElementById('speakingGrid');
   grid.innerHTML = speakingQuestions.map(function(s, i) {
-    var speakStr = s.q.replace(/'/g, "\\'").replace(/\u2019/g, "'");
+    var speakStr = escJsAttr(s.q);
     return '<div class="speaking-card">' +
       '<div class="card-top">' +
         '<span class="badge-num">' + (i + 1) + '</span>' +
