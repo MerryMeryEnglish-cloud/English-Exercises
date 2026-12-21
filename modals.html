@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Mery English • Modals of Obligation & Advice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B2E59;
+      --navy-light: #16447D;
+      --turquoise: #15B7B4;
+      --turquoise-dark: #0F9492;
+      --yellow: #FFC329;
+      --yellow-soft: #FFF5D6;
+      --ivory: #F8F6EF;
+      --sky: #D9EEF4;
+      --white: #FFFFFF;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --error: #DC2626;
+      --error-bg: #FEE2E2;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #CBD5E1;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(11, 46, 89, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito Sans', 'Poppins', sans-serif;
+      background: linear-gradient(180deg, var(--sky) 0%, var(--ivory) 320px, var(--ivory) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: 60px;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 2000;
+    }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy) 0%, #103F75 100%);
+      color: var(--white);
+      padding: 14px 24px;
+      box-shadow: 0 4px 18px rgba(11, 46, 89, 0.2);
+      position: relative;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--turquoise);
+      background: var(--white);
+      box-shadow: 0 0 0 2px var(--yellow);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: 'Fredoka', 'Baloo 2', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
+    }
+    .brand-subtitle {
+      font-size: 0.88rem;
+      color: var(--sky);
+      margin-top: 2px;
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-left: auto;
+    }
+    .voice-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 0.88rem;
+    }
+    .voice-box select {
+      background: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .header-btn:hover {
+      background: var(--turquoise);
+      border-color: var(--turquoise);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 24px auto 0;
+      padding: 0 18px;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--white);
+      padding: 8px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      border: 1px solid rgba(11, 46, 89, 0.06);
+    }
+    .tab-btn {
+      flex: 1 1 150px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover {
+      background: var(--sky);
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(11, 46, 89, 0.22);
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Banner */
+    .section-banner {
+      background: var(--white);
+      border-left: 6px solid var(--turquoise);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .section-banner h1, .section-banner h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+    .section-banner p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Visual Strength Meter */
+    .graphic-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      border: 1px solid rgba(11, 46, 89, 0.08);
+    }
+    .graphic-card h3 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+    }
+    .scale-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+    .scale-step {
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      border: 2px solid transparent;
+    }
+    .scale-bar {
+      height: 10px;
+      border-radius: 99px;
+      margin: 8px 0 10px;
+      background: rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+    .scale-fill { height: 100%; border-radius: 99px; }
+    .scale-step strong {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.02rem;
+      display: block;
+      color: var(--navy);
+    }
+    .scale-step span { font-size: 0.84rem; color: #334155; font-weight: 600; }
+    .s-prohibit { background: #FEE2E2; border-color: #FCA5A5; }
+    .s-prohibit .scale-fill { width: 100%; background: #DC2626; }
+    .s-must { background: #FFEDD5; border-color: #FDBA74; }
+    .s-must .scale-fill { width: 95%; background: #EA580C; }
+    .s-haveto { background: var(--yellow-soft); border-color: #FCD34D; }
+    .s-haveto .scale-fill { width: 85%; background: #D97706; }
+    .s-should { background: #E0F2FE; border-color: #7DD3FC; }
+    .s-should .scale-fill { width: 55%; background: #0284C7; }
+    .s-shouldnt { background: #F3E8FF; border-color: #D8B4FE; }
+    .s-shouldnt .scale-fill { width: 50%; background: #9333EA; }
+    .s-donthaveto { background: #DCFCE7; border-color: #86EFAC; }
+    .s-donthaveto .scale-fill { width: 15%; background: #16A34A; }
+
+    /* Grammar Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .grammar-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(11, 46, 89, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .badge-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--yellow-soft);
+      color: var(--navy);
+      border: 2px solid var(--yellow);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .audio-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--sky);
+      color: var(--navy);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .audio-circle:hover {
+      background: var(--turquoise);
+      color: var(--white);
+      transform: scale(1.06);
+    }
+    .grammar-card h4 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 1.18rem;
+    }
+    .structure-pill {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--sky);
+      color: var(--turquoise-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(21, 183, 180, 0.35);
+    }
+    .grammar-card p { font-size: 0.94rem; color: #334155; }
+    .example-box {
+      margin-top: auto;
+      background: var(--ivory);
+      border: 1px solid rgba(11, 46, 89, 0.1);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--navy);
+    }
+    .example-box strong { color: var(--turquoise-dark); font-style: normal; }
+
+    /* Golden Rules Strip */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .rule-item {
+      background: var(--ivory);
+      border-radius: 12px;
+      padding: 14px;
+      border-left: 4px solid var(--yellow);
+      font-size: 0.9rem;
+    }
+    .rule-item strong { color: var(--navy); display: block; margin-bottom: 4px; font-family: 'Fredoka', sans-serif; }
+
+    /* Progress Pill */
+    .progress-bar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* Sticky Word Bank (Drag & Drop) */
+    .word-bank {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      background: var(--white);
+      border: 2px solid var(--turquoise);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: 0 10px 24px rgba(11, 46, 89, 0.12);
+      margin-bottom: 20px;
+    }
+    .word-bank-title {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+    }
+    .chips-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .word-chip {
+      background: var(--sky);
+      color: var(--navy);
+      border: 2px solid var(--turquoise);
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: grab;
+      user-select: none;
+      transition: all 0.15s;
+    }
+    .word-chip:hover { background: var(--yellow-soft); border-color: var(--yellow); transform: translateY(-1px); }
+    .word-chip.selected { background: var(--yellow); border-color: var(--navy); }
+    .word-chip.used {
+      opacity: 0.35;
+      text-decoration: line-through;
+      cursor: default;
+      pointer-events: none;
+      background: #E2E8F0;
+      border-color: #94A3B8;
+    }
+
+    /* Exercise Cards */
+    .exercise-list { display: flex; flex-direction: column; gap: 14px; }
+    .exercise-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      border: 2px solid transparent;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .exercise-card.correct { border-color: var(--success); background: #F0FDF4; }
+    .exercise-card.incorrect { border-color: var(--error); background: #FEF2F2; animation: shake 0.3s; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .ex-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .ex-badge {
+      background: var(--sky);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+    .ex-topic {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--turquoise-dark);
+      background: #E6F9F8;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+    .ex-sentence {
+      font-size: 1.05rem;
+      color: var(--navy);
+      font-weight: 600;
+      margin-bottom: 10px;
+      line-height: 1.7;
+    }
+    .drop-input {
+      display: inline-block;
+      min-width: 138px;
+      padding: 4px 10px;
+      margin: 0 4px;
+      border: 2px dashed var(--turquoise);
+      border-radius: 10px;
+      background: var(--ivory);
+      color: var(--navy);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-align: center;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .drop-input.drag-over { background: var(--yellow-soft); border-color: var(--navy); }
+    .drop-input.correct { border: 2px solid var(--success); background: var(--success-bg); color: #166534; }
+    .drop-input.incorrect { border: 2px solid var(--error); background: var(--error-bg); color: #991B1B; }
+
+    .ex-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--ivory);
+      color: var(--navy);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mini-btn:hover { background: var(--yellow-soft); border-color: var(--yellow); }
+    .mini-btn.listen-btn {
+      background: var(--turquoise);
+      color: var(--white);
+      border-color: var(--turquoise);
+      display: none;
+    }
+    .mini-btn.listen-btn.visible { display: inline-flex; align-items: center; gap: 5px; }
+    .hint-text {
+      font-size: 0.86rem;
+      color: #475569;
+      background: var(--yellow-soft);
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-top: 8px;
+      display: none;
+    }
+    .hint-text.visible { display: block; }
+
+    /* Multiple Choice Options */
+    .mc-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .mc-opt {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 2px solid #E2E8F0;
+      background: var(--ivory);
+      color: var(--navy);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mc-opt:hover:not(:disabled) { border-color: var(--turquoise); background: var(--sky); }
+    .mc-opt.correct { background: var(--success-bg); border-color: var(--success); color: #166534; }
+    .mc-opt.incorrect { background: var(--error-bg); border-color: var(--error); color: #991B1B; }
+    .mc-opt:disabled { cursor: default; }
+
+    /* Writing Input */
+    .gap-input {
+      width: 170px;
+      max-width: 100%;
+      padding: 5px 10px;
+      border: 2px solid var(--turquoise);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--navy);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-align: center;
+      margin: 0 4px;
+    }
+    .gap-input.correct { border-color: var(--success); background: var(--success-bg); color: #166534; }
+    .gap-input.incorrect { border-color: var(--error); background: var(--error-bg); color: #991B1B; }
+
+    /* Hangman */
+    .hangman-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .hangman-layout { grid-template-columns: 1fr; text-align: center; }
+    }
+    .hangman-svg-box {
+      background: var(--ivory);
+      border-radius: 16px;
+      padding: 14px;
+      border: 2px solid var(--sky);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hm-lives { font-family: 'Fredoka', sans-serif; color: var(--navy); font-weight: 700; margin-top: 6px; }
+    .hm-word {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0;
+      justify-content: flex-start;
+    }
+    @media (max-width: 720px) { .hm-word { justify-content: center; } }
+    .hm-letter {
+      width: 34px;
+      height: 44px;
+      border-bottom: 4px solid var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+    }
+    .hm-letter.space { border-bottom: none; width: 16px; }
+    .hm-clue {
+      background: var(--sky);
+      color: var(--navy);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+    }
+    .hm-keyboard {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+    .key-btn {
+      width: 38px;
+      height: 40px;
+      border: 2px solid #CBD5E1;
+      border-radius: 10px;
+      background: var(--ivory);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .key-btn:hover:not(:disabled) { background: var(--yellow-soft); border-color: var(--yellow); }
+    .key-btn.good { background: var(--success-bg); border-color: var(--success); color: #166534; }
+    .key-btn.bad { background: var(--error-bg); border-color: var(--error); color: #991B1B; opacity: 0.65; }
+    .hm-status {
+      margin-top: 14px;
+      font-weight: 700;
+      font-size: 1.02rem;
+      min-height: 26px;
+    }
+
+    /* Footer Navigation */
+    .tab-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 2px dashed rgba(11, 46, 89, 0.12);
+    }
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--turquoise); color: var(--white); box-shadow: 0 4px 12px rgba(21, 183, 180, 0.3); }
+    .btn-primary:hover { background: var(--turquoise-dark); transform: translateY(-1px); }
+    .btn-secondary { background: var(--white); color: var(--navy); border: 2px solid var(--navy); }
+    .btn-secondary:hover { background: var(--sky); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 46, 89, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1500;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--white);
+      border-radius: 22px;
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(11, 46, 89, 0.28);
+      border-top: 6px solid var(--yellow);
+    }
+    .modal-box h3 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+    }
+    .modal-box p, .modal-box li { color: #334155; font-size: 0.95rem; margin-bottom: 8px; }
+    .modal-box ul { text-align: left; padding-left: 20px; margin: 12px 0; }
+    .metric-pill {
+      display: inline-block;
+      background: var(--sky);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 99px;
+      margin: 10px 0 16px;
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.style.display='none'" />
+        <div>
+          <div class="brand-title">Merry Mery English</div>
+          <div class="brand-subtitle">Interactive Grammar &amp; Listening &bull; Modals of Obligation &amp; Advice</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="voice-box">
+          <label for="voice-select">🎙️ Voice:</label>
+          <select id="voice-select" aria-label="Select voice accent and gender">
+            <option value="en-GB-female">British Female (UK)</option>
+            <option value="en-GB-male">British Male (UK)</option>
+            <option value="en-US-female">American Female (US)</option>
+            <option value="en-US-male">American Male (US)</option>
+          </select>
+        </div>
+        <a class="header-btn" href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer">📖 Dictionary</a>
+        <button class="header-btn" type="button" onclick="openHelpModal()">❓ Help</button>
+        <a class="header-btn" href="index.html">🏠 Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs-bar" role="tablist">
+      <button class="tab-btn active" data-tab="guide" onclick="switchTab('guide')">📘 Grammar Guide</button>
+      <button class="tab-btn" data-tab="drag" onclick="switchTab('drag')">🧩 Drag &amp; Drop</button>
+      <button class="tab-btn" data-tab="mc" onclick="switchTab('mc')">✅ Multiple Choice</button>
+      <button class="tab-btn" data-tab="writing" onclick="switchTab('writing')">✍️ Fill in the Gaps</button>
+      <button class="tab-btn" data-tab="hangman" onclick="switchTab('hangman')">🎯 Hangman</button>
+    </nav>
+
+    <!-- TAB 1: GRAMMAR GUIDE -->
+    <section id="tab-guide" class="tab-panel active">
+      <div class="section-banner">
+        <h1>Modals of Obligation &amp; Advice</h1>
+        <p>Learn how to express rules, necessity, prohibition, and recommendations in everyday adult contexts: <strong>health, wellness, house rules, personal finance, and workplace etiquette</strong>.</p>
+      </div>
+
+      <div class="graphic-card">
+        <h3>📊 Visual Strength Scale (From Prohibition to No Obligation)</h3>
+        <div class="scale-grid">
+          <div class="scale-step s-prohibit">
+            <strong>Mustn't</strong>
+            <div class="scale-bar"><div class="scale-fill"></div></div>
+            <span>Prohibition (0% allowed)</span>
+          </div>
+          <div class="scale-step s-must">
+            <strong>Must</strong>
+            <div class="scale-bar"><div class="scale-fill"></div></div>
+            <span>Strong internal / rule</span>
+          </div>
+          <div class="scale-step s-haveto">
+            <strong>Have to / Has to</strong>
+            <div class="scale-bar"><div class="scale-fill"></div></div>
+            <span>External obligation</span>
+          </div>
+          <div class="scale-step s-should">
+            <strong>Should</strong>
+            <div class="scale-bar"><div class="scale-fill"></div></div>
+            <span>Good advice / recommendation</span>
+          </div>
+          <div class="scale-step s-shouldnt">
+            <strong>Shouldn't</strong>
+            <div class="scale-bar"><div class="scale-fill"></div></div>
+            <span>Advice against something</span>
+          </div>
+          <div class="scale-step s-donthaveto">
+            <strong>Don't have to</strong>
+            <div class="scale-bar"><div class="scale-fill"></div></div>
+            <span>Not necessary (optional)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="grammar-cards-container"></div>
+
+      <div class="graphic-card">
+        <h3>⚙️ Essential Grammar Rules (Do Not Miss!)</h3>
+        <div class="rules-grid">
+          <div class="rule-item">
+            <strong>1. Bare Infinitive After Modals</strong>
+            Use the base verb directly after <em>must, mustn't, should, shouldn't</em> (never <em>to</em>):<br><em>You should <strong>rest</strong>.</em>
+          </div>
+          <div class="rule-item">
+            <strong>2. No "-s" with He / She / It</strong>
+            Modals never change form: <em>She must pay</em> / <em>He should save</em>. Exception: <em>She <strong>has to</strong> sign</em> / <em>He <strong>doesn't have to</strong> wait</em>.
+          </div>
+          <div class="rule-item">
+            <strong>3. Questions Structure</strong>
+            Invert <em>Must / Should</em> (<em>Should I call?</em>), but use <em>Do / Does</em> for <em>have to</em> (<em>Do we have to pay rent today?</em>).
+          </div>
+          <div class="rule-item">
+            <strong>4. Key Difference: Mustn't vs Don't have to</strong>
+            <em>Mustn't</em> = forbidden (don't do it). <em>Don't have to</em> = optional (you can do it if you want, it's not required).
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-footer">
+        <span style="color:var(--muted); font-size:0.9rem;">💡 Click any 🔊 button to hear the pronunciation.</span>
+        <button class="btn-primary" onclick="switchTab('drag')">Next: Drag &amp; Drop ➔</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: DRAG & DROP -->
+    <section id="tab-drag" class="tab-panel">
+      <div class="section-banner">
+        <h2>Exercise 1: Drag &amp; Drop</h2>
+        <p>Drag a modal from the sticky word bank into each gap (or click a chip and then click a gap). Feedback is instant! Audio unlocks once each sentence is solved.</p>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <span id="drag-progress">Progress: 0 / 8</span>
+        <span id="drag-errors">Mistakes: 0</span>
+      </div>
+
+      <div class="word-bank">
+        <div class="word-bank-title">🧲 Sticky Word Bank (Click or Drag):</div>
+        <div class="chips-container" id="drag-bank"></div>
+      </div>
+
+      <div class="exercise-list" id="drag-list"></div>
+
+      <div class="tab-footer">
+        <button class="btn-secondary" onclick="initDrag()">🔄 Reset &amp; Shuffle</button>
+        <button class="btn-primary" onclick="switchTab('mc')">Next: Multiple Choice ➔</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: MULTIPLE CHOICE -->
+    <section id="tab-mc" class="tab-panel">
+      <div class="section-banner">
+        <h2>Exercise 2: Multiple Choice</h2>
+        <p>Choose the most natural modal for each everyday adult situation. Answers are checked immediately when you click an option.</p>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <span id="mc-progress">Progress: 0 / 8</span>
+        <span id="mc-errors">Mistakes: 0</span>
+      </div>
+
+      <div class="exercise-list" id="mc-list"></div>
+
+      <div class="tab-footer">
+        <button class="btn-secondary" onclick="initMC()">🔄 Reset &amp; Shuffle</button>
+        <button class="btn-primary" onclick="switchTab('writing')">Next: Fill in the Gaps ➔</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: FILL IN THE GAPS (WRITING) -->
+    <section id="tab-writing" class="tab-panel">
+      <div class="section-banner">
+        <h2>Exercise 3: Fill in the Gaps (Writing)</h2>
+        <p>Type the correct modal expression directly. Use <strong>💡 Hint</strong> for a clue or <strong>+1 Letter</strong> if you get stuck. Audio unlocks after solving each sentence.</p>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <span id="writing-progress">Progress: 0 / 8</span>
+        <span id="writing-errors">Mistakes: 0</span>
+      </div>
+
+      <div class="exercise-list" id="writing-list"></div>
+
+      <div class="tab-footer">
+        <button class="btn-secondary" onclick="initWriting()">🔄 Reset &amp; Shuffle</button>
+        <button class="btn-primary" onclick="switchTab('hangman')">Next: Hangman ➔</button>
+      </div>
+    </section>
+
+    <!-- TAB 5: HANGMAN -->
+    <section id="tab-hangman" class="tab-panel">
+      <div class="section-banner">
+        <h2>Exercise 4: Vocabulary &amp; Modals Hangman</h2>
+        <p>Guess the modal verb or its negative form from its meaning. Click <strong>💡 Extra Hint</strong> to see an example sentence with a blank.</p>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <span id="hm-progress">Modals solved: 0 / 8</span>
+        <span id="hm-errors">Wrong letters this round: 0</span>
+      </div>
+
+      <div class="hangman-layout">
+        <div class="hangman-svg-box">
+          <svg width="180" height="190" viewBox="0 0 180 190" aria-label="Hangman drawing">
+            <!-- Gallows -->
+            <line x1="20" y1="175" x2="150" y2="175" stroke="#0B2E59" stroke-width="5" stroke-linecap="round"/>
+            <line x1="50" y1="175" x2="50" y2="20" stroke="#0B2E59" stroke-width="5" stroke-linecap="round"/>
+            <line x1="50" y1="20" x2="120" y2="20" stroke="#0B2E59" stroke-width="5" stroke-linecap="round"/>
+            <line x1="120" y1="20" x2="120" y2="42" stroke="#15B7B4" stroke-width="4" stroke-linecap="round"/>
+            <!-- Parts -->
+            <circle id="hm-part-1" cx="120" cy="58" r="16" stroke="#0B2E59" stroke-width="4" fill="#FFF5D6" style="display:none"/>
+            <line id="hm-part-2" x1="120" y1="74" x2="120" y2="120" stroke="#0B2E59" stroke-width="4" stroke-linecap="round" style="display:none"/>
+            <line id="hm-part-3" x1="120" y1="86" x2="95" y2="106" stroke="#0B2E59" stroke-width="4" stroke-linecap="round" style="display:none"/>
+            <line id="hm-part-4" x1="120" y1="86" x2="145" y2="106" stroke="#0B2E59" stroke-width="4" stroke-linecap="round" style="display:none"/>
+            <line id="hm-part-5" x1="120" y1="120" x2="98" y2="150" stroke="#0B2E59" stroke-width="4" stroke-linecap="round" style="display:none"/>
+            <line id="hm-part-6" x1="120" y1="120" x2="142" y2="150" stroke="#0B2E59" stroke-width="4" stroke-linecap="round" style="display:none"/>
+          </svg>
+          <div class="hm-lives" id="hm-lives">Lives left: 6 / 6</div>
+        </div>
+
+        <div>
+          <div class="ex-header">
+            <span class="ex-badge" id="hm-badge">Modal 1 of 8</span>
+            <span class="ex-topic" id="hm-topic">Personal Finance</span>
+          </div>
+          <div class="hm-clue" id="hm-clue">Clue will appear here.</div>
+          <div class="hm-word" id="hm-word"></div>
+          <div class="ex-actions">
+            <button class="mini-btn" type="button" onclick="hmRevealHint()">💡 Extra Hint</button>
+            <button class="mini-btn listen-btn" id="hm-listen-btn" type="button" onclick="hmSpeakWord()">🔊 Listen Example</button>
+          </div>
+          <div class="hint-text" id="hm-extra-hint"></div>
+          <div class="hm-keyboard" id="hm-keyboard"></div>
+          <div class="hm-status" id="hm-status"></div>
+        </div>
+      </div>
+
+      <div class="tab-footer">
+        <button class="btn-secondary" onclick="initHangman(true)">🔄 Reset &amp; Shuffle</button>
+        <button class="btn-primary" id="hm-next-btn" onclick="nextHangmanWord()">Next Word ➔</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Help Modal -->
+  <div id="help-modal" class="modal-backdrop" onclick="if(event.target===this) closeHelpModal()">
+    <div class="modal-box">
+      <h3>❓ How to Use This Activity</h3>
+      <ul>
+        <li><strong>Voice Selector:</strong> Choose UK or US (Female/Male) in the top bar for all pronunciation buttons.</li>
+        <li><strong>Instant Verification:</strong> There is no Check button. Every answer is verified automatically as you drag, click, or type.</li>
+        <li><strong>Audio Lock:</strong> In Drag &amp; Drop and Fill in the Gaps, the 🔊 Listen button unlocks right after you solve each sentence.</li>
+        <li><strong>Hints &amp; +1 Letter:</strong> Use 💡 Hint anytime, and +1 Letter in the Writing tab if you need help with spelling.</li>
+        <li><strong>Hangman:</strong> Click the on-screen letters or use your physical keyboard.</li>
+      </ul>
+      <button class="btn-primary" onclick="closeHelpModal()">Got it!</button>
+    </div>
+  </div>
+
+  <!-- Congratulations Modal -->
+  <div id="congrats-modal" class="modal-backdrop" onclick="if(event.target===this) closeCongratsModal()">
+    <div class="modal-box">
+      <div style="font-size:2.8rem; margin-bottom:6px;">🎉</div>
+      <h3 id="congrats-title">Well Done!</h3>
+      <p id="congrats-msg">You completed every item in this section.</p>
+      <div class="metric-pill" id="congrats-metric">100% Accuracy</div>
+      <div>
+        <button class="btn-primary" onclick="closeCongratsModal()">Continue Learning</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---- Sound & Speech Helpers ----
+    let audioCtx = null;
+    function playSound(type) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+        if (type === "success") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(160, now + 0.18);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        }
+      } catch (e) {}
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const val = document.getElementById("voice-select").value;
+      const isUK = val.startsWith("en-GB");
+      const isMale = val.endsWith("male");
+      utter.lang = isUK ? "en-GB" : "en-US";
+      const voices = window.speechSynthesis.getVoices();
+      const targetLang = isUK ? "en-GB" : "en-US";
+      let match = voices.find(v => v.lang === targetLang && (isMale ? /male|daniel|george|david|mark/i.test(v.name) : /female|serena|samantha|zira|hazel/i.test(v.name)));
+      if (!match) match = voices.find(v => v.lang.startsWith(isUK ? "en-GB" : "en-US"));
+      if (match) utter.voice = match;
+      utter.pitch = isMale ? 0.92 : 1.05;
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ---- Confetti ----
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#0B2E59", "#15B7B4", "#FFC329", "#16A34A", "#38BDF8"];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        r: Math.random() * 6 + 4,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 3,
+        vy: Math.random() * 4 + 2.5,
+        rot: Math.random() * 360
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 4;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.4);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 150) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    function showCongrats(sectionName, total, errors) {
+      const accuracy = Math.max(0, Math.round((total / (total + errors)) * 100));
+      document.getElementById("congrats-title").textContent = errors === 0 ? "Flawless First Try!" : "Exercise Complete!";
+      document.getElementById("congrats-msg").textContent = errors === 0
+        ? "You finished " + sectionName + " with zero mistakes. Brilliant work!"
+        : "You completed " + sectionName + " with " + errors + " correction(s). Keep going!";
+      document.getElementById("congrats-metric").textContent = accuracy + "% Accuracy (" + errors + " mistakes)";
+      document.getElementById("congrats-modal").classList.add("open");
+      launchConfetti();
+    }
+    function closeCongratsModal() { document.getElementById("congrats-modal").classList.remove("open"); }
+    function openHelpModal() { document.getElementById("help-modal").classList.add("open"); }
+    function closeHelpModal() { document.getElementById("help-modal").classList.remove("open"); }
+
+    // ---- Tab Switching ----
+    function switchTab(id) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + id));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function normalize(str) {
+      return str.toLowerCase().trim().replace(/’/g, "'").replace(/\s+/g, " ");
+    }
+
+    // ---- TAB 1: Grammar Guide Data ----
+    const grammarCards = [
+      {
+        num: 1, title: "Have to / Has to", struct: "subject + have/has to + base verb",
+        desc: "Expresses external obligation: laws, contracts, workplace policies, or schedules.",
+        examplePrefix: "You ", exampleKey: "have to", exampleSuffix: " pay your rent before the fifth of every month."
+      },
+      {
+        num: 2, title: "Don't have to / Doesn't have to", struct: "subject + don't/doesn't have to + base verb",
+        desc: "Means there is NO obligation. It is completely optional or unnecessary.",
+        examplePrefix: "Employees ", exampleKey: "don't have to", exampleSuffix: " wear a suit on casual Fridays."
+      },
+      {
+        num: 3, title: "Must", struct: "subject + must + base verb",
+        desc: "Strong obligation from the speaker's authority or urgent personal necessity.",
+        examplePrefix: "I ", exampleKey: "must", exampleSuffix: " review my monthly budget tonight."
+      },
+      {
+        num: 4, title: "Mustn't", struct: "subject + mustn't + base verb",
+        desc: "Strong prohibition. Something is strictly forbidden or dangerous.",
+        examplePrefix: "You ", exampleKey: "mustn't", exampleSuffix: " share your bank password with anyone."
+      },
+      {
+        num: 5, title: "Should", struct: "subject + should + base verb",
+        desc: "Friendly advice, wellness recommendations, or the right thing to do.",
+        examplePrefix: "You ", exampleKey: "should", exampleSuffix: " drink more water during the workday."
+      },
+      {
+        num: 6, title: "Shouldn't", struct: "subject + shouldn't + base verb",
+        desc: "Advice against a bad habit or an unhelpful action.",
+        examplePrefix: "You ", exampleKey: "shouldn't", exampleSuffix: " check work emails late at night."
+      }
+    ];
+
+    function renderGrammarCards() {
+      const container = document.getElementById("grammar-cards-container");
+      container.innerHTML = grammarCards.map(c => {
+        const fullExample = c.examplePrefix + c.exampleKey + c.exampleSuffix;
+        const speech = (c.title + ". " + c.desc + " Example: " + fullExample).replace(/"/g, "&quot;");
+        return `
+          <div class="grammar-card">
+            <div class="card-top">
+              <span class="badge-num">${c.num}</span>
+              <button class="audio-circle" type="button" aria-label="Listen" data-speech="${speech}" onclick="speakText(this.dataset.speech)">🔊</button>
+            </div>
+            <h4>${c.title}</h4>
+            <span class="structure-pill">${c.struct}</span>
+            <p>${c.desc}</p>
+            <div class="example-box">${c.examplePrefix}<strong>${c.exampleKey}</strong>${c.exampleSuffix}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ---- TAB 2: Drag & Drop ----
+    const dragItemsBase = [
+      { before: "All visitors ", after: " sign in at the reception desk.", answer: "have to", topic: "Workplace Etiquette", hint: "External rule for everyone." },
+      { before: "You ", after: " smoke inside the apartment building.", answer: "mustn't", topic: "House Rules", hint: "Strictly forbidden (prohibition)." },
+      { before: "Tomorrow is a public holiday, so we ", after: " go to the office.", answer: "don't have to", topic: "Workplace Etiquette", hint: "Not necessary / optional." },
+      { before: "You ", after: " stretch for ten minutes after sitting all day.", answer: "should", topic: "Health & Wellness", hint: "Friendly advice for your body." },
+      { before: "We ", after: " save at least a small amount for emergencies.", answer: "should", topic: "Personal Finance", hint: "Smart recommendation." },
+      { before: "You ", after: " ignore chest pain or severe dizziness.", answer: "mustn't", topic: "Health & Wellness", hint: "Dangerous; strong warning not to do it." },
+      { before: "Passengers ", after: " keep their receipts for tax purposes.", answer: "must", topic: "Personal Finance", hint: "Strong rule / obligation." },
+      { before: "You ", after: " interrupt colleagues while they are presenting.", answer: "shouldn't", topic: "Workplace Etiquette", hint: "Polite advice against a bad habit." }
+    ];
+
+    let dragItems = [];
+    let dragSolved = 0;
+    let dragErrors = 0;
+    let selectedChipEl = null;
+
+    function initDrag() {
+      dragItems = shuffle(dragItemsBase);
+      dragSolved = 0;
+      dragErrors = 0;
+      selectedChipEl = null;
+      document.getElementById("drag-progress").textContent = "Progress: 0 / " + dragItems.length;
+      document.getElementById("drag-errors").textContent = "Mistakes: 0";
+
+      const chips = shuffle(dragItems.map((it, idx) => ({ word: it.answer, id: "chip-" + idx })));
+      const bank = document.getElementById("drag-bank");
+      bank.innerHTML = chips.map(ch =>
+        `<div class="word-chip" draggable="true" data-word="${ch.word}" id="${ch.id}">${ch.word}</div>`
+      ).join("");
+
+      bank.querySelectorAll(".word-chip").forEach(chip => {
+        chip.addEventListener("dragstart", e => {
+          e.dataTransfer.setData("text/plain", chip.dataset.word);
+          e.dataTransfer.setData("text/chip-id", chip.id);
+        });
+        chip.addEventListener("click", () => {
+          if (chip.classList.contains("used")) return;
+          bank.querySelectorAll(".word-chip").forEach(c => c.classList.remove("selected"));
+          if (selectedChipEl === chip) {
+            selectedChipEl = null;
+          } else {
+            chip.classList.add("selected");
+            selectedChipEl = chip;
+          }
+        });
+      });
+
+      const list = document.getElementById("drag-list");
+      list.innerHTML = dragItems.map((it, idx) => {
+        const fullSentence = (it.before + it.answer + it.after).replace(/"/g, "&quot;");
+        return `
+          <div class="exercise-card" id="drag-card-${idx}">
+            <div class="ex-header">
+              <span class="ex-badge">Sentence ${idx + 1} of ${dragItems.length}</span>
+              <span class="ex-topic">${it.topic}</span>
+            </div>
+            <div class="ex-sentence">
+              ${it.before}<input type="text" class="drop-input" id="drag-in-${idx}" data-idx="${idx}" placeholder="drop here" readonly />${it.after}
+            </div>
+            <div class="ex-actions">
+              <button class="mini-btn" type="button" onclick="toggleHint('drag-hint-${idx}')">💡 Hint</button>
+              <button class="mini-btn listen-btn" id="drag-listen-${idx}" type="button" data-speech="${fullSentence}" onclick="speakText(this.dataset.speech)">🔊 Listen</button>
+            </div>
+            <div class="hint-text" id="drag-hint-${idx}">${it.hint}</div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll(".drop-input").forEach(inp => {
+        inp.addEventListener("dragover", e => { e.preventDefault(); inp.classList.add("drag-over"); });
+        inp.addEventListener("dragleave", () => inp.classList.remove("drag-over"));
+        inp.addEventListener("drop", e => {
+          e.preventDefault();
+          inp.classList.remove("drag-over");
+          const word = e.dataTransfer.getData("text/plain");
+          const chipId = e.dataTransfer.getData("text/chip-id");
+          const chipEl = chipId ? document.getElementById(chipId) : null;
+          checkDragAttempt(inp, word, chipEl);
+        });
+        inp.addEventListener("click", () => {
+          if (selectedChipEl && !inp.disabled) {
+            checkDragAttempt(inp, selectedChipEl.dataset.word, selectedChipEl);
+          }
+        });
+      });
+    }
+
+    function checkDragAttempt(inp, word, chipEl) {
+      if (inp.disabled) return;
+      const idx = Number(inp.dataset.idx);
+      const item = dragItems[idx];
+      const card = document.getElementById("drag-card-" + idx);
+      inp.value = word;
+
+      if (normalize(word) === normalize(item.answer)) {
+        inp.classList.remove("incorrect");
+        inp.classList.add("correct");
+        inp.disabled = true;
+        card.classList.remove("incorrect");
+        card.classList.add("correct");
+        document.getElementById("drag-listen-" + idx).classList.add("visible");
+        if (chipEl) {
+          chipEl.classList.add("used");
+          chipEl.classList.remove("selected");
+          selectedChipEl = null;
+        }
+        playSound("success");
+        dragSolved++;
+        document.getElementById("drag-progress").textContent = "Progress: " + dragSolved + " / " + dragItems.length;
+        if (dragSolved === dragItems.length) {
+          setTimeout(() => showCongrats("Drag & Drop", dragItems.length, dragErrors), 400);
+        }
+      } else {
+        inp.classList.add("incorrect");
+        card.classList.add("incorrect");
+        playSound("error");
+        dragErrors++;
+        document.getElementById("drag-errors").textContent = "Mistakes: " + dragErrors;
+        setTimeout(() => card.classList.remove("incorrect"), 400);
+      }
+    }
+
+    function toggleHint(id) {
+      document.getElementById(id).classList.toggle("visible");
+    }
+
+    // ---- TAB 3: Multiple Choice ----
+    const mcItemsBase = [
+      {
+        topic: "House Rules",
+        q: "The neighbors are sleeping. You ___ play loud music after midnight.",
+        options: ["don't have to", "mustn't", "should", "have to"],
+        answer: "mustn't"
+      },
+      {
+        topic: "Health & Wellness",
+        q: "If you feel stressed every afternoon, you ___ take a short walk outside.",
+        options: ["should", "mustn't", "don't have to", "shouldn't"],
+        answer: "should"
+      },
+      {
+        topic: "Personal Finance",
+        q: "You ___ buy the extended warranty, but it is optional.",
+        options: ["must", "mustn't", "don't have to", "shouldn't"],
+        answer: "don't have to"
+      },
+      {
+        topic: "Workplace Etiquette",
+        q: "She ___ attend the safety training; it is mandatory for all new staff.",
+        options: ["has to", "shouldn't", "doesn't have to", "mustn't"],
+        answer: "has to"
+      },
+      {
+        topic: "Personal Finance",
+        q: "You ___ spend money you don't have on unnecessary subscriptions.",
+        options: ["have to", "must", "shouldn't", "don't have to"],
+        answer: "shouldn't"
+      },
+      {
+        topic: "Health & Wellness",
+        q: "Patients ___ bring their ID card to every clinic appointment.",
+        options: ["shouldn't", "don't have to", "must", "mustn't"],
+        answer: "must"
+      },
+      {
+        topic: "House Rules",
+        q: "We ___ take out the recycling tonight; collection day is only on Fridays.",
+        options: ["don't have to", "mustn't", "have to", "must"],
+        answer: "don't have to"
+      },
+      {
+        topic: "Workplace Etiquette",
+        q: "You ___ reply rudely to a client email, even when you disagree.",
+        options: ["should", "don't have to", "have to", "shouldn't"],
+        answer: "shouldn't"
+      }
+    ];
+
+    let mcItems = [];
+    let mcSolved = 0;
+    let mcErrors = 0;
+
+    function initMC() {
+      mcItems = shuffle(mcItemsBase);
+      mcSolved = 0;
+      mcErrors = 0;
+      document.getElementById("mc-progress").textContent = "Progress: 0 / " + mcItems.length;
+      document.getElementById("mc-errors").textContent = "Mistakes: 0";
+
+      const list = document.getElementById("mc-list");
+      list.innerHTML = mcItems.map((it, idx) => {
+        const opts = shuffle(it.options);
+        const full = it.q.replace("___", it.answer).replace(/"/g, "&quot;");
+        return `
+          <div class="exercise-card" id="mc-card-${idx}">
+            <div class="ex-header">
+              <span class="ex-badge">Question ${idx + 1} of ${mcItems.length}</span>
+              <span class="ex-topic">${it.topic}</span>
+            </div>
+            <div class="ex-sentence">${it.q}</div>
+            <div class="mc-options">
+              ${opts.map(op => `<button class="mc-opt" type="button" data-idx="${idx}" data-val="${op.replace(/"/g, "&quot;")}" onclick="checkMC(this)">${op}</button>`).join("")}
+            </div>
+            <div class="ex-actions">
+              <button class="mini-btn listen-btn" id="mc-listen-${idx}" type="button" data-speech="${full}" onclick="speakText(this.dataset.speech)">🔊 Listen</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function checkMC(btn) {
+      const idx = Number(btn.dataset.idx);
+      const val = btn.dataset.val;
+      const item = mcItems[idx];
+      const card = document.getElementById("mc-card-" + idx);
+
+      if (val === item.answer) {
+        btn.classList.add("correct");
+        card.classList.remove("incorrect");
+        card.classList.add("correct");
+        card.querySelectorAll(".mc-opt").forEach(b => b.disabled = true);
+        document.getElementById("mc-listen-" + idx).classList.add("visible");
+        playSound("success");
+        mcSolved++;
+        document.getElementById("mc-progress").textContent = "Progress: " + mcSolved + " / " + mcItems.length;
+        if (mcSolved === mcItems.length) {
+          setTimeout(() => showCongrats("Multiple Choice", mcItems.length, mcErrors), 400);
+        }
+      } else {
+        btn.classList.add("incorrect");
+        btn.disabled = true;
+        card.classList.add("incorrect");
+        playSound("error");
+        mcErrors++;
+        document.getElementById("mc-errors").textContent = "Mistakes: " + mcErrors;
+        setTimeout(() => card.classList.remove("incorrect"), 400);
+      }
+    }
+
+    // ---- TAB 4: Fill in the Gaps (Writing) ----
+    const writingItemsBase = [
+      { before: "I think you ", after: " sleep at least seven hours tonight.", answer: "should", topic: "Health & Wellness", hint: "Give friendly advice (6 letters, starts with s)." },
+      { before: "You ", after: " drive without a valid license.", answer: "mustn't", topic: "House Rules / Law", hint: "Strong prohibition (contraction of must not)." },
+      { before: "He ", after: " work late tonight because the deadline is tomorrow.", answer: "has to", topic: "Workplace Etiquette", hint: "3rd person singular external obligation (2 words)." },
+      { before: "We ", after: " pay for the water; it is free at the gym.", answer: "don't have to", topic: "Health & Wellness", hint: "No obligation / optional (3 words)." },
+      { before: "You ", after: " compare prices before making a big purchase.", answer: "should", topic: "Personal Finance", hint: "Smart recommendation." },
+      { before: "All tenants ", after: " keep the shared hallway clean.", answer: "must", topic: "House Rules", hint: "Strong rule (4 letters)." },
+      { before: "She ", after: " drink five coffees a day; it makes her anxious.", answer: "shouldn't", topic: "Health & Wellness", hint: "Advice against a habit (contraction)." },
+      { before: "They ", after: " wear a tie to the video call; it's informal.", answer: "don't have to", topic: "Workplace Etiquette", hint: "Not necessary (3 words, plural subject)." }
+    ];
+
+    let writingItems = [];
+    let writingSolved = 0;
+    let writingErrors = 0;
+
+    function initWriting() {
+      writingItems = shuffle(writingItemsBase);
+      writingSolved = 0;
+      writingErrors = 0;
+      document.getElementById("writing-progress").textContent = "Progress: 0 / " + writingItems.length;
+      document.getElementById("writing-errors").textContent = "Mistakes: 0";
+
+      const list = document.getElementById("writing-list");
+      list.innerHTML = writingItems.map((it, idx) => {
+        const full = (it.before + it.answer + it.after).replace(/"/g, "&quot;");
+        return `
+          <div class="exercise-card" id="w-card-${idx}">
+            <div class="ex-header">
+              <span class="ex-badge">Sentence ${idx + 1} of ${writingItems.length}</span>
+              <span class="ex-topic">${it.topic}</span>
+            </div>
+            <div class="ex-sentence">
+              ${it.before}<input type="text" class="gap-input" id="w-in-${idx}" data-idx="${idx}" placeholder="type here..." autocomplete="off" />${it.after}
+            </div>
+            <div class="ex-actions">
+              <button class="mini-btn" type="button" onclick="toggleHint('w-hint-${idx}')">💡 Hint</button>
+              <button class="mini-btn" type="button" onclick="revealOneLetter(${idx})">+1 Letter</button>
+              <button class="mini-btn listen-btn" id="w-listen-${idx}" type="button" data-speech="${full}" onclick="speakText(this.dataset.speech)">🔊 Listen</button>
+            </div>
+            <div class="hint-text" id="w-hint-${idx}">${it.hint}</div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll(".gap-input").forEach(inp => {
+        inp.addEventListener("input", () => checkWriting(inp, false));
+        inp.addEventListener("blur", () => { if (inp.value.trim() !== "") checkWriting(inp, true); });
+      });
+    }
+
+    function checkWriting(inp, isBlur) {
+      if (inp.disabled) return;
+      const idx = Number(inp.dataset.idx);
+      const item = writingItems[idx];
+      const card = document.getElementById("w-card-" + idx);
+      const val = normalize(inp.value);
+      const target = normalize(item.answer);
+
+      if (val === target) {
+        inp.classList.remove("incorrect");
+        inp.classList.add("correct");
+        inp.disabled = true;
+        card.classList.remove("incorrect");
+        card.classList.add("correct");
+        document.getElementById("w-listen-" + idx).classList.add("visible");
+        playSound("success");
+        writingSolved++;
+        document.getElementById("writing-progress").textContent = "Progress: " + writingSolved + " / " + writingItems.length;
+        if (writingSolved === writingItems.length) {
+          setTimeout(() => showCongrats("Fill in the Gaps (Writing)", writingItems.length, writingErrors), 400);
+        }
+      } else if (isBlur && val.length > 0) {
+        inp.classList.add("incorrect");
+        card.classList.add("incorrect");
+        playSound("error");
+        writingErrors++;
+        document.getElementById("writing-errors").textContent = "Mistakes: " + writingErrors;
+        setTimeout(() => card.classList.remove("incorrect"), 400);
+      } else {
+        inp.classList.remove("incorrect");
+      }
+    }
+
+    function revealOneLetter(idx) {
+      const inp = document.getElementById("w-in-" + idx);
+      if (inp.disabled) return;
+      const target = writingItems[idx].answer;
+      const current = inp.value;
+      if (current.length < target.length) {
+        inp.value = target.slice(0, current.length + 1);
+      } else {
+        inp.value = target;
+      }
+      checkWriting(inp, false);
+      inp.focus();
+    }
+
+    // ---- TAB 5: Hangman ----
+    const hmWordsBase = [
+      {
+        word: "HAVE TO",
+        topic: "External Obligation",
+        clue: "Meaning: External obligation or rule (laws, contracts, schedules) for I / you / we / they.",
+        hint: "Example: All visitors ___ sign in at the reception desk.",
+        example: "All visitors have to sign in at the reception desk."
+      },
+      {
+        word: "HAS TO",
+        topic: "External Obligation (3rd Person)",
+        clue: "Meaning: External obligation or rule for he / she / it.",
+        hint: "Example: She ___ attend the safety training before starting work.",
+        example: "She has to attend the safety training before starting work."
+      },
+      {
+        word: "DON'T HAVE TO",
+        topic: "No Obligation",
+        clue: "Meaning: Not necessary; completely optional (for I / you / we / they).",
+        hint: "Example: Tomorrow is a holiday, so we ___ go to the office.",
+        example: "Tomorrow is a holiday, so we don't have to go to the office."
+      },
+      {
+        word: "DOESN'T HAVE TO",
+        topic: "No Obligation (3rd Person)",
+        clue: "Meaning: Not necessary; completely optional (for he / she / it).",
+        hint: "Example: He ___ wear a tie to the video call because it is informal.",
+        example: "He doesn't have to wear a tie to the video call because it is informal."
+      },
+      {
+        word: "MUST",
+        topic: "Strong Obligation",
+        clue: "Meaning: Strong obligation from the speaker's authority or urgent personal necessity.",
+        hint: "Example: I ___ review my monthly budget tonight.",
+        example: "I must review my monthly budget tonight."
+      },
+      {
+        word: "MUSTN'T",
+        topic: "Prohibition",
+        clue: "Meaning: Strong prohibition; something is strictly forbidden or dangerous.",
+        hint: "Example: You ___ share your bank password with anyone.",
+        example: "You mustn't share your bank password with anyone."
+      },
+      {
+        word: "SHOULD",
+        topic: "Advice",
+        clue: "Meaning: Friendly advice, wellness recommendation, or the right thing to do.",
+        hint: "Example: You ___ drink more water during the workday.",
+        example: "You should drink more water during the workday."
+      },
+      {
+        word: "SHOULDN'T",
+        topic: "Negative Advice",
+        clue: "Meaning: Advice against a bad habit or an unhelpful action.",
+        hint: "Example: You ___ check work emails late at night.",
+        example: "You shouldn't check work emails late at night."
+      }
+    ];
+
+    let hmQueue = [];
+    let hmIndex = 0;
+    let hmGuessed = [];
+    let hmWrong = 0;
+    let hmSolvedCount = 0;
+    let hmTotalMistakes = 0;
+    const hmMaxWrong = 6;
+
+    function isLetterChar(ch) {
+      return /^[A-Z]$/.test(ch);
+    }
+
+    function initHangman(resetAll) {
+      if (resetAll || hmQueue.length === 0) {
+        hmQueue = shuffle(hmWordsBase);
+        hmIndex = 0;
+        hmSolvedCount = 0;
+        hmTotalMistakes = 0;
+      }
+      hmGuessed = [];
+      hmWrong = 0;
+      renderHangman();
+    }
+
+    function renderHangman() {
+      const current = hmQueue[hmIndex];
+      document.getElementById("hm-progress").textContent = "Modals solved: " + hmSolvedCount + " / " + hmQueue.length;
+      document.getElementById("hm-errors").textContent = "Wrong letters this round: " + hmWrong;
+      document.getElementById("hm-badge").textContent = "Modal " + (hmIndex + 1) + " of " + hmQueue.length;
+      document.getElementById("hm-topic").textContent = current.topic;
+      document.getElementById("hm-clue").textContent = current.clue;
+      document.getElementById("hm-extra-hint").textContent = current.hint;
+      document.getElementById("hm-extra-hint").classList.remove("visible");
+      document.getElementById("hm-listen-btn").classList.remove("visible");
+      document.getElementById("hm-status").textContent = "";
+      document.getElementById("hm-lives").textContent = "Lives left: " + (hmMaxWrong - hmWrong) + " / " + hmMaxWrong;
+
+      for (let i = 1; i <= 6; i++) {
+        document.getElementById("hm-part-" + i).style.display = i <= hmWrong ? "block" : "none";
+      }
+
+      const wordEl = document.getElementById("hm-word");
+      wordEl.innerHTML = current.word.split("").map(ch => {
+        if (ch === " ") {
+          return `<div class="hm-letter space"></div>`;
+        }
+        if (ch === "'") {
+          return `<div class="hm-letter space" style="width:14px;">'</div>`;
+        }
+        return `<div class="hm-letter">${hmGuessed.includes(ch) || hmWrong >= hmMaxWrong ? ch : ""}</div>`;
+      }).join("");
+
+      const kb = document.getElementById("hm-keyboard");
+      const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+      kb.innerHTML = alpha.map(l => {
+        const used = hmGuessed.includes(l);
+        const cls = used ? (current.word.includes(l) ? "key-btn good" : "key-btn bad") : "key-btn";
+        return `<button class="${cls}" type="button" ${used || hmIsRoundOver() ? "disabled" : ""} onclick="guessLetter('${l}')">${l}</button>`;
+      }).join("");
+    }
+
+    function hmIsRoundOver() {
+      const current = hmQueue[hmIndex];
+      const won = current.word.split("").filter(isLetterChar).every(ch => hmGuessed.includes(ch));
+      return won || hmWrong >= hmMaxWrong;
+    }
+
+    function guessLetter(l) {
+      if (hmIsRoundOver() || hmGuessed.includes(l)) return;
+      hmGuessed.push(l);
+      const current = hmQueue[hmIndex];
+      if (current.word.includes(l)) {
+        playSound("success");
+      } else {
+        hmWrong++;
+        hmTotalMistakes++;
+        playSound("error");
+      }
+      renderHangman();
+
+      const won = current.word.split("").filter(isLetterChar).every(ch => hmGuessed.includes(ch));
+      if (won) {
+        hmSolvedCount++;
+        document.getElementById("hm-progress").textContent = "Modals solved: " + hmSolvedCount + " / " + hmQueue.length;
+        document.getElementById("hm-status").innerHTML = "<span style='color:#16A34A;'>✅ Correct! The modal is " + current.word + ".</span>";
+        document.getElementById("hm-listen-btn").classList.add("visible");
+        if (hmSolvedCount === hmQueue.length) {
+          setTimeout(() => showCongrats("Hangman", hmQueue.length, hmTotalMistakes), 450);
+        }
+      } else if (hmWrong >= hmMaxWrong) {
+        document.getElementById("hm-status").innerHTML = "<span style='color:#DC2626;'>The modal was: " + current.word + ". Try the next one!</span>";
+        document.getElementById("hm-listen-btn").classList.add("visible");
+      }
+    }
+
+    function hmRevealHint() {
+      document.getElementById("hm-extra-hint").classList.toggle("visible");
+    }
+    function hmSpeakWord() {
+      speakText(hmQueue[hmIndex].example);
+    }
+    function nextHangmanWord() {
+      hmIndex = (hmIndex + 1) % hmQueue.length;
+      initHangman(false);
+    }
+
+    document.addEventListener("keydown", e => {
+      const hmTabActive = document.getElementById("tab-hangman").classList.contains("active");
+      if (!hmTabActive) return;
+      const key = e.key.toUpperCase();
+      if (/^[A-Z]$/.test(key)) guessLetter(key);
+    });
+
+    // ---- Init Everything ----
+    renderGrammarCards();
+    initDrag();
+    initMC();
+    initWriting();
+    initHangman(true);
+  </script>
+</body>
+</html>
