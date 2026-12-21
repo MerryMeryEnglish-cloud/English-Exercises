@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Mery English – Delay in Shipment Email</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B2E59;
+    --turquoise: #15B7B4;
+    --yellow: #FFC329;
+    --ivory: #F8F6EF;
+    --sky: #D9EEF4;
+    --white: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --success: #059669;
+    --success-bg: #D1FAE5;
+    --error: #DC2626;
+    --error-bg: #FEE2E2;
+    --modal-bg: #EDE9FE;
+    --modal-text: #5B21B6;
+    --conn-bg: #FEF3C7;
+    --conn-text: #92400E;
+    --reg-bg: #E0F2FE;
+    --reg-text: #0369A1;
+    --irreg-bg: #FCE7F3;
+    --irreg-text: #9D174D;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: linear-gradient(135deg, var(--ivory) 0%, var(--sky) 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  h1, h2, h3, .font-head { font-family: 'Fredoka', sans-serif; }
+
+  /* Header */
+  header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 14px 24px;
+    box-shadow: 0 4px 16px rgba(11,46,89,0.18);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand-block {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-img {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 3px solid var(--turquoise);
+    background: var(--white);
+    object-fit: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .brand-title { font-size: 1.45rem; font-weight: 700; letter-spacing: 0.3px; }
+  .brand-sub { font-size: 0.85rem; color: var(--sky); }
+
+  .controls-block {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-left: auto;
+  }
+  .voice-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 6px 10px;
+    font-size: 0.88rem;
+  }
+  .voice-box select {
+    background: var(--white);
+    color: var(--navy);
+    border: none;
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+  }
+  .hdr-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: var(--white);
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hdr-btn:hover { background: var(--turquoise); border-color: var(--turquoise); transform: translateY(-1px); }
+
+  /* Tabs */
+  .container { max-width: 1040px; margin: 24px auto 0; padding: 0 18px; }
+  .tabs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .tab-btn {
+    padding: 11px 18px;
+    border: 2px solid var(--sky);
+    background: var(--white);
+    color: var(--navy);
+    border-radius: 14px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.96rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .tab-btn:hover { border-color: var(--turquoise); transform: translateY(-1px); }
+  .tab-btn.active {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+    box-shadow: 0 4px 12px rgba(11,46,89,0.2);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards */
+  .card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 8px 28px rgba(11,46,89,0.08);
+    border: 1px solid rgba(11,46,89,0.06);
+  }
+  .section-title {
+    color: var(--navy);
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 0.96rem;
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  /* Audio Player Bar */
+  .audio-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    background: var(--ivory);
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 22px;
+  }
+  .btn-primary {
+    background: var(--turquoise);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.15s, background 0.2s;
+  }
+  .btn-primary:hover { background: #109e9b; transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.15s, background 0.2s;
+  }
+  .btn-secondary:hover { background: #16447d; }
+  .btn-outline {
+    background: var(--white);
+    color: var(--navy);
+    border: 2px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--navy); background: var(--ivory); }
+  .status-badge {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--sky);
+    padding: 5px 12px;
+    border-radius: 99px;
+  }
+
+  /* Email Frame */
+  .email-frame {
+    border: 2px solid var(--sky);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--white);
+  }
+  .email-header {
+    background: var(--ivory);
+    border-bottom: 1px solid #E2E8F0;
+    padding: 16px 22px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .email-header strong { color: var(--navy); }
+  .email-body {
+    padding: 24px 26px;
+    line-height: 1.85;
+    font-size: 1.03rem;
+  }
+  .email-body p { margin-bottom: 14px; }
+  .email-body p:last-child { margin-bottom: 0; }
+
+  /* Tab 2: Spotting */
+  .spot-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+    position: sticky;
+    top: 84px;
+    z-index: 40;
+    background: var(--white);
+    padding: 12px 14px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(11,46,89,0.08);
+    border: 1px solid var(--sky);
+  }
+  .mode-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+    opacity: 0.72;
+  }
+  .mode-btn.active { opacity: 1; transform: scale(1.03); box-shadow: 0 3px 10px rgba(0,0,0,0.12); }
+  .mode-irreg { background: var(--irreg-bg); color: var(--irreg-text); border-color: #F472B6; }
+  .mode-reg { background: var(--reg-bg); color: var(--reg-text); border-color: #38BDF8; }
+  .mode-modal { background: var(--modal-bg); color: var(--modal-text); border-color: #A78BFA; }
+  .mode-conn { background: var(--conn-bg); color: var(--conn-text); border-color: #FBBF24; }
+  .mode-count {
+    background: rgba(255,255,255,0.85);
+    padding: 1px 7px;
+    border-radius: 99px;
+    font-size: 0.8rem;
+  }
+
+  .spot-token {
+    cursor: pointer;
+    padding: 1px 3px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+    display: inline;
+  }
+  .spot-token:hover { background: #F1F5F9; }
+  .spot-token.found-irreg { background: var(--irreg-bg); color: var(--irreg-text); font-weight: 800; border: 1px solid #F472B6; }
+  .spot-token.found-reg { background: var(--reg-bg); color: var(--reg-text); font-weight: 800; border: 1px solid #38BDF8; }
+  .spot-token.found-modal { background: var(--modal-bg); color: var(--modal-text); font-weight: 800; border: 1px solid #A78BFA; }
+  .spot-token.found-conn { background: var(--conn-bg); color: var(--conn-text); font-weight: 800; border: 1px solid #FBBF24; }
+  .spot-token.shake {
+    background: var(--error-bg);
+    color: var(--error);
+    animation: shake 0.3s ease;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+
+  .spot-feedback {
+    font-size: 0.9rem;
+    font-weight: 700;
+    min-height: 22px;
+    margin-bottom: 10px;
+    color: var(--navy);
+  }
+
+  /* Tab 3: Fill in the Gaps */
+  .gap-progress {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--sky);
+    color: var(--navy);
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+  }
+  .gap-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0 2px;
+    vertical-align: middle;
+  }
+  .gap-num {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--turquoise);
+  }
+  .gap-input {
+    border: 2px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--ivory);
+    outline: none;
+    transition: all 0.2s;
+    width: 145px;
+    text-align: center;
+  }
+  .gap-input.wide { width: 190px; }
+  .gap-input:focus { border-color: var(--turquoise); background: var(--white); }
+  .gap-input.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #065F46;
+  }
+  .gap-input.wrong {
+    border-color: var(--error);
+    background: var(--error-bg);
+    color: #991B1B;
+  }
+  .gap-clue {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* Tab 4: Connectors */
+  .sticky-bank {
+    position: sticky;
+    top: 84px;
+    z-index: 40;
+    background: var(--ivory);
+    border: 2px solid var(--turquoise);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 14px rgba(11,46,89,0.08);
+  }
+  .bank-label {
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .bank-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .conn-chip {
+    background: var(--white);
+    border: 2px solid var(--navy);
+    color: var(--navy);
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    transition: all 0.25s;
+  }
+  .conn-chip.used {
+    text-decoration: line-through;
+    opacity: 0.38;
+    border-color: #94A3B8;
+    color: #64748B;
+    background: #E2E8F0;
+  }
+
+  .conn-item {
+    background: var(--ivory);
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    font-size: 1.02rem;
+    line-height: 1.7;
+  }
+  .conn-item.solved {
+    background: var(--success-bg);
+    border-color: var(--success);
+  }
+  .conn-listen-btn {
+    display: none;
+    margin-left: 10px;
+    background: var(--turquoise);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .conn-item.solved .conn-listen-btn { display: inline-flex; align-items: center; gap: 4px; }
+
+  /* Tab 5: Dictation */
+  .dict-card {
+    background: var(--ivory);
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .dict-card.solved {
+    background: var(--success-bg);
+    border-color: var(--success);
+  }
+  .dict-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .dict-badge {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.82rem;
+    padding: 4px 12px;
+    border-radius: 99px;
+  }
+  .dict-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dict-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 2px solid #CBD5E1;
+    border-radius: 10px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    outline: none;
+    background: var(--white);
+  }
+  .dict-input:focus { border-color: var(--turquoise); }
+  .dict-input.correct { border-color: var(--success); color: #065F46; background: #ECFDF5; }
+  .dict-input.wrong { border-color: var(--error); background: #FEF2F2; }
+  .dict-hint-box {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: var(--sky);
+    color: var(--navy);
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  /* Footer Nav inside Tabs */
+  .tab-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid #E2E8F0;
+  }
+
+  /* Modals */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(11,46,89,0.55);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--white);
+    border-radius: 22px;
+    max-width: 520px;
+    width: 100%;
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    text-align: center;
+    position: relative;
+  }
+  .modal-box h2 { color: var(--navy); margin-bottom: 10px; font-size: 1.6rem; }
+  .modal-box p { color: var(--text); line-height: 1.6; margin-bottom: 12px; text-align: left; }
+  .modal-box.center p { text-align: center; }
+  .modal-stat {
+    display: inline-block;
+    background: var(--ivory);
+    border: 2px solid var(--turquoise);
+    border-radius: 14px;
+    padding: 10px 20px;
+    margin: 10px 0 18px;
+    font-weight: 800;
+    color: var(--navy);
+    font-size: 1.1rem;
+  }
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  @media (max-width: 720px) {
+    header { padding: 12px 14px; }
+    .controls-block { margin-left: 0; justify-content: flex-start; }
+    .card { padding: 18px; }
+    .email-body { padding: 16px; }
+    .gap-input { width: 125px; }
+    .gap-input.wide { width: 160px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-block">
+      <div class="logo-img">MME</div>
+      <div>
+        <div class="brand-title font-head">Merry Mery English</div>
+        <div class="brand-sub">Business Email &amp; Grammar Practice • Delay in Shipment</div>
+      </div>
+    </div>
+    <div class="controls-block">
+      <div class="voice-box">
+        <span>🎙️ Voice:</span>
+        <select id="voice-select" aria-label="Select voice accent and gender">
+          <option value="uk-f">British Female (UK)</option>
+          <option value="uk-m">British Male (UK)</option>
+          <option value="us-f">American Female (US)</option>
+          <option value="us-m">American Male (US)</option>
+        </select>
+      </div>
+      <a class="hdr-btn" href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer">📖 Dictionary</a>
+      <button class="hdr-btn" onclick="openHelp()">❓ Help</button>
+      <a class="hdr-btn" href="index.html">🏠 Home</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="tabs-bar" role="tablist">
+    <button class="tab-btn active" data-tab="tab-read">📧 1. Read Email</button>
+    <button class="tab-btn" data-tab="tab-spot">🔍 2. Spot Verbs, Modals &amp; Connectors</button>
+    <button class="tab-btn" data-tab="tab-gaps">✍️ 3. Fill in the Gaps</button>
+    <button class="tab-btn" data-tab="tab-conn">🔗 4. Bonus: Connectors</button>
+    <button class="tab-btn" data-tab="tab-dict">🎧 5. Dictation Practice</button>
+  </nav>
+
+  <!-- TAB 1: READ EMAIL -->
+  <section id="tab-read" class="tab-panel active">
+    <div class="card">
+      <h2 class="section-title">Commercial Email: Delay in Shipment</h2>
+      <p class="section-desc">Read the email carefully from start to finish. You can listen to it read aloud using the voice selector in the top right corner.</p>
+
+      <div class="audio-bar">
+        <button class="btn-primary" id="email-play-btn" onclick="toggleEmailAudio()">🔊 Listen</button>
+        <button class="btn-secondary" onclick="stopAudio()">⏹ Stop</button>
+        <span class="status-badge" id="email-audio-status">Ready to play</span>
+      </div>
+
+      <div class="email-frame" id="email-read-content">
+        <div class="email-header">
+          <div><strong>From:</strong> Laura Bennett &lt;l.bennett@greenline-mfg.com&gt;</div>
+          <div><strong>To:</strong> Mr. Thompson</div>
+          <div><strong>Subject:</strong> Update on Order #4582 – Delay in Shipment</div>
+        </div>
+        <div class="email-body">
+          <p>Dear Mr. Thompson,</p>
+          <p>I hope you are well. I am writing to explain why your order of 5,000 stainless steel water bottles did not leave our factory on the original date, and to give you an update on the new schedule.</p>
+          <p>As you know, we were supposed to ship the goods on 10 December. Unfortunately, we found a serious problem during the final quality inspection. One of the machines on our production line broke down, and as a result, around 800 units had a defective coating. Our technicians noticed the issue immediately, so they stopped production and reported it to the management team.</p>
+          <p>At first, we thought we could repair the machine in one day. However, the spare part we needed came from Germany, and it arrived five days late because of delays at customs. Meanwhile, our staff worked overtime and checked every single unit by hand, so nothing defective went out of the factory. We also had to rebook the container with the shipping company, which was difficult because it was the peak season.</p>
+          <p>I sincerely apologise for the inconvenience this caused you. We understand that you might have told your own customers that the products would arrive before the holidays, and we should have contacted you sooner. We didn't, and that was our mistake.</p>
+          <p>Nevertheless, there is good news. The production line has been working normally since 17 December, and we sent the shipment to the port yesterday. The ship sailed this morning, and the goods should arrive at your warehouse by 15 January. Although we couldn't meet the original deadline, we were able to keep the quality of the products at the level you expect.</p>
+          <p>To make up for the delay, we would like to cover the extra shipping costs and offer you a 5% discount on your next order. If you need any further information, you can contact me directly, and I will be happy to help.</p>
+          <p>Thank you for your patience and understanding.</p>
+          <p>Kind regards,<br><strong>Laura Bennett</strong><br>Export Manager<br>Greenline Manufacturing</p>
+        </div>
+      </div>
+
+      <div class="tab-footer">
+        <div></div>
+        <button class="btn-primary" onclick="switchTab('tab-spot')">Next: Spot Verbs, Modals &amp; Connectors ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: SPOT VERBS, MODALS & CONNECTORS -->
+  <section id="tab-spot" class="tab-panel">
+    <div class="card">
+      <h2 class="section-title">Spot Past Verbs, Modals &amp; Connectors</h2>
+      <p class="section-desc">Choose a category below, then click the matching words or phrases in the email. Watch out for distractors like <em>apologise</em> (present tense)!</p>
+
+      <div class="spot-toolbar">
+        <button class="mode-btn mode-irreg active" data-mode="irreg" onclick="setSpotMode('irreg')">
+          Irregular Past <span class="mode-count" id="cnt-irreg">0/0</span>
+        </button>
+        <button class="mode-btn mode-reg" data-mode="reg" onclick="setSpotMode('reg')">
+          Regular Past <span class="mode-count" id="cnt-reg">0/0</span>
+        </button>
+        <button class="mode-btn mode-modal" data-mode="modal" onclick="setSpotMode('modal')">
+          Modals &amp; Semi-Modals <span class="mode-count" id="cnt-modal">0/0</span>
+        </button>
+        <button class="mode-btn mode-conn" data-mode="conn" onclick="setSpotMode('conn')">
+          Connectors <span class="mode-count" id="cnt-conn">0/0</span>
+        </button>
+      </div>
+
+      <div class="spot-feedback" id="spot-feedback">Active category: Irregular Past — click an irregular past verb in the text.</div>
+
+      <div class="email-frame">
+        <div class="email-header">
+          <strong>Subject:</strong> Update on Order #4582 – Delay in Shipment
+        </div>
+        <div class="email-body" id="spot-email-body"></div>
+      </div>
+
+      <div class="tab-footer">
+        <button class="btn-outline" onclick="resetSpot()">↻ Reset Spotting</button>
+        <button class="btn-primary" onclick="switchTab('tab-gaps')">Next: Fill in the Gaps ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: FILL IN THE GAPS -->
+  <section id="tab-gaps" class="tab-panel">
+    <div class="card">
+      <h2 class="section-title">Exercise: Delay in Shipment</h2>
+      <p class="section-desc">Complete the email with the correct past form of the verbs in brackets. Some answers are regular, some are irregular, and some include modals. Verification happens automatically as you type.</p>
+
+      <div class="gap-progress">Progress: <span id="gap-score">0</span> / 27 completed</div>
+
+      <div class="email-frame">
+        <div class="email-header">
+          <strong>Subject:</strong> Update on Order #4582 – Delay in Shipment
+        </div>
+        <div class="email-body" id="gaps-email-body"></div>
+      </div>
+
+      <div class="tab-footer">
+        <button class="btn-outline" onclick="resetGaps()">↻ Reset Exercise</button>
+        <button class="btn-primary" onclick="switchTab('tab-conn')">Next: Bonus Connectors ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BONUS CONNECTORS -->
+  <section id="tab-conn" class="tab-panel">
+    <div class="card">
+      <h2 class="section-title">Bonus: Connectors</h2>
+      <p class="section-desc">Type the correct connector from the box into each sentence. Once you type a connector correctly, it will be crossed out automatically from the list above.</p>
+
+      <div class="sticky-bank">
+        <div class="bank-label">Connectors Box (write them below):</div>
+        <div class="bank-chips" id="conn-bank"></div>
+      </div>
+
+      <div id="conn-list"></div>
+
+      <div class="tab-footer">
+        <button class="btn-outline" onclick="resetConnectors()">↻ Reset &amp; Shuffle</button>
+        <button class="btn-primary" onclick="switchTab('tab-dict')">Next: Dictation Practice ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: DICTATION PRACTICE -->
+  <section id="tab-dict" class="tab-panel">
+    <div class="card">
+      <h2 class="section-title">Dictation Practice: Workplace Scenarios</h2>
+      <p class="section-desc">Listen to each sentence and type exactly what you hear. These sentences reuse the same vocabulary, connectors, and modals in different business situations.</p>
+
+      <div class="gap-progress">Progress: <span id="dict-score">0</span> / 8 completed</div>
+
+      <div id="dict-list"></div>
+
+      <div class="tab-footer">
+        <button class="btn-outline" onclick="resetDictation()">↻ Reset &amp; Shuffle</button>
+        <button class="btn-secondary" onclick="switchTab('tab-read')">↺ Back to Email</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Help Modal -->
+<div class="modal-overlay" id="help-modal" onclick="if(event.target===this) closeHelp()">
+  <div class="modal-box">
+    <h2>How to Use This Exercise</h2>
+    <p><strong>1. Voice Selector:</strong> Switch between British and American (Female/Male) voices in the top bar for all audio players.</p>
+    <p><strong>2. Instant Feedback:</strong> There is no "Check" button. Every exercise checks your answer automatically as you click or type.</p>
+    <p><strong>3. Spotting (Tab 2):</strong> Pick a category pill first (Irregular Past, Regular Past, Modals, or Connectors), then click the matching words inside the email.</p>
+    <p><strong>4. Fill in the Gaps (Tab 3):</strong> Type the correct verb form or modal. Standard contractions (like <em>didn't</em> or <em>couldn't</em>) are accepted too.</p>
+    <p><strong>5. Connectors (Tab 4):</strong> Type the connector from the sticky box. Correctly used connectors are crossed out automatically.</p>
+    <p><strong>6. Dictation (Tab 5):</strong> Listen carefully and type the full sentence. Use <strong>💡 Hint</strong> for a grammar clue or <strong>+1 Letter</strong> if you get stuck.</p>
+    <button class="btn-primary" style="margin-top:10px" onclick="closeHelp()">Got it!</button>
+  </div>
+</div>
+
+<!-- Congrats Modal -->
+<div class="modal-overlay" id="congrats-modal" onclick="if(event.target===this) closeCongrats()">
+  <div class="modal-box center">
+    <h2 id="congrats-title">Well done!</h2>
+    <p id="congrats-msg"></p>
+    <div class="modal-stat" id="congrats-stat"></div><br>
+    <button class="btn-primary" onclick="closeCongrats()">Continue</button>
+  </div>
+</div>
+
+<script>
+// -------- Audio & Feedback --------
+const audioCtx = (window.AudioContext || window.webkitAudioContext) ? new (window.AudioContext || window.webkitAudioContext)() : null;
+function playSound(type) {
+  if (!audioCtx) return;
+  try {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (type === 'success') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.25);
+    } else {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+      osc.frequency.linearRampToValueAtTime(160, audioCtx.currentTime + 0.16);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.22);
+    }
+  } catch (e) {}
+}
+
+let availableVoices = [];
+function loadVoices() {
+  if ('speechSynthesis' in window) {
+    availableVoices = window.speechSynthesis.getVoices();
+  }
+}
+loadVoices();
+if ('speechSynthesis' in window && speechSynthesis.onvoiceschanged !== undefined) {
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function pickVoice() {
+  const pref = document.getElementById('voice-select').value;
+  const langTarget = pref.startsWith('uk') ? 'en-GB' : 'en-US';
+  const wantFemale = pref.endsWith('-f');
+  const femaleHints = ['female', 'kate', 'serena', 'susan', 'libby', 'sonia', 'samantha', 'victoria', 'zira', 'hazel', 'aria', 'jenny', 'google uk english female'];
+  const maleHints = ['male', 'daniel', 'george', 'oliver', 'ryan', 'david', 'mark', 'guy', 'alex', 'google uk english male'];
+  const hints = wantFemale ? femaleHints : maleHints;
+
+  let candidates = availableVoices.filter(v => v.lang && v.lang.replace('_', '-').toLowerCase().startsWith(langTarget.toLowerCase()));
+  if (!candidates.length) {
+    candidates = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+  }
+  const matched = candidates.find(v => hints.some(h => v.name.toLowerCase().includes(h)));
+  return { voice: matched || candidates[0] || null, lang: langTarget, pitch: wantFemale ? 1.05 : 0.92 };
+}
+
+function speakText(text, onEnd) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const cfg = pickVoice();
+  if (cfg.voice) u.voice = cfg.voice;
+  u.lang = cfg.lang;
+  u.pitch = cfg.pitch;
+  u.rate = 0.95;
+  u.onend = () => { if (onEnd) onEnd(); };
+  window.speechSynthesis.speak(u);
+}
+
+const fullEmailSpeech = "Update on Order 4582, Delay in Shipment. Dear Mr. Thompson. I hope you are well. I am writing to explain why your order of 5,000 stainless steel water bottles did not leave our factory on the original date, and to give you an update on the new schedule. As you know, we were supposed to ship the goods on 10 December. Unfortunately, we found a serious problem during the final quality inspection. One of the machines on our production line broke down, and as a result, around 800 units had a defective coating. Our technicians noticed the issue immediately, so they stopped production and reported it to the management team. At first, we thought we could repair the machine in one day. However, the spare part we needed came from Germany, and it arrived five days late because of delays at customs. Meanwhile, our staff worked overtime and checked every single unit by hand, so nothing defective went out of the factory. We also had to rebook the container with the shipping company, which was difficult because it was the peak season. I sincerely apologise for the inconvenience this caused you. We understand that you might have told your own customers that the products would arrive before the holidays, and we should have contacted you sooner. We didn't, and that was our mistake. Nevertheless, there is good news. The production line has been working normally since 17 December, and we sent the shipment to the port yesterday. The ship sailed this morning, and the goods should arrive at your warehouse by 15 January. Although we couldn't meet the original deadline, we were able to keep the quality of the products at the level you expect. To make up for the delay, we would like to cover the extra shipping costs and offer you a 5 percent discount on your next order. If you need any further information, you can contact me directly, and I will be happy to help. Thank you for your patience and understanding. Kind regards, Laura Bennett, Export Manager, Greenline Manufacturing.";
+
+function toggleEmailAudio() {
+  const status = document.getElementById('email-audio-status');
+  const btn = document.getElementById('email-play-btn');
+  if (!('speechSynthesis' in window)) return;
+  if (speechSynthesis.speaking && !speechSynthesis.paused) {
+    speechSynthesis.pause();
+    status.textContent = 'Paused';
+    btn.textContent = '🔊 Resume';
+  } else if (speechSynthesis.paused) {
+    speechSynthesis.resume();
+    status.textContent = 'Reading email aloud...';
+    btn.textContent = '⏸ Pause';
+  } else {
+    status.textContent = 'Reading email aloud...';
+    btn.textContent = '⏸ Pause';
+    speakText(fullEmailSpeech, () => {
+      status.textContent = 'Ready to play';
+      btn.textContent = '🔊 Listen';
+    });
+  }
+}
+
+function stopAudio() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const status = document.getElementById('email-audio-status');
+  const btn = document.getElementById('email-play-btn');
+  if (status) status.textContent = 'Ready to play';
+  if (btn) btn.textContent = '🔊 Listen';
+}
+
+// -------- Tabs --------
+function switchTab(tabId) {
+  stopAudio();
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+// -------- Modals & Confetti --------
+function openHelp() { document.getElementById('help-modal').classList.add('open'); }
+function closeHelp() { document.getElementById('help-modal').classList.remove('open'); }
+function closeCongrats() { document.getElementById('congrats-modal').classList.remove('open'); }
+
+function showCongrats(title, msg, stat) {
+  document.getElementById('congrats-title').textContent = title;
+  document.getElementById('congrats-msg').textContent = msg;
+  document.getElementById('congrats-stat').textContent = stat;
+  document.getElementById('congrats-modal').classList.add('open');
+  launchConfetti();
+}
+
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#0B2E59', '#15B7B4', '#FFC329', '#38BDF8', '#F472B6', '#34D399'];
+  const pieces = Array.from({ length: 110 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * -canvas.height,
+    r: 5 + Math.random() * 6,
+    d: 2 + Math.random() * 4,
+    c: colors[Math.floor(Math.random() * colors.length)],
+    tilt: Math.random() * 10 - 5
+  }));
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      ctx.fillStyle = p.c;
+      ctx.fillRect(p.x, p.y, p.r, p.r * 0.6);
+      p.y += p.d;
+      p.x += Math.sin(frame * 0.05 + p.tilt);
+    });
+    frame++;
+    if (frame < 130) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+// -------- TAB 2: TEXT SPOTTING --------
+// Inline markup: [[cat|text]]
+const spotParagraphs = [
+  "Dear Mr. Thompson,",
+  "I hope you are well. I am writing to explain why your order of 5,000 stainless steel water bottles [[irreg|did]] [[irreg|not]] [[irreg|leave]] our factory on the original date, and to give you an update on the new schedule.",
+  "As you know, we [[irreg|were]] supposed to ship the goods on 10 December. Unfortunately, we [[irreg|found]] a serious problem during the final quality inspection. One of the machines on our production line [[irreg|broke down]], and [[conn|as a result]], around 800 units [[irreg|had]] a defective coating. Our technicians [[reg|noticed]] the issue immediately, [[conn|so]] they [[reg|stopped]] production and [[reg|reported]] it to the management team.",
+  "[[conn|At first]], we [[irreg|thought]] we [[modal|could]] repair the machine in one day. [[conn|However]], the spare part we [[reg|needed]] [[irreg|came]] from Germany, and it [[reg|arrived]] five days late [[conn|because of]] delays at customs. [[conn|Meanwhile]], our staff [[reg|worked]] overtime and [[reg|checked]] every single unit by hand, [[conn|so]] nothing defective [[irreg|went out]] of the factory. We [[conn|also]] [[modal|had to]] rebook the container with the shipping company, which [[irreg|was]] difficult because it [[irreg|was]] the peak season.",
+  "I sincerely [[none|apologise]] for the inconvenience this [[reg|caused]] you. We understand that you [[modal|might]] have [[irreg|told]] your own customers that the products [[modal|would]] arrive before the holidays, and we [[modal|should]] have contacted you sooner. We [[irreg|didn't]], and that [[irreg|was]] our mistake.",
+  "[[conn|Nevertheless]], there is good news. The production line has been working normally since 17 December, and we [[irreg|sent]] the shipment to the port yesterday. The ship [[reg|sailed]] this morning, and the goods [[modal|should]] arrive at your warehouse by 15 January. [[conn|Although]] we [[modal|couldn't]] meet the original deadline, we [[modal|were able to]] keep the quality of the products at the level you expect.",
+  "[[conn|To make up for]] the delay, we [[modal|would]] like to cover the extra shipping costs and offer you a 5% discount on your next order. If you need any further information, you [[modal|can]] contact me directly, and I [[modal|will]] be happy to help.",
+  "Thank you for your patience and understanding.",
+  "Kind regards,<br><strong>Laura Bennett</strong><br>Export Manager<br>Greenline Manufacturing"
+];
+
+let spotMode = 'irreg';
+let spotTotals = { irreg: 0, reg: 0, modal: 0, conn: 0 };
+let spotFound = { irreg: 0, reg: 0, modal: 0, conn: 0 };
+let spotMistakes = 0;
+
+function setSpotMode(m) {
+  spotMode = m;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+  const names = { irreg: 'Irregular Past', reg: 'Regular Past', modal: 'Modals & Semi-Modals', conn: 'Connectors' };
+  document.getElementById('spot-feedback').textContent = 'Active category: ' + names[m] + ' — click a matching item in the text.';
+}
+
+function updateSpotCounts() {
+  ['irreg', 'reg', 'modal', 'conn'].forEach(k => {
+    document.getElementById('cnt-' + k).textContent = spotFound[k] + '/' + spotTotals[k];
+  });
+}
+
+function renderSpot() {
+  spotTotals = { irreg: 0, reg: 0, modal: 0, conn: 0 };
+  spotFound = { irreg: 0, reg: 0, modal: 0, conn: 0 };
+  spotMistakes = 0;
+  const container = document.getElementById('spot-email-body');
+  container.innerHTML = '';
+
+  spotParagraphs.forEach(pText => {
+    const p = document.createElement('p');
+    const parts = pText.split(/(\[\[\w+\|[^\]]+\]\]|<br>|<strong>.*?<\/strong>)/g);
+    let out = '';
+    parts.forEach(part => {
+      if (!part) return;
+      const m = part.match(/^\[\[(\w+)\|([^\]]+)\]\]$/);
+      if (m) {
+        const cat = m[1];
+        const txt = m[2];
+        if (cat !== 'none') spotTotals[cat]++;
+        out += '<span class="spot-token" data-cat="' + cat + '" data-found="0">' + txt + '</span>';
+      } else if (part === '<br>' || part.startsWith('<strong>')) {
+        out += part;
+      } else {
+        out += part.replace(/([A-Za-z0-9'’#%]+)/g, '<span class="spot-token" data-cat="none" data-found="0">$1</span>');
+      }
+    });
+    p.innerHTML = out;
+    container.appendChild(p);
+  });
+
+  container.querySelectorAll('.spot-token').forEach(el => {
+    el.addEventListener('click', () => {
+      if (el.dataset.found === '1') return;
+      const cat = el.dataset.cat;
+      const fb = document.getElementById('spot-feedback');
+      if (cat === spotMode) {
+        el.dataset.found = '1';
+        el.classList.add('found-' + cat);
+        spotFound[cat]++;
+        playSound('success');
+        if (['did', 'not', 'leave'].includes(el.textContent.toLowerCase()) && spotMode === 'irreg') {
+          fb.textContent = 'Correct! "' + el.textContent + '" is part of a negative verb — keep reading carefully to see if there are more parts!';
+        } else {
+          fb.textContent = 'Great! "' + el.textContent + '" is correct.';
+        }
+        updateSpotCounts();
+        const totalAll = spotTotals.irreg + spotTotals.reg + spotTotals.modal + spotTotals.conn;
+        const foundAll = spotFound.irreg + spotFound.reg + spotFound.modal + spotFound.conn;
+        if (foundAll === totalAll) {
+          const acc = Math.round((totalAll / (totalAll + spotMistakes)) * 100);
+          showCongrats('All Items Spotted!', 'You identified every irregular verb, regular verb, modal, and connector in the email.', 'Accuracy: ' + acc + '% (' + spotMistakes + ' mistakes)');
+        }
+      } else {
+        spotMistakes++;
+        playSound('error');
+        el.classList.remove('shake');
+        void el.offsetWidth;
+        el.classList.add('shake');
+        if (cat === 'none') {
+          fb.textContent = 'Careful! "' + el.textContent + '" is in the present tense (distractor).';
+        } else {
+          fb.textContent = 'Not quite — "' + el.textContent + '" belongs to a different category.';
+        }
+      }
+    });
+  });
+  updateSpotCounts();
+}
+function resetSpot() { renderSpot(); setSpotMode(spotMode); }
+
+// -------- TAB 3: FILL IN THE GAPS --------
+const gapData = {
+  1: { ans: ["did not leave", "didn't leave"], clue: "not / leave" },
+  2: { ans: ["were"], clue: "be" },
+  3: { ans: ["found"], clue: "find" },
+  4: { ans: ["broke down"], clue: "break down" },
+  5: { ans: ["had"], clue: "have" },
+  6: { ans: ["noticed"], clue: "notice" },
+  7: { ans: ["stopped"], clue: "stop" },
+  8: { ans: ["reported"], clue: "report" },
+  9: { ans: ["thought"], clue: "think" },
+  10: { ans: ["could repair"], clue: "can / repair", wide: true },
+  11: { ans: ["needed"], clue: "need" },
+  12: { ans: ["came"], clue: "come" },
+  13: { ans: ["arrived"], clue: "arrive" },
+  14: { ans: ["worked"], clue: "work" },
+  15: { ans: ["checked"], clue: "check" },
+  16: { ans: ["went out"], clue: "go out" },
+  17: { ans: ["had to rebook"], clue: "have to / rebook", wide: true },
+  18: { ans: ["was"], clue: "be" },
+  19: { ans: ["was"], clue: "be" },
+  20: { ans: ["caused"], clue: "cause" },
+  21: { ans: ["should have contacted"], clue: "should / contact", wide: true },
+  22: { ans: ["did not do", "didn't do"], clue: "not / do", wide: true },
+  23: { ans: ["was"], clue: "be" },
+  24: { ans: ["sent"], clue: "send" },
+  25: { ans: ["sailed"], clue: "sail" },
+  26: { ans: ["could not meet", "couldn't meet"], clue: "not / can / meet", wide: true },
+  27: { ans: ["were able to keep"], clue: "be able to / keep", wide: true }
+};
+
+const gapsTemplate = [
+  "Dear Mr. Thompson,",
+  "I hope you are well. I am writing to explain why your order of 5,000 stainless steel water bottles {{1}} our factory on the original date, and to give you an update on the new schedule.",
+  "As you know, we {{2}} supposed to ship the goods on 10 December. Unfortunately, we {{3}} a serious problem during the final quality inspection. One of the machines on our production line {{4}}, and as a result, around 800 units {{5}} a defective coating. Our technicians {{6}} the issue immediately, so they {{7}} production and {{8}} it to the management team.",
+  "At first, we {{9}} we {{10}} the machine in one day. However, the spare part we {{11}} {{12}} from Germany, and it {{13}} five days late because of delays at customs. Meanwhile, our staff {{14}} overtime and {{15}} every single unit by hand, so nothing defective {{16}} of the factory. We also {{17}} the container with the shipping company, which {{18}} difficult because it {{19}} the peak season.",
+  "I sincerely apologise for the inconvenience this {{20}} you. We understand that you might have told your own customers that the products would arrive before the holidays, and we {{21}} you sooner. We {{22}} that, and that {{23}} our mistake.",
+  "Nevertheless, there is good news. The production line has been working normally since 17 December, and we {{24}} the shipment to the port yesterday. The ship {{25}} this morning, and the goods should arrive at your warehouse by 15 January. Although we {{26}} the original deadline, we {{27}} the quality of the products at the level you expect.",
+  "To make up for the delay, we would like to cover the extra shipping costs and offer you a 5% discount on your next order. If you need any further information, you can contact me directly, and I will be happy to help.",
+  "Thank you for your patience and understanding.",
+  "Kind regards,<br>Laura Bennett<br>Export Manager, Greenline Manufacturing"
+];
+
+let gapSolved = 0;
+let gapMistakes = 0;
+
+function normalizeText(s) {
+  return s.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
+}
+
+function renderGaps() {
+  gapSolved = 0;
+  gapMistakes = 0;
+  document.getElementById('gap-score').textContent = '0';
+  const body = document.getElementById('gaps-email-body');
+  body.innerHTML = '';
+
+  gapsTemplate.forEach(pText => {
+    const p = document.createElement('p');
+    p.innerHTML = pText.replace(/\{\{(\d+)\}\}/g, (_, id) => {
+      const g = gapData[id];
+      const cls = g.wide ? 'gap-input wide' : 'gap-input';
+      return '<span class="gap-wrap"><span class="gap-num">(' + id + ')</span><input type="text" class="' + cls + '" data-gap="' + id + '" autocomplete="off"><span class="gap-clue">(' + g.clue + ')</span></span>';
+    });
+    body.appendChild(p);
+  });
+
+  body.querySelectorAll('.gap-input').forEach(inp => {
+    inp.addEventListener('input', () => checkGap(inp, false));
+    inp.addEventListener('blur', () => checkGap(inp, true));
+  });
+}
+
+function checkGap(inp, onBlur) {
+  if (inp.disabled) return;
+  const id = inp.dataset.gap;
+  const val = normalizeText(inp.value);
+  if (!val) { inp.classList.remove('wrong'); return; }
+  const accepted = gapData[id].ans.map(a => normalizeText(a));
+  if (accepted.includes(val)) {
+    inp.classList.remove('wrong');
+    inp.classList.add('correct');
+    inp.disabled = true;
+    gapSolved++;
+    document.getElementById('gap-score').textContent = gapSolved;
+    playSound('success');
+    if (gapSolved === 27) {
+      const acc = Math.round((27 / (27 + gapMistakes)) * 100);
+      showCongrats('Email Completed!', 'You filled in all 27 past verbs and modals accurately.', 'Accuracy: ' + acc + '% (' + gapMistakes + ' mistakes)');
+    }
+  } else if (onBlur) {
+    inp.classList.add('wrong');
+    gapMistakes++;
+    playSound('error');
+  }
+}
+function resetGaps() { renderGaps(); }
+
+// -------- TAB 4: CONNECTORS --------
+const connWords = ["however", "as a result", "meanwhile", "nevertheless", "although", "at first", "so", "because of"];
+const connItems = [
+  { pre: "One machine broke down, and ", post: ", 800 units were defective.", ans: ["as a result"], chip: "as a result" },
+  { pre: "", post: ", we thought the repair would be quick.", ans: ["at first"], chip: "at first" },
+  { pre: "The part arrived late ", post: " delays at customs.", ans: ["because of"], chip: "because of" },
+  { pre: "Our staff worked overtime. ", post: ", the shipping company found a new container.", ans: ["meanwhile"], chip: "meanwhile" },
+  { pre: "The spare part was late. ", post: ", we checked every unit by hand.", ans: ["however"], chip: "however" },
+  { pre: "", post: " we couldn't meet the deadline, the quality was perfect.", ans: ["although"], chip: "although" },
+  { pre: "We found the defect, ", post: " we stopped production.", ans: ["so"], chip: "so" },
+  { pre: "We found a solution. ", post: ", the delay was unavoidable.", ans: ["nevertheless", "however"], chip: "nevertheless" }
+];
+
+let connOrder = [];
+let connSolved = 0;
+let connMistakes = 0;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderConnectors() {
+  connSolved = 0;
+  connMistakes = 0;
+  const bank = document.getElementById('conn-bank');
+  bank.innerHTML = '';
+  connWords.forEach(w => {
+    const chip = document.createElement('span');
+    chip.className = 'conn-chip';
+    chip.dataset.word = w;
+    chip.textContent = w;
+    bank.appendChild(chip);
+  });
+
+  const list = document.getElementById('conn-list');
+  list.innerHTML = '';
+  connOrder = shuffle(connItems);
+
+  connOrder.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'conn-item';
+    div.innerHTML =
+      '<strong>' + (idx + 1) + '.</strong> ' +
+      item.pre +
+      '<input type="text" class="gap-input" data-idx="' + idx + '" autocomplete="off">' +
+      item.post +
+      '<button class="conn-listen-btn" onclick="speakConnector(' + idx + ')">🔊 Listen</button>';
+    list.appendChild(div);
+  });
+
+  list.querySelectorAll('.gap-input').forEach(inp => {
+    inp.addEventListener('input', () => checkConn(inp, false));
+    inp.addEventListener('blur', () => checkConn(inp, true));
+  });
+}
+
+function speakConnector(idx) {
+  const item = connOrder[idx];
+  const full = item.pre + item.chip + item.post;
+  speakText(full);
+}
+
+function checkConn(inp, onBlur) {
+  if (inp.disabled) return;
+  const idx = parseInt(inp.dataset.idx, 10);
+  const item = connOrder[idx];
+  const val = normalizeText(inp.value);
+  if (!val) { inp.classList.remove('wrong'); return; }
+  if (item.ans.includes(val)) {
+    inp.classList.remove('wrong');
+    inp.classList.add('correct');
+    inp.disabled = true;
+    inp.closest('.conn-item').classList.add('solved');
+    const chipToStrike = document.querySelector('.conn-chip[data-word="' + val + '"]:not(.used)') ||
+                         document.querySelector('.conn-chip[data-word="' + item.chip + '"]:not(.used)');
+    if (chipToStrike) chipToStrike.classList.add('used');
+    connSolved++;
+    playSound('success');
+    if (connSolved === connOrder.length) {
+      const acc = Math.round((connOrder.length / (connOrder.length + connMistakes)) * 100);
+      showCongrats('Bonus Complete!', 'You used all 8 connectors correctly.', 'Accuracy: ' + acc + '% (' + connMistakes + ' mistakes)');
+    }
+  } else if (onBlur) {
+    inp.classList.add('wrong');
+    connMistakes++;
+    playSound('error');
+  }
+}
+function resetConnectors() { renderConnectors(); }
+
+// -------- TAB 5: DICTATION --------
+const dictData = [
+  { text: "Although the server crashed yesterday, we were able to recover all the client files.", hint: "Starts with a contrast connector ('Although...') + past modal ('were able to')." },
+  { text: "We should have informed the finance team sooner about the budget delay.", hint: "Uses 'should have + past participle' to express a past mistake." },
+  { text: "At first, we thought we could finish the audit in two days.", hint: "Time connector ('At first') + irregular past of 'think' + 'could'." },
+  { text: "The delivery arrived late because of heavy traffic near the warehouse.", hint: "Regular past verb + 'because of' + noun phrase." },
+  { text: "Nevertheless, our team worked overtime to meet the new project deadline.", hint: "Contrast connector ('Nevertheless') + regular past verb + 'overtime'." },
+  { text: "We had to reschedule the conference call because our manager was travelling.", hint: "Semi-modal in past ('had to') + workplace verb ('reschedule')." },
+  { text: "To make up for the mistake, we would like to offer you a full refund.", hint: "Purpose connector ('To make up for...') + polite modal ('would like to')." },
+  { text: "Our technicians noticed a defect immediately, so they stopped the testing process.", hint: "Regular past verbs ('noticed', 'stopped') joined by 'so'." }
+];
+
+let dictOrder = [];
+let dictSolved = 0;
+let dictMistakes = 0;
+let dictLettersShown = {};
+
+function cleanForCompare(s) {
+  return s.toLowerCase().replace(/[’']/g, "'").replace(/[.,!?]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function renderDictation() {
+  dictSolved = 0;
+  dictMistakes = 0;
+  dictLettersShown = {};
+  document.getElementById('dict-score').textContent = '0';
+  const list = document.getElementById('dict-list');
+  list.innerHTML = '';
+  dictOrder = shuffle(dictData);
+
+  dictOrder.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'dict-card';
+    card.id = 'dict-card-' + idx;
+    card.innerHTML =
+      '<div class="dict-top">' +
+        '<span class="dict-badge">Sentence ' + (idx + 1) + ' of ' + dictOrder.length + '</span>' +
+        '<div class="dict-actions">' +
+          '<button class="btn-primary" onclick="speakDict(' + idx + ')">🔊 Listen</button>' +
+          '<button class="btn-outline" onclick="toggleDictHint(' + idx + ')">💡 Hint</button>' +
+          '<button class="btn-outline" onclick="revealDictLetter(' + idx + ')">+1 Letter</button>' +
+        '</div>' +
+      '</div>' +
+      '<input type="text" class="dict-input" id="dict-inp-' + idx + '" placeholder="Type what you hear..." autocomplete="off">' +
+      '<div class="dict-hint-box" id="dict-hint-' + idx + '">' + item.hint + '</div>';
+    list.appendChild(card);
+
+    const inp = card.querySelector('.dict-input');
+    inp.addEventListener('input', () => checkDict(idx, false));
+    inp.addEventListener('blur', () => checkDict(idx, true));
+  });
+}
+
+function speakDict(idx) { speakText(dictOrder[idx].text); }
+function toggleDictHint(idx) {
+  const box = document.getElementById('dict-hint-' + idx);
+  box.style.display = box.style.display === 'block' ? 'none' : 'block';
+}
+function revealDictLetter(idx) {
+  const inp = document.getElementById('dict-inp-' + idx);
+  if (inp.disabled) return;
+  const target = dictOrder[idx].text;
+  let pos = dictLettersShown[idx] || 0;
+  if (pos < target.length) {
+    pos++;
+    if (target[pos - 1] === ' ' && pos < target.length) pos++;
+    dictLettersShown[idx] = pos;
+    inp.value = target.slice(0, pos);
+    checkDict(idx, false);
+  }
+}
+
+function checkDict(idx, onBlur) {
+  const inp = document.getElementById('dict-inp-' + idx);
+  if (inp.disabled) return;
+  const val = cleanForCompare(inp.value);
+  const target = cleanForCompare(dictOrder[idx].text);
+  if (!val) { inp.classList.remove('wrong'); return; }
+  if (val === target) {
+    inp.value = dictOrder[idx].text;
+    inp.classList.remove('wrong');
+    inp.classList.add('correct');
+    inp.disabled = true;
+    document.getElementById('dict-card-' + idx).classList.add('solved');
+    dictSolved++;
+    document.getElementById('dict-score').textContent = dictSolved;
+    playSound('success');
+    if (dictSolved === dictOrder.length) {
+      const acc = Math.round((dictOrder.length / (dictOrder.length + dictMistakes)) * 100);
+      showCongrats('Dictation Complete!', 'Excellent listening skills across all workplace scenarios!', 'Accuracy: ' + acc + '% (' + dictMistakes + ' mistakes)');
+    }
+  } else if (onBlur) {
+    inp.classList.add('wrong');
+    dictMistakes++;
+    playSound('error');
+  }
+}
+function resetDictation() { renderDictation(); }
+
+// -------- Init --------
+renderSpot();
+renderGaps();
+renderConnectors();
+renderDictation();
+</script>
+</body>
+</html>
