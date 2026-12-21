@@ -296,7 +296,7 @@
 
     .pyramid-row-3 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 18px;
     }
 
@@ -733,7 +733,7 @@
       </div>
       <div class="hero-counters">
         <div class="counter-box">
-          <strong id="total-ex-stat">71</strong>
+          <strong id="total-ex-stat">72</strong>
           <span>Exercises</span>
         </div>
         <div class="counter-box">
@@ -770,7 +770,7 @@
               <div class="cat-card-sub">View the complete collection across every skill area</div>
             </div>
           </div>
-          <span class="cat-card-badge" id="badge-all">71 Activities</span>
+          <span class="cat-card-badge" id="badge-all">72 Activities</span>
         </button>
       </div>
 
@@ -799,7 +799,7 @@
         </button>
       </div>
 
-      <!-- Fila 3: 3 Títulos -->
+      <!-- Fila 3: 4 Títulos (2x2) -->
       <div class="pyramid-row-3">
         <button type="button" class="cat-card-btn" data-category="reading">
           <div class="cat-card-left">
@@ -823,6 +823,17 @@
           <span class="cat-card-badge" id="badge-listening">6</span>
         </button>
 
+        <button type="button" class="cat-card-btn" data-category="real-life">
+          <div class="cat-card-left">
+            <span class="cat-circle" style="--circle-bg: #7c3aed;">RL</span>
+            <div>
+              <div class="cat-card-title">Real Life Situations</div>
+              <div class="cat-card-sub">Authentic emails, workplace & everyday cases</div>
+            </div>
+          </div>
+          <span class="cat-card-badge" id="badge-real-life">1</span>
+        </button>
+
         <button type="button" class="cat-card-btn" data-category="writing">
           <div class="cat-card-left">
             <span class="cat-circle" style="--circle-bg: #0f766e;">WR</span>
@@ -841,7 +852,7 @@
     <section id="progress-panel">
       <div class="progress-header">
         <h2>My Progress</h2>
-        <div class="progress-summary" id="progress-summary">Completed: 0 / 71</div>
+        <div class="progress-summary" id="progress-summary">Completed: 0 / 72</div>
       </div>
       <div class="skills-list-grid" id="skills-grid"></div>
     </section>
@@ -944,6 +955,13 @@
             { id: "coldplay-paradise", title: "Paradise - Coldplay", url: "coldplay_paradise_exercise.html", tags: ["Listening", "Vocabulary"] },
             { id: "lose-control-teddy-swims", title: "Lose Control - Teddy Swims", url: "lose_control_teddy_swims.html", tags: ["Listening", "Vocabulary"] },
             { id: "yesterday-the-beatles", title: "Yesterday – The Beatles (Past Simple)", url: "yesterday_the_beatles.html", tags: ["Listening", "Vocabulary", "Grammar"], image: "beatles_1964.jpg" }
+          ]
+        },
+        {
+          id: "real-life",
+          name: "Real Life Situations",
+          exercises: [
+            { id: "delay-in-shipment", title: "Commercial Email: Delay in Shipment", url: "delay_in_shipment.html", tags: ["Real Life Situations", "Reading", "Grammar", "Listening"] }
           ]
         },
         {
