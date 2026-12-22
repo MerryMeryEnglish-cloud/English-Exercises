@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Mery English – Noun + Preposition Collocations (B1+ / B2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B2E59;
+      --navy-dark: #071F3D;
+      --turquoise: #15B7B4;
+      --turquoise-dark: #0E8E8B;
+      --yellow: #FFC329;
+      --yellow-soft: #FFF6DC;
+      --ivory: #F8F6EF;
+      --sky: #D9EEF4;
+      --sky-soft: #EDF7FA;
+      --white: #FFFFFF;
+      --text: #1E293B;
+      --muted: #526478;
+      --border: #CBE0E8;
+      --ok: #10B981;
+      --ok-bg: #ECFDF5;
+      --ok-text: #065F46;
+      --err: #EF4444;
+      --err-bg: #FEF2F2;
+      --err-text: #991B1B;
+      --shadow: 0 8px 24px rgba(11, 46, 89, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background: linear-gradient(180deg, var(--sky-soft) 0%, var(--ivory) 35%, var(--ivory) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 64px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #103F75 100%);
+      color: var(--white);
+      padding: 16px 24px;
+      box-shadow: 0 4px 18px rgba(11, 46, 89, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 3px solid var(--turquoise);
+      background: var(--white);
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 2px var(--yellow);
+    }
+
+    .logo-fallback {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 3px solid var(--turquoise);
+      box-shadow: 0 0 0 2px var(--yellow);
+      background: var(--ivory);
+      color: var(--navy);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.88rem;
+      color: var(--sky);
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .voice-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .voice-box select {
+      background: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .header-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-btn:hover {
+      background: var(--turquoise);
+      border-color: var(--turquoise);
+      transform: translateY(-1px);
+    }
+
+    /* Main */
+    main {
+      max-width: 1120px;
+      margin: 26px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero-banner {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-left: 8px solid var(--turquoise);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-banner h1 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 1.65rem;
+      margin-bottom: 4px;
+    }
+
+    .hero-banner p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .level-badge {
+      background: var(--yellow-soft);
+      color: var(--navy);
+      border: 2px solid var(--yellow);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--turquoise);
+      background: var(--sky-soft);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+      box-shadow: 0 6px 14px rgba(11, 46, 89, 0.2);
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+
+    /* Explanation Chart (Color-Coded like Reference Sheet) */
+    .intro-note {
+      background: var(--sky-soft);
+      border: 1.5px solid var(--turquoise);
+      border-left: 6px solid var(--navy);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+    .intro-note p { margin-bottom: 8px; }
+    .intro-note p:last-child { margin-bottom: 0; }
+    .tip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .tip-pill {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+    }
+    .tip-pill strong { color: var(--navy); }
+
+    .colloc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .colloc-card {
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--card-color);
+      box-shadow: 0 4px 14px rgba(11, 46, 89, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .colloc-header {
+      background: var(--card-color);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .colloc-header .mini-audio {
+      background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.5);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.78rem;
+      font-family: 'Nunito Sans', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .colloc-header .mini-audio:hover { background: rgba(255,255,255,0.36); }
+    .colloc-list {
+      list-style: none;
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .colloc-list li {
+      font-size: 0.9rem;
+      line-height: 1.38;
+      padding: 7px 9px;
+      background: var(--card-tint);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .colloc-list li:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .colloc-noun {
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .colloc-star {
+      color: #D93025;
+      font-weight: 900;
+      margin-right: 2px;
+    }
+    .colloc-star-yellow {
+      color: #D97706;
+      font-weight: 900;
+      margin-right: 2px;
+    }
+    .colloc-ex {
+      display: block;
+      font-style: italic;
+      color: #334155;
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+    .star-notes {
+      background: var(--yellow-soft);
+      border: 1.5px solid var(--yellow);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 0.92rem;
+      color: var(--navy);
+    }
+    .star-notes p { margin-bottom: 8px; }
+    .star-notes p:last-child { margin-bottom: 0; }
+
+    /* Progress Bar */
+    .progress-bar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--sky-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.92rem;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: var(--white);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--turquoise), var(--ok));
+      transition: width 0.3s ease;
+    }
+
+    /* Exercise Cards */
+    .ex-item {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .ex-item.correct { border-color: var(--ok); background: var(--ok-bg); }
+    .ex-item.wrong { border-color: var(--err); background: var(--err-bg); animation: shake 0.3s ease; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .ex-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .item-badge {
+      background: var(--sky);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .ex-sentence {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.7;
+    }
+
+    /* Multiple Choice */
+    .mc-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .mc-btn {
+      background: var(--ivory);
+      color: var(--navy);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mc-btn:hover:not(:disabled) { border-color: var(--turquoise); background: var(--sky-soft); }
+    .mc-btn.correct { background: var(--ok); color: var(--white); border-color: var(--ok); }
+    .mc-btn.wrong { background: var(--err); color: var(--white); border-color: var(--err); }
+
+    /* Sticky Word Bank */
+    .word-bank {
+      position: sticky;
+      top: 90px;
+      z-index: 40;
+      background: var(--ivory);
+      border: 2px solid var(--turquoise);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 16px rgba(11, 46, 89, 0.12);
+    }
+
+    .word-bank-label {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .chip {
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: grab;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover:not(.used) { background: var(--yellow-soft); border-color: var(--turquoise); }
+    .chip.used { text-decoration: line-through; opacity: 0.4; cursor: default; background: #E2E8F0; border-color: #94A3B8; }
+
+    .gap-input {
+      border: 2px dashed var(--turquoise);
+      background: var(--ivory);
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 800;
+      min-width: 90px;
+      max-width: 130px;
+      text-align: center;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .gap-input:focus { border-style: solid; border-color: var(--navy); background: var(--white); }
+    .gap-input.correct { border: 2px solid var(--ok); background: #D1FAE5; color: var(--ok-text); }
+    .gap-input.wrong { border: 2px solid var(--err); background: #FEE2E2; color: var(--err-text); }
+
+    /* Story Text Completion */
+    .story-box {
+      background: var(--ivory);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      font-size: 1.03rem;
+      line-height: 2.1;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+
+    .story-box p { margin-bottom: 16px; }
+    .story-box p:last-child { margin-bottom: 0; }
+
+    .story-gap-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      vertical-align: middle;
+    }
+
+    .story-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--white);
+      background: var(--navy);
+      border-radius: 999px;
+      padding: 1px 6px;
+      line-height: 1.2;
+    }
+
+    .story-input {
+      border: 2px dashed var(--turquoise);
+      background: var(--white);
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 2px 6px;
+      width: 90px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+    }
+
+    .story-input.active-gap { border-style: solid; border-color: var(--navy); background: var(--yellow-soft); }
+    .story-input.correct { border: 2px solid var(--ok); background: #D1FAE5; color: var(--ok-text); }
+    .story-input.wrong { border: 2px solid var(--err); background: #FEE2E2; color: var(--err-text); }
+
+    .active-helper-bar {
+      background: var(--sky-soft);
+      border: 2px solid var(--turquoise);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hint-btn, .letter-btn, .listen-btn, .listen-unlocked-btn {
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hint-btn { background: var(--yellow-soft); color: var(--navy); border: 1.5px solid var(--yellow); }
+    .hint-btn:hover { background: var(--yellow); }
+
+    .letter-btn { background: var(--sky); color: var(--navy); border: 1.5px solid var(--turquoise); }
+    .letter-btn:hover { background: var(--turquoise); color: var(--white); }
+
+    .listen-btn, .listen-unlocked-btn { background: var(--turquoise); color: var(--white); border: 1.5px solid var(--turquoise-dark); }
+    .listen-btn:hover, .listen-unlocked-btn:hover { background: var(--navy); border-color: var(--navy); }
+
+    .hint-banner {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 13px;
+      background: var(--yellow-soft);
+      border-left: 4px solid var(--yellow);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--navy);
+      width: 100%;
+    }
+
+    .hint-banner.show { display: block; }
+
+    /* Dictation */
+    .dict-input {
+      width: 100%;
+      border: 2px solid var(--border);
+      background: var(--ivory);
+      color: var(--navy);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 10px;
+      outline: none;
+    }
+
+    .dict-input:focus { border-color: var(--navy); background: var(--white); }
+    .dict-input.correct { border-color: var(--ok); background: #D1FAE5; color: var(--ok-text); }
+    .dict-input.wrong { border-color: var(--err); background: #FEE2E2; color: var(--err-text); }
+
+    /* Footer Buttons */
+    .tab-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--border);
+    }
+
+    .btn-reset {
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover { background: var(--ivory); }
+
+    .btn-next {
+      background: var(--turquoise);
+      color: var(--white);
+      border: 2px solid var(--turquoise);
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-next:hover { background: var(--navy); border-color: var(--navy); }
+
+    /* Modals */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 46, 89, 0.65);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal-box {
+      background: var(--white);
+      border: 3px solid var(--turquoise);
+      border-radius: 22px;
+      max-width: 560px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(11, 46, 89, 0.3);
+      position: relative;
+      z-index: 510;
+    }
+
+    .modal-box h2 { font-family: 'Fredoka', sans-serif; color: var(--navy); font-size: 1.65rem; margin-bottom: 10px; }
+    .modal-box p, .modal-box li { font-size: 0.95rem; color: var(--text); margin-bottom: 8px; }
+    .modal-box ul { text-align: left; padding-left: 20px; margin: 12px 0 18px; }
+
+    .metric-pill {
+      display: inline-block;
+      background: var(--yellow-soft);
+      border: 2px solid var(--yellow);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      margin: 10px 0 16px;
+    }
+
+    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 490; }
+
+    @media (max-width: 640px) {
+      .header-controls { justify-content: flex-start; margin-left: 0; }
+      .word-bank { top: 0; position: static; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+        <div id="logoFallback" class="logo-fallback">MME</div>
+        <div>
+          <div class="brand-title">Merry Mery English</div>
+          <div class="brand-sub">Interactive Grammar &amp; Listening &bull; Noun + Preposition Collocations</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="voice-box">
+          <span>🎙️ Voice:</span>
+          <select id="voiceSelect" aria-label="Voice Accent Selector">
+            <option value="en-GB-female">British Female (UK)</option>
+            <option value="en-GB-male">British Male (UK)</option>
+            <option value="en-US-female">American Female (US)</option>
+            <option value="en-US-male">American Male (US)</option>
+          </select>
+        </div>
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="header-btn">📖 Dictionary</a>
+        <button type="button" class="header-btn" onclick="openHelpModal()">❓ Help</button>
+        <a href="index.html" class="header-btn">🏠 Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-banner">
+      <div>
+        <h1>Noun + Preposition Collocations</h1>
+        <p>Master dependent prepositions in context with multiple choice, drag &amp; drop, Lucía&rsquo;s London story, and fresh dictation practice.</p>
+      </div>
+      <span class="level-badge">Level: B1+ / B2</span>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="explanation" onclick="switchTab('explanation')">📘 Explanation</button>
+      <button type="button" class="tab-btn" data-tab="mc" onclick="switchTab('mc')">✅ Multiple Choice</button>
+      <button type="button" class="tab-btn" data-tab="dragdrop" onclick="switchTab('dragdrop')">🧩 Fill in the Gaps (Drag &amp; Drop)</button>
+      <button type="button" class="tab-btn" data-tab="story" onclick="switchTab('story')">📖 Complete the Text</button>
+      <button type="button" class="tab-btn" data-tab="dictation" onclick="switchTab('dictation')">🎧 Dictation Practice</button>
+    </nav>
+
+    <!-- TAB 0: EXPLANATION -->
+    <section id="tab-explanation" class="tab-panel active">
+      <div class="section-card">
+        <h2 class="section-title">📘 50 Common Noun + Preposition Collocations</h2>
+        <p class="section-desc">Some nouns often need a specific dependent preposition. Click any word box to hear the example sentence, or use the button in each coloured header to listen to the whole group.</p>
+
+        <div class="intro-note">
+          <p><strong>Tip:</strong> When you are unsure which preposition follows a noun, check if you know a related <strong>adjective</strong> or <strong>verb</strong> — they very often use the exact same preposition:</p>
+          <div class="tip-grid">
+            <div class="tip-pill"><strong>Adjective:</strong> Joe had a <em>successful</em> career <strong>in</strong> the army.</div>
+            <div class="tip-pill"><strong>Verb:</strong> He <em>succeeded</em> <strong>in</strong> fixing the tap.</div>
+            <div class="tip-pill"><strong>Noun:</strong> I wished him <em>success</em> <strong>in</strong> his new job.</div>
+          </div>
+        </div>
+
+        <div class="colloc-grid" id="collocGrid"></div>
+
+        <div class="star-notes">
+          <p><span class="colloc-star">*</span> <strong>Context matters (different meaning):</strong> Some nouns take more than one preposition depending on context. For example, <em>argument <strong>with</strong></em> refers to a person (<em>&ldquo;John had an argument with Tom.&rdquo;</em>), while <em>argument <strong>about</strong></em> refers to the topic (<em>&ldquo;We had an argument about my study habits.&rdquo;</em>).</p>
+          <p><span class="colloc-star-yellow">*</span> <strong>Similar meaning:</strong> Some nouns can use either preposition with the same meaning: <em>&ldquo;I read an article <strong>about</strong> the war.&rdquo;</em> / <em>&ldquo;I read an article <strong>on</strong> climate change.&rdquo;</em></p>
+        </div>
+
+        <div class="tab-footer">
+          <span></span>
+          <button type="button" class="btn-next" onclick="switchTab('mc')">Next: Multiple Choice ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: MULTIPLE CHOICE -->
+    <section id="tab-mc" class="tab-panel">
+      <div class="section-card">
+        <h2 class="section-title">✅ Multiple Choice</h2>
+        <p class="section-desc">Choose the correct dependent preposition for each sentence. Feedback is immediate! The <strong>Listen</strong> button unlocks after you answer correctly.</p>
+
+        <div class="progress-bar-wrap">
+          <span id="mcProgressText">0 / 12 completed</span>
+          <div class="progress-track"><div id="mcProgressFill" class="progress-fill"></div></div>
+        </div>
+
+        <div id="mcContainer"></div>
+
+        <div class="tab-footer">
+          <button type="button" class="btn-reset" onclick="resetMC()">🔄 Reset &amp; Shuffle</button>
+          <button type="button" class="btn-next" onclick="switchTab('dragdrop')">Next: Drag &amp; Drop ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DRAG & DROP -->
+    <section id="tab-dragdrop" class="tab-panel">
+      <div class="section-card">
+        <h2 class="section-title">🧩 Fill in the Gaps (Drag &amp; Drop)</h2>
+        <p class="section-desc">Drag a preposition from the bank (or click a blank, then click a chip). Repeated prepositions have their own individual chip. Feedback is instant!</p>
+
+        <div class="progress-bar-wrap">
+          <span id="ddProgressText">0 / 12 completed</span>
+          <div class="progress-track"><div id="ddProgressFill" class="progress-fill"></div></div>
+        </div>
+
+        <div class="word-bank">
+          <div class="word-bank-label">
+            <span>Word Bank (drag or click):</span>
+            <span style="font-size:0.82rem; color:var(--muted);">Repeated words are crossed off one by one</span>
+          </div>
+          <div class="chips-wrap" id="ddWordBank"></div>
+        </div>
+
+        <div id="ddContainer"></div>
+
+        <div class="tab-footer">
+          <button type="button" class="btn-reset" onclick="resetDragDrop()">🔄 Reset &amp; Shuffle</button>
+          <button type="button" class="btn-next" onclick="switchTab('story')">Next: Complete the Text ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: COMPLETE THE TEXT (27 GAPS) -->
+    <section id="tab-story" class="tab-panel">
+      <div class="section-card">
+        <h2 class="section-title">📖 Complete the Text: Lucía&rsquo;s Move to London</h2>
+        <p class="section-desc">Complete the text with the correct preposition: <strong>about, between, for, in, of, on, to</strong> or <strong>with</strong>. Click any blank to activate the <strong>Hint</strong> and <strong>+1 Letter</strong> tools below.</p>
+
+        <div class="progress-bar-wrap">
+          <span id="storyProgressText">0 / 27 completed</span>
+          <div class="progress-track"><div id="storyProgressFill" class="progress-fill"></div></div>
+        </div>
+
+        <div class="active-helper-bar">
+          <div>
+            <strong id="activeGapLabel" style="color:var(--navy);">Active Gap: (1)</strong>
+            <span style="font-size:0.88rem; color:var(--muted); margin-left:6px;">Use a related verb clue or reveal one letter.</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="hint-btn" onclick="showStoryHint()">💡 Hint</button>
+            <button type="button" class="letter-btn" onclick="revealStoryLetter()">+1 Letter</button>
+          </div>
+          <div id="storyHintBanner" class="hint-banner"></div>
+        </div>
+
+        <div class="story-box" id="storyBox"></div>
+
+        <div class="tab-footer">
+          <button type="button" class="btn-reset" onclick="resetStory()">🔄 Reset Text</button>
+          <button type="button" class="btn-next" onclick="switchTab('dictation')">Next: Dictation Practice ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DICTATION PRACTICE -->
+    <section id="tab-dictation" class="tab-panel">
+      <div class="section-card">
+        <h2 class="section-title">🎧 Dictation Practice</h2>
+        <p class="section-desc">Listen to each brand-new sentence (different from the story above) and type exactly what you hear. Use <strong>Hint</strong> or <strong>+1 Letter</strong> if you get stuck!</p>
+
+        <div class="progress-bar-wrap">
+          <span id="dictProgressText">0 / 10 completed</span>
+          <div class="progress-track"><div id="dictProgressFill" class="progress-fill"></div></div>
+        </div>
+
+        <div id="dictContainer"></div>
+
+        <div class="tab-footer">
+          <button type="button" class="btn-reset" onclick="resetDictation()">🔄 Reset &amp; Shuffle</button>
+          <button type="button" class="btn-next" onclick="switchTab('explanation')">Back to Explanation ↺</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- HELP MODAL -->
+  <div id="helpModal" class="modal-overlay" onclick="if(event.target===this) closeHelpModal()">
+    <div class="modal-box">
+      <h2>❓ How to Use This Activity</h2>
+      <ul>
+        <li><strong>Voice Selector:</strong> Pick British or American, female or male voice in the top bar.</li>
+        <li><strong>Multiple Choice &amp; Drag &amp; Drop:</strong> Answers are checked automatically with sound feedback. Audio unlocks after solving each item.</li>
+        <li><strong>Complete the Text:</strong> Click any numbered gap (1–27) and type the preposition. The <em>Hint</em> button shows a related verb/expression that works in a similar way without giving away the preposition. Use <em>+1 Letter</em> to reveal one character at a time.</li>
+        <li><strong>Dictation Practice:</strong> Listen carefully to 10 fresh sentences and type them in full. Punctuation and capital letters are normalized automatically.</li>
+      </ul>
+      <button type="button" class="btn-next" onclick="closeHelpModal()">Got it!</button>
+    </div>
+  </div>
+
+  <!-- CONGRATS MODAL -->
+  <div id="congratsModal" class="modal-overlay" onclick="if(event.target===this) closeCongratsModal()">
+    <div class="modal-box">
+      <div style="font-size:2.6rem; margin-bottom:6px;">🎉</div>
+      <h2 id="congratsTitle">Excellent Work!</h2>
+      <p id="congratsMsg">You completed all the items in this section.</p>
+      <div class="metric-pill" id="congratsMetric">100% Accuracy</div>
+      <br>
+      <button type="button" class="btn-next" onclick="closeCongratsModal()">Continue Learning</button>
+    </div>
+  </div>
+
+  <script>
+    // ---------- AUDIO (Web Speech API) ----------
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const val = document.getElementById('voiceSelect').value;
+      const isUK = val.startsWith('en-GB');
+      const isFemale = val.endsWith('female');
+      utter.lang = isUK ? 'en-GB' : 'en-US';
+      utter.rate = 0.92;
+      utter.pitch = isFemale ? 1.08 : 0.85;
+
+      const voices = window.speechSynthesis.getVoices();
+      const prefix = isUK ? 'en-GB' : 'en-US';
+      const matching = voices.filter(v => v.lang.replace('_', '-').startsWith(prefix));
+      if (matching.length > 0) {
+        const pick = matching.find(v => {
+          const n = v.name.toLowerCase();
+          return isFemale
+            ? (n.includes('female') || n.includes('samantha') || n.includes('serena') || n.includes('kate') || n.includes('zira') || n.includes('google uk english female'))
+            : (n.includes('male') || n.includes('daniel') || n.includes('oliver') || n.includes('david') || n.includes('alex') || n.includes('google uk english male'));
+        }) || matching[0];
+        utter.voice = pick;
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // ---------- FEEDBACK SOUNDS ----------
+    function playSound(type) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.08);
+          osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.35);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.setValueAtTime(170, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.1, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.25);
+        }
+      } catch (e) {}
+    }
+
+    // ---------- CONFETTI ----------
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#0B2E59', '#15B7B4', '#FFC329', '#10B981', '#D9EEF4'];
+      const pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        r: Math.random() * 7 + 4,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 4 + 2.5,
+        vx: (Math.random() - 0.5) * 3,
+        rot: Math.random() * 360
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.4);
+          ctx.restore();
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += 4;
+        });
+        frames++;
+        if (frames < 130) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // ---------- HELPERS ----------
+    function openHelpModal() { document.getElementById('helpModal').classList.add('show'); }
+    function closeHelpModal() { document.getElementById('helpModal').classList.remove('show'); }
+    function openCongratsModal(title, msg, metric) {
+      document.getElementById('congratsTitle').textContent = title;
+      document.getElementById('congratsMsg').textContent = msg;
+      document.getElementById('congratsMetric').textContent = metric;
+      document.getElementById('congratsModal').classList.add('show');
+      launchConfetti();
+    }
+    function closeCongratsModal() { document.getElementById('congratsModal').classList.remove('show'); }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function normalizeText(str) {
+      return str.toLowerCase().replace(/[.,!?;:'"\u2019\u201c\u201d]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    // ---------- TAB 1: MULTIPLE CHOICE ----------
+    const MC_ITEMS = [
+      { sentence: 'Sadly, there is still no cure _____ this rare disease.', options: ['for', 'of', 'to', 'with'], answer: 'for', full: 'Sadly, there is still no cure for this rare disease.' },
+      { sentence: 'I have a dentist appointment _____ Dr. Evans at four.', options: ['to', 'with', 'for', 'about'], answer: 'with', full: 'I have a dentist appointment with Dr. Evans at four.' },
+      { sentence: 'His addiction _____ video games is affecting his sleep.', options: ['for', 'of', 'to', 'in'], answer: 'to', full: 'His addiction to video games is affecting his sleep.' },
+      { sentence: 'The lack _____ rain has damaged many local farms.', options: ['of', 'in', 'for', 'about'], answer: 'of', full: 'The lack of rain has damaged many local farms.' },
+      { sentence: 'We had a heated argument _____ our travel budget.', options: ['with', 'about', 'for', 'between'], answer: 'about', full: 'We had a heated argument about our travel budget.' },
+      { sentence: 'The bond _____ the two sisters grew stronger over the years.', options: ['with', 'among', 'between', 'for'], answer: 'between', full: 'The bond between the two sisters grew stronger over the years.' },
+      { sentence: 'There has been a sharp increase _____ energy prices.', options: ['of', 'in', 'on', 'for'], answer: 'in', full: 'There has been a sharp increase in energy prices.' },
+      { sentence: 'I listened to a fascinating debate _____ artificial intelligence.', options: ['on', 'in', 'to', 'with'], answer: 'on', full: 'I listened to a fascinating debate on artificial intelligence.' },
+      { sentence: 'He made a promise _____ his parents that he would call daily.', options: ['for', 'with', 'to', 'of'], answer: 'to', full: 'He made a promise to his parents that he would call daily.' },
+      { sentence: 'She has very little respect _____ dishonest politicians.', options: ['for', 'of', 'to', 'with'], answer: 'for', full: 'She has very little respect for dishonest politicians.' },
+      { sentence: 'The patient had a severe reaction _____ the new medication.', options: ['with', 'to', 'of', 'for'], answer: 'to', full: 'The patient had a severe reaction to the new medication.' },
+      { sentence: 'There was a lot of confusion _____ the updated timetable.', options: ['about', 'between', 'of', 'to'], answer: 'about', full: 'There was a lot of confusion about the updated timetable.' }
+    ];
+
+    let mcOrder = [];
+    let mcSolved = new Set();
+    let mcErrors = 0;
+
+    function renderMC() {
+      mcOrder = shuffle(MC_ITEMS);
+      mcSolved = new Set();
+      mcErrors = 0;
+      const cont = document.getElementById('mcContainer');
+      cont.innerHTML = mcOrder.map((item, i) => `
+        <div class="ex-item" id="mc-card-${i}">
+          <div class="ex-header">
+            <span class="item-badge">Question ${i + 1} of ${mcOrder.length}</span>
+            <button type="button" class="listen-unlocked-btn" id="mc-listen-${i}" style="display:none;"
+              onclick='speakText(${JSON.stringify(item.full)})'>🔊 Listen</button>
+          </div>
+          <div class="ex-sentence">${item.sentence}</div>
+          <div class="mc-options">
+            ${shuffle(item.options).map(opt => `
+              <button type="button" class="mc-btn" onclick="checkMC(${i}, this, '${opt}', '${item.answer}')">${opt}</button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      updateMCProgress();
+    }
+
+    function checkMC(idx, btn, chosen, answer) {
+      if (mcSolved.has(idx)) return;
+      const card = document.getElementById('mc-card-' + idx);
+      if (chosen === answer) {
+        mcSolved.add(idx);
+        btn.classList.add('correct');
+        card.classList.add('correct');
+        card.querySelectorAll('.mc-btn').forEach(b => b.disabled = true);
+        document.getElementById('mc-listen-' + idx).style.display = 'inline-flex';
+        playSound('success');
+        updateMCProgress();
+        if (mcSolved.size === mcOrder.length) {
+          const acc = Math.max(0, Math.round((mcOrder.length / (mcOrder.length + mcErrors)) * 100));
+          openCongratsModal('Multiple Choice Complete!', mcErrors === 0 ? 'Flawless first try! Brilliant command of collocations.' : `Well done! You completed all 12 questions with ${mcErrors} mistake(s).`, `${acc}% Accuracy`);
+        }
+      } else {
+        mcErrors++;
+        btn.classList.add('wrong');
+        btn.disabled = true;
+        card.classList.add('wrong');
+        playSound('error');
+        setTimeout(() => card.classList.remove('wrong'), 350);
+      }
+    }
+
+    function updateMCProgress() {
+      const done = mcSolved.size;
+      const total = mcOrder.length;
+      document.getElementById('mcProgressText').textContent = `${done} / ${total} completed`;
+      document.getElementById('mcProgressFill').style.width = `${(done / total) * 100}%`;
+    }
+
+    function resetMC() { renderMC(); }
+
+    // ---------- TAB 2: DRAG & DROP ----------
+    const DD_ITEMS = [
+      { before: 'The cause', after: 'the factory fire is still unknown.', answer: 'of', full: 'The cause of the factory fire is still unknown.' },
+      { before: 'I have no use', after: 'an old printer that never works.', answer: 'for', full: 'I have no use for an old printer that never works.' },
+      { before: 'Sam is in trouble', after: 'his manager for arriving late.', answer: 'with', full: 'Sam is in trouble with his manager for arriving late.' },
+      { before: 'There was a sudden decrease', after: 'online sales last month.', answer: 'in', full: 'There was a sudden decrease in online sales last month.' },
+      { before: 'She told us a hilarious story', after: 'her trip to Iceland.', answer: 'about', full: 'She told us a hilarious story about her trip to Iceland.' },
+      { before: 'What is the distance', after: 'Madrid and Barcelona?', answer: 'between', full: 'What is the distance between Madrid and Barcelona?' },
+      { before: 'Can you share your recipe', after: 'that lemon cake?', answer: 'for', full: 'Can you share your recipe for that lemon cake?' },
+      { before: 'He has little chance', after: 'winning without more practice.', answer: 'of', full: 'He has little chance of winning without more practice.' },
+      { before: 'They were worried by the change', after: 'his attitude.', answer: 'in', full: 'They were worried by the change in his attitude.' },
+      { before: 'We missed our connection', after: 'the two international flights.', answer: 'between', full: 'We missed our connection between the two international flights.' },
+      { before: 'The panel held a lively discussion', after: 'renewable energy.', answer: 'about', full: 'The panel held a lively discussion about renewable energy.' },
+      { before: 'What is the matter', after: 'your laptop today?', answer: 'with', full: 'What is the matter with your laptop today?' }
+    ];
+
+    let ddOrder = [];
+    let ddSolved = new Set();
+    let ddErrors = 0;
+    let ddActiveInput = null;
+
+    function renderDragDrop() {
+      ddOrder = shuffle(DD_ITEMS);
+      ddSolved = new Set();
+      ddErrors = 0;
+      ddActiveInput = null;
+
+      const bank = document.getElementById('ddWordBank');
+      const chips = shuffle(DD_ITEMS.map((item, idx) => ({ word: item.answer, chipId: 'dd-chip-' + idx })));
+      bank.innerHTML = chips.map(ch => `
+        <span class="chip" draggable="true" id="${ch.chipId}" data-word="${ch.word}"
+          ondragstart="handleDDDragStart(event)" onclick="handleDDChipClick(event)">${ch.word}</span>
+      `).join('');
+
+      const cont = document.getElementById('ddContainer');
+      cont.innerHTML = ddOrder.map((item, i) => `
+        <div class="ex-item" id="dd-card-${i}">
+          <div class="ex-header">
+            <span class="item-badge">Sentence ${i + 1} of ${ddOrder.length}</span>
+            <button type="button" class="listen-unlocked-btn" id="dd-listen-${i}" style="display:none;"
+              onclick='speakText(${JSON.stringify(item.full)})'>🔊 Listen</button>
+          </div>
+          <div class="ex-sentence">
+            ${item.before}
+            <input type="text" class="gap-input" id="dd-input-${i}" data-index="${i}" data-answer="${item.answer}"
+              placeholder="..." autocomplete="off"
+              onfocus="ddActiveInput=this"
+              ondragover="event.preventDefault()"
+              ondrop="handleDDDrop(event, ${i})"
+              oninput="checkDD(${i}, this.value, null, false)"
+              onblur="if(this.value.trim() && !ddSolved.has(${i})) checkDD(${i}, this.value, null, true)">
+            ${item.after}
+          </div>
+        </div>
+      `).join('');
+      updateDDProgress();
+    }
+
+    function handleDDDragStart(e) { e.dataTransfer.setData('text/plain', e.target.id); }
+
+    function handleDDDrop(e, idx) {
+      e.preventDefault();
+      if (ddSolved.has(idx)) return;
+      const chipId = e.dataTransfer.getData('text/plain');
+      const chip = document.getElementById(chipId);
+      if (!chip || chip.classList.contains('used')) return;
+      const input = document.getElementById('dd-input-' + idx);
+      input.value = chip.dataset.word;
+      checkDD(idx, chip.dataset.word, chipId, true);
+    }
+
+    function handleDDChipClick(e) {
+      const chip = e.target;
+      if (chip.classList.contains('used')) return;
+      let target = ddActiveInput;
+      if (!target || target.disabled) {
+        for (let i = 0; i < ddOrder.length; i++) {
+          if (!ddSolved.has(i)) { target = document.getElementById('dd-input-' + i); break; }
+        }
+      }
+      if (!target) return;
+      const idx = parseInt(target.dataset.index, 10);
+      target.value = chip.dataset.word;
+      checkDD(idx, chip.dataset.word, chip.id, true);
+    }
+
+    function checkDD(idx, val, chipId, penalizeWrong) {
+      if (ddSolved.has(idx)) return;
+      const input = document.getElementById('dd-input-' + idx);
+      const card = document.getElementById('dd-card-' + idx);
+      const expected = input.dataset.answer.toLowerCase();
+      const typed = val.trim().toLowerCase();
+
+      if (typed === expected) {
+        ddSolved.add(idx);
+        input.value = input.dataset.answer;
+        input.disabled = true;
+        input.classList.remove('wrong');
+        input.classList.add('correct');
+        card.classList.add('correct');
+        document.getElementById('dd-listen-' + idx).style.display = 'inline-flex';
+        if (chipId) {
+          const ch = document.getElementById(chipId);
+          if (ch) ch.classList.add('used');
+        } else {
+          const matchChip = Array.from(document.querySelectorAll('#ddWordBank .chip:not(.used)'))
+            .find(c => c.dataset.word.toLowerCase() === expected);
+          if (matchChip) matchChip.classList.add('used');
+        }
+        playSound('success');
+        updateDDProgress();
+        if (ddSolved.size === ddOrder.length) {
+          const acc = Math.max(0, Math.round((ddOrder.length / (ddOrder.length + ddErrors)) * 100));
+          openCongratsModal('Drag & Drop Complete!', ddErrors === 0 ? 'Flawless first try! Great intuition with prepositions.' : `Nice work! Completed with ${ddErrors} mistake(s).`, `${acc}% Accuracy`);
+        }
+      } else if (penalizeWrong && typed.length > 0) {
+        ddErrors++;
+        input.classList.add('wrong');
+        card.classList.add('wrong');
+        playSound('error');
+        setTimeout(() => card.classList.remove('wrong'), 350);
+      } else {
+        input.classList.remove('wrong');
+      }
+    }
+
+    function updateDDProgress() {
+      const done = ddSolved.size;
+      const total = ddOrder.length;
+      document.getElementById('ddProgressText').textContent = `${done} / ${total} completed`;
+      document.getElementById('ddProgressFill').style.width = `${(done / total) * 100}%`;
+    }
+
+    function resetDragDrop() { renderDragDrop(); }
+
+    // ---------- TAB 3: COMPLETE THE TEXT (27 GAPS) ----------
+    // Verbs/hints deliberately avoid revealing the preposition!
+    const STORY_GAPS = {
+      1:  { answers: ['in'], hint: 'Related verb pattern: to be interested / to participate (think of a hobby or field you enter).' },
+      2:  { answers: ['to'], hint: 'Related verb: to invite someone (direction toward an event or course).' },
+      3:  { answers: ['of'], hint: 'Think of taking full use/possession of a chance or opportunity.' },
+      4:  { answers: ['about'], hint: 'Related verb: to talk / to chat (pointing to the topic).' },
+      5:  { answers: ['of'], hint: 'Used to link a price or amount with the noun that follows (the price ___ something).' },
+      6:  { answers: ['on'], hint: 'Related verb: to agree (used when stating the specific matter or issue settled).' },
+      7:  { answers: ['with'], hint: 'Think of struggling or dealing closely alongside a challenge or tool.' },
+      8:  { answers: ['with'], hint: 'Related verb: to communicate or stay connected (always paired with a person).' },
+      9:  { answers: ['in'], hint: 'Related verb: to rise / to increase (used to name the area where numbers change).' },
+      10: { answers: ['for'], hint: 'Related verb: to ask / to look (expressing what people want or request).' },
+      11: { answers: ['for'], hint: 'Think of saving space intended to fit someone or something.' },
+      12: { answers: ['between'], hint: 'Related verb: to distinguish / to compare two distinct things.' },
+      13: { answers: ['with'], hint: 'Related verb: to get along or connect (linking people together).' },
+      14: { answers: ['to'], hint: 'Related verb: to listen / to direct your focus toward someone.' },
+      15: { answers: ['on'], hint: 'Related verb: to focus / to report (common for formal texts about a specific subject).' },
+      16: { answers: ['about', 'on'], hint: 'Related verb: to write / to read (two valid choices introducing the topic of a text).' },
+      17: { answers: ['of'], hint: 'Shows what a picture or image depicts (possessive/descriptive link).' },
+      18: { answers: ['between'], hint: 'Related verb: to connect two separate elements or factors.' },
+      19: { answers: ['to'], hint: 'Related verb: to threaten (showing the direction of danger toward someone).' },
+      20: { answers: ['to'], hint: 'Related verb: to respond / to resolve (pointing toward the problem itself).' },
+      21: { answers: ['for'], hint: 'Related verb: to call (expressing urgency or necessity requesting change).' },
+      22: { answers: ['on'], hint: 'Related verb: to crack down (commonly used for official restrictions covering an item).' },
+      23: { answers: ['about', 'on'], hint: 'Related verb: to inform / to write (two valid options pointing to the topic).' },
+      24: { answers: ['of'], hint: 'Related adjective: possible (links the noun to the event that might happen).' },
+      25: { answers: ['on', 'about'], hint: 'Related verb: to decide (two valid options introducing the choice being made).' },
+      26: { answers: ['in'], hint: 'Related verb: to believe / to trust (used before someone or something you have faith in).' },
+      27: { answers: ['about'], hint: 'Related verb: to worry (pointing to the topic causing anxiety).' }
+    };
+
+    const STORY_PARAGRAPHS = [
+      `When Lucía moved to London last September, she didn’t realise how much her life was going to change. She had always had a strong interest {1} photography, so when she received an invitation {2} a three-month course at a well-known art school, she decided to take advantage {3} the opportunity. It wasn’t an easy choice. She had a long conversation {4} it with her parents, who were worried because the cost {5} living in London is extremely high. In the end, they reached an agreement {6} the matter: her parents would pay for the course, and Lucía would find a part-time job.`,
+      `The first few weeks were hard. She had difficulty {7} the language, especially when people spoke quickly, and she had very little contact {8} her old friends because of the time difference. Finding somewhere to live was another problem. There has been a sharp rise {9} rents, and the demand {10} cheap flats is huge. Luckily, a classmate called Priya told her that there was room {11} one more person in her house. There is a big difference {12} living alone and sharing a house, but Lucía soon had a great relationship {13} her new flatmates.`,
+      `At school, Lucía had to pay close attention {14} her teachers, who expected a lot from their students. For her final project, she chose to write a report {15} pollution in the city. She read every article {16} the subject that she could find and took hundreds of photos {17} rivers, streets and parks. She wanted to show the link {18} traffic and health problems, and to explain why dirty air is a serious threat {19} children. Although there is no easy solution {20} this problem, she believes there is an urgent need {21} change. For example, she would like to see a ban {22} cars in the city centre.`,
+      `Her hard work paid off. The project was a great success, and a local magazine asked her for more information {23} it. Now there is a possibility {24} a job there. Lucía still hasn’t made a final decision {25} whether to stay, but one thing is clear: her belief {26} herself has grown enormously. Her only concern {27} the future is how to tell her mother that she might not be home for a long time!`
+    ];
+
+    let activeStoryGap = 1;
+    let storySolved = new Set();
+    let storyErrors = 0;
+
+    function renderStory() {
+      storySolved = new Set();
+      storyErrors = 0;
+      activeStoryGap = 1;
+      document.getElementById('storyHintBanner').classList.remove('show');
+
+      const box = document.getElementById('storyBox');
+      box.innerHTML = STORY_PARAGRAPHS.map(p => {
+        const replaced = p.replace(/\{(\d+)\}/g, (_, numStr) => {
+          const n = parseInt(numStr, 10);
+          return `<span class="story-gap-wrap"><span class="story-num">${n}</span><input type="text" class="story-input" id="story-gap-${n}" data-gap="${n}" autocomplete="off" onfocus="setActiveStoryGap(${n})" oninput="checkStoryGap(${n}, this.value, false)" onblur="if(this.value.trim() && !storySolved.has(${n})) checkStoryGap(${n}, this.value, true)"></span>`;
+        });
+        return `<p>${replaced}</p>`;
+      }).join('');
+      setActiveStoryGap(1);
+      updateStoryProgress();
+    }
+
+    function setActiveStoryGap(n) {
+      activeStoryGap = n;
+      document.querySelectorAll('.story-input').forEach(inp => inp.classList.remove('active-gap'));
+      const el = document.getElementById('story-gap-' + n);
+      if (el && !el.disabled) el.classList.add('active-gap');
+      document.getElementById('activeGapLabel').textContent = `Active Gap: (${n})`;
+      document.getElementById('storyHintBanner').classList.remove('show');
+    }
+
+    function showStoryHint() {
+      const info = STORY_GAPS[activeStoryGap];
+      if (!info) return;
+      const banner = document.getElementById('storyHintBanner');
+      banner.innerHTML = `<strong>Clue for Gap (${activeStoryGap}):</strong> ${info.hint}`;
+      banner.classList.add('show');
+    }
+
+    function revealStoryLetter() {
+      if (storySolved.has(activeStoryGap)) return;
+      const input = document.getElementById('story-gap-' + activeStoryGap);
+      if (!input) return;
+      const target = STORY_GAPS[activeStoryGap].answers[0];
+      const current = input.value.trim().toLowerCase();
+      let nextLen = 1;
+      if (target.startsWith(current)) nextLen = Math.min(target.length, current.length + 1);
+      input.value = target.slice(0, nextLen);
+      input.focus();
+      checkStoryGap(activeStoryGap, input.value, false);
+    }
+
+    function checkStoryGap(n, val, penalizeWrong) {
+      if (storySolved.has(n)) return;
+      const input = document.getElementById('story-gap-' + n);
+      const typed = val.trim().toLowerCase();
+      const accepted = STORY_GAPS[n].answers;
+
+      if (accepted.includes(typed)) {
+        storySolved.add(n);
+        input.value = typed;
+        input.disabled = true;
+        input.classList.remove('wrong', 'active-gap');
+        input.classList.add('correct');
+        playSound('success');
+        updateStoryProgress();
+        if (storySolved.size === 27) {
+          const acc = Math.max(0, Math.round((27 / (27 + storyErrors)) * 100));
+          openCongratsModal('Text Complete!', storyErrors === 0 ? 'Flawless first try! You mastered all 27 collocations.' : `Great persistence! All 27 gaps solved with ${storyErrors} mistake(s).`, `${acc}% Accuracy`);
+        } else {
+          // Move active highlight to next unsolved gap
+          for (let k = n + 1; k <= 27; k++) {
+            if (!storySolved.has(k)) { setActiveStoryGap(k); break; }
+          }
+        }
+      } else if (penalizeWrong && typed.length > 0) {
+        storyErrors++;
+        input.classList.add('wrong');
+        playSound('error');
+      } else {
+        input.classList.remove('wrong');
+      }
+    }
+
+    function updateStoryProgress() {
+      const done = storySolved.size;
+      document.getElementById('storyProgressText').textContent = `${done} / 27 completed`;
+      document.getElementById('storyProgressFill').style.width = `${(done / 27) * 100}%`;
+    }
+
+    function resetStory() { renderStory(); }
+
+    // ---------- TAB 4: DICTATION PRACTICE ----------
+    const DICT_ITEMS = [
+      { text: 'Doctors are searching for a cure for this condition.', hint: 'Noun meaning "remedy" + noun for a health issue.' },
+      { text: 'We noticed a strong bond between the teammates.', hint: 'A close emotional connection linking two groups.' },
+      { text: 'He has little respect for careless drivers.', hint: 'Feeling of admiration or consideration.' },
+      { text: 'She showed great success in her final exam.', hint: 'Noun related to the verb "to succeed".' },
+      { text: 'They reached a final decision on the new schedule.', hint: 'Formal noun meaning "a choice you make".' },
+      { text: 'We have an appointment with the architect on Friday.', hint: 'Scheduled meeting with a professional.' },
+      { text: 'Is there enough room for two more chairs?', hint: 'Uncountable noun meaning "available space".' },
+      { text: 'He keeps a photo of his dog on his desk.', hint: 'Image you take with a camera.' },
+      { text: 'The lack of sleep affected her reaction to the news.', hint: 'Absence of rest + response to something.' },
+      { text: 'There was an argument about the restaurant bill.', hint: 'Disagreement regarding a specific topic.' }
+    ];
+
+    let dictOrder = [];
+    let dictSolved = new Set();
+    let dictErrors = 0;
+
+    function renderDictation() {
+      dictOrder = shuffle(DICT_ITEMS);
+      dictSolved = new Set();
+      dictErrors = 0;
+      const cont = document.getElementById('dictContainer');
+      cont.innerHTML = dictOrder.map((item, i) => `
+        <div class="ex-item" id="dict-card-${i}">
+          <div class="ex-header">
+            <span class="item-badge">Sentence ${i + 1} of ${dictOrder.length}</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="listen-btn" onclick='speakText(${JSON.stringify(item.text)})'>🔊 Listen</button>
+              <button type="button" class="hint-btn" onclick="document.getElementById('dict-hint-${i}').classList.toggle('show')">💡 Hint</button>
+              <button type="button" class="letter-btn" onclick="revealDictLetter(${i})">+1 Letter</button>
+            </div>
+          </div>
+          <input type="text" class="dict-input" id="dict-input-${i}" placeholder="Type what you hear..." autocomplete="off"
+            oninput="checkDict(${i}, this.value, false)"
+            onblur="if(this.value.trim() && !dictSolved.has(${i})) checkDict(${i}, this.value, true)">
+          <div class="hint-banner" id="dict-hint-${i}">💡 ${item.hint}</div>
+        </div>
+      `).join('');
+      updateDictProgress();
+    }
+
+    function revealDictLetter(idx) {
+      if (dictSolved.has(idx)) return;
+      const input = document.getElementById('dict-input-' + idx);
+      const target = dictOrder[idx].text;
+      const curr = input.value;
+      let nextLen = 1;
+      if (target.toLowerCase().startsWith(curr.toLowerCase())) {
+        nextLen = Math.min(target.length, curr.length + 1);
+      } else {
+        // find matching prefix length
+        let k = 0;
+        while (k < curr.length && k < target.length && curr[k].toLowerCase() === target[k].toLowerCase()) k++;
+        nextLen = Math.min(target.length, k + 1);
+      }
+      input.value = target.slice(0, nextLen);
+      input.focus();
+      checkDict(idx, input.value, false);
+    }
+
+    function checkDict(idx, val, penalizeWrong) {
+      if (dictSolved.has(idx)) return;
+      const input = document.getElementById('dict-input-' + idx);
+      const card = document.getElementById('dict-card-' + idx);
+      const expectedNorm = normalizeText(dictOrder[idx].text);
+      const typedNorm = normalizeText(val);
+
+      if (typedNorm === expectedNorm) {
+        dictSolved.add(idx);
+        input.value = dictOrder[idx].text;
+        input.disabled = true;
+        input.classList.remove('wrong');
+        input.classList.add('correct');
+        card.classList.add('correct');
+        playSound('success');
+        updateDictProgress();
+        if (dictSolved.size === dictOrder.length) {
+          const acc = Math.max(0, Math.round((dictOrder.length / (dictOrder.length + dictErrors)) * 100));
+          openCongratsModal('Dictation Complete!', dictErrors === 0 ? 'Flawless listening and spelling!' : `Well done! All 10 sentences completed with ${dictErrors} mistake(s).`, `${acc}% Accuracy`);
+        }
+      } else if (penalizeWrong && typedNorm.length > 0) {
+        dictErrors++;
+        input.classList.add('wrong');
+        card.classList.add('wrong');
+        playSound('error');
+        setTimeout(() => card.classList.remove('wrong'), 350);
+      } else {
+        input.classList.remove('wrong');
+      }
+    }
+
+    function updateDictProgress() {
+      const done = dictSolved.size;
+      const total = dictOrder.length;
+      document.getElementById('dictProgressText').textContent = `${done} / ${total} completed`;
+      document.getElementById('dictProgressFill').style.width = `${(done / total) * 100}%`;
+    }
+
+    function resetDictation() { renderDictation(); }
+
+
+    // ---------- TAB 0: EXPLANATION CHART ----------
+    const COLLOC_GROUPS = [
+      {
+        prep: 'WITH',
+        color: '#D93025',
+        tint: '#FEF2F2',
+        items: [
+          { noun: 'appointment', ex: 'I have an appointment with the doctor.' },
+          { noun: 'argument', star: 'red', ex: 'Sam had an argument with his sister.' },
+          { noun: 'contact', ex: 'They don’t have much contact with their father.' },
+          { noun: 'difficulty', ex: 'Joe is having difficulty with his homework.' },
+          { noun: 'matter', ex: 'What is the matter with Tom?' },
+          { noun: 'relationship', ex: 'We have a good relationship with our father.' },
+          { noun: 'trouble', ex: 'Gary is in trouble with the teacher.' }
+        ]
+      },
+      {
+        prep: 'FOR',
+        color: '#0284C7',
+        tint: '#F0F9FF',
+        items: [
+          { noun: 'cure', ex: 'Sadly, there is no cure for this disease.' },
+          { noun: 'demand', ex: 'The demand for oil has increased significantly.' },
+          { noun: 'need', ex: 'There really is no need for these precautions.' },
+          { noun: 'recipe', ex: 'You really must give me the recipe for this cake.' },
+          { noun: 'respect', ex: 'I have little respect for our new manager.' },
+          { noun: 'room', ex: 'We have room for one more person in the car.' },
+          { noun: 'use', ex: 'I have no use for a bicycle.' }
+        ]
+      },
+      {
+        prep: 'IN',
+        color: '#16A34A',
+        tint: '#F0FDF4',
+        items: [
+          { noun: 'belief', ex: 'His belief in the kindness of others is admirable.' },
+          { noun: 'change', ex: 'They’re concerned by the change in his behaviour.' },
+          { noun: 'decrease', ex: 'There was a decrease in the number of students.' },
+          { noun: 'increase', ex: 'There has been a sharp increase in house prices.' },
+          { noun: 'interest', ex: 'He has always shown an interest in sailing.' },
+          { noun: 'rise', ex: 'There has been a rise in house prices.' },
+          { noun: 'success', ex: 'We’re happy about Tom’s success in his exams.' }
+        ]
+      },
+      {
+        prep: 'ON',
+        color: '#D97706',
+        tint: '#FFFBEB',
+        items: [
+          { noun: 'agreement', ex: 'We came to an agreement on the subject.' },
+          { noun: 'article', star: 'yellow', ex: 'I read an interesting article on evolution.' },
+          { noun: 'ban', ex: 'There has been a ban on cars in the city centre.' },
+          { noun: 'debate', ex: 'I listened to a fascinating debate on gun control.' },
+          { noun: 'decision', ex: 'We finally reached a decision on the project.' },
+          { noun: 'information', ex: 'We need some information on the client.' },
+          { noun: 'report', ex: 'Peter is writing a report on gun crime.' }
+        ]
+      },
+      {
+        prep: 'TO',
+        color: '#9333EA',
+        tint: '#FAF5FF',
+        items: [
+          { noun: 'addiction', ex: 'His addiction to these pills is concerning.' },
+          { noun: 'attention', ex: 'You must pay attention to the teacher.' },
+          { noun: 'invitation', ex: 'He sent us an invitation to his wedding.' },
+          { noun: 'promise', ex: 'He made a promise to his parents.' },
+          { noun: 'reaction', ex: 'The patient had a severe reaction to the drugs.' },
+          { noun: 'solution', ex: 'We hope to find a solution to this problem.' },
+          { noun: 'threat', ex: 'Increasing temperatures pose a threat to wildlife.' }
+        ]
+      },
+      {
+        prep: 'OF',
+        color: '#0D9488',
+        tint: '#F0FDFA',
+        items: [
+          { noun: 'advantage', ex: 'You must take advantage of this opportunity.' },
+          { noun: 'cause', ex: 'The cause of the explosion is not yet known.' },
+          { noun: 'chance', ex: 'He has little chance of passing the exam.' },
+          { noun: 'cost', ex: 'The cost of living has risen in the past year.' },
+          { noun: 'lack', ex: 'The lack of rain has affected many farmers.' },
+          { noun: 'possibility', ex: 'There is a strong possibility of rain this afternoon.' },
+          { noun: 'photo', ex: 'He keeps a photo of his family in his wallet.' }
+        ]
+      },
+      {
+        prep: 'ABOUT',
+        color: '#92400E',
+        tint: '#FEFCE8',
+        items: [
+          { noun: 'argument', star: 'red', ex: 'Mum and I had an argument about homework.' },
+          { noun: 'article', star: 'yellow', ex: 'I recently read an article about Spanish history.' },
+          { noun: 'concern', ex: 'There was a lot of concern about the matter.' },
+          { noun: 'confusion', ex: 'There was confusion about the new regulations.' },
+          { noun: 'conversation', ex: 'I overheard their conversation about the party.' },
+          { noun: 'discussion', ex: 'We had an interesting discussion about the issue.' },
+          { noun: 'story', ex: 'He told me a story about a prince and a frog.' }
+        ]
+      },
+      {
+        prep: 'BETWEEN',
+        color: '#DB2777',
+        tint: '#FDF2F8',
+        items: [
+          { noun: 'bond', ex: 'The bond between Jeremy and his son is special.' },
+          { noun: 'connection', ex: 'I missed my connection between the two flights.' },
+          { noun: 'difference', ex: 'What’s the difference between the two models?' },
+          { noun: 'distance', ex: 'What’s the distance between the two cities?' },
+          { noun: 'gap', ex: 'There were wide gaps between the floorboards.' },
+          { noun: 'link', ex: 'The link between the two suspects is obvious.' },
+          { noun: 'relationship', ex: 'The relationship between the two boys changed.' }
+        ]
+      }
+    ];
+
+    function renderExplanation() {
+      const grid = document.getElementById('collocGrid');
+      if (!grid) return;
+      grid.innerHTML = COLLOC_GROUPS.map(g => {
+        const listAudio = 'Nouns with ' + g.prep.toLowerCase() + ': ' + g.items.map(i => i.noun + ' ' + g.prep.toLowerCase()).join(', ');
+        const itemsHtml = g.items.map(item => {
+          const starHtml = item.star === 'red'
+            ? '<span class="colloc-star">*</span>'
+            : (item.star === 'yellow' ? '<span class="colloc-star-yellow">*</span>' : '');
+          const tts = JSON.stringify(item.noun + ' ' + g.prep.toLowerCase() + '. ' + item.ex);
+          return `<li onclick='speakText(${tts})' title="Click to listen">
+            ${starHtml}<span class="colloc-noun">${item.noun}</span> <strong>${g.prep.toLowerCase()}</strong>
+            <span class="colloc-ex">&ldquo;${item.ex}&rdquo;</span>
+          </li>`;
+        }).join('');
+        return `<article class="colloc-card" style="--card-color:${g.color}; --card-tint:${g.tint};">
+          <div class="colloc-header">
+            <span>${g.prep}</span>
+            <button type="button" class="mini-audio" onclick='speakText(${JSON.stringify(listAudio)})'>🔊 All</button>
+          </div>
+          <ul class="colloc-list">${itemsHtml}</ul>
+        </article>`;
+      }).join('');
+    }
+
+    // ---------- INIT ----------
+    renderExplanation();
+    renderMC();
+    renderDragDrop();
+    renderStory();
+    renderDictation();
+  </script>
+</body>
+</html>

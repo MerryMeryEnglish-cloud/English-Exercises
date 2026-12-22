@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Mery English – Demonstratives, Possessives & Object Pronouns</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B2E59;
+      --navy-dark: #071F3D;
+      --turquoise: #15B7B4;
+      --turquoise-dark: #0E8E8B;
+      --yellow: #FFC329;
+      --yellow-soft: #FFF6DC;
+      --ivory: #F8F6EF;
+      --sky: #D9EEF4;
+      --sky-soft: #EDF7FA;
+      --white: #FFFFFF;
+      --text: #1E293B;
+      --muted: #526478;
+      --border: #CBE0E8;
+      --ok: #10B981;
+      --ok-bg: #ECFDF5;
+      --ok-text: #065F46;
+      --err: #EF4444;
+      --err-bg: #FEF2F2;
+      --err-text: #991B1B;
+      --shadow: 0 8px 24px rgba(11, 46, 89, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background: linear-gradient(180deg, var(--sky-soft) 0%, var(--ivory) 35%, var(--ivory) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: 60px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #103F75 100%);
+      color: var(--white);
+      padding: 16px 24px;
+      box-shadow: 0 4px 18px rgba(11, 46, 89, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 3px solid var(--turquoise);
+      background: var(--white);
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 2px var(--yellow);
+    }
+
+    .logo-fallback {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 3px solid var(--turquoise);
+      box-shadow: 0 0 0 2px var(--yellow);
+      background: var(--ivory);
+      color: var(--navy);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.88rem;
+      color: var(--sky);
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .voice-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .voice-box select {
+      background: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .header-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-btn:hover {
+      background: var(--turquoise);
+      border-color: var(--turquoise);
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 26px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero-banner {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-left: 8px solid var(--turquoise);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-banner h1 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 1.65rem;
+      margin-bottom: 4px;
+    }
+
+    .hero-banner p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .level-badge {
+      background: var(--yellow-soft);
+      color: var(--navy);
+      border: 2px solid var(--yellow);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--turquoise);
+      background: var(--sky-soft);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+      box-shadow: 0 6px 14px rgba(11, 46, 89, 0.2);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headings */
+    .section-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    /* Grammar Cards (Merry Mery English Style) */
+    .grammar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .grammar-card {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .grammar-card:hover {
+      border-color: var(--turquoise);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .num-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--sky);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .audio-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--turquoise);
+      background: var(--sky-soft);
+      color: var(--navy);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .audio-circle:hover {
+      background: var(--turquoise);
+      color: var(--white);
+    }
+
+    .card-heading {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .structure-pill {
+      display: inline-block;
+      background: var(--sky-soft);
+      color: var(--turquoise-dark);
+      border: 1px solid var(--turquoise);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card-text {
+      font-size: 0.94rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .example-box {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-style: italic;
+      font-size: 0.93rem;
+      color: var(--navy);
+    }
+
+    .example-box strong {
+      color: var(--turquoise-dark);
+      font-style: normal;
+    }
+
+    /* Vocabulary Cards */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .vocab-card {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .vocab-word {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .pos-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--yellow-soft);
+      color: var(--navy);
+      border: 1px solid var(--yellow);
+      width: fit-content;
+    }
+
+    .vocab-def {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .vocab-btn {
+      background: var(--sky-soft);
+      color: var(--navy);
+      border: 1.5px solid var(--turquoise);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .vocab-btn:hover {
+      background: var(--turquoise);
+      color: var(--white);
+    }
+
+    /* Progress Bar */
+    .progress-bar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--sky-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.92rem;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: var(--white);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--turquoise), var(--ok));
+      transition: width 0.3s ease;
+    }
+
+    /* Sticky Word Bank */
+    .word-bank {
+      position: sticky;
+      top: 90px;
+      z-index: 40;
+      background: var(--ivory);
+      border: 2px solid var(--turquoise);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 16px rgba(11, 46, 89, 0.12);
+    }
+
+    .word-bank-label {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: grab;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover:not(.used) {
+      background: var(--yellow-soft);
+      border-color: var(--turquoise);
+      transform: translateY(-1px);
+    }
+
+    .chip.used {
+      text-decoration: line-through;
+      opacity: 0.4;
+      cursor: default;
+      background: #E2E8F0;
+      border-color: #94A3B8;
+    }
+
+    /* Exercise Cards */
+    .ex-item {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .ex-item.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .ex-item.wrong {
+      border-color: var(--err);
+      background: var(--err-bg);
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .ex-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .item-badge {
+      background: var(--sky);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .ex-sentence {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.7;
+    }
+
+    .gap-input {
+      border: 2px dashed var(--turquoise);
+      background: var(--ivory);
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      min-width: 110px;
+      max-width: 160px;
+      text-align: center;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .gap-input:focus {
+      border-style: solid;
+      border-color: var(--navy);
+      background: var(--white);
+    }
+
+    .gap-input.correct {
+      border: 2px solid var(--ok);
+      background: #D1FAE5;
+      color: var(--ok-text);
+    }
+
+    .gap-input.wrong {
+      border: 2px solid var(--err);
+      background: #FEE2E2;
+      color: var(--err-text);
+    }
+
+    .hint-btn, .listen-unlocked-btn {
+      background: var(--yellow-soft);
+      color: var(--navy);
+      border: 1.5px solid var(--yellow);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .listen-unlocked-btn {
+      background: var(--turquoise);
+      color: var(--white);
+      border-color: var(--turquoise-dark);
+    }
+
+    .hint-text {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: var(--yellow-soft);
+      border-left: 4px solid var(--yellow);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--navy);
+    }
+
+    .hint-text.show { display: block; }
+
+    /* Multiple Choice */
+    .mc-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .mc-btn {
+      background: var(--ivory);
+      color: var(--navy);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mc-btn:hover:not(:disabled) {
+      border-color: var(--turquoise);
+      background: var(--sky-soft);
+    }
+
+    .mc-btn.correct {
+      background: var(--ok);
+      color: var(--white);
+      border-color: var(--ok);
+    }
+
+    .mc-btn.wrong {
+      background: var(--err);
+      color: var(--white);
+      border-color: var(--err);
+    }
+
+    /* Speaking Tab */
+    .speaking-card {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--yellow);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .speaking-question {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .starter-box {
+      display: none;
+      margin-top: 10px;
+      background: var(--sky-soft);
+      border: 1px solid var(--turquoise);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.93rem;
+      color: var(--navy);
+    }
+
+    .starter-box.show { display: block; }
+
+    .speaking-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .speaking-check {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    /* Footer Controls per Tab */
+    .tab-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--border);
+    }
+
+    .btn-reset {
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reset:hover {
+      background: var(--ivory);
+    }
+
+    .btn-next {
+      background: var(--turquoise);
+      color: var(--white);
+      border: 2px solid var(--turquoise);
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-next:hover {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    /* Modals */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 46, 89, 0.65);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal-box {
+      background: var(--white);
+      border: 3px solid var(--turquoise);
+      border-radius: 22px;
+      max-width: 540px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(11, 46, 89, 0.3);
+      position: relative;
+      z-index: 510;
+    }
+
+    .modal-box h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-box p, .modal-box li {
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .modal-box ul {
+      text-align: left;
+      padding-left: 20px;
+      margin: 12px 0 18px;
+    }
+
+    .metric-pill {
+      display: inline-block;
+      background: var(--yellow-soft);
+      border: 2px solid var(--yellow);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      margin: 10px 0 16px;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 490;
+    }
+
+    @media (max-width: 640px) {
+      .header-controls { justify-content: flex-start; margin-left: 0; }
+      .word-bank { top: 0; position: static; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+        <div id="logoFallback" class="logo-fallback">MME</div>
+        <div>
+          <div class="brand-title">Merry Mery English</div>
+          <div class="brand-sub">Interactive Grammar &amp; Speaking &bull; Demonstratives, Possessives &amp; Object Pronouns</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="voice-box">
+          <span>🎙️ Voice:</span>
+          <select id="voiceSelect" aria-label="Voice Accent Selector">
+            <option value="en-GB-female">British Female (UK)</option>
+            <option value="en-GB-male">British Male (UK)</option>
+            <option value="en-US-female">American Female (US)</option>
+            <option value="en-US-male">American Male (US)</option>
+          </select>
+        </div>
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="header-btn">📖 Dictionary</a>
+        <button type="button" class="header-btn" onclick="openHelpModal()">❓ Help</button>
+        <a href="index.html" class="header-btn">🏠 Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-banner">
+      <div>
+        <h1>Demonstratives, Possessives &amp; Object Pronouns</h1>
+        <p>Learn to talk clearly about DJ gear and travel belongings. Listen, drag, choose, and practice speaking out loud!</p>
+      </div>
+      <span class="level-badge">Level: Basic (A1–A2)</span>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="grammar" onclick="switchTab('grammar')">📘 Grammar &amp; Vocabulary</button>
+      <button class="tab-btn" data-tab="dragdrop" onclick="switchTab('dragdrop')">🧩 Drag &amp; Drop</button>
+      <button class="tab-btn" data-tab="mc" onclick="switchTab('mc')">✅ Multiple Choice</button>
+      <button class="tab-btn" data-tab="speaking" onclick="switchTab('speaking')">🗣️ Speaking Questions</button>
+    </nav>
+
+    <!-- TAB 1: GRAMMAR & VOCABULARY -->
+    <section id="tab-grammar" class="tab-panel active">
+      <div class="section-card">
+        <h2 class="section-title">📘 Grammar Guide</h2>
+        <p class="section-desc">Click the speaker button on each card to hear the explanation and example sentence.</p>
+        <div class="grammar-grid" id="grammarGrid"></div>
+      </div>
+
+      <div class="section-card">
+        <h2 class="section-title">🎧 Vocabulary: DJ Equipment &amp; Travel Belongings</h2>
+        <p class="section-desc">Essential words for talking about music setups and trips. Click <strong>Listen</strong> to practice pronunciation.</p>
+        <div class="vocab-grid" id="vocabGrid"></div>
+      </div>
+
+      <div class="tab-footer">
+        <span></span>
+        <button type="button" class="btn-next" onclick="switchTab('dragdrop')">Next: Drag &amp; Drop ➔</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: DRAG & DROP -->
+    <section id="tab-dragdrop" class="tab-panel">
+      <div class="section-card">
+        <h2 class="section-title">🧩 Drag &amp; Drop: Complete the Sentences</h2>
+        <p class="section-desc">Drag a word from the bank (or click a word to fill the active box). Each sentence checks automatically! The <strong>Listen</strong> button unlocks once you solve the sentence correctly.</p>
+
+        <div class="progress-bar-wrap">
+          <span id="ddProgressText">0 / 10 completed</span>
+          <div class="progress-track"><div id="ddProgressFill" class="progress-fill"></div></div>
+        </div>
+
+        <div class="word-bank">
+          <div class="word-bank-label">
+            <span>Word Bank (drag or click):</span>
+            <span style="font-size:0.82rem; color:var(--muted);">Repeated words have their own chip</span>
+          </div>
+          <div class="chips-wrap" id="ddWordBank"></div>
+        </div>
+
+        <div id="ddContainer"></div>
+
+        <div class="tab-footer">
+          <button type="button" class="btn-reset" onclick="resetDragDrop()">🔄 Reset &amp; Shuffle</button>
+          <button type="button" class="btn-next" onclick="switchTab('mc')">Next: Multiple Choice ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MULTIPLE CHOICE -->
+    <section id="tab-mc" class="tab-panel">
+      <div class="section-card">
+        <h2 class="section-title">✅ Multiple Choice Practice</h2>
+        <p class="section-desc">Choose the best option to complete each sentence. You get instant feedback! Listen unlocks after you select the correct answer.</p>
+
+        <div class="progress-bar-wrap">
+          <span id="mcProgressText">0 / 10 completed</span>
+          <div class="progress-track"><div id="mcProgressFill" class="progress-fill"></div></div>
+        </div>
+
+        <div id="mcContainer"></div>
+
+        <div class="tab-footer">
+          <button type="button" class="btn-reset" onclick="resetMC()">🔄 Reset &amp; Shuffle</button>
+          <button type="button" class="btn-next" onclick="switchTab('speaking')">Next: Speaking Questions ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SPEAKING QUESTIONS -->
+    <section id="tab-speaking" class="tab-panel">
+      <div class="section-card">
+        <h2 class="section-title">🗣️ Speaking Practice: Talk About It!</h2>
+        <p class="section-desc">Read each question aloud and answer in full sentences using <strong>this/that/these/those</strong>, <strong>my/your/his/her</strong>, and <strong>me/you/him/her/it/us/them</strong>. Listen to the question and check a sentence starter if you need help.</p>
+
+        <div class="progress-bar-wrap">
+          <span id="spProgressText">0 / 10 practiced</span>
+          <div class="progress-track"><div id="spProgressFill" class="progress-fill"></div></div>
+        </div>
+
+        <div id="speakingContainer"></div>
+
+        <div class="tab-footer">
+          <button type="button" class="btn-reset" onclick="resetSpeaking()">🔄 Reset Progress</button>
+          <button type="button" class="btn-next" onclick="switchTab('grammar')">Back to Grammar ↺</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- HELP MODAL -->
+  <div id="helpModal" class="modal-overlay" onclick="if(event.target===this) closeHelpModal()">
+    <div class="modal-box">
+      <h2>❓ How to Use This Page</h2>
+      <ul>
+        <li><strong>Voice Selector:</strong> Choose UK or US, female or male voice in the top bar for all audio buttons.</li>
+        <li><strong>Grammar &amp; Vocabulary:</strong> Read the cards and listen to each example sentence.</li>
+        <li><strong>Drag &amp; Drop:</strong> Drag chips into the blanks (or click a blank, then click a chip). Feedback is instant!</li>
+        <li><strong>Multiple Choice:</strong> Click the right answer. The audio button appears after you get it right.</li>
+        <li><strong>Speaking Questions:</strong> Practice answering out loud! Use the <em>Sentence Starter</em> if you need an idea, and tick the box when you finish each question.</li>
+      </ul>
+      <button type="button" class="btn-next" onclick="closeHelpModal()">Got it!</button>
+    </div>
+  </div>
+
+  <!-- CONGRATS MODAL -->
+  <div id="congratsModal" class="modal-overlay" onclick="if(event.target===this) closeCongratsModal()">
+    <div class="modal-box">
+      <div style="font-size:2.6rem; margin-bottom:6px;">🎉</div>
+      <h2 id="congratsTitle">Fantastic Job!</h2>
+      <p id="congratsMsg">You completed all the items in this exercise.</p>
+      <div class="metric-pill" id="congratsMetric">100% Accuracy</div>
+      <br>
+      <button type="button" class="btn-next" onclick="closeCongratsModal()">Continue Learning</button>
+    </div>
+  </div>
+
+  <script>
+    // ---------- AUDIO (Web Speech API) ----------
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const val = document.getElementById('voiceSelect').value;
+      const isUK = val.startsWith('en-GB');
+      const isFemale = val.endsWith('female');
+      utter.lang = isUK ? 'en-GB' : 'en-US';
+      utter.rate = 0.92;
+      utter.pitch = isFemale ? 1.08 : 0.85;
+
+      const voices = window.speechSynthesis.getVoices();
+      const langPrefix = isUK ? 'en-GB' : 'en-US';
+      const matching = voices.filter(v => v.lang.replace('_', '-').startsWith(langPrefix));
+      if (matching.length > 0) {
+        const pick = matching.find(v => {
+          const n = v.name.toLowerCase();
+          return isFemale
+            ? (n.includes('female') || n.includes('samantha') || n.includes('serena') || n.includes('kate') || n.includes('zira') || n.includes('google uk english female'))
+            : (n.includes('male') || n.includes('daniel') || n.includes('oliver') || n.includes('david') || n.includes('alex') || n.includes('google uk english male'));
+        }) || matching[0];
+        utter.voice = pick;
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // ---------- FEEDBACK SOUNDS (Web Audio API) ----------
+    function playSound(type) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.08);
+          osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.35);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.setValueAtTime(170, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.1, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.25);
+        }
+      } catch (e) {}
+    }
+
+    // ---------- CONFETTI ----------
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#0B2E59', '#15B7B4', '#FFC329', '#10B981', '#D9EEF4'];
+      const pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        r: Math.random() * 7 + 4,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 4 + 2.5,
+        vx: (Math.random() - 0.5) * 3,
+        rot: Math.random() * 360
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.4);
+          ctx.restore();
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += 4;
+        });
+        frames++;
+        if (frames < 130) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // ---------- MODALS & TABS ----------
+    function openHelpModal() { document.getElementById('helpModal').classList.add('show'); }
+    function closeHelpModal() { document.getElementById('helpModal').classList.remove('show'); }
+    function openCongratsModal(title, msg, metric) {
+      document.getElementById('congratsTitle').textContent = title;
+      document.getElementById('congratsMsg').textContent = msg;
+      document.getElementById('congratsMetric').textContent = metric;
+      document.getElementById('congratsModal').classList.add('show');
+      launchConfetti();
+    }
+    function closeCongratsModal() { document.getElementById('congratsModal').classList.remove('show'); }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // ---------- DATA ----------
+    const GRAMMAR_CARDS = [
+      {
+        num: 1,
+        title: 'Demonstratives (Near)',
+        pill: 'this (singular) / these (plural)',
+        text: 'Use this for one thing close to you. Use these for two or more things close to you.',
+        exampleHtml: '<strong>This</strong> is my passport, and <strong>these</strong> are my headphones.',
+        tts: 'Demonstratives, Near. Use this for one thing close to you. Use these for two or more things close to you. Example: This is my passport, and these are my headphones.'
+      },
+      {
+        num: 2,
+        title: 'Demonstratives (Far)',
+        pill: 'that (singular) / those (plural)',
+        text: 'Use that for one thing far from you. Use those for two or more things far from you.',
+        exampleHtml: '<strong>That</strong> is the stage over there, and <strong>those</strong> are the speakers.',
+        tts: 'Demonstratives, Far. Use that for one thing far from you. Use those for two or more things far from you. Example: That is the stage over there, and those are the speakers.'
+      },
+      {
+        num: 3,
+        title: 'Possessive Adjectives',
+        pill: 'my / your / his / her',
+        text: 'They always go before a noun to show who owns something: my bag, your ticket, his deck, her playlist.',
+        exampleHtml: 'Is <strong>your</strong> charger in <strong>my</strong> suitcase? No, it is near <strong>his</strong> mixer.',
+        tts: 'Possessive Adjectives: my, your, his, her. They go before a noun to show who owns something. Example: Is your charger in my suitcase? No, it is near his mixer.'
+      },
+      {
+        num: 4,
+        title: 'Object Pronouns (People)',
+        pill: 'me / you / him / her',
+        text: 'They go after a verb or preposition (like to, for, with). They receive the action.',
+        exampleHtml: 'Please send the playlist to <strong>me</strong>. I can help <strong>him</strong> and <strong>her</strong>.',
+        tts: 'Object Pronouns for people: me, you, him, her. They go after a verb or preposition. Example: Please send the playlist to me. I can help him and her.'
+      },
+      {
+        num: 5,
+        title: 'Object Pronouns (Things & Groups)',
+        pill: 'it / us / them',
+        text: 'Use it for one thing, us for we, and them for two or more people or things.',
+        exampleHtml: 'I love this microphone. I take <strong>it</strong> with <strong>us</strong> and show <strong>them</strong>.',
+        tts: 'Object Pronouns for things and groups: it, us, them. Example: I love this microphone. I take it with us and show them.'
+      }
+    ];
+
+    const VOCAB_CARDS = [
+      { word: 'deck', pos: 'noun (DJ gear)', def: 'A turntable or digital player used by a DJ to play music tracks.', example: 'This deck is very easy to carry in a case.' },
+      { word: 'headphones', pos: 'plural noun', def: 'A device you wear over your ears to listen to music.', example: 'These headphones block all the noise on the plane.' },
+      { word: 'mixer', pos: 'noun (DJ gear)', def: 'Equipment used to combine and control different sound signals.', example: 'That mixer on the table belongs to our friend.' },
+      { word: 'playlist', pos: 'noun', def: 'A list of songs chosen to be played in order.', example: 'Her playlist for the summer festival is ready.' },
+      { word: 'stage', pos: 'noun', def: 'The raised platform where DJs and musicians perform.', example: 'Look at that stage! The lights look amazing.' },
+      { word: 'microphone', pos: 'noun', def: 'A device that captures your voice so people can hear it.', example: 'Please pass me the microphone before the show.' },
+      { word: 'passport', pos: 'noun (travel)', def: 'An official document you need to travel to other countries.', example: 'I always keep my passport in my front pocket.' },
+      { word: 'suitcase', pos: 'noun (travel)', def: 'A large bag with a handle for carrying clothes on a trip.', example: 'Those suitcases near the door are very heavy.' },
+      { word: 'boarding pass', pos: 'noun (travel)', def: 'The ticket or phone screen that lets you get on an airplane.', example: 'Show him your boarding pass at the gate.' },
+      { word: 'charger', pos: 'noun (travel)', def: 'A cable or device that puts power back into your phone or laptop.', example: 'Do you have your charger? I need it right now.' }
+    ];
+
+    const DD_ITEMS = [
+      { before: '', after: 'is my new passport right here in my hand.', answer: 'This', full: 'This is my new passport right here in my hand.', hint: 'Singular noun (passport) and close to the speaker.' },
+      { before: '', after: 'are my headphones on the desk next to me.', answer: 'These', full: 'These are my headphones on the desk next to me.', hint: 'Plural noun (headphones) and close to the speaker.' },
+      { before: 'Look over there!', after: 'is the main stage for the DJ tonight.', answer: 'That', full: 'Look over there! That is the main stage for the DJ tonight.', hint: 'Singular noun (stage) and far away.' },
+      { before: '', after: 'are our suitcases by the hotel reception.', answer: 'Those', full: 'Those are our suitcases by the hotel reception.', hint: 'Plural noun (suitcases) and far away.' },
+      { before: 'This is', after: 'favorite playlist for long flights.', answer: 'my', full: 'This is my favorite playlist for long flights.', hint: 'Possessive adjective for "I".' },
+      { before: 'The DJ is ready, and', after: 'mixer is connected to the speakers.', answer: 'his', full: 'The DJ is ready, and his mixer is connected to the speakers.', hint: 'Possessive adjective for a man ("he").' },
+      { before: 'She cannot find', after: 'boarding pass before the flight.', answer: 'her', full: 'She cannot find her boarding pass before the flight.', hint: 'Possessive adjective for a woman ("she").' },
+      { before: 'Can you pass', after: 'the microphone, please? I want to say hello.', answer: 'me', full: 'Can you pass me the microphone, please? I want to say hello.', hint: 'Object pronoun for "I".' },
+      { before: 'This deck is very heavy, so I cannot carry', after: 'alone.', answer: 'it', full: 'This deck is very heavy, so I cannot carry it alone.', hint: 'Object pronoun for one object (this deck).' },
+      { before: 'The airport staff helped', after: 'find the gate quickly.', answer: 'us', full: 'The airport staff helped us find the gate quickly.', hint: 'Object pronoun for "we".' }
+    ];
+
+    const MC_ITEMS = [
+      { sentence: '_____ is my phone charger here in my bag.', options: ['This', 'That', 'Those'], answer: 'This', full: 'This is my phone charger here in my bag.' },
+      { sentence: 'Look across the room. _____ are the DJ decks.', options: ['These', 'Those', 'This'], answer: 'Those', full: 'Look across the room. Those are the DJ decks.' },
+      { sentence: 'Maria loves music. _____ playlist is awesome!', options: ['His', 'Her', 'My'], answer: 'Her', full: 'Maria loves music. Her playlist is awesome!' },
+      { sentence: 'Is this _____ suitcase? You left it near the door.', options: ['your', 'you', 'them'], answer: 'your', full: 'Is this your suitcase? You left it near the door.' },
+      { sentence: 'Tom is late. Please call _____ about the flight.', options: ['he', 'his', 'him'], answer: 'him', full: 'Tom is late. Please call him about the flight.' },
+      { sentence: 'Where are my keys? I cannot find _____!', options: ['it', 'them', 'her'], answer: 'them', full: 'Where are my keys? I cannot find them!' },
+      { sentence: 'Can you see _____ over there on the stage?', options: ['that', 'these', 'me'], answer: 'me', full: 'Can you see me over there on the stage?' },
+      { sentence: '_____ microphone in my hand works great.', options: ['This', 'These', 'Those'], answer: 'This', full: 'This microphone in my hand works great.' },
+      { sentence: 'We are travelling together. Come with _____!', options: ['we', 'us', 'our'], answer: 'us', full: 'We are travelling together. Come with us!' },
+      { sentence: 'Where is my passport? I put _____ in my backpack.', options: ['it', 'them', 'him'], answer: 'it', full: 'Where is my passport? I put it in my backpack.' }
+    ];
+
+    const SPEAKING_ITEMS = [
+      { q: 'What is this in your hand right now?', starter: 'This is my phone / my pen / my notebook.' },
+      { q: 'What are these things on your table or desk?', starter: 'These are my headphones, my laptop, and my coffee mug.' },
+      { q: 'Point to something far from you. What is that?', starter: 'That is the door / the window / a chair.' },
+      { q: 'When you travel, what do you always pack in your suitcase?', starter: 'In my suitcase, I always pack my clothes, my charger, and my headphones.' },
+      { q: 'Who has a great playlist? What is his or her favorite kind of music?', starter: 'My friend has a great playlist. His/Her favorite music is rock / electronic / pop.' },
+      { q: 'What do you do if you lose your passport or boarding pass?', starter: 'If I lose it, I call the airline or ask them for help.' },
+      { q: 'Do you listen to music with headphones on a trip? Why?', starter: 'Yes, I use my headphones because I love listening to my playlist on the plane.' },
+      { q: 'Look at a DJ setup: do you prefer the mixer, the deck, or the microphone?', starter: 'I prefer the mixer because I like controlling the music with it.' },
+      { q: 'Who usually travels with you? Do you pack together?', starter: 'I usually travel with my partner/family. We pack our bags and I help them.' },
+      { q: 'Can you tell me about a concert or stage you really liked?', starter: 'I really liked that stage because the music was loud and the lights were great.' }
+    ];
+
+    // ---------- RENDER GRAMMAR & VOCAB ----------
+    function renderGrammarAndVocab() {
+      const gg = document.getElementById('grammarGrid');
+      gg.innerHTML = GRAMMAR_CARDS.map(c => `
+        <article class="grammar-card">
+          <div>
+            <div class="card-top">
+              <div class="num-badge">${c.num}</div>
+              <button type="button" class="audio-circle" title="Listen" onclick='speakText(${JSON.stringify(c.tts)})'>🔊</button>
+            </div>
+            <h3 class="card-heading">${c.title}</h3>
+            <span class="structure-pill">${c.pill}</span>
+            <p class="card-text">${c.text}</p>
+          </div>
+          <div class="example-box">${c.exampleHtml}</div>
+        </article>
+      `).join('');
+
+      const vg = document.getElementById('vocabGrid');
+      vg.innerHTML = VOCAB_CARDS.map(v => `
+        <article class="vocab-card">
+          <div>
+            <div class="vocab-word">${v.word}</div>
+            <span class="pos-pill">${v.pos}</span>
+          </div>
+          <p class="vocab-def">${v.def}</p>
+          <div class="example-box">"${v.example}"</div>
+          <button type="button" class="vocab-btn" onclick='speakText(${JSON.stringify(v.word + ". " + v.example)})'>🔊 Listen Word &amp; Example</button>
+        </article>
+      `).join('');
+    }
+
+    // ---------- DRAG & DROP ----------
+    let ddOrder = [];
+    let ddErrors = 0;
+    let ddActiveInput = null;
+    let ddSolved = new Set();
+
+    function renderDragDrop() {
+      ddOrder = shuffle(DD_ITEMS.map((item, idx) => ({ ...item, id: idx })));
+      ddErrors = 0;
+      ddSolved = new Set();
+      ddActiveInput = null;
+
+      const bank = document.getElementById('ddWordBank');
+      const chips = shuffle(DD_ITEMS.map((item, idx) => ({ word: item.answer, chipId: 'chip-' + idx })));
+      bank.innerHTML = chips.map(ch => `
+        <span class="chip" draggable="true" id="${ch.chipId}" data-word="${ch.word}"
+          ondragstart="handleDragStart(event)" onclick="handleChipClick(event)">${ch.word}</span>
+      `).join('');
+
+      const cont = document.getElementById('ddContainer');
+      cont.innerHTML = ddOrder.map((item, i) => `
+        <div class="ex-item" id="dd-card-${i}">
+          <div class="ex-header">
+            <span class="item-badge">Sentence ${i + 1} of ${ddOrder.length}</span>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <button type="button" class="listen-unlocked-btn" id="dd-listen-${i}" style="display:none;"
+                onclick='speakText(${JSON.stringify(item.full)})'>🔊 Listen</button>
+              <button type="button" class="hint-btn" onclick="toggleHint('dd-hint-${i}')">💡 Hint</button>
+            </div>
+          </div>
+          <div class="ex-sentence">
+            ${item.before}
+            <input type="text" class="gap-input" id="dd-input-${i}" data-index="${i}" data-answer="${item.answer}"
+              placeholder="..." autocomplete="off"
+              onfocus="ddActiveInput=this"
+              ondragover="event.preventDefault()"
+              ondrop="handleDrop(event, ${i})"
+              oninput="checkDD(${i}, this.value, null)"
+              onblur="if(this.value.trim() && !ddSolved.has(${i})) checkDD(${i}, this.value, null, true)">
+            ${item.after}
+          </div>
+          <div class="hint-text" id="dd-hint-${i}">💡 ${item.hint}</div>
+        </div>
+      `).join('');
+      updateDDProgress();
+    }
+
+    function handleDragStart(e) {
+      e.dataTransfer.setData('text/plain', e.target.id);
+    }
+
+    function handleDrop(e, idx) {
+      e.preventDefault();
+      if (ddSolved.has(idx)) return;
+      const chipId = e.dataTransfer.getData('text/plain');
+      const chip = document.getElementById(chipId);
+      if (!chip || chip.classList.contains('used')) return;
+      const input = document.getElementById('dd-input-' + idx);
+      input.value = chip.dataset.word;
+      checkDD(idx, chip.dataset.word, chipId, true);
+    }
+
+    function handleChipClick(e) {
+      const chip = e.target;
+      if (chip.classList.contains('used')) return;
+      let target = ddActiveInput;
+      if (!target || target.disabled) {
+        for (let i = 0; i < ddOrder.length; i++) {
+          if (!ddSolved.has(i)) {
+            target = document.getElementById('dd-input-' + i);
+            break;
+          }
+        }
+      }
+      if (!target) return;
+      const idx = parseInt(target.dataset.index, 10);
+      target.value = chip.dataset.word;
+      checkDD(idx, chip.dataset.word, chip.id, true);
+    }
+
+    function checkDD(idx, val, chipId, penalizeWrong = false) {
+      if (ddSolved.has(idx)) return;
+      const input = document.getElementById('dd-input-' + idx);
+      const card = document.getElementById('dd-card-' + idx);
+      const expected = input.dataset.answer.trim().toLowerCase();
+      const typed = val.trim().toLowerCase();
+
+      if (typed === expected) {
+        ddSolved.add(idx);
+        input.value = input.dataset.answer;
+        input.disabled = true;
+        input.classList.remove('wrong');
+        input.classList.add('correct');
+        card.classList.remove('wrong');
+        card.classList.add('correct');
+        document.getElementById('dd-listen-' + idx).style.display = 'inline-flex';
+        if (chipId) {
+          const ch = document.getElementById(chipId);
+          if (ch) ch.classList.add('used');
+        } else {
+          const matchingChip = Array.from(document.querySelectorAll('#ddWordBank .chip:not(.used)'))
+            .find(c => c.dataset.word.toLowerCase() === expected);
+          if (matchingChip) matchingChip.classList.add('used');
+        }
+        playSound('success');
+        updateDDProgress();
+        if (ddSolved.size === ddOrder.length) {
+          const acc = Math.max(0, Math.round((ddOrder.length / (ddOrder.length + ddErrors)) * 100));
+          openCongratsModal(
+            'Drag & Drop Complete!',
+            ddErrors === 0 ? 'Flawless First Try! Amazing work with the grammar.' : `Great job! You completed all 10 sentences with ${ddErrors} mistake(s).`,
+            `${acc}% Accuracy`
+          );
+        }
+      } else if (penalizeWrong && typed.length > 0) {
+        ddErrors++;
+        input.classList.add('wrong');
+        card.classList.add('wrong');
+        playSound('error');
+        setTimeout(() => { card.classList.remove('wrong'); }, 350);
+      } else {
+        input.classList.remove('wrong');
+      }
+    }
+
+    function updateDDProgress() {
+      const done = ddSolved.size;
+      const total = ddOrder.length;
+      document.getElementById('ddProgressText').textContent = `${done} / ${total} completed`;
+      document.getElementById('ddProgressFill').style.width = `${(done / total) * 100}%`;
+    }
+
+    function resetDragDrop() { renderDragDrop(); }
+
+    function toggleHint(id) {
+      document.getElementById(id).classList.toggle('show');
+    }
+
+    // ---------- MULTIPLE CHOICE ----------
+    let mcOrder = [];
+    let mcErrors = 0;
+    let mcSolved = new Set();
+
+    function renderMC() {
+      mcOrder = shuffle(MC_ITEMS);
+      mcErrors = 0;
+      mcSolved = new Set();
+      const cont = document.getElementById('mcContainer');
+      cont.innerHTML = mcOrder.map((item, i) => `
+        <div class="ex-item" id="mc-card-${i}">
+          <div class="ex-header">
+            <span class="item-badge">Question ${i + 1} of ${mcOrder.length}</span>
+            <button type="button" class="listen-unlocked-btn" id="mc-listen-${i}" style="display:none;"
+              onclick='speakText(${JSON.stringify(item.full)})'>🔊 Listen</button>
+          </div>
+          <div class="ex-sentence">${item.sentence}</div>
+          <div class="mc-options">
+            ${shuffle(item.options).map(opt => `
+              <button type="button" class="mc-btn" onclick="checkMC(${i}, this, '${opt}', '${item.answer}')">${opt}</button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      updateMCProgress();
+    }
+
+    function checkMC(idx, btn, chosen, answer) {
+      if (mcSolved.has(idx)) return;
+      const card = document.getElementById('mc-card-' + idx);
+      if (chosen === answer) {
+        mcSolved.add(idx);
+        btn.classList.add('correct');
+        card.classList.remove('wrong');
+        card.classList.add('correct');
+        card.querySelectorAll('.mc-btn').forEach(b => b.disabled = true);
+        document.getElementById('mc-listen-' + idx).style.display = 'inline-flex';
+        playSound('success');
+        updateMCProgress();
+        if (mcSolved.size === mcOrder.length) {
+          const acc = Math.max(0, Math.round((mcOrder.length / (mcOrder.length + mcErrors)) * 100));
+          openCongratsModal(
+            'Multiple Choice Complete!',
+            mcErrors === 0 ? '100% Flawless First Try! You mastered these pronouns.' : `Well done! You completed all 10 questions with ${mcErrors} mistake(s).`,
+            `${acc}% Accuracy`
+          );
+        }
+      } else {
+        mcErrors++;
+        btn.classList.add('wrong');
+        btn.disabled = true;
+        card.classList.add('wrong');
+        playSound('error');
+        setTimeout(() => card.classList.remove('wrong'), 350);
+      }
+    }
+
+    function updateMCProgress() {
+      const done = mcSolved.size;
+      const total = mcOrder.length;
+      document.getElementById('mcProgressText').textContent = `${done} / ${total} completed`;
+      document.getElementById('mcProgressFill').style.width = `${(done / total) * 100}%`;
+    }
+
+    function resetMC() { renderMC(); }
+
+    // ---------- SPEAKING QUESTIONS ----------
+    let spDone = new Set();
+
+    function renderSpeaking() {
+      spDone = new Set();
+      const cont = document.getElementById('speakingContainer');
+      cont.innerHTML = SPEAKING_ITEMS.map((item, i) => `
+        <div class="speaking-card" id="sp-card-${i}">
+          <div class="ex-header">
+            <span class="item-badge">Question ${i + 1} of ${SPEAKING_ITEMS.length}</span>
+            <label class="speaking-check">
+              <input type="checkbox" onchange="toggleSpeakingDone(${i}, this.checked)"> Practiced!
+            </label>
+          </div>
+          <div class="speaking-question">${item.q}</div>
+          <div class="speaking-actions">
+            <button type="button" class="vocab-btn" onclick='speakText(${JSON.stringify(item.q)})'>🔊 Listen Question</button>
+            <button type="button" class="hint-btn" onclick="toggleHint('sp-starter-${i}')">💡 Sentence Starter</button>
+          </div>
+          <div class="starter-box" id="sp-starter-${i}">
+            <strong>Example start:</strong> <em>${item.starter}</em>
+          </div>
+        </div>
+      `).join('');
+      updateSpeakingProgress();
+    }
+
+    function toggleSpeakingDone(idx, checked) {
+      if (checked) {
+        spDone.add(idx);
+        document.getElementById('sp-card-' + idx).style.borderColor = '#10B981';
+        playSound('success');
+      } else {
+        spDone.delete(idx);
+        document.getElementById('sp-card-' + idx).style.borderColor = '';
+      }
+      updateSpeakingProgress();
+      if (spDone.size === SPEAKING_ITEMS.length) {
+        openCongratsModal(
+          'Speaking Practice Complete!',
+          'Awesome job speaking out loud and using full English sentences!',
+          '10 / 10 Practiced'
+        );
+      }
+    }
+
+    function updateSpeakingProgress() {
+      const done = spDone.size;
+      const total = SPEAKING_ITEMS.length;
+      document.getElementById('spProgressText').textContent = `${done} / ${total} practiced`;
+      document.getElementById('spProgressFill').style.width = `${(done / total) * 100}%`;
+    }
+
+    function resetSpeaking() { renderSpeaking(); }
+
+    // ---------- INIT ----------
+    renderGrammarAndVocab();
+    renderDragDrop();
+    renderMC();
+    renderSpeaking();
+  </script>
+</body>
+</html>
