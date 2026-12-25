@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Mery English — Email Writing Studio: Shipment Delay (B2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B2E59;
+      --navy-light: #15427A;
+      --turquoise: #15B7B4;
+      --turquoise-dark: #0E9391;
+      --yellow: #FFC329;
+      --yellow-soft: #FFF4CC;
+      --ivory: #F8F6EF;
+      --sky: #D9EEF4;
+      --white: #FFFFFF;
+      --text: #1E293B;
+      --muted: #52637A;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --error: #DC2626;
+      --error-bg: #FEE2E2;
+      --border: #CBD5E1;
+      --shadow: 0 8px 24px rgba(11, 46, 89, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background: linear-gradient(180deg, var(--sky) 0%, var(--ivory) 38%, #FFFFFF 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, .brand-title, .tab-btn {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* HEADER */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy) 0%, #103F75 100%);
+      color: var(--white);
+      padding: 16px 24px;
+      box-shadow: 0 4px 18px rgba(11, 46, 89, 0.22);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 3px solid var(--turquoise);
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(255, 195, 41, 0.5);
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .logo-fallback {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--navy);
+      line-height: 1;
+      text-align: center;
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: var(--white);
+    }
+
+    .brand-subtitle {
+      font-size: 0.88rem;
+      color: var(--sky);
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .voice-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .voice-box select {
+      background: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .header-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .header-btn:hover {
+      background: var(--turquoise);
+      border-color: var(--turquoise);
+      transform: translateY(-1px);
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1120px;
+      margin: 26px auto 50px;
+      padding: 0 20px;
+    }
+
+    /* TABS */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      background: var(--white);
+      padding: 10px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(11, 46, 89, 0.08);
+    }
+
+    .tab-btn {
+      flex: 1 1 200px;
+      border: 2px solid transparent;
+      background: var(--ivory);
+      color: var(--navy);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover { background: var(--sky); }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--turquoise);
+      box-shadow: 0 4px 12px rgba(11, 46, 89, 0.2);
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.28s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(11, 46, 89, 0.08);
+      margin-bottom: 22px;
+    }
+
+    .section-banner {
+      background: linear-gradient(135deg, var(--ivory) 0%, var(--sky) 100%);
+      border-left: 6px solid var(--turquoise);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+
+    .section-banner h2 {
+      color: var(--navy);
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+
+    .section-banner p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* AUDIO PLAYER BAR */
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .audio-btn {
+      background: var(--turquoise);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .audio-btn:hover { background: var(--turquoise-dark); }
+
+    .audio-btn.stop-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .audio-btn.stop-btn:hover { background: var(--error); border-color: var(--error); }
+
+    .audio-status {
+      font-size: 0.88rem;
+      color: var(--yellow);
+      font-weight: 700;
+      margin-left: auto;
+    }
+
+    /* MODEL EMAIL MOCKUP */
+    .email-box {
+      background: var(--ivory);
+      border: 2px solid rgba(11, 46, 89, 0.12);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .email-header {
+      background: #E9F3F7;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(11, 46, 89, 0.12);
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    .email-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .email-body ul {
+      margin-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* POPUP VOCAB TERMS */
+    .vocab-term {
+      background: var(--yellow-soft);
+      color: var(--navy);
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border-bottom: 2px solid var(--yellow);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-block;
+    }
+
+    .vocab-term:hover {
+      background: var(--yellow);
+      transform: translateY(-1px);
+    }
+
+    /* STRUCTURE & USEFUL PHRASES CARDS */
+    .structure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .struct-card {
+      background: var(--white);
+      border: 1px solid rgba(11, 46, 89, 0.12);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(11, 46, 89, 0.05);
+    }
+
+    .struct-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .struct-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--yellow-soft);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--yellow);
+    }
+
+    .struct-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      color: var(--navy);
+    }
+
+    .struct-pill {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--sky);
+      color: var(--turquoise-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+
+    .struct-example {
+      background: var(--ivory);
+      border: 1px solid rgba(11, 46, 89, 0.1);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-style: italic;
+      font-size: 0.92rem;
+      margin-top: auto;
+    }
+
+    .line-listen-btn {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .line-listen-btn:hover { background: var(--yellow); border-color: var(--yellow); }
+
+    /* VOCAB GRID */
+    .vocab-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .v-card {
+      background: var(--ivory);
+      border: 1px solid rgba(21, 183, 180, 0.3);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .v-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(11, 46, 89, 0.1);
+    }
+
+    .v-card h4 { color: var(--navy); font-size: 1.02rem; }
+    .v-pos { font-size: 0.72rem; font-weight: 800; color: var(--turquoise-dark); text-transform: uppercase; }
+
+    /* WRITING STUDIO */
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .phrase-chip {
+      background: var(--sky);
+      color: var(--navy);
+      border: 1px solid rgba(21, 183, 180, 0.4);
+      border-radius: 99px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .phrase-chip:hover {
+      background: var(--turquoise);
+      color: var(--white);
+    }
+
+    .writing-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.98rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .writing-input:focus { border-color: var(--turquoise); }
+
+    textarea.writing-input {
+      min-height: 260px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .word-badge {
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: var(--ivory);
+      border: 1px solid var(--border);
+    }
+
+    .word-badge.good {
+      background: var(--success-bg);
+      color: #14532D;
+      border-color: var(--success);
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      background: var(--ivory);
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(11, 46, 89, 0.08);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--turquoise);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--turquoise-dark); }
+
+    .btn-gemini {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-gemini:hover { background: var(--navy-light); }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: var(--sky); }
+
+    .copy-toast {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--success-bg);
+      color: #14532D;
+      border: 1px solid var(--success);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .copy-toast.show { display: block; animation: fadeIn 0.2s ease; }
+
+    /* FOOTER NAV */
+    .exercise-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 2px dashed rgba(11, 46, 89, 0.14);
+    }
+
+    /* MODALS */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 46, 89, 0.55);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 20px;
+      max-width: 480px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(11, 46, 89, 0.3);
+      border-top: 6px solid var(--turquoise);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: var(--ivory);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .modal-box h3 { color: var(--navy); font-size: 1.45rem; margin-bottom: 6px; padding-right: 28px; }
+    .modal-pos { display: inline-block; background: var(--sky); color: var(--turquoise-dark); font-size: 0.78rem; font-weight: 800; padding: 2px 10px; border-radius: 99px; margin-bottom: 12px; text-transform: uppercase; }
+    .modal-example { background: var(--ivory); border-left: 4px solid var(--yellow); padding: 10px 14px; border-radius: 8px; font-style: italic; margin: 12px 0; }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 20px; }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="logo-wrap">
+          <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="logo-fallback" style="display:none;">MM<br>EN</div>
+        </div>
+        <div>
+          <div class="brand-title">Merry Mery English</div>
+          <div class="brand-subtitle">Email Writing Studio • Shipment Delay (B2)</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="voice-box">
+          <label for="voiceSelect">🎙️ Voice:</label>
+          <select id="voiceSelect" aria-label="Select voice accent and gender">
+            <option value="en-GB|female">British Female (UK)</option>
+            <option value="en-GB|male">British Male (UK)</option>
+            <option value="en-US|female" selected>American Female (US)</option>
+            <option value="en-US|male">American Male (US)</option>
+          </select>
+        </div>
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="header-btn">📖 Dictionary</a>
+        <button type="button" class="header-btn" onclick="openHelpModal()">❓ Help</button>
+        <a href="index.html" class="header-btn">🏠 Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TABS NAV -->
+    <nav class="tabs-nav" aria-label="Writing Studio Sections">
+      <button type="button" class="tab-btn active" data-tab="tab-model" onclick="switchTab('tab-model')">📧 Model Email & Vocab</button>
+      <button type="button" class="tab-btn" data-tab="tab-structure" onclick="switchTab('tab-structure')">🧩 Structure & Useful Phrases</button>
+      <button type="button" class="tab-btn" data-tab="tab-writing" onclick="switchTab('tab-writing')">✍️ Writing Studio</button>
+    </nav>
+
+    <!-- TAB 1: MODEL EMAIL & VOCAB -->
+    <section id="tab-model" class="tab-panel active">
+      <div class="card">
+        <div class="section-banner">
+          <h2>Email Writing 1: Shipment Delay Notification &amp; Management (B2)</h2>
+          <p>Read and listen to the model email. <strong>Click on any highlighted word or phrase</strong> to open its vocabulary pop-up with definition, example, and audio.</p>
+        </div>
+
+        <div class="audio-bar">
+          <button type="button" class="audio-btn" id="playEmailBtn" onclick="togglePlayEmail()">Listen Model Email</button>
+          <button type="button" class="audio-btn stop-btn" onclick="stopSpeech()">Stop</button>
+          <span class="audio-status" id="audioStatus">Ready to play</span>
+        </div>
+
+        <div class="email-box">
+          <div class="email-header">
+            <strong>Subject:</strong> <span class="vocab-term" onclick="openVocabModal('shipment delay')">Shipment Delay</span> &ndash; Order #4582 &ndash; <span class="vocab-term" onclick="openVocabModal('revised eta')">Revised ETA</span>: 18 January
+          </div>
+          <div class="email-body" id="modelEmailBody">
+            <p>Dear Ms. Thompson,</p>
+            <p>I am writing to update you on your order #4582, which was due to arrive on Monday, 11 January 2027.</p>
+            <p><span class="vocab-term" onclick="openVocabModal('regret')">We regret to inform you</span> that, <span class="vocab-term" onclick="openVocabModal('unforeseen')">due to unforeseen circumstances</span> at the port of departure, your shipment has been delayed. The <span class="vocab-term" onclick="openVocabModal('revised eta')">revised ETA</span> is Monday, 18 January.</p>
+            <p>We understand that this one-week delay may affect your production schedule and <span class="vocab-term" onclick="openVocabModal('stock levels')">stock levels</span>, and we sincerely apologise for the inconvenience.</p>
+            <p>To <span class="vocab-term" onclick="openVocabModal('mitigate')">mitigate the impact</span>, we can offer you the following options:</p>
+            <ul>
+              <li><strong>Partial air shipment:</strong> we would send 30% of the order by air, arriving on Wednesday, 13 January, at no extra cost to you. The rest would arrive on 18 January.</li>
+              <li><strong><span class="vocab-term" onclick="openVocabModal('expedited delivery')">Expedited delivery</span>:</strong> we would ship the full order with <span class="vocab-term" onclick="openVocabModal('priority handling')">priority handling</span> once it is released, so that it arrives by Friday, 15 January. We would share the additional cost equally.</li>
+            </ul>
+            <p>Could you please confirm which option you prefer by Tuesday, 29 December? We need your answer by then in order to guarantee these dates.</p>
+            <p>We will keep you informed of any further developments. Please do not hesitate to contact me if you have any questions.</p>
+            <p>Thank you for your understanding.</p>
+            <p>Kind regards,<br>[Your name]<br>[Position]<br>[Company name]</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="color: var(--navy); margin-bottom: 6px;">🔑 Key Vocabulary &amp; Expressions</h2>
+        <p style="color: var(--muted); font-size: 0.94rem;">Click any card to open the pop-up definition and hear its pronunciation.</p>
+        <div class="vocab-cards-grid" id="vocabCardsGrid"></div>
+
+        <div class="exercise-footer">
+          <span></span>
+          <button type="button" class="btn-gemini" onclick="switchTab('tab-structure')">Next: Structure &amp; Useful Phrases ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: STRUCTURE & USEFUL PHRASES -->
+    <section id="tab-structure" class="tab-panel">
+      <div class="card">
+        <div class="section-banner">
+          <h2>Email Structure Breakdown</h2>
+          <p>Follow these 6 building blocks to write a clear, diplomatic, and firm professional email.</p>
+        </div>
+        <div class="structure-grid" id="structureGrid"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="color: var(--navy); margin-bottom: 6px;">💬 Useful Phrases</h2>
+        <p style="color: var(--muted); font-size: 0.94rem;">Listen to each key phrase or head to the Writing Studio to insert them directly into your draft.</p>
+        <div class="chips-wrap" id="structurePhrasesWrap"></div>
+
+        <div class="exercise-footer">
+          <button type="button" class="btn-secondary" onclick="switchTab('tab-model')">← Back to Model Email</button>
+          <button type="button" class="btn-gemini" onclick="switchTab('tab-writing')">Next: Writing Studio ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WRITING STUDIO -->
+    <section id="tab-writing" class="tab-panel">
+      <div class="card">
+        <div class="section-banner">
+          <h2>Guided Writing Practice (140&ndash;190 Words)</h2>
+          <p>Write an email (140&ndash;190 words) notifying a shipment delay caused by a <strong>transport strike</strong> or a <strong>customs hold</strong>, and propose practical alternatives. Follow the same structure and maintain a diplomatic yet firm tone.</p>
+        </div>
+
+        <div class="meta-row">
+          <span>Target length: <strong>140&ndash;190 words</strong></span>
+          <span class="word-badge" id="wordCountBadge">Words: 0</span>
+        </div>
+
+        <p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 6px;"><strong>Click a phrase to insert it into your email:</strong></p>
+        <div class="chips-wrap" id="insertChipsWrap"></div>
+
+        <label for="emailSubject" style="font-weight: 700; color: var(--navy); display:block; margin-bottom: 4px;">Subject Line:</label>
+        <input type="text" id="emailSubject" class="writing-input" placeholder="e.g. Shipment Delay – Order #5104 – Revised ETA: ..." />
+
+        <label for="emailDraft" style="font-weight: 700; color: var(--navy); display:block; margin-bottom: 4px;">Email Body:</label>
+        <textarea id="emailDraft" class="writing-input" placeholder="Dear Mr./Ms. ...,&#10;&#10;I am writing to update you on..." oninput="updateWordCount()"></textarea>
+
+        <div class="checklist-grid">
+          <label class="check-item"><input type="checkbox" /> Clear Subject Line (issue, order #, ETA)</label>
+          <label class="check-item"><input type="checkbox" /> Context &amp; original delivery date</label>
+          <label class="check-item"><input type="checkbox" /> Diplomatic bad news + cause (strike / customs)</label>
+          <label class="check-item"><input type="checkbox" /> Empathy / impact acknowledgment</label>
+          <label class="check-item"><input type="checkbox" /> Mitigation options (e.g. expedited shipping)</label>
+          <label class="check-item"><input type="checkbox" /> Clear call to action with a deadline</label>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" class="btn-primary" onclick="copyEmailWithPrompt()">📋 Copy Email + Gemini Prompt</button>
+          <button type="button" class="btn-gemini" onclick="copyAndOpenGemini()">✨ Copy &amp; Open Gemini</button>
+          <button type="button" class="btn-secondary" onclick="clearDraft()">Clear Draft</button>
+        </div>
+
+        <div class="copy-toast" id="copyToast"></div>
+
+        <div class="exercise-footer">
+          <button type="button" class="btn-secondary" onclick="switchTab('tab-structure')">← Back to Structure</button>
+          <span></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Merry Mery English &bull; Learn English with confidence! &bull; Email Writing Studio (B2)
+  </footer>
+
+  <!-- VOCAB POPUP MODAL -->
+  <div class="modal-overlay" id="vocabModal" onclick="if(event.target===this) closeVocabModal()">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeVocabModal()" aria-label="Close">×</button>
+      <h3 id="vmWord"></h3>
+      <span class="modal-pos" id="vmPos"></span>
+      <p style="margin-top:4px;"><strong>Definition:</strong> <span id="vmDef"></span></p>
+      <div class="modal-example" id="vmEx"></div>
+      <button type="button" class="btn-primary" onclick="speakVocabModal()">🔊 Listen Word &amp; Example</button>
+    </div>
+  </div>
+
+  <!-- HELP MODAL -->
+  <div class="modal-overlay" id="helpModal" onclick="if(event.target===this) closeHelpModal()">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeHelpModal()" aria-label="Close">×</button>
+      <h3>How to Use This Writing Studio</h3>
+      <ul style="margin-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 0.94rem; margin-top: 10px;">
+        <li><strong>🎙️ Voice Selector:</strong> Choose British or American accent (Female/Male) at the top right.</li>
+        <li><strong>📧 Model Email:</strong> Click any highlighted yellow term to open its vocabulary pop-up with definition, example, and audio.</li>
+        <li><strong>🧩 Structure &amp; Phrases:</strong> Review the 6 essential parts of a diplomatic delay email.</li>
+        <li><strong>✍️ Writing Studio:</strong> Write your 140&ndash;190 word email, then click <em>Copy &amp; Open Gemini</em>. In Gemini, simply press <strong>Ctrl+V</strong> (or Cmd+V) and send to receive error corrections and B2 style feedback.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    // ---------- VOICE SYNTHESIS ----------
+    function getSelectedVoiceConfig() {
+      const val = document.getElementById('voiceSelect').value;
+      const parts = val.split('|');
+      return { lang: parts[0], gender: parts[1] };
+    }
+
+    function pickVoice(lang, gender) {
+      const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+      if (!voices.length) return null;
+      const langPrefix = lang.toLowerCase();
+      let matches = voices.filter(v => v.lang.toLowerCase().startsWith(langPrefix));
+      if (!matches.length) matches = voices.filter(v => v.lang.toLowerCase().startsWith('en'));
+      if (!matches.length) return voices[0];
+      const femaleHints = ['female', 'samantha', 'victoria', 'karen', 'serena', 'kate', 'libby', 'sonia', 'aria', 'zira', 'jenny', 'hazel', 'susan'];
+      const maleHints = ['male', 'daniel', 'george', 'oliver', 'david', 'mark', 'guy', 'ryan', 'arthur', 'alex', 'fred'];
+      const hints = gender === 'female' ? femaleHints : maleHints;
+      const preferred = matches.find(v => hints.some(h => v.name.toLowerCase().includes(h)));
+      return preferred || matches[0];
+    }
+
+    function speakText(text, onEnd) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const cfg = getSelectedVoiceConfig();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = cfg.lang;
+      const v = pickVoice(cfg.lang, cfg.gender);
+      if (v) utter.voice = v;
+      utter.pitch = cfg.gender === 'female' ? 1.05 : 0.92;
+      utter.rate = 0.95;
+      if (onEnd) utter.onend = onEnd;
+      window.speechSynthesis.speak(utter);
+    }
+
+    let isPlayingEmail = false;
+    let isPausedEmail = false;
+
+    const fullEmailText = 'Subject: Shipment Delay, Order 4582, Revised ETA: 18 January. Dear Ms. Thompson, I am writing to update you on your order 4582, which was due to arrive on Monday, 11 January 2027. We regret to inform you that, due to unforeseen circumstances at the port of departure, your shipment has been delayed. The revised ETA is Monday, 18 January. We understand that this one-week delay may affect your production schedule and stock levels, and we sincerely apologise for the inconvenience. To mitigate the impact, we can offer you the following options: Partial air shipment: we would send 30 percent of the order by air, arriving on Wednesday, 13 January, at no extra cost to you. The rest would arrive on 18 January. Expedited delivery: we would ship the full order with priority handling once it is released, so that it arrives by Friday, 15 January. We would share the additional cost equally. Could you please confirm which option you prefer by Tuesday, 29 December? We need your answer by then in order to guarantee these dates. We will keep you informed of any further developments. Please do not hesitate to contact me if you have any questions. Thank you for your understanding. Kind regards.';
+
+    function togglePlayEmail() {
+      if (!('speechSynthesis' in window)) return;
+      const btn = document.getElementById('playEmailBtn');
+      const status = document.getElementById('audioStatus');
+      if (isPlayingEmail && !isPausedEmail) {
+        window.speechSynthesis.pause();
+        isPausedEmail = true;
+        btn.textContent = 'Resume';
+        status.textContent = 'Paused';
+        return;
+      }
+      if (isPlayingEmail && isPausedEmail) {
+        window.speechSynthesis.resume();
+        isPausedEmail = false;
+        btn.textContent = 'Pause';
+        status.textContent = 'Reading email...';
+        return;
+      }
+      isPlayingEmail = true;
+      isPausedEmail = false;
+      btn.textContent = 'Pause';
+      status.textContent = 'Reading email...';
+      speakText(fullEmailText, function() {
+        isPlayingEmail = false;
+        isPausedEmail = false;
+        btn.textContent = 'Listen Model Email';
+        status.textContent = 'Ready to play';
+      });
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      isPlayingEmail = false;
+      isPausedEmail = false;
+      document.getElementById('playEmailBtn').textContent = 'Listen Model Email';
+      document.getElementById('audioStatus').textContent = 'Ready to play';
+    }
+
+    // ---------- DATA ----------
+    const vocabData = {
+      'shipment delay': {
+        word: 'shipment delay',
+        pos: 'noun phrase',
+        def: 'A situation where goods arrive later than the scheduled delivery date.',
+        ex: 'Subject: Shipment Delay – Order #4582 – Revised ETA: 18 January.'
+      },
+      'revised eta': {
+        word: 'revised ETA',
+        pos: 'noun phrase',
+        def: 'An updated Estimated Time of Arrival after a schedule change.',
+        ex: 'The revised ETA is Monday, 18 January.'
+      },
+      'regret': {
+        word: 'We regret to inform you',
+        pos: 'formal phrase',
+        def: 'A polite and diplomatic expression used to deliver bad news in formal emails.',
+        ex: 'We regret to inform you that your shipment has been delayed.'
+      },
+      'unforeseen': {
+        word: 'due to unforeseen circumstances',
+        pos: 'formal phrase',
+        def: 'Because of unexpected events that could not be predicted or avoided.',
+        ex: 'Due to unforeseen circumstances at the port of departure, your shipment has been delayed.'
+      },
+      'stock levels': {
+        word: 'stock levels',
+        pos: 'noun phrase',
+        def: 'The quantity of goods or materials currently stored and available for use or sale.',
+        ex: 'We understand that this one-week delay may affect your production schedule and stock levels.'
+      },
+      'mitigate': {
+        word: 'mitigate the impact',
+        pos: 'verb phrase',
+        def: 'To make the negative effects of a problem less severe or less damaging.',
+        ex: 'To mitigate the impact, we can offer you the following options.'
+      },
+      'expedited delivery': {
+        word: 'expedited delivery',
+        pos: 'noun phrase',
+        def: 'A faster-than-standard shipping method designed to reduce transit time.',
+        ex: 'Expedited delivery: we would ship the full order with priority handling.'
+      },
+      'priority handling': {
+        word: 'priority handling',
+        pos: 'noun phrase',
+        def: 'Processing and moving a shipment ahead of standard orders.',
+        ex: 'We would ship the full order with priority handling once it is released.'
+      }
+    };
+
+    const structureData = [
+      {
+        num: 1,
+        title: 'Subject line',
+        pill: 'Issue, reference & new date',
+        ex: 'Shipment Delay – Order #4582 – Revised ETA: 18 January'
+      },
+      {
+        num: 2,
+        title: 'Context',
+        pill: 'Orients the reader',
+        ex: 'I am writing to update you on your order #4582...'
+      },
+      {
+        num: 3,
+        title: 'Problem',
+        pill: 'Delivers bad news diplomatically',
+        ex: 'We regret to inform you that, due to unforeseen circumstances...'
+      },
+      {
+        num: 4,
+        title: 'Impact',
+        pill: 'Shows empathy',
+        ex: 'We understand that this one-week delay may affect...'
+      },
+      {
+        num: 5,
+        title: 'Mitigation',
+        pill: 'Proposes options (incl. expedited delivery)',
+        ex: 'To mitigate the impact, we can offer you the following options...'
+      },
+      {
+        num: 6,
+        title: 'Call to action',
+        pill: 'Requests a reply with a deadline',
+        ex: 'Could you please confirm which option you prefer by Tuesday, 29 December?'
+      }
+    ];
+
+    const usefulPhrases = [
+      'Due to unforeseen circumstances…',
+      'We regret to inform you…',
+      'To mitigate the impact, we can offer…',
+      'revised ETA',
+      'expedite shipping'
+    ];
+
+    // ---------- TABS ----------
+    function switchTab(tabId) {
+      stopSpeech();
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------- RENDER ----------
+    function renderAll() {
+      const vGrid = document.getElementById('vocabCardsGrid');
+      vGrid.innerHTML = Object.keys(vocabData).map(k => {
+        const v = vocabData[k];
+        return '<div class="v-card" onclick="openVocabModal(\'' + k + '\')">' +
+          '<span class="v-pos">' + v.pos + '</span>' +
+          '<h4>' + v.word + '</h4>' +
+          '<span style="font-size:0.86rem; color:var(--muted);">Click for definition &amp; audio</span>' +
+        '</div>';
+      }).join('');
+
+      const sGrid = document.getElementById('structureGrid');
+      sGrid.innerHTML = structureData.map(s => {
+        const safeSpeak = (s.title + '. ' + s.ex).replace(/'/g, "\\'");
+        return '<div class="struct-card">' +
+          '<div class="struct-head">' +
+            '<div class="struct-num">' + s.num + '</div>' +
+            '<button type="button" class="line-listen-btn" title="Listen" onclick="speakText(\'' + safeSpeak + '\')">🔊</button>' +
+          '</div>' +
+          '<div class="struct-title">' + s.title + '</div>' +
+          '<div class="struct-pill">' + s.pill + '</div>' +
+          '<div class="struct-example">&ldquo;' + s.ex + '&rdquo;</div>' +
+        '</div>';
+      }).join('');
+
+      const spWrap = document.getElementById('structurePhrasesWrap');
+      spWrap.innerHTML = usefulPhrases.map(p => {
+        const safeSpeak = p.replace(/…/g, '').replace(/'/g, "\\'");
+        return '<button type="button" class="phrase-chip" onclick="speakText(\'' + safeSpeak + '\')">🔊 ' + p + '</button>';
+      }).join('');
+
+      const icWrap = document.getElementById('insertChipsWrap');
+      icWrap.innerHTML = usefulPhrases.map(p => {
+        const clean = p.replace(/…/g, ' ').replace(/'/g, "\\'");
+        return '<button type="button" class="phrase-chip" onclick="insertPhrase(\'' + clean + '\')">+ ' + p + '</button>';
+      }).join('');
+    }
+
+    // ---------- VOCAB MODAL ----------
+    let currentVocabKey = null;
+    function openVocabModal(key) {
+      const v = vocabData[key];
+      if (!v) return;
+      currentVocabKey = key;
+      document.getElementById('vmWord').textContent = v.word;
+      document.getElementById('vmPos').textContent = v.pos;
+      document.getElementById('vmDef').textContent = v.def;
+      document.getElementById('vmEx').textContent = '"' + v.ex + '"';
+      document.getElementById('vocabModal').classList.add('open');
+    }
+    function closeVocabModal() { document.getElementById('vocabModal').classList.remove('open'); }
+    function speakVocabModal() {
+      if (!currentVocabKey) return;
+      const v = vocabData[currentVocabKey];
+      speakText(v.word + '. ' + v.ex);
+    }
+
+    function openHelpModal() { document.getElementById('helpModal').classList.add('open'); }
+    function closeHelpModal() { document.getElementById('helpModal').classList.remove('open'); }
+
+    // ---------- WRITING STUDIO ----------
+    function insertPhrase(text) {
+      const ta = document.getElementById('emailDraft');
+      const start = ta.selectionStart || ta.value.length;
+      const end = ta.selectionEnd || ta.value.length;
+      const before = ta.value.slice(0, start);
+      const after = ta.value.slice(end);
+      ta.value = before + text + after;
+      ta.focus();
+      updateWordCount();
+    }
+
+    function updateWordCount() {
+      const text = document.getElementById('emailDraft').value.trim();
+      const count = text ? text.split(/\s+/).length : 0;
+      const badge = document.getElementById('wordCountBadge');
+      badge.textContent = 'Words: ' + count;
+      badge.classList.toggle('good', count >= 140 && count <= 190);
+    }
+
+    function clearDraft() {
+      document.getElementById('emailSubject').value = '';
+      document.getElementById('emailDraft').value = '';
+      updateWordCount();
+      document.getElementById('copyToast').classList.remove('show');
+    }
+
+    function buildGeminiPrompt() {
+      const subj = document.getElementById('emailSubject').value.trim() || '(No subject line provided)';
+      const body = document.getElementById('emailDraft').value.trim();
+      return 'You are a B2 Business English coach. Please review my professional email notifying a shipment delay (caused by a transport strike or customs hold). ' +
+        'Check it for:\n' +
+        '1. Grammar, spelling, and punctuation errors.\n' +
+        '2. Diplomatic yet firm tone and B2 business style.\n' +
+        '3. Required structure: Subject line, Context, Problem, Impact, Mitigation options, and Call to action with a deadline.\n' +
+        '4. Word count target: 140–190 words.\n' +
+        'Please give clear feedback and a polished improved version.\n\n' +
+        'Subject: ' + subj + '\n\n' +
+        body;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('copyToast');
+      t.textContent = msg;
+      t.classList.add('show');
+    }
+
+    function copyTextToClipboard(text, callback) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(callback).catch(() => fallbackCopy(text, callback));
+      } else {
+        fallbackCopy(text, callback);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (callback) callback();
+    }
+
+    function copyEmailWithPrompt() {
+      const body = document.getElementById('emailDraft').value.trim();
+      if (!body) {
+        showToast('⚠️ Please write your email first before copying.');
+        return;
+      }
+      copyTextToClipboard(buildGeminiPrompt(), function() {
+        showToast('✓ Copied! Now paste (Ctrl+V / Cmd+V) in Gemini to get B2 feedback and corrections.');
+      });
+    }
+
+    function copyAndOpenGemini() {
+      const body = document.getElementById('emailDraft').value.trim();
+      if (!body) {
+        showToast('⚠️ Please write your email first before opening Gemini.');
+        return;
+      }
+      copyTextToClipboard(buildGeminiPrompt(), function() {
+        showToast('✓ Copied! Gemini is opening in a new tab — just press Ctrl+V (or Cmd+V) and send.');
+        window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      renderAll();
+      updateWordCount();
+    });
+  </script>
+</body>
+</html>
