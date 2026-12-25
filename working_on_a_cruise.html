@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Mery English — Working on a Cruise Ship (A1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B2E59;
+      --turquoise: #15B7B4;
+      --turquoise-dark: #0e918e;
+      --yellow: #FFC329;
+      --ivory: #F8F6EF;
+      --sky: #D9EEF4;
+      --white: #FFFFFF;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --error: #DC2626;
+      --error-bg: #FEE2E2;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #CBD5E1;
+      --shadow: 0 6px 20px rgba(11, 46, 89, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Nunito Sans', 'Poppins', sans-serif;
+      background: linear-gradient(135deg, var(--ivory) 0%, #eef7fa 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #134074 100%);
+      color: var(--white);
+      padding: 14px 24px;
+      box-shadow: 0 4px 16px rgba(11, 46, 89, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--turquoise);
+      background: var(--white);
+    }
+    .brand-title {
+      font-family: 'Fredoka', 'Baloo 2', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.2px;
+    }
+    .brand-subtitle {
+      font-size: 0.85rem;
+      color: var(--sky);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-left: auto;
+      justify-content: flex-end;
+    }
+    .voice-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .voice-box select {
+      background: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .hdr-btn:hover {
+      background: var(--turquoise);
+      border-color: var(--turquoise);
+      transform: translateY(-1px);
+    }
+
+    /* Container & Tabs */
+    .container {
+      max-width: 1120px;
+      margin: 24px auto 0;
+      padding: 0 18px;
+    }
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--white);
+      padding: 8px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      border: 1px solid #e2e8f0;
+    }
+    .tab-btn {
+      flex: 1 1 150px;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      background: var(--sky);
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(11, 46, 89, 0.22);
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headings */
+    .section-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 24px;
+    }
+    .section-title {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    /* Grammar Cards Grid */
+    .grammar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .grammar-card {
+      background: var(--white);
+      border: 2px solid var(--sky);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .grammar-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--turquoise);
+    }
+    .gc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .gc-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--sky);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+    }
+    .audio-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--turquoise);
+      color: var(--white);
+      font-size: 1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+    .audio-circle:hover { background: var(--navy); transform: scale(1.06); }
+    .gc-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: var(--navy);
+    }
+    .gc-pill {
+      display: inline-block;
+      width: fit-content;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--turquoise-dark);
+      background: var(--sky);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .gc-text {
+      font-size: 0.92rem;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .gc-example {
+      margin-top: auto;
+      background: var(--ivory);
+      border: 1px solid #e5e0d0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+    .gc-example strong {
+      color: var(--turquoise-dark);
+      font-style: italic;
+    }
+
+    /* Reading Box */
+    .audio-player-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--sky);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+    .btn-primary {
+      background: var(--turquoise);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--turquoise-dark); }
+    .btn-secondary {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-outline {
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--turquoise); background: var(--sky); }
+    .status-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-left: auto;
+    }
+    .reading-passage {
+      background: var(--ivory);
+      border: 1px solid #e5e0d0;
+      border-radius: 14px;
+      padding: 22px 26px;
+      line-height: 1.75;
+      font-size: 1rem;
+    }
+    .reading-passage h3 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      margin: 18px 0 6px;
+      font-size: 1.15rem;
+    }
+    .reading-passage h3:first-child { margin-top: 0; }
+    .reading-passage p { margin-bottom: 10px; }
+    .kw {
+      background: rgba(21, 183, 180, 0.16);
+      color: var(--navy);
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    /* Sticky Word Bank */
+    .word-bank-wrap {
+      position: sticky;
+      top: 86px;
+      z-index: 90;
+      background: var(--white);
+      border: 2px solid var(--turquoise);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(11, 46, 89, 0.1);
+    }
+    .wb-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .wb-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .wb-chip {
+      background: var(--sky);
+      color: var(--navy);
+      border: 1.5px solid var(--turquoise);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: grab;
+      user-select: none;
+      transition: all 0.2s;
+    }
+    .wb-chip:hover { background: var(--yellow); border-color: #d9a010; }
+    .wb-chip.used {
+      text-decoration: line-through;
+      opacity: 0.4;
+      pointer-events: none;
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+    }
+
+    /* Exercise Cards */
+    .ex-item {
+      background: var(--ivory);
+      border: 2px solid #e5e0d0;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      transition: all 0.2s;
+    }
+    .ex-item.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+    .ex-item.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      animation: shake 0.3s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .ex-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .q-badge {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .ex-sentence {
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .gap-input {
+      width: 145px;
+      border: 2px dashed var(--turquoise);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--white);
+      text-align: center;
+      margin: 0 4px;
+      outline: none;
+    }
+    .gap-input.active-gap {
+      border-style: solid;
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 3px rgba(255, 195, 41, 0.35);
+    }
+    .gap-input.correct {
+      border-style: solid;
+      border-color: var(--success);
+      background: #dcfce7;
+      color: #166534;
+    }
+    .gap-input.wrong {
+      border-style: solid;
+      border-color: var(--error);
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .hint-text {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: var(--navy);
+      background: #fff8dc;
+      border-left: 4px solid var(--yellow);
+      padding: 6px 10px;
+      border-radius: 6px;
+      display: none;
+    }
+    .tf-options {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .tf-btn {
+      padding: 8px 20px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tf-btn:hover:not(:disabled) { border-color: var(--turquoise); background: var(--sky); }
+    .tf-btn.selected-correct { background: var(--success); color: var(--white); border-color: var(--success); }
+    .tf-btn.selected-wrong { background: var(--error); color: var(--white); border-color: var(--error); }
+
+    /* Two-Column Click-to-Link Matching */
+    .match-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--sky);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.92rem;
+    }
+    .matched-pairs-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .matched-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1.6fr;
+      align-items: center;
+      gap: 12px;
+      background: var(--success-bg);
+      border: 2px solid var(--success);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: #166534;
+      animation: fadeIn 0.25s ease;
+    }
+    .matched-row .m-word {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .matched-row .m-link {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .matched-row .m-def {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .match-columns {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .match-columns { grid-template-columns: 1fr; }
+      .matched-row { grid-template-columns: 1fr; gap: 4px; }
+      .matched-row .m-link { display: none; }
+    }
+    .match-col-title {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 1rem;
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .match-tile {
+      background: var(--ivory);
+      border: 2px solid #d7d2c2;
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--navy);
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .match-tile:hover {
+      border-color: var(--turquoise);
+      background: var(--sky);
+    }
+    .match-tile.selected {
+      background: #fff8dc;
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 3px rgba(255, 195, 41, 0.35);
+    }
+    .match-tile.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      animation: shake 0.3s ease;
+    }
+    .match-tile.word-tile {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+    }
+    .match-tile.def-tile {
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* Dictation / Listening */
+    .dict-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--white);
+      margin-top: 8px;
+      outline: none;
+    }
+    .dict-input:focus { border-color: var(--turquoise); }
+    .dict-input.correct { border-color: var(--success); background: #dcfce7; color: #166534; }
+    .dict-input.wrong { border-color: var(--error); background: #fee2e2; color: #991b1b; }
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-hint { background: var(--yellow); color: var(--navy); }
+    .btn-letter { background: var(--sky); color: var(--navy); border: 1px solid var(--turquoise); }
+    .btn-listen-sm { background: var(--turquoise); color: var(--white); }
+
+    /* Word Search */
+    .ws-layout {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .ws-layout { grid-template-columns: 1fr; }
+    }
+    .ws-board-wrap {
+      overflow-x: auto;
+      background: var(--white);
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid var(--sky);
+    }
+    .ws-grid {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      gap: 3px;
+      min-width: 480px;
+      user-select: none;
+    }
+    .ws-cell {
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      background: var(--ivory);
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--navy);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .ws-cell:hover { background: var(--sky); }
+    .ws-cell.selected { background: var(--yellow); color: var(--navy); }
+    .ws-cell.found { background: var(--success-bg); color: #166534; border-color: var(--success); }
+    .ws-cell.hinted { background: #fde68a; border: 2px solid #d97706; animation: pulse 1s infinite; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .ws-sidebar {
+      background: var(--ivory);
+      border: 2px solid var(--sky);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .ws-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .ws-word-item {
+      background: var(--white);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #e2e8f0;
+      font-size: 0.92rem;
+    }
+    .ws-word-item.found {
+      text-decoration: line-through;
+      background: var(--success-bg);
+      color: #166534;
+      border-color: var(--success);
+    }
+    .ws-stats {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    /* Footer Nav inside Tab */
+    .tab-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 2px dashed var(--sky);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 46, 89, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 5000;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--white);
+      border-radius: 20px;
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(11, 46, 89, 0.28);
+      text-align: center;
+      position: relative;
+      border: 3px solid var(--turquoise);
+    }
+    .modal-card h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+    }
+    .modal-card p {
+      color: var(--text);
+      line-height: 1.55;
+      margin-bottom: 14px;
+      font-size: 0.96rem;
+    }
+    .modal-list {
+      text-align: left;
+      margin: 12px 0 18px 18px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .metric-pill {
+      display: inline-block;
+      background: var(--sky);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      margin: 8px 0 16px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand-left">
+        <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.style.display='none'">
+        <div>
+          <div class="brand-title">Merry Mery English</div>
+          <div class="brand-subtitle">A1 Grammar, Reading &amp; Listening • Working on a Cruise Ship</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="voice-box">
+          <span>🎙️ Voice:</span>
+          <select id="voiceSelect" aria-label="Select voice accent and gender">
+            <option value="en-GB|female" selected>British Female (UK)</option>
+            <option value="en-GB|male">British Male (UK)</option>
+            <option value="en-US|female">American Female (US)</option>
+            <option value="en-US|male">American Male (US)</option>
+          </select>
+        </div>
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="hdr-btn">📖 Dictionary</a>
+        <button type="button" class="hdr-btn" onclick="openHelpModal()">❓ Help</button>
+        <a href="index.html" class="hdr-btn">🏠 Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs-bar" aria-label="Activity sections">
+      <button type="button" class="tab-btn active" onclick="switchTab('tab-reading', this)">📖 Grammar &amp; Reading</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab-exercises', this)">✏️ Exercises</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab-matching', this)">🔗 Word Matching (10)</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab-listening', this)">🎧 Simple Listening (8)</button>
+      <button type="button" class="tab-btn" onclick="switchTab('tab-wordsearch', this)">🔍 Word Search</button>
+    </nav>
+
+    <!-- TAB 1: GRAMMAR & READING -->
+    <section id="tab-reading" class="tab-panel active">
+      <div class="section-card">
+        <h2 class="section-title">Grammar Focus: There is / There are &amp; Prepositions of Place</h2>
+        <p class="section-desc">Use these structures to describe spaces, locations, and services on board the cruise ship. Click the audio button on any card to listen.</p>
+
+        <div class="grammar-grid">
+          <div class="grammar-card">
+            <div class="gc-head">
+              <div class="gc-badge">1</div>
+              <button type="button" class="audio-circle" onclick="speakText('There is. Use there is for singular nouns and places. Example: There is a safety drill today at two o clock.')">🔊</button>
+            </div>
+            <div class="gc-title">Singular Existence</div>
+            <div class="gc-pill">There is / There isn't</div>
+            <p class="gc-text">Used for one object, room, or event. Use <em>isn't</em> for negative sentences.</p>
+            <div class="gc-example">“<strong>There isn't</strong> a window in my cabin.”</div>
+          </div>
+
+          <div class="grammar-card">
+            <div class="gc-head">
+              <div class="gc-badge">2</div>
+              <button type="button" class="audio-circle" onclick="speakText('There are. Use there are for plural nouns. Example: There are two beds in Sofia s cabin.')">🔊</button>
+            </div>
+            <div class="gc-title">Plural Existence</div>
+            <div class="gc-pill">There are / There aren't</div>
+            <p class="gc-text">Used for two or more objects, people, or areas on the ship.</p>
+            <div class="gc-example">“<strong>There are</strong> two beds and big sofas in the lounge.”</div>
+          </div>
+
+          <div class="grammar-card">
+            <div class="gc-head">
+              <div class="gc-badge">3</div>
+              <button type="button" class="audio-circle" onclick="speakText('In. Use in for enclosed spaces like a cabin, a closet, or the galley. Example: My life jacket is in the closet.')">🔊</button>
+            </div>
+            <div class="gc-title">Enclosed Spaces</div>
+            <div class="gc-pill">in</div>
+            <p class="gc-text">Used when something is inside a room, container, or area.</p>
+            <div class="gc-example">“My life jacket is <strong>in</strong> the closet.”</div>
+          </div>
+
+          <div class="grammar-card">
+            <div class="gc-head">
+              <div class="gc-badge">4</div>
+              <button type="button" class="audio-circle" onclick="speakText('On. Use on for decks and floors of a ship. Example: The lounge is on Deck 6.')">🔊</button>
+            </div>
+            <div class="gc-title">Decks &amp; Floors</div>
+            <div class="gc-pill">on</div>
+            <p class="gc-text">Always use <em>on</em> for ship decks and surfaces.</p>
+            <div class="gc-example">“The lounge is <strong>on</strong> Deck 6.”</div>
+          </div>
+
+          <div class="grammar-card">
+            <div class="gc-head">
+              <div class="gc-badge">5</div>
+              <button type="button" class="audio-circle" onclick="speakText('At. Use at for specific points like the front desk or the front of the ship. Example: The bridge is at the front of the ship.')">🔊</button>
+            </div>
+            <div class="gc-title">Specific Points</div>
+            <div class="gc-pill">at / at the front of</div>
+            <p class="gc-text">Used for exact locations, desks, and specific meeting points.</p>
+            <div class="gc-example">“The bridge is <strong>at the front of</strong> the ship.”</div>
+          </div>
+
+          <div class="grammar-card">
+            <div class="gc-head">
+              <div class="gc-badge">6</div>
+              <button type="button" class="audio-circle" onclick="speakText('Next to. Use next to when something is beside another place. Example: The pool bar is next to the swimming pool.')">🔊</button>
+            </div>
+            <div class="gc-title">Beside Something</div>
+            <div class="gc-pill">next to</div>
+            <p class="gc-text">Used to show two places or objects are right beside each other.</p>
+            <div class="gc-example">“The pool bar is <strong>next to</strong> the swimming pool.”</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2 class="section-title">Reading: My First Week on a Cruise Ship</h2>
+        <p class="section-desc">Read Sofia’s story carefully or press <strong>Listen</strong> to hear the passage read aloud.</p>
+
+        <div class="audio-player-bar">
+          <button type="button" class="btn-primary" id="readingPlayBtn" onclick="toggleReadingAudio()">🔊 Listen</button>
+          <button type="button" class="btn-secondary" onclick="stopReadingAudio()">Stop</button>
+          <span class="status-badge" id="readingStatus">Ready to play</span>
+        </div>
+
+        <div class="reading-passage" id="readingText">
+          <h3>My First Week on a Cruise Ship</h3>
+          <p>Hello! My name is Sofia. I am from Argentina, and I am a DJ. I have a new job on a big <span class="kw">cruise ship</span>! The name of the ship is Blue Star. I am happy, but I am a little nervous.</p>
+
+          <h3>At the front desk</h3>
+          <p>It is nine o’clock. I am <span class="kw">at</span> the front desk <span class="kw">on</span> Deck 5. A man is there. His name is Marco. He is from Italy, and he is very friendly.</p>
+          <p>“Good morning! Welcome aboard,” he says. “Are you the new DJ?”</p>
+          <p>“Yes, I am. My name is Sofia.”</p>
+          <p>“Nice to meet you, Sofia. This is your crew card. It is your ID and the key to your <span class="kw">cabin</span>. Your cabin is number 214, <span class="kw">on</span> Deck 2.”</p>
+
+          <h3>My cabin</h3>
+          <p>My <span class="kw">cabin</span> is small, but it is comfortable. <span class="kw">There are</span> two beds, a small desk, a closet and a bathroom with a shower. <span class="kw">There isn’t</span> a window. My <span class="kw">life jacket</span> is <span class="kw">in</span> the closet. I share the cabin with Ana. She is a dancer from Brazil.</p>
+
+          <h3>Around the ship</h3>
+          <p>Marco shows me the ship. The <span class="kw">main deck</span> is very big. The <span class="kw">pool bar</span> is <span class="kw">next to</span> the swimming pool. I play music there from three to five in the afternoon. The <span class="kw">lounge</span> is <span class="kw">on</span> Deck 6. It has big sofas and a small stage. I work there at night, from ten to one.</p>
+          <p>The <span class="kw">bridge</span> is <span class="kw">at the front of</span> the ship. The captain works there. Passengers cannot go in. The <span class="kw">galley</span> is the kitchen of the ship. The cooks work there.</p>
+          <p>“Where do I eat?” I ask.</p>
+          <p>“You eat in the <span class="kw">crew mess</span>, <span class="kw">on</span> Deck 3,” says Marco. “It is the dining room for the crew. Breakfast is from seven to nine.”</p>
+
+          <h3>Important rules</h3>
+          <p>“Sofia, <span class="kw">there are</span> some important rules,” says Marco.</p>
+          <p>“First, <span class="kw">there is</span> a <span class="kw">safety drill</span> today at two o’clock. You must go. Take your life jacket and go to your <span class="kw">muster station</span>. It is the meeting point in an emergency.</p>
+          <p>Second, always wear your name badge. Third, be polite to the passengers. They are our guests. Fourth, some areas are only for guests. Do not use them in your free time. Finally, when the ship is in <span class="kw">port</span>, maybe you can visit the city. But be careful! You must be on the ship before the ‘all aboard’ time. The ship does not wait!”</p>
+
+          <h3>My first night</h3>
+          <p>Now it is ten o’clock at night. I am <span class="kw">in</span> the lounge with my headphones and my laptop. <span class="kw">There are</span> many people. They are dancing and smiling. Marco is here too. “Great music, DJ Sofia!” he says. I am not nervous now. I love my new job!</p>
+        </div>
+
+        <div class="tab-footer">
+          <div></div>
+          <button type="button" class="btn-primary" onclick="goToTab('tab-exercises')">Next: Exercises ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EXERCISES (TRUE/FALSE + DRAG & DROP) -->
+    <section id="tab-exercises" class="tab-panel">
+      <div class="section-card">
+        <h2 class="section-title">Part 1: Reading Comprehension — True or False</h2>
+        <p class="section-desc">Read each statement and click <strong>True</strong> or <strong>False</strong>. Answers check automatically.</p>
+        <div id="tfContainer"></div>
+      </div>
+
+      <div class="section-card">
+        <h2 class="section-title">Part 2: There is / There are &amp; Prepositions (Drag &amp; Drop)</h2>
+        <p class="section-desc">Drag a word from the sticky word bank into each gap (or click a word to fill the active gap). Each sentence checks automatically.</p>
+
+        <div class="word-bank-wrap">
+          <div class="wb-title">
+            <span>📦 Word Bank</span>
+            <span id="ddProgress" style="color: var(--turquoise-dark);">0 / 8 solved</span>
+          </div>
+          <div class="wb-chips" id="wordBank"></div>
+        </div>
+
+        <div id="ddContainer"></div>
+
+        <div class="tab-footer">
+          <button type="button" class="btn-outline" onclick="resetExercises()">🔄 Reset &amp; Shuffle</button>
+          <button type="button" class="btn-primary" onclick="goToTab('tab-matching')">Next: Word Matching (10) ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WORD MATCHING (10) — TWO COLUMNS LINKED TO TOP -->
+    <section id="tab-matching" class="tab-panel">
+      <div class="section-card">
+        <h2 class="section-title">Word Matching — 10 Essential Cruise Ship Words</h2>
+        <p class="section-desc">Click a <strong>word on the left</strong> and then click its <strong>simple English definition on the right</strong>. Correct pairs stay linked at the top for a clean view.</p>
+
+        <div class="match-status-bar">
+          <span id="matchProgress">Matched: 0 / 10</span>
+          <span id="matchErrors">Errors: 0</span>
+        </div>
+
+        <div id="matchedPairsBox" class="matched-pairs-box"></div>
+
+        <div class="match-columns" id="matchColumns">
+          <div>
+            <div class="match-col-title">📝 Words</div>
+            <div class="match-list" id="matchWordsList"></div>
+          </div>
+          <div>
+            <div class="match-col-title">💡 Simple Definitions</div>
+            <div class="match-list" id="matchDefsList"></div>
+          </div>
+        </div>
+
+        <div class="tab-footer">
+          <button type="button" class="btn-outline" onclick="resetMatching()">🔄 Reset &amp; Shuffle</button>
+          <button type="button" class="btn-primary" onclick="goToTab('tab-listening')">Next: Simple Listening (8) ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SIMPLE LISTENING (8) -->
+    <section id="tab-listening" class="tab-panel">
+      <div class="section-card">
+        <h2 class="section-title">Simple Listening Practice (8 Sentences)</h2>
+        <p class="section-desc">Press <strong>🔊 Listen</strong> and type what you hear. Use <strong>💡 Hint</strong> or <strong>+1 Letter</strong> if you need help. Checking happens automatically as you type.</p>
+        <div id="listeningContainer"></div>
+
+        <div class="tab-footer">
+          <button type="button" class="btn-outline" onclick="resetListening()">🔄 Reset &amp; Shuffle</button>
+          <button type="button" class="btn-primary" onclick="goToTab('tab-wordsearch')">Next: Word Search ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: WORD SEARCH -->
+    <section id="tab-wordsearch" class="tab-panel">
+      <div class="section-card">
+        <h2 class="section-title">Vocabulary Word Search</h2>
+        <p class="section-desc">Find all 10 cruise ship words hidden in the 16×16 grid (horizontal, vertical, diagonal). Drag from the first letter to the last letter, or click the first letter and then the last letter.</p>
+
+        <div class="ws-layout">
+          <div class="ws-board-wrap">
+            <div class="ws-grid" id="wsGrid"></div>
+          </div>
+          <div class="ws-sidebar">
+            <h3 style="font-family: 'Fredoka', sans-serif; color: var(--navy); margin-bottom: 6px;">Words to Find</h3>
+            <div class="ws-stats">Found: <span id="wsFoundCount">0</span> / 10 • Errors: <span id="wsErrorCount">0</span></div>
+            <ul class="ws-list" id="wsWordList"></ul>
+            <button type="button" class="btn-sm btn-hint" style="width: 100%; justify-content: center; padding: 9px;" onclick="hintWordSearch()">💡 Hint (First Letter)</button>
+          </div>
+        </div>
+
+        <div class="tab-footer">
+          <button type="button" class="btn-outline" onclick="resetWordSearch()">🔄 Reset &amp; Shuffle</button>
+          <button type="button" class="btn-primary" onclick="goToTab('tab-reading')">Back to Grammar &amp; Reading ↩</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- HELP MODAL -->
+  <div class="modal-backdrop" id="helpModal" onclick="if(event.target===this) closeHelpModal()">
+    <div class="modal-card">
+      <h2>❓ How to Use This Page</h2>
+      <p>Practice A1 grammar and cruise ship vocabulary at your own pace:</p>
+      <ul class="modal-list">
+        <li><strong>Voice Selector:</strong> Choose British or American (female or male) at the top right for all audios.</li>
+        <li><strong>Automatic Checking:</strong> There is no Check button. Correct answers turn green with a sound; wrong answers turn red so you can try again.</li>
+        <li><strong>Word Matching:</strong> Click a word on the left and its matching definition on the right. Correct pairs move to the top!</li>
+        <li><strong>Simple Listening:</strong> Listen, type the sentence, and use <em>Hint</em> or <em>+1 Letter</em> anytime.</li>
+        <li><strong>Word Search:</strong> Click the first letter and then the last letter, or drag across the letters.</li>
+      </ul>
+      <button type="button" class="btn-primary" onclick="closeHelpModal()">Got it!</button>
+    </div>
+  </div>
+
+  <!-- CONGRATS MODAL -->
+  <div class="modal-backdrop" id="congratsModal" onclick="if(event.target===this) closeCongratsModal()">
+    <div class="modal-card">
+      <h2>🎉 Fantastic Job!</h2>
+      <p id="congratsMsg">You completed this section!</p>
+      <div class="metric-pill" id="congratsMetric">100% Accuracy</div>
+      <div>
+        <button type="button" class="btn-primary" onclick="closeCongratsModal()">Awesome!</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- AUDIO FEEDBACK (Web Audio API) ----------
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      return audioCtx;
+    }
+    function playSound(type) {
+      try {
+        const ctx = getAudioCtx();
+        if (ctx.state === 'suspended') ctx.resume();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.08);
+          osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+          osc.start(); osc.stop(ctx.currentTime + 0.35);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.setValueAtTime(175, ctx.currentTime + 0.1);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+          osc.start(); osc.stop(ctx.currentTime + 0.28);
+        }
+      } catch (e) {}
+    }
+
+    // ---------- SPEECH SYNTHESIS (FIXED) ----------
+    let readingUtterance = null;
+    let currentUtterance = null;
+    let isReadingPaused = false;
+    let cachedVoices = [];
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      cachedVoices = window.speechSynthesis.getVoices() || [];
+    }
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function getSelectedVoice() {
+      const val = document.getElementById('voiceSelect').value;
+      const [lang, gender] = val.split('|');
+      const voices = cachedVoices.length ? cachedVoices : (window.speechSynthesis.getVoices() || []);
+      let langVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(lang.toLowerCase()));
+      if (!langVoices.length) langVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+      const femaleKeys = ['female', 'samantha', 'victoria', 'serena', 'martha', 'libby', 'sonia', 'aria', 'zira', 'hazel', 'karen', 'moira', 'kate'];
+      const maleKeys = ['male', 'daniel', 'george', 'ryan', 'arthur', 'david', 'mark', 'guy', 'alex', 'oliver', 'james'];
+      const keys = gender === 'female' ? femaleKeys : maleKeys;
+      const match = langVoices.find(v => keys.some(k => v.name.toLowerCase().includes(k)));
+      return { voice: match || langVoices[0] || null, lang, gender };
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      const synth = window.speechSynthesis;
+      synth.cancel();
+      if (synth.paused) synth.resume();
+      isReadingPaused = false;
+      updateReadingStatus('Ready to play');
+      const playBtn = document.getElementById('readingPlayBtn');
+      if (playBtn) playBtn.innerHTML = '🔊 Listen';
+
+      setTimeout(() => {
+        const u = new SpeechSynthesisUtterance(String(text));
+        currentUtterance = u; // prevent GC in Chrome/Edge
+        const { voice, lang, gender } = getSelectedVoice();
+        if (voice) u.voice = voice;
+        u.lang = lang;
+        u.rate = 0.92;
+        u.pitch = gender === 'male' ? 0.88 : 1.05;
+        synth.speak(u);
+      }, 40);
+    }
+
+    function toggleReadingAudio() {
+      if (!('speechSynthesis' in window)) return;
+      const synth = window.speechSynthesis;
+      const btn = document.getElementById('readingPlayBtn');
+      if (synth.speaking && !synth.paused) {
+        synth.pause();
+        isReadingPaused = true;
+        btn.innerHTML = '🔊 Resume';
+        updateReadingStatus('Paused');
+        return;
+      }
+      if (synth.paused && isReadingPaused) {
+        synth.resume();
+        isReadingPaused = false;
+        btn.innerHTML = '⏸ Pause';
+        updateReadingStatus('Reading passage aloud...');
+        return;
+      }
+      const text = document.getElementById('readingText').innerText;
+      synth.cancel();
+      readingUtterance = new SpeechSynthesisUtterance(text);
+      const { voice, lang, gender } = getSelectedVoice();
+      if (voice) readingUtterance.voice = voice;
+      readingUtterance.lang = lang;
+      readingUtterance.rate = 0.92;
+      readingUtterance.pitch = gender === 'male' ? 0.88 : 1.05;
+      readingUtterance.onend = () => {
+        btn.innerHTML = '🔊 Listen';
+        isReadingPaused = false;
+        updateReadingStatus('Finished');
+      };
+      btn.innerHTML = '⏸ Pause';
+      updateReadingStatus('Reading passage aloud...');
+      synth.speak(readingUtterance);
+    }
+
+    function stopReadingAudio() {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      isReadingPaused = false;
+      const btn = document.getElementById('readingPlayBtn');
+      if (btn) btn.innerHTML = '🔊 Listen';
+      updateReadingStatus('Ready to play');
+    }
+
+    function updateReadingStatus(msg) {
+      const el = document.getElementById('readingStatus');
+      if (el) el.textContent = msg;
+    }
+
+    // ---------- CONFETTI & MODALS ----------
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#15B7B4', '#FFC329', '#0B2E59', '#16A34A', '#FF6B6B', '#D9EEF4'];
+      const pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.5,
+        w: 8 + Math.random() * 6,
+        h: 6 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 3 + Math.random() * 4,
+        vx: (Math.random() - 0.5) * 3,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 10
+      }));
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy; p.x += p.vx; p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 160) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    function showCongrats(sectionName, totalItems, errors) {
+      const attempts = totalItems + errors;
+      const accuracy = attempts > 0 ? Math.round((totalItems / attempts) * 100) : 100;
+      const msg = errors === 0
+        ? `You completed ${sectionName} with zero errors! 100% Flawless First Try!`
+        : `You completed ${sectionName} with ${errors} correction${errors === 1 ? '' : 's'}. Keep up the great work!`;
+      document.getElementById('congratsMsg').textContent = msg;
+      document.getElementById('congratsMetric').textContent = `${accuracy}% Accuracy (${totalItems}/${totalItems} Solved)`;
+      document.getElementById('congratsModal').classList.add('open');
+      launchConfetti();
+    }
+
+    function closeCongratsModal() { document.getElementById('congratsModal').classList.remove('open'); }
+    function openHelpModal() { document.getElementById('helpModal').classList.add('open'); }
+    function closeHelpModal() { document.getElementById('helpModal').classList.remove('open'); }
+
+    // ---------- TABS ----------
+    function switchTab(tabId, btnEl) {
+      stopReadingAudio();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btnEl.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function goToTab(tabId) {
+      const idx = ['tab-reading', 'tab-exercises', 'tab-matching', 'tab-listening', 'tab-wordsearch'].indexOf(tabId);
+      const btns = document.querySelectorAll('.tab-btn');
+      if (idx >= 0 && btns[idx]) switchTab(tabId, btns[idx]);
+    }
+
+    // ---------- UTILS ----------
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function norm(s) {
+      return String(s).toLowerCase().replace(/[’‘]/g, "'").replace(/[.,!?]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    // ---------- TAB 2: EXERCISES ----------
+    const tfData = [
+      { q: 'Sofia works as a dancer.', answer: false, note: 'She is a DJ.' },
+      { q: 'Marco works at the front desk.', answer: true, note: 'He works at the front desk on Deck 5.' },
+      { q: 'Sofia’s cabin has a window.', answer: false, note: 'There isn’t a window in her cabin.' },
+      { q: 'Sofia plays music at the pool bar in the afternoon.', answer: true, note: 'From three to five in the afternoon.' },
+      { q: 'The captain works in the galley.', answer: false, note: 'The captain works on the bridge.' }
+    ];
+
+    const ddData = [
+      { before: '', after: ' two beds in Sofia’s cabin.', answer: 'There are', hint: 'Plural noun: two beds.' },
+      { before: '', after: ' a window in Sofia’s cabin.', answer: 'There isn’t', hint: 'Negative singular sentence.' },
+      { before: 'The pool bar is ', after: ' the swimming pool.', answer: 'next to', hint: 'Beside the swimming pool.' },
+      { before: 'The lounge is ', after: ' Deck 6.', answer: 'on', hint: 'Preposition used for ship decks and floors.' },
+      { before: 'My life jacket is ', after: ' the closet.', answer: 'in', hint: 'Inside an enclosed space.' },
+      { before: 'The bridge is ', after: ' the ship.', answer: 'at the front of', hint: 'Exact position at the front.' },
+      { before: '', after: ' a safety drill today at two o’clock.', answer: 'There is', hint: 'Singular event: a safety drill.' },
+      { before: 'The crew eats ', after: ' the crew mess, on Deck 3.', answer: 'in', hint: 'Inside the dining room.' }
+    ];
+
+    let tfSolved = 0, tfErrors = 0;
+    let ddSolved = 0, ddErrors = 0;
+    let activeGapIndex = null;
+    let exCongratsShown = false;
+
+    function renderExercises() {
+      tfSolved = 0; tfErrors = 0;
+      ddSolved = 0; ddErrors = 0;
+      exCongratsShown = false;
+      activeGapIndex = 0;
+
+      const tfCont = document.getElementById('tfContainer');
+      tfCont.innerHTML = '';
+      tfData.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'ex-item';
+        div.id = `tf-item-${idx}`;
+        div.innerHTML = `
+          <div class="ex-top">
+            <span class="q-badge">Question ${idx + 1} of ${tfData.length}</span>
+            <button type="button" class="btn-sm btn-listen-sm" id="tf-audio-${idx}" style="display:none">🔊 Listen</button>
+          </div>
+          <div class="ex-sentence">${item.q}</div>
+          <div class="tf-options">
+            <button type="button" class="tf-btn" onclick="checkTF(${idx}, true, this)">True</button>
+            <button type="button" class="tf-btn" onclick="checkTF(${idx}, false, this)">False</button>
+          </div>
+        `;
+        tfCont.appendChild(div);
+        div.querySelector(`#tf-audio-${idx}`).addEventListener('click', () => speakText(item.q + ' ' + item.note));
+      });
+
+      const wb = document.getElementById('wordBank');
+      wb.innerHTML = '';
+      const chips = shuffle(ddData.map((d, i) => ({ word: d.answer, id: i })));
+      chips.forEach((chip, cIdx) => {
+        const span = document.createElement('span');
+        span.className = 'wb-chip';
+        span.textContent = chip.word;
+        span.draggable = true;
+        span.dataset.word = chip.word;
+        span.dataset.chipId = cIdx;
+        span.addEventListener('dragstart', e => {
+          e.dataTransfer.setData('text/plain', JSON.stringify({ word: chip.word, chipId: cIdx }));
+        });
+        span.addEventListener('click', () => {
+          if (span.classList.contains('used')) return;
+          if (activeGapIndex !== null) {
+            const inp = document.getElementById(`gap-${activeGapIndex}`);
+            if (inp && !inp.disabled) {
+              inp.value = chip.word;
+              validateGap(activeGapIndex, chip.word, cIdx);
+            }
+          }
+        });
+        wb.appendChild(span);
+      });
+
+      const ddCont = document.getElementById('ddContainer');
+      ddCont.innerHTML = '';
+      ddData.forEach((item, idx) => {
+        const fullSentence = `${item.before}${item.answer}${item.after}`;
+        const div = document.createElement('div');
+        div.className = 'ex-item';
+        div.id = `dd-item-${idx}`;
+        div.innerHTML = `
+          <div class="ex-top">
+            <span class="q-badge">Sentence ${idx + 1} of ${ddData.length}</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-sm btn-hint" onclick="toggleHint('dd-hint-${idx}')">💡 Hint</button>
+              <button type="button" class="btn-sm btn-listen-sm" id="dd-audio-${idx}" style="display:none">🔊 Listen</button>
+            </div>
+          </div>
+          <div class="ex-sentence">
+            ${item.before}<input type="text" class="gap-input ${idx === 0 ? 'active-gap' : ''}" id="gap-${idx}" placeholder="..." autocomplete="off" />${item.after}
+          </div>
+          <div class="hint-text" id="dd-hint-${idx}">Hint: ${item.hint}</div>
+        `;
+        ddCont.appendChild(div);
+        div.querySelector(`#dd-audio-${idx}`).addEventListener('click', () => speakText(fullSentence));
+
+        const inp = div.querySelector(`#gap-${idx}`);
+        inp.addEventListener('focus', () => {
+          document.querySelectorAll('.gap-input').forEach(g => g.classList.remove('active-gap'));
+          inp.classList.add('active-gap');
+          activeGapIndex = idx;
+        });
+        inp.addEventListener('dragover', e => e.preventDefault());
+        inp.addEventListener('drop', e => {
+          e.preventDefault();
+          if (inp.disabled) return;
+          try {
+            const payload = JSON.parse(e.dataTransfer.getData('text/plain'));
+            inp.value = payload.word;
+            validateGap(idx, payload.word, payload.chipId);
+          } catch (err) {}
+        });
+        inp.addEventListener('blur', () => {
+          if (!inp.disabled && inp.value.trim() !== '') {
+            validateGap(idx, inp.value.trim(), null);
+          }
+        });
+      });
+      updateDDProgress();
+    }
+
+    function checkTF(idx, choice, btn) {
+      const card = document.getElementById(`tf-item-${idx}`);
+      if (card.classList.contains('correct')) return;
+      const isRight = choice === tfData[idx].answer;
+      if (isRight) {
+        card.classList.remove('wrong');
+        card.classList.add('correct');
+        btn.classList.add('selected-correct');
+        card.querySelectorAll('.tf-btn').forEach(b => b.disabled = true);
+        document.getElementById(`tf-audio-${idx}`).style.display = 'inline-flex';
+        playSound('success');
+        tfSolved++;
+        checkAllExercisesDone();
+      } else {
+        card.classList.add('wrong');
+        btn.classList.add('selected-wrong');
+        playSound('error');
+        tfErrors++;
+        setTimeout(() => { card.classList.remove('wrong'); btn.classList.remove('selected-wrong'); }, 500);
+      }
+    }
+
+    function validateGap(idx, value, chipId) {
+      const inp = document.getElementById(`gap-${idx}`);
+      const card = document.getElementById(`dd-item-${idx}`);
+      if (inp.disabled) return;
+
+      if (norm(value) === norm(ddData[idx].answer)) {
+        inp.value = ddData[idx].answer;
+        inp.disabled = true;
+        inp.classList.remove('wrong', 'active-gap');
+        inp.classList.add('correct');
+        card.classList.remove('wrong');
+        card.classList.add('correct');
+        document.getElementById(`dd-audio-${idx}`).style.display = 'inline-flex';
+
+        if (chipId !== null) {
+          const chip = document.querySelector(`.wb-chip[data-chip-id="${chipId}"]`);
+          if (chip) chip.classList.add('used');
+        } else {
+          const unused = Array.from(document.querySelectorAll('.wb-chip:not(.used)')).find(c => norm(c.dataset.word) === norm(value));
+          if (unused) unused.classList.add('used');
+        }
+        playSound('success');
+        ddSolved++;
+        updateDDProgress();
+
+        const nextIdx = ddData.findIndex((_, i) => !document.getElementById(`gap-${i}`).disabled);
+        if (nextIdx >= 0) {
+          activeGapIndex = nextIdx;
+          document.getElementById(`gap-${nextIdx}`).classList.add('active-gap');
+        }
+        checkAllExercisesDone();
+      } else {
+        inp.classList.add('wrong');
+        card.classList.add('wrong');
+        playSound('error');
+        ddErrors++;
+        setTimeout(() => { card.classList.remove('wrong'); inp.classList.remove('wrong'); }, 500);
+      }
+    }
+
+    function updateDDProgress() {
+      document.getElementById('ddProgress').textContent = `${ddSolved} / ${ddData.length} solved`;
+    }
+
+    function toggleHint(id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = el.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function checkAllExercisesDone() {
+      if (!exCongratsShown && tfSolved === tfData.length && ddSolved === ddData.length) {
+        exCongratsShown = true;
+        showCongrats('Exercises', tfData.length + ddData.length, tfErrors + ddErrors);
+      }
+    }
+
+    function resetExercises() { renderExercises(); }
+
+    // ---------- TAB 3: WORD MATCHING (10) — TWO COLUMNS LINKED TO TOP ----------
+    const matchingData = [
+      { id: 0, word: 'cabin', meaning: 'A small bedroom where you sleep on a ship.' },
+      { id: 1, word: 'deck', meaning: 'A floor of a ship.' },
+      { id: 2, word: 'lounge', meaning: 'A comfortable room with sofas to relax or listen to music.' },
+      { id: 3, word: 'pool bar', meaning: 'A place to get drinks next to the swimming pool.' },
+      { id: 4, word: 'bridge', meaning: 'The room at the front where the captain controls the ship.' },
+      { id: 5, word: 'galley', meaning: 'The kitchen of the ship where cooks work.' },
+      { id: 6, word: 'crew mess', meaning: 'The dining room where the ship workers eat.' },
+      { id: 7, word: 'life jacket', meaning: 'A special vest you wear to stay safe in the water.' },
+      { id: 8, word: 'safety drill', meaning: 'A practice for what to do in an emergency.' },
+      { id: 9, word: 'muster station', meaning: 'The meeting point in an emergency.' }
+    ];
+    let selectedWordId = null;
+    let selectedDefId = null;
+    let matchSolved = 0;
+    let matchErrors = 0;
+
+    function renderMatching() {
+      selectedWordId = null;
+      selectedDefId = null;
+      matchSolved = 0;
+      matchErrors = 0;
+      document.getElementById('matchedPairsBox').innerHTML = '';
+      updateMatchStatus();
+
+      const wordsList = document.getElementById('matchWordsList');
+      const defsList = document.getElementById('matchDefsList');
+      wordsList.innerHTML = '';
+      defsList.innerHTML = '';
+
+      shuffle(matchingData).forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'match-tile word-tile';
+        div.id = `m-word-${item.id}`;
+        div.innerHTML = `<span>${item.word}</span>`;
+
+        const audioBtn = document.createElement('button');
+        audioBtn.type = 'button';
+        audioBtn.className = 'audio-circle';
+        audioBtn.textContent = '🔊';
+        audioBtn.title = 'Listen';
+        audioBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          speakText(item.word);
+        });
+        div.appendChild(audioBtn);
+
+        div.addEventListener('click', () => selectMatchWord(item.id));
+        wordsList.appendChild(div);
+      });
+
+      shuffle(matchingData).forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'match-tile def-tile';
+        div.id = `m-def-${item.id}`;
+        div.textContent = item.meaning;
+        div.addEventListener('click', () => selectMatchDef(item.id));
+        defsList.appendChild(div);
+      });
+    }
+
+    function selectMatchWord(id) {
+      document.querySelectorAll('.word-tile.selected').forEach(el => el.classList.remove('selected'));
+      selectedWordId = id;
+      const el = document.getElementById(`m-word-${id}`);
+      if (el) el.classList.add('selected');
+      checkMatchPair();
+    }
+
+    function selectMatchDef(id) {
+      document.querySelectorAll('.def-tile.selected').forEach(el => el.classList.remove('selected'));
+      selectedDefId = id;
+      const el = document.getElementById(`m-def-${id}`);
+      if (el) el.classList.add('selected');
+      checkMatchPair();
+    }
+
+    function checkMatchPair() {
+      if (selectedWordId === null || selectedDefId === null) return;
+      const wordEl = document.getElementById(`m-word-${selectedWordId}`);
+      const defEl = document.getElementById(`m-def-${selectedDefId}`);
+
+      if (selectedWordId === selectedDefId) {
+        const item = matchingData.find(m => m.id === selectedWordId);
+        if (wordEl) wordEl.remove();
+        if (defEl) defEl.remove();
+
+        const row = document.createElement('div');
+        row.className = 'matched-row';
+        row.innerHTML = `<div class="m-word"><span>${item.word}</span></div><div class="m-link">🔗</div><div class="m-def">${item.meaning}</div>`;
+
+        const audioBtn = document.createElement('button');
+        audioBtn.type = 'button';
+        audioBtn.className = 'audio-circle';
+        audioBtn.style.width = '30px';
+        audioBtn.style.height = '30px';
+        audioBtn.style.fontSize = '0.85rem';
+        audioBtn.textContent = '🔊';
+        audioBtn.addEventListener('click', () => speakText(item.word));
+        row.querySelector('.m-word').appendChild(audioBtn);
+
+        document.getElementById('matchedPairsBox').appendChild(row);
+        playSound('success');
+        matchSolved++;
+        updateMatchStatus();
+
+        selectedWordId = null;
+        selectedDefId = null;
+
+        if (matchSolved === matchingData.length) {
+          showCongrats('Word Matching', matchingData.length, matchErrors);
+        }
+      } else {
+        matchErrors++;
+        updateMatchStatus();
+        playSound('error');
+        if (wordEl) wordEl.classList.add('wrong');
+        if (defEl) defEl.classList.add('wrong');
+        const w = wordEl, d = defEl;
+        selectedWordId = null;
+        selectedDefId = null;
+        setTimeout(() => {
+          if (w) w.classList.remove('wrong', 'selected');
+          if (d) d.classList.remove('wrong', 'selected');
+        }, 450);
+      }
+    }
+
+    function updateMatchStatus() {
+      document.getElementById('matchProgress').textContent = `Matched: ${matchSolved} / ${matchingData.length}`;
+      document.getElementById('matchErrors').textContent = `Errors: ${matchErrors}`;
+    }
+
+    function resetMatching() { renderMatching(); }
+
+    // ---------- TAB 4: SIMPLE LISTENING (8) ----------
+    const listeningData = [
+      { sentence: 'There are two beds in my cabin.', hint: 'Plural + room where Sofia sleeps.' },
+      { sentence: 'The lounge is on Deck 6.', hint: 'The place with sofas + floor number.' },
+      { sentence: 'My life jacket is in the closet.', hint: 'Safety item + inside where you keep clothes.' },
+      { sentence: 'The pool bar is next to the pool.', hint: 'Drink place + beside the swimming area.' },
+      { sentence: 'There is no window in the room.', hint: 'Singular negative sentence about a window.' },
+      { sentence: 'The captain works on the bridge.', hint: 'Person in charge + control room.' },
+      { sentence: 'The crew eats in the crew mess.', hint: 'Dining room for the ship workers.' },
+      { sentence: 'The safety drill is at two o’clock.', hint: 'Emergency practice + time.' }
+    ];
+    let listenSolved = 0, listenErrors = 0;
+
+    function renderListening() {
+      listenSolved = 0; listenErrors = 0;
+      const cont = document.getElementById('listeningContainer');
+      cont.innerHTML = '';
+      shuffle(listeningData).forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'ex-item';
+        div.id = `listen-item-${idx}`;
+        div.innerHTML = `
+          <div class="ex-top">
+            <span class="q-badge">Sentence ${idx + 1} of ${listeningData.length}</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-sm btn-listen-sm" id="listen-btn-${idx}">🔊 Listen</button>
+              <button type="button" class="btn-sm btn-hint" id="listen-hint-btn-${idx}">💡 Hint</button>
+              <button type="button" class="btn-sm btn-letter" id="listen-letter-btn-${idx}">+1 Letter</button>
+            </div>
+          </div>
+          <input type="text" class="dict-input" id="listen-input-${idx}" placeholder="Type what you hear..." autocomplete="off" />
+          <div class="hint-text" id="listen-hint-${idx}">Hint: ${item.hint}</div>
+        `;
+        cont.appendChild(div);
+
+        // Attach event listeners safely (no inline quote escaping issues)
+        div.querySelector(`#listen-btn-${idx}`).addEventListener('click', () => speakText(item.sentence));
+        div.querySelector(`#listen-hint-btn-${idx}`).addEventListener('click', () => toggleHint(`listen-hint-${idx}`));
+        div.querySelector(`#listen-letter-btn-${idx}`).addEventListener('click', () => revealLetter(idx, item.sentence));
+
+        const inp = div.querySelector(`#listen-input-${idx}`);
+        inp.addEventListener('input', () => {
+          if (norm(inp.value) === norm(item.sentence)) {
+            markListeningCorrect(idx, inp, div, item.sentence);
+          }
+        });
+        inp.addEventListener('blur', () => {
+          if (!inp.disabled && inp.value.trim() !== '' && norm(inp.value) !== norm(item.sentence)) {
+            inp.classList.add('wrong');
+            div.classList.add('wrong');
+            playSound('error');
+            listenErrors++;
+            setTimeout(() => { div.classList.remove('wrong'); inp.classList.remove('wrong'); }, 500);
+          }
+        });
+      });
+    }
+
+    function markListeningCorrect(idx, inp, card, correctText) {
+      if (inp.disabled) return;
+      inp.value = correctText;
+      inp.disabled = true;
+      inp.classList.remove('wrong');
+      inp.classList.add('correct');
+      card.classList.remove('wrong');
+      card.classList.add('correct');
+      playSound('success');
+      listenSolved++;
+      if (listenSolved === listeningData.length) {
+        showCongrats('Simple Listening', listeningData.length, listenErrors);
+      }
+    }
+
+    function revealLetter(idx, sentence) {
+      const inp = document.getElementById(`listen-input-${idx}`);
+      if (inp.disabled) return;
+      const current = inp.value;
+      if (current.length < sentence.length) {
+        inp.value = sentence.slice(0, current.length + 1);
+      }
+      if (norm(inp.value) === norm(sentence)) {
+        markListeningCorrect(idx, inp, document.getElementById(`listen-item-${idx}`), sentence);
+      }
+      inp.focus();
+    }
+    function resetListening() { renderListening(); }
+
+    // ---------- TAB 5: WORD SEARCH (16x16) ----------
+    const wsWords = ['CABIN', 'DECK', 'LOUNGE', 'POOLBAR', 'BRIDGE', 'GALLEY', 'CREWMESS', 'LIFEJACKET', 'DRILL', 'PORT'];
+    const wsSize = 16;
+    let wsGrid = [];
+    let wsPositions = {};
+    let wsFound = new Set();
+    let wsErrors = 0;
+    let wsStartCell = null;
+
+    function buildWordSearch() {
+      wsFound.clear();
+      wsErrors = 0;
+      wsStartCell = null;
+      wsPositions = {};
+      wsGrid = Array.from({ length: wsSize }, () => Array(wsSize).fill(''));
+      const dirs = [
+        [0, 1], [1, 0], [1, 1], [-1, 1],
+        [0, -1], [-1, 0], [-1, -1], [1, -1]
+      ];
+
+      wsWords.forEach(word => {
+        let placed = false;
+        for (let tries = 0; tries < 200 && !placed; tries++) {
+          const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
+          const r = Math.floor(Math.random() * wsSize);
+          const c = Math.floor(Math.random() * wsSize);
+          const endR = r + dr * (word.length - 1);
+          const endC = c + dc * (word.length - 1);
+          if (endR < 0 || endR >= wsSize || endC < 0 || endC >= wsSize) continue;
+          let ok = true;
+          for (let i = 0; i < word.length; i++) {
+            const nr = r + dr * i, nc = c + dc * i;
+            if (wsGrid[nr][nc] !== '' && wsGrid[nr][nc] !== word[i]) { ok = false; break; }
+          }
+          if (!ok) continue;
+          const cells = [];
+          for (let i = 0; i < word.length; i++) {
+            const nr = r + dr * i, nc = c + dc * i;
+            wsGrid[nr][nc] = word[i];
+            cells.push([nr, nc]);
+          }
+          wsPositions[word] = cells;
+          placed = true;
+        }
+      });
+
+      const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      for (let r = 0; r < wsSize; r++) {
+        for (let c = 0; c < wsSize; c++) {
+          if (!wsGrid[r][c]) wsGrid[r][c] = alpha[Math.floor(Math.random() * alpha.length)];
+        }
+      }
+      renderWordSearch();
+    }
+
+    function renderWordSearch() {
+      const gridEl = document.getElementById('wsGrid');
+      gridEl.innerHTML = '';
+      for (let r = 0; r < wsSize; r++) {
+        for (let c = 0; c < wsSize; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'ws-cell';
+          cell.textContent = wsGrid[r][c];
+          cell.dataset.r = r;
+          cell.dataset.c = c;
+
+          cell.addEventListener('mousedown', () => {
+            clearWSSelected();
+            wsStartCell = { r, c };
+            cell.classList.add('selected');
+          });
+          cell.addEventListener('mouseup', () => {
+            if (wsStartCell && (wsStartCell.r !== r || wsStartCell.c !== c)) {
+              checkWSSelection(wsStartCell, { r, c });
+              wsStartCell = null;
+            }
+          });
+          cell.addEventListener('click', () => {
+            if (!wsStartCell) {
+              clearWSSelected();
+              wsStartCell = { r, c };
+              cell.classList.add('selected');
+            } else if (wsStartCell.r !== r || wsStartCell.c !== c) {
+              checkWSSelection(wsStartCell, { r, c });
+              wsStartCell = null;
+            }
+          });
+          gridEl.appendChild(cell);
+        }
+      }
+
+      const listEl = document.getElementById('wsWordList');
+      listEl.innerHTML = '';
+      wsWords.forEach(w => {
+        const li = document.createElement('li');
+        li.className = 'ws-word-item' + (wsFound.has(w) ? ' found' : '');
+        li.id = `ws-word-${w}`;
+        li.innerHTML = `<span>${w}</span><span>${wsFound.has(w) ? '✓' : ''}</span>`;
+        listEl.appendChild(li);
+      });
+      updateWSStats();
+    }
+
+    function clearWSSelected() {
+      document.querySelectorAll('.ws-cell.selected').forEach(el => el.classList.remove('selected'));
+    }
+
+    function checkWSSelection(start, end) {
+      clearWSSelected();
+      const dr = end.r - start.r;
+      const dc = end.c - start.c;
+      const steps = Math.max(Math.abs(dr), Math.abs(dc));
+      if (dr !== 0 && dc !== 0 && Math.abs(dr) !== Math.abs(dc)) {
+        wsErrors++;
+        updateWSStats();
+        playSound('error');
+        return;
+      }
+      const stepR = dr === 0 ? 0 : dr / Math.abs(dr);
+      const stepC = dc === 0 ? 0 : dc / Math.abs(dc);
+      let str = '';
+      const coords = [];
+      for (let i = 0; i <= steps; i++) {
+        const nr = start.r + stepR * i;
+        const nc = start.c + stepC * i;
+        str += wsGrid[nr][nc];
+        coords.push([nr, nc]);
+      }
+      const rev = str.split('').reverse().join('');
+      const matched = wsWords.find(w => !wsFound.has(w) && (w === str || w === rev));
+      if (matched) {
+        wsFound.add(matched);
+        coords.forEach(([rr, cc]) => {
+          const el = document.querySelector(`.ws-cell[data-r="${rr}"][data-c="${cc}"]`);
+          if (el) { el.classList.remove('hinted'); el.classList.add('found'); }
+        });
+        const li = document.getElementById(`ws-word-${matched}`);
+        if (li) { li.classList.add('found'); li.lastChild.textContent = '✓'; }
+        playSound('success');
+        updateWSStats();
+        if (wsFound.size === wsWords.length) {
+          showCongrats('Word Search', wsWords.length, wsErrors);
+        }
+      } else {
+        wsErrors++;
+        updateWSStats();
+        playSound('error');
+      }
+    }
+
+    function hintWordSearch() {
+      const pending = wsWords.find(w => !wsFound.has(w));
+      if (!pending || !wsPositions[pending]) return;
+      const [r, c] = wsPositions[pending][0];
+      const cell = document.querySelector(`.ws-cell[data-r="${r}"][data-c="${c}"]`);
+      if (cell) {
+        cell.classList.add('hinted');
+        setTimeout(() => cell.classList.remove('hinted'), 3000);
+      }
+    }
+
+    function updateWSStats() {
+      document.getElementById('wsFoundCount').textContent = wsFound.size;
+      document.getElementById('wsErrorCount').textContent = wsErrors;
+    }
+
+    function resetWordSearch() { buildWordSearch(); }
+
+    // ---------- INIT ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderExercises();
+      renderMatching();
+      renderListening();
+      buildWordSearch();
+      loadVoices();
+    });
+  </script>
+</body>
+</html>
