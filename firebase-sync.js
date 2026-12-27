@@ -58,7 +58,7 @@ async function pullScoresFromCloud() {
   }
 }
 
-// Guarda una solapa o habilidad puntual (NO pisa las demás solapas)
+// Guarda una solapa o habilidad puntual (pisa el último intento, NO borra las demás solapas)
 async function saveSkill(exerciseId, skillName, percent, tabName = "") {
   const skill = skillName.toLowerCase().trim();
   if (!exerciseId || !VALID_SKILLS.includes(skill)) {
@@ -74,9 +74,9 @@ async function saveSkill(exerciseId, skillName, percent, tabName = "") {
   } catch (e) {}
 
   if (!allScores[exerciseId]) allScores[exerciseId] = {};
-  const prev = allScores[exerciseId][skill];
-  // Conserva la mejor nota
-  allScores[exerciseId][skill] = typeof prev === "number" ? Math.max(prev, score) : score;
+  // Pisa siempre con el último intento de esa solapa/habilidad
+  allScores[exerciseId][skill] = score;
+
   if (tabName) {
     if (!allScores[exerciseId].tabs) allScores[exerciseId].tabs = {};
     allScores[exerciseId].tabs[tabName] = score;
