@@ -629,8 +629,8 @@
       border-color: var(--navy-900);
     }
 
-    /* ================= PROGRESS PANEL ================= */
-    #progress-panel {
+    /* ================= PROGRESS & TEACHER PANELS ================= */
+    #progress-panel, #teacher-panel {
       margin-top: 40px;
       background: #ffffff;
       border: 1px solid rgba(15, 35, 66, 0.08);
@@ -958,6 +958,7 @@
         <!-- Visibles SOLO cuando el alumno inicia sesión -->
         <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" id="btn-dict-auth" class="btn-dictionary-top hidden">📖 Dictionary</a>
         <a href="#progress-panel" id="btn-progress-auth" class="btn-progress-top hidden">My Progress</a>
+        <button type="button" id="btn-teacher-view" class="btn-progress-top hidden" style="background:#0d9488;">👩‍🏫 Students</button>
         <div id="user-chip" class="user-chip hidden">
           <span class="user-avatar" id="user-avatar">S</span>
           <span id="user-name-label">Student</span>
@@ -1088,7 +1089,7 @@
 
     <div id="catalog-container"></div>
 
-    <!-- Panel de progreso (se muestra cuando el alumno inicia sesión) -->
+    <!-- Panel de progreso del alumno -->
     <section id="progress-panel" class="hidden">
       <div class="progress-header">
         <h2>My Progress</h2>
@@ -1104,6 +1105,19 @@
       </div>
 
       <div class="skills-list-grid" id="skills-grid"></div>
+    </section>
+
+    <!-- Panel de Profesora (solo visible para mcarmesto@hotmail.com) -->
+    <section id="teacher-panel" class="hidden">
+      <div class="progress-header">
+        <h2>👩‍🏫 Student Progress (Teacher View)</h2>
+        <button type="button" id="refresh-students-btn" class="level-tab active">🔄 Refresh</button>
+      </div>
+      <div id="students-list-grid" class="skills-list-grid" style="margin-bottom:24px;"></div>
+      <div id="student-detail-box" class="hidden" style="border-top:2px solid var(--slate-200); padding-top:20px;">
+        <h3 id="student-detail-title" style="color:var(--navy-900); margin-bottom:14px;"></h3>
+        <div id="student-detail-grid" class="skills-list-grid"></div>
+      </div>
     </section>
   </main>
 
@@ -1176,6 +1190,7 @@
     const db = getFirestore(app);
 
     const STORAGE_KEY = "mme_portal_scores_v1";
+    const TEACHER_EMAIL = "mcarmesto@hotmail.com";
 
     const CATEGORIES = [
       {
@@ -1305,9 +1320,6 @@
       { id: "reading", label: "Reading Comprehension" },
       { id: "writing", label: "Writing" }
     ];
-
-    const EX_BY_ID = {};
-    CATEGORIES.flatMap((c) => c.exercises).forEach((ex) => { EX_BY_ID[ex.id] = ex; });
 
     let activeCategory = "all";
     let activeLevel = "all";
@@ -1459,16 +1471,23 @@
       }).join("");
     }
 
-    // ================= AUTH UI & MODAL =================
+    // ================= AUTH UI & TEACHER PANEL =================
     const openLoginBtn = document.getElementById("open-login-btn");
     const btnDictAuth = document.getElementById("btn-dict-auth");
     const btnProgressAuth = document.getElementById("btn-progress-auth");
+    const btnTeacherView = document.getElementById("btn-teacher-view");
     const floatingProgressBtn = document.getElementById("floating-progress-btn");
     const userChip = document.getElementById("user-chip");
     const userAvatar = document.getElementById("user-avatar");
     const userNameLabel = document.getElementById("user-name-label");
     const logoutBtn = document.getElementById("logout-btn");
     const progressPanel = document.getElementById("progress-panel");
+    const teacherPanel = document.getElementById("teacher-panel");
+    const refreshStudentsBtn = document.getElementById("refresh-students-btn");
+    const studentsListGrid = document.getElementById("students-list-grid");
+    const studentDetailBox = document.getElementById("student-detail-box");
+    const studentDetailTitle = document.getElementById("student-detail-title");
+    const studentDetailGrid = document.getElementById("student-detail-grid");
 
     const authModal = document.getElementById("auth-modal");
     const closeAuthModal = document.getElementById("close-auth-modal");
@@ -1481,6 +1500,78 @@
     const authForgotBtn = document.getElementById("auth-forgot-btn");
     const authForm = document.getElementById("auth-form");
     const authMsg = document.getElementById("auth-message");
+
+    async function loadAllStudents() {
+      studentsListGrid.innerHTML = "<p>Loading students...</p>";
+      try {
+        const usersSnap = await getDocs(collection(db, "users"));
+        const cards = [];
+        for (const uDoc of usersSnap.docs) {
+          const u = uDoc.data();
+          const sSnap = await getDocs(collection(db, "users", uDoc.id, "scores"));
+          const sData = {};
+          sSnap.forEach((d) => { sData[d.id] = d.data(); });
+          cards.push({ id: uDoc.id, name: u.name || u.email, email: u.email, scores: sData });
+        }
+
+        if (!cards.length) {
+          studentsListGrid.innerHTML = "<p>No students registered yet.</p>";
+          return;
+        }
+
+        studentsListGrid.innerHTML = cards.map((st, idx) => {
+          const done = Object.keys(st.scores).length;
+          return `
+            <div class="skill-row-card" style="cursor:pointer;" data-student-idx="${idx}">
+              <div class="skill-row-top">
+                <span>${st.name}</span>
+                <span>${done} done</span>
+              </div>
+              <div style="font-size:0.78rem; color:var(--slate-600);">${st.email}</div>
+            </div>
+          `;
+        }).join("");
+
+        studentsListGrid.querySelectorAll("[data-student-idx]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const st = cards[Number(el.getAttribute("data-student-idx"))];
+            const buckets = {};
+            SKILLS.forEach((s) => { buckets[s.id] = []; });
+            Object.values(st.scores).forEach((rec) => {
+              SKILLS.forEach((s) => {
+                if (typeof rec[s.id] === "number") buckets[s.id].push(rec[s.id]);
+              });
+            });
+            studentDetailTitle.textContent = `${st.name} (${st.email}) — ${Object.keys(st.scores).length} exercises completed`;
+            studentDetailGrid.innerHTML = SKILLS.map((s) => {
+              const arr = buckets[s.id];
+              const avg = arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
+              return `
+                <div class="skill-row-card">
+                  <div class="skill-row-top">
+                    <span>${s.label}</span>
+                    <span>${arr.length ? avg + "%" : "No data"}</span>
+                  </div>
+                  <div class="bar-bg"><div class="bar-fill" style="width:${avg}%"></div></div>
+                </div>
+              `;
+            }).join("");
+            studentDetailBox.classList.remove("hidden");
+          });
+        });
+      } catch (e) {
+        studentsListGrid.innerHTML = "<p style='color:#b91c1c;'>Could not load students. Check Firestore rules.</p>";
+        console.error(e);
+      }
+    }
+
+    btnTeacherView.addEventListener("click", () => {
+      teacherPanel.classList.remove("hidden");
+      teacherPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      loadAllStudents();
+    });
+
+    refreshStudentsBtn.addEventListener("click", loadAllStudents);
 
     function setAuthMode(mode) {
       authMode = mode;
@@ -1596,15 +1687,24 @@
         userNameLabel.textContent = displayName;
         userAvatar.textContent = displayName.charAt(0).toUpperCase();
 
+        if (user.email && user.email.toLowerCase() === TEACHER_EMAIL) {
+          btnTeacherView.classList.remove("hidden");
+        } else {
+          btnTeacherView.classList.add("hidden");
+          teacherPanel.classList.add("hidden");
+        }
+
         await loadCloudScores(user.uid);
       } else {
         openLoginBtn.classList.remove("hidden");
         btnDictAuth.classList.add("hidden");
         btnProgressAuth.classList.add("hidden");
+        btnTeacherView.classList.add("hidden");
         floatingProgressBtn.classList.add("hidden");
         userChip.classList.add("hidden");
         logoutBtn.classList.add("hidden");
         progressPanel.classList.add("hidden");
+        teacherPanel.classList.add("hidden");
 
         renderCatalog();
         renderProgress();
