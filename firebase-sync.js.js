@@ -8,14 +8,14 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// 1. REEMPLAZÁ ESTOS VALORES CON LOS DE TU PROYECTO EN FIREBASE CONSOLE
+// Credenciales reales del proyecto merry-mery-english
 const firebaseConfig = {
-  apiKey: "TU_API_KEY",
-  authDomain: "TU_PROYECTO.firebaseapp.com",
-  projectId: "TU_PROYECTO",
-  storageBucket: "TU_PROYECTO.appspot.com",
-  messagingSenderId: "TU_SENDER_ID",
-  appId: "TU_APP_ID"
+  apiKey: "AIzaSyDsdz-K8h112uGHxD07WML710DKyjlDPEY",
+  authDomain: "merry-mery-english.firebaseapp.com",
+  projectId: "merry-mery-english",
+  storageBucket: "merry-mery-english.firebasestorage.app",
+  messagingSenderId: "715913401967",
+  appId: "1:715913401967:web:d784ab7d29e7efb1ca9f9a"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -42,7 +42,7 @@ function getDocId(email) {
   return email.toLowerCase().trim().replace(/[^a-z0-9]/g, "_");
 }
 
-// 2. Descarga el progreso del alumno desde Firebase al localStorage del portal
+// Descarga el progreso del alumno desde Firebase al localStorage del portal
 async function pullScoresFromCloud() {
   const session = getSession();
   if (!session || !session.email) return;
@@ -51,7 +51,6 @@ async function pullScoresFromCloud() {
     const snap = await getDoc(doc(db, "students", getDocId(session.email)));
     if (snap.exists() && snap.data().scores) {
       localStorage.setItem(SCORES_KEY, JSON.stringify(snap.data().scores));
-      // Si estamos en index.html, refrescar la vista si corresponde
       window.dispatchEvent(new Event("mme-scores-updated"));
     }
   } catch (err) {
@@ -59,7 +58,7 @@ async function pullScoresFromCloud() {
   }
 }
 
-// 3. Guarda una solapa o habilidad puntual (NO pisa las demás solapas)
+// Guarda una solapa o habilidad puntual (NO pisa las demás solapas)
 async function saveSkill(exerciseId, skillName, percent, tabName = "") {
   const skill = skillName.toLowerCase().trim();
   if (!exerciseId || !VALID_SKILLS.includes(skill)) {
@@ -69,7 +68,6 @@ async function saveSkill(exerciseId, skillName, percent, tabName = "") {
 
   const score = Math.max(0, Math.min(100, Math.round(Number(percent) || 0)));
 
-  // Guardar primero en localStorage (instantáneo)
   let allScores = {};
   try {
     allScores = JSON.parse(localStorage.getItem(SCORES_KEY) || "{}");
@@ -86,7 +84,6 @@ async function saveSkill(exerciseId, skillName, percent, tabName = "") {
   allScores[exerciseId].updatedAt = new Date().toISOString();
   localStorage.setItem(SCORES_KEY, JSON.stringify(allScores));
 
-  // Subir a Firebase si hay sesión iniciada
   const session = getSession();
   if (!session || !session.email) return true;
 
