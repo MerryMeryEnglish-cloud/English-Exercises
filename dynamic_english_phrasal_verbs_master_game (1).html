@@ -70,7 +70,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased" onload="initAll()">
+<body class="min-h-screen flex flex-col antialiased">
 
   <!-- Top Header with Logo Branding -->
   <header class="border-b-2 border-brand-teal/20 bg-white sticky top-0 z-50 shadow-sm">
@@ -78,11 +78,13 @@
       
       <!-- Logo Branding -->
       <div class="flex items-center gap-3">
+        <!-- Logo Icon Circle -->
         <div class="w-12 h-12 rounded-full border-4 border-brand-teal bg-white flex items-center justify-center shadow-sm relative group">
           <div class="text-center font-extrabold leading-none text-brand-navy text-[10px] uppercase tracking-tighter">
             <span class="block text-brand-navy font-black text-xs leading-none">MERRY</span>
             <span class="block text-brand-teal font-extrabold text-[11px] leading-none">ENGLISH</span>
           </div>
+          <!-- Smiley Speech Bubble Badge -->
           <div class="absolute -top-1 -right-1 w-5 h-5 bg-brand-yellow rounded-full border-2 border-white flex items-center justify-center text-brand-navy text-[10px] shadow-sm">
             <i class="fa-solid fa-face-smile"></i>
           </div>
@@ -151,8 +153,19 @@
 
       <!-- Game Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="space-y-3" id="verbs-column"></div>
-        <div class="space-y-3" id="defs-column"></div>
+        <!-- Verbs Column -->
+        <div class="space-y-3" id="verbs-column">
+          <h3 class="text-xs font-black text-brand-navy/70 uppercase tracking-wider mb-2 flex items-center gap-2">
+            <i class="fa-solid fa-list text-brand-teal"></i> Phrasal Verbs
+          </h3>
+        </div>
+
+        <!-- Definitions Column -->
+        <div class="space-y-3" id="defs-column">
+          <h3 class="text-xs font-black text-brand-navy/70 uppercase tracking-wider mb-2 flex items-center gap-2">
+            <i class="fa-solid fa-book text-brand-teal"></i> Definitions
+          </h3>
+        </div>
       </div>
 
       <!-- Completion Banner -->
@@ -160,8 +173,8 @@
         <div class="w-16 h-16 bg-brand-yellow text-brand-navy rounded-full flex items-center justify-center mx-auto text-3xl shadow-md border-4 border-white animate-bounce">
           <i class="fa-solid fa-face-laugh-beam"></i>
         </div>
-        <h3 class="text-3xl font-black text-brand-navy">🎉 Well done! Excellent Job! 🎉</h3>
-        <p class="text-emerald-900 text-sm max-w-md mx-auto font-bold">You've successfully mastered all phrasal verbs and their definitions!</p>
+        <h3 id="completion-title" class="text-3xl font-black text-brand-navy">🎉 Well done! Excellent Job! 🎉</h3>
+        <p id="completion-subtitle" class="text-emerald-900 text-sm max-w-md mx-auto font-bold">You've successfully mastered all phrasal verbs and their definitions!</p>
         <div class="flex flex-wrap justify-center gap-3 pt-2">
           <button onclick="triggerCelebration()" class="px-5 py-2.5 bg-brand-yellow hover:bg-yellow-400 text-brand-navy font-black rounded-2xl shadow-md transition flex items-center gap-2 text-sm">
             <i class="fa-solid fa-sparkles"></i> More Confetti!
@@ -206,7 +219,9 @@
 
         <!-- Scenario Text -->
         <div class="p-6 bg-brand-cream rounded-2xl border-2 border-brand-teal/20 text-center space-y-2">
-          <p id="scenario-prompt" class="text-lg md:text-xl font-bold text-brand-navy italic"></p>
+          <p id="scenario-prompt" class="text-lg md:text-xl font-bold text-brand-navy italic">
+            "You are driving near a primary school and see children crossing the street."
+          </p>
         </div>
 
         <!-- Options Buttons -->
@@ -214,7 +229,9 @@
           <h3 class="text-xs font-black text-brand-navy/70 uppercase tracking-wider mb-3 flex items-center gap-2">
             <i class="fa-solid fa-circle-question text-brand-teal"></i> Select the correct phrasal verb:
           </h3>
-          <div id="react-options-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+          <div id="react-options-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Dynamic button injection -->
+          </div>
         </div>
 
         <!-- Target Answer Result Banner -->
@@ -278,7 +295,9 @@
           </h3>
           <p class="text-xs text-slate-500 font-medium">Click to select the verbs you will include in your short text:</p>
           
-          <div id="writing-verb-tags" class="flex flex-wrap gap-2"></div>
+          <div id="writing-verb-tags" class="flex flex-wrap gap-2">
+            <!-- Dynamic checkboxes / tags -->
+          </div>
 
           <div class="p-4 bg-brand-cream border border-brand-teal/20 rounded-2xl text-xs space-y-1">
             <span class="text-brand-navy-light block font-bold">Active Targets Detected:</span>
@@ -337,12 +356,6 @@
     let reactSolved = new Set();
     let selectedWritingVerbs = new Set([1, 5, 9]);
     let shuffledDefs = [];
-
-    function initAll() {
-      initMatchingGame();
-      renderReactScenario();
-      renderWritingVerbs();
-    }
 
     function switchTab(tabId) {
       ['stage1', 'stage2', 'stage3'].forEach(id => {
@@ -417,7 +430,6 @@
       }
     }
 
-    // --- STAGE 1 LOGIC ---
     function initMatchingGame() {
       activeVerbId = null;
       activeDefId = null;
@@ -541,7 +553,6 @@
       document.getElementById('matching-complete-banner').classList.remove('hidden');
     }
 
-    // --- STAGE 2 LOGIC ---
     function resetReactGame() {
       currentReactIndex = 0;
       reactSolved.clear();
@@ -554,17 +565,10 @@
       
       document.getElementById('scenario-number').textContent = `Scenario #${currentReactIndex + 1} of ${PHRASAL_VERBS_DATA.length}`;
       document.getElementById('scenario-prompt').textContent = `"${current.prompt}"`;
-      document.getElementById('react-progress').textContent = `${reactSolved.size} / 9`;
+      document.getElementById('react-progress').textContent = `${reactSolved.size} / 9 Completed`;
 
       const targetBox = document.getElementById('target-answer-box');
-      const isSolved = reactSolved.has(current.id);
-
-      if (isSolved) {
-        targetBox.classList.remove('hidden');
-        document.getElementById('target-answer-text').textContent = `"${current.targetAnswer}"`;
-      } else {
-        targetBox.classList.add('hidden');
-      }
+      document.getElementById('target-answer-text').textContent = `"${current.targetAnswer}"`;
 
       document.getElementById('prev-react-btn').disabled = currentReactIndex === 0;
 
@@ -580,155 +584,177 @@
       const optionsGrid = document.getElementById('react-options-grid');
       optionsGrid.innerHTML = '';
 
-      // Generate options: 1 correct + 2 random distractors
-      let options = [current];
-      while (options.length < 3) {
-        const randItem = PHRASAL_VERBS_DATA[Math.floor(Math.random() * PHRASAL_VERBS_DATA.length)];
-        if (!options.includes(randItem)) {
-          options.push(randItem);
-        }
+      const isSolved = reactSolved.has(current.id);
+      if (isSolved) {
+        targetBox.classList.remove('hidden');
+      } else {
+        targetBox.classList.add('hidden');
       }
-      options.sort(() => Math.random() - 0.5);
 
-      options.forEach(opt => {
+      let distractors = PHRASAL_VERBS_DATA.filter(p => p.id !== current.id).sort(() => Math.random() - 0.5).slice(0, 2);
+      let choices = [current, ...distractors].sort(() => Math.random() - 0.5);
+
+      choices.forEach(choice => {
         const btn = document.createElement('button');
-        if (isSolved && opt.id === current.id) {
-          btn.className = 'p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 font-black text-center shadow-sm';
+        btn.onclick = () => handleReactChoice(choice.id, current.id, btn);
+        
+        if (isSolved) {
+          if (choice.id === current.id) {
+            btn.className = 'react-option-btn p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-500 text-white font-bold text-center shadow-md cursor-default';
+          } else {
+            btn.className = 'react-option-btn p-4 rounded-2xl border-2 border-slate-200 bg-slate-100 text-slate-400 font-medium text-center cursor-default';
+          }
+          btn.disabled = true;
         } else {
-          btn.className = 'p-4 rounded-2xl border-2 border-brand-teal/20 bg-brand-cream hover:border-brand-teal hover:bg-brand-teal-light text-brand-navy font-bold text-center transition shadow-sm';
+          btn.className = 'react-option-btn p-4 rounded-2xl border-2 border-brand-teal/30 bg-brand-cream hover:bg-brand-teal-light hover:border-brand-teal text-brand-navy font-bold text-center transition shadow-sm';
         }
-        btn.textContent = opt.verb;
-        btn.onclick = () => handleReactOption(opt.id, current.id, btn);
+
+        btn.textContent = choice.verb;
         optionsGrid.appendChild(btn);
       });
     }
 
-    function handleReactOption(selectedId, targetId, btnElement) {
-      if (selectedId === targetId) {
+    function handleReactChoice(chosenId, correctId, btnElement) {
+      if (chosenId === correctId) {
         playSound('correct');
-        btnElement.className = 'p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 font-black text-center shadow-sm animate-correct';
-        reactSolved.add(targetId);
-        document.getElementById('react-progress').textContent = `${reactSolved.size} / 9`;
+        btnElement.className = 'react-option-btn p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-500 text-white font-bold text-center animate-correct shadow-md';
         
+        const allButtons = document.querySelectorAll('.react-option-btn');
+        allButtons.forEach(b => b.disabled = true);
+
         const targetBox = document.getElementById('target-answer-box');
-        document.getElementById('target-answer-text').textContent = `"${PHRASAL_VERBS_DATA[currentReactIndex].targetAnswer}"`;
         targetBox.classList.remove('hidden');
 
+        reactSolved.add(correctId);
+        document.getElementById('react-progress').textContent = `${reactSolved.size} / 9 Completed`;
+
         if (reactSolved.size === PHRASAL_VERBS_DATA.length) {
+          playSound('complete');
+          triggerCelebration();
+          const banner = document.getElementById('react-complete-banner');
+          banner.classList.remove('hidden');
           setTimeout(() => {
-            playSound('complete');
-            triggerCelebration();
-            document.getElementById('react-complete-banner').classList.remove('hidden');
-          }, 400);
+            banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 300);
         }
       } else {
         playSound('wrong');
-        btnElement.classList.add('animate-wrong', 'border-red-500', 'bg-red-50');
-        setTimeout(() => {
-          btnElement.classList.remove('animate-wrong', 'border-red-500', 'bg-red-50');
-        }, 400);
+        btnElement.className = 'react-option-btn p-4 rounded-2xl border-2 border-red-500 bg-red-500 text-white font-bold text-center animate-wrong shadow-md opacity-90';
+        btnElement.disabled = true;
       }
     }
 
-    function navigateReact(direction) {
-      currentReactIndex += direction;
-      if (currentReactIndex < 0) currentReactIndex = 0;
-      if (currentReactIndex >= PHRASAL_VERBS_DATA.length) {
-        currentReactIndex = PHRASAL_VERBS_DATA.length - 1;
-        if (reactSolved.size === PHRASAL_VERBS_DATA.length) {
-          document.getElementById('react-complete-banner').classList.remove('hidden');
-        }
+    function navigateReact(dir) {
+      if (dir === 1 && currentReactIndex === PHRASAL_VERBS_DATA.length - 1) {
+        const banner = document.getElementById('react-complete-banner');
+        banner.classList.remove('hidden');
+        setTimeout(() => {
+          banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 100);
+        triggerCelebration();
+        playSound('complete');
+        return;
       }
+      currentReactIndex += dir;
+      if (currentReactIndex < 0) currentReactIndex = 0;
+      if (currentReactIndex >= PHRASAL_VERBS_DATA.length) currentReactIndex = PHRASAL_VERBS_DATA.length - 1;
       renderReactScenario();
     }
 
     function speakScenario() {
-      const current = PHRASAL_VERBS_DATA[currentReactIndex];
+      const prompt = PHRASAL_VERBS_DATA[currentReactIndex].prompt;
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(current.prompt);
+        const utterance = new SpeechSynthesisUtterance(prompt);
         utterance.lang = 'en-US';
+        utterance.rate = 0.9;
         window.speechSynthesis.speak(utterance);
       }
     }
 
-    // --- STAGE 3 LOGIC ---
-    function renderWritingVerbs() {
+    function renderWritingTags() {
       const container = document.getElementById('writing-verb-tags');
       container.innerHTML = '';
 
       PHRASAL_VERBS_DATA.forEach(item => {
         const isSelected = selectedWritingVerbs.has(item.id);
-        const btn = document.createElement('button');
-        btn.onclick = () => toggleWritingVerb(item.id);
+        const tag = document.createElement('button');
+        tag.onclick = () => toggleWritingVerb(item.id);
+        tag.className = isSelected 
+          ? 'px-3 py-1.5 rounded-xl text-xs font-black bg-brand-teal text-white border-2 border-brand-teal shadow-sm transition flex items-center gap-1.5'
+          : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-brand-cream text-brand-navy hover:bg-brand-teal-light border-2 border-brand-teal/20 transition flex items-center gap-1.5';
         
-        if (isSelected) {
-          btn.className = 'px-3 py-1.5 rounded-xl border-2 border-brand-teal bg-brand-teal text-white font-bold text-xs transition shadow-sm flex items-center gap-1.5';
-          btn.innerHTML = `<span>${item.verb}</span><i class="fa-solid fa-check"></i>`;
-        } else {
-          btn.className = 'px-3 py-1.5 rounded-xl border-2 border-brand-teal/20 bg-brand-cream hover:border-brand-teal text-brand-navy font-bold text-xs transition shadow-sm';
-          btn.innerHTML = `<span>${item.verb}</span>`;
-        }
-        container.appendChild(btn);
+        tag.innerHTML = `
+          <span>${item.verb}</span>
+          ${isSelected ? '<i class="fa-solid fa-check text-brand-yellow"></i>' : ''}
+        `;
+        container.appendChild(tag);
       });
-      analyzeWriting();
     }
 
     function toggleWritingVerb(id) {
       if (selectedWritingVerbs.has(id)) {
-        selectedWritingVerbs.delete(id);
+        if (selectedWritingVerbs.size > 1) {
+          selectedWritingVerbs.delete(id);
+        }
       } else {
         selectedWritingVerbs.add(id);
       }
-      renderWritingVerbs();
+      renderWritingTags();
+      analyzeWriting();
     }
 
     function analyzeWriting() {
-      const textarea = document.getElementById('writing-textarea');
-      const text = textarea.value.trim();
-      const words = text ? text.split(/\s+/).length : 0;
+      const text = document.getElementById('writing-textarea').value.toLowerCase();
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
       document.getElementById('word-count').textContent = `${words} words`;
 
       const badgeContainer = document.getElementById('detected-targets-badge');
       badgeContainer.innerHTML = '';
 
-      let detectedCount = 0;
-      PHRASAL_VERBS_DATA.forEach(item => {
-        if (selectedWritingVerbs.has(item.id)) {
-          const regex = new RegExp(`\\b${item.verb}\\b`, 'i');
-          const isFound = regex.test(text);
-          const tag = document.createElement('span');
-          
-          if (isFound) {
-            detectedCount++;
-            tag.className = 'px-2.5 py-1 bg-emerald-100 border border-emerald-400 text-emerald-900 font-bold rounded-lg text-xs inline-flex items-center gap-1';
-            tag.innerHTML = `<i class="fa-solid fa-check text-emerald-600"></i> ${item.verb}`;
-          } else {
-            tag.className = 'px-2.5 py-1 bg-slate-100 border border-slate-300 text-slate-500 font-medium rounded-lg text-xs inline-flex items-center gap-1';
-            tag.innerHTML = `<i class="fa-solid fa-xmark text-slate-400"></i> ${item.verb}`;
-          }
-          badgeContainer.appendChild(tag);
-        }
-      });
+      selectedWritingVerbs.forEach(id => {
+        const verbObj = PHRASAL_VERBS_DATA.find(p => p.id === id);
+        const baseVerb = verbObj.verb.toLowerCase();
+        
+        const parts = baseVerb.split(' ');
+        const isFound = text.includes(parts[0]) && text.includes(parts[parts.length - 1]);
 
-      if (selectedWritingVerbs.size === 0) {
-        badgeContainer.innerHTML = '<span class="text-slate-400 italic">No verbs selected from the left tags...</span>';
-      }
+        const badge = document.createElement('span');
+        if (isFound) {
+          badge.className = 'px-2.5 py-1 rounded-xl bg-emerald-100 border border-emerald-400 text-emerald-900 text-xs font-black flex items-center gap-1 shadow-sm';
+          badge.innerHTML = `<i class="fa-solid fa-check text-emerald-600"></i> ${verbObj.verb}`;
+        } else {
+          badge.className = 'px-2.5 py-1 rounded-xl bg-slate-100 border border-slate-300 text-slate-500 text-xs font-semibold';
+          badge.textContent = verbObj.verb;
+        }
+        badgeContainer.appendChild(badge);
+      });
     }
 
     function copyWritingText() {
-      const textarea = document.getElementById('writing-textarea');
-      if (!textarea.value.trim()) return;
-      navigator.clipboard.writeText(textarea.value);
+      const text = document.getElementById('writing-textarea').value;
+      if (!text) return;
       
-      // Quick visual feedback
-      const copyBtn = event.currentTarget;
-      const originalHTML = copyBtn.innerHTML;
-      copyBtn.innerHTML = `<i class="fa-solid fa-check text-brand-yellow"></i> Copied!`;
+      const el = document.createElement('textarea');
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+
+      const copyBtn = document.querySelector('button[onclick="copyWritingText()"]');
+      copyBtn.innerHTML = '<i class="fa-solid fa-check text-brand-yellow"></i> Copied!';
       setTimeout(() => {
-        copyBtn.innerHTML = originalHTML;
-      }, 1500);
+        copyBtn.innerHTML = '<i class="fa-solid fa-copy text-brand-yellow"></i> Copy Paragraph';
+      }, 2000);
     }
+
+    window.onload = function() {
+      initMatchingGame();
+      renderReactScenario();
+      renderWritingTags();
+    };
   </script>
+  <script type="module" src="firebase-sync.js"></script>
 </body>
 </html>
