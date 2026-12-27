@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Mery English - Master Practice Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandTeal: '#00a8a8',
+                        brandTealHover: '#008f8f',
+                        brandNavy: '#1e293b',
+                        brandYellow: '#fbbf24',
+                        brandYellowHover: '#f59e0b',
+                        brandBg: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="h-full bg-brandBg font-sans text-brandNavy flex flex-col antialiased selection:bg-brandYellow selection:text-brandNavy">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('overview')">
+                <img src="logo.png" alt="Merry Mery English Logo" class="h-12 w-12 rounded-full object-cover border-2 border-brandTeal shadow-sm" onerror="this.src='https://placehold.co/100x100/00a8a8/ffffff?text=MME'">
+                <div>
+                    <h1 class="text-xl font-extrabold text-brandNavy tracking-tight">Merry Mery <span class="text-brandTeal">English</span></h1>
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Master Practice Hub</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <button onclick="openDictionary()" class="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-brandNavy transition-all shadow-xs border border-slate-200">
+                    <i class="fa-solid fa-book text-brandTeal"></i>
+                    <span class="hidden sm:inline">Dictionary</span>
+                </button>
+                <button onclick="resetAllExercises()" title="Reset & Shuffle Exercises" class="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brandTeal/10 hover:bg-brandTeal/20 text-brandTeal transition-all shadow-xs border border-brandTeal/30">
+                    <i class="fa-solid fa-rotate"></i>
+                    <span>🔄 Reset & Shuffle</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white border-b border-slate-200 shadow-xs sticky top-20 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-2 sm:space-x-8 overflow-x-auto">
+            <button onclick="switchTab('overview')" id="tab-btn-overview" class="tab-btn py-4 px-3 border-b-2 font-bold text-sm sm:text-base flex items-center space-x-2 transition-all whitespace-nowrap border-brandTeal text-brandTeal">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Overview & Theory</span>
+            </button>
+            <button onclick="switchTab('matching')" id="tab-btn-matching" class="tab-btn py-4 px-3 border-b-2 font-medium text-sm sm:text-base flex items-center space-x-2 transition-all whitespace-nowrap border-transparent text-slate-500 hover:text-brandNavy hover:border-slate-300">
+                <i class="fa-solid fa-puzzle-piece"></i>
+                <span>Look & Match (A1)</span>
+                <span id="badge-matching" class="ml-1.5 px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-600 font-semibold">0/10</span>
+            </button>
+            <button onclick="switchTab('fill')" id="tab-btn-fill" class="tab-btn py-4 px-3 border-b-2 font-medium text-sm sm:text-base flex items-center space-x-2 transition-all whitespace-nowrap border-transparent text-slate-500 hover:text-brandNavy hover:border-slate-300">
+                <i class="fa-solid fa-pen-to-square"></i>
+                <span>Fill in (A1)</span>
+                <span id="badge-fill" class="ml-1.5 px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-600 font-semibold">0/10</span>
+            </button>
+            <button onclick="switchTab('mistakes')" id="tab-btn-mistakes" class="tab-btn py-4 px-3 border-b-2 font-medium text-sm sm:text-base flex items-center space-x-2 transition-all whitespace-nowrap border-transparent text-slate-500 hover:text-brandNavy hover:border-slate-300">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>Spot the Mistake (A2)</span>
+                <span id="badge-mistakes" class="ml-1.5 px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-600 font-semibold">0/10</span>
+            </button>
+            <button onclick="switchTab('travelling')" id="tab-btn-travelling" class="tab-btn py-4 px-3 border-b-2 font-medium text-sm sm:text-base flex items-center space-x-2 transition-all whitespace-nowrap border-transparent text-slate-500 hover:text-brandNavy hover:border-slate-300">
+                <i class="fa-solid fa-plane-departure"></i>
+                <span>Travelling (A2)</span>
+                <span id="badge-travelling" class="ml-1.5 px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-600 font-semibold">0/10</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- OVERVIEW TAB -->
+        <section id="tab-content-overview" class="tab-content space-y-6">
+            <div class="bg-gradient-to-br from-brandTeal to-teal-700 rounded-3xl p-6 sm:p-10 text-white shadow-lg relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+                <div class="relative z-10 max-w-2xl">
+                    <span class="bg-brandYellow text-brandNavy text-xs font-extrabold uppercase px-3 py-1 rounded-full mb-4 inline-block">Master Practice Hub</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mb-4 tracking-tight">Welcome to your Master English Practice!</h2>
+                    <p class="text-teal-50 text-base sm:text-lg leading-relaxed mb-6">
+                        This is your unified dashboard for A1 and A2 level practice by Merry Mery English. 
+                        Navigate through the tabs above to practice City Prepositions, Spot the Spanglish Mistakes, and build Travelling Sentences.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="switchTab('matching')" class="px-6 py-3 bg-brandYellow hover:bg-brandYellowHover text-brandNavy font-bold rounded-2xl shadow-md transition-all flex items-center space-x-2">
+                            <span>Start Look & Match ➔</span>
+                        </button>
+                        <button onclick="switchTab('mistakes')" class="px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-bold rounded-2xl backdrop-blur-md transition-all border border-white/30 flex items-center space-x-2">
+                            <span>Start Spot the Mistake ➔</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- A1 Overview -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+                    <h3 class="text-xl font-bold text-brandNavy mb-4 flex items-center space-x-2">
+                        <i class="fa-solid fa-city text-brandTeal"></i>
+                        <span>A1: City Places & Prepositions</span>
+                    </h3>
+                    <div class="space-y-3 mb-6" id="prep-guide-list">
+                        <!-- Populated by JS -->
+                    </div>
+                    <button onclick="switchTab('fill')" class="text-brandTeal font-bold text-sm hover:underline">
+                        Go to Fill in the Prepositions ➔
+                    </button>
+                </div>
+                
+                <!-- A2 Overview -->
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+                    <h3 class="text-xl font-bold text-brandNavy mb-4 flex items-center space-x-2">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+                        <span>A2: Spanglish Tips</span>
+                    </h3>
+                    <ul class="text-sm text-slate-600 space-y-3 mb-6 list-disc list-inside">
+                        <li><strong>Depend on</strong>: Never say 'depend of'.</li>
+                        <li><strong>Married to</strong>: We say 'married to someone', not 'with'.</li>
+                        <li><strong>Make / Earn money</strong>: We do not 'win' salaries.</li>
+                        <li><strong>Dream about</strong>: Use 'about' or 'of' instead of 'with'.</li>
+                    </ul>
+                    <button onclick="switchTab('travelling')" class="text-brandTeal font-bold text-sm hover:underline">
+                        Go to Travelling Sentences ➔
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOOK & MATCH (A1) -->
+        <section id="tab-content-matching" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 pb-6 border-b border-slate-100 gap-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-brandTeal bg-teal-50 px-3 py-1 rounded-full">Exercise 1</span>
+                        <h2 class="text-2xl font-extrabold text-brandNavy mt-2">Look & Match Questions (A1)</h2>
+                        <p class="text-slate-500 text-sm mt-1">Read the question carefully and select the correct answer.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="resetSection('matching')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-brandTeal/10 hover:bg-brandTeal/20 text-brandTeal border border-brandTeal/30 transition-all">
+                            🔄 Reset & Shuffle
+                        </button>
+                        <div class="flex items-center space-x-2 bg-slate-50 px-4 py-2 rounded-2xl border border-slate-200">
+                            <span class="text-xs font-semibold text-slate-500">Progress:</span>
+                            <span class="text-sm font-extrabold text-brandTeal" id="matching-score">0 / 10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="matching-container" class="space-y-6"></div>
+
+                <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between items-center">
+                    <button onclick="resetSection('matching')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-brandNavy transition-all">
+                        🔄 Reset Exercise
+                    </button>
+                    <button onclick="switchTab('fill')" class="px-6 py-3 bg-brandTeal hover:bg-brandTealHover text-white font-bold rounded-2xl shadow-md transition-all">
+                        Go to Fill in the Prepositions ➔
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FILL IN PREPOSITIONS (A1) -->
+        <section id="tab-content-fill" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 pb-6 border-b border-slate-100 gap-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-brandTeal bg-teal-50 px-3 py-1 rounded-full">Exercise 2</span>
+                        <h2 class="text-2xl font-extrabold text-brandNavy mt-2">Fill in the Prepositions (A1)</h2>
+                        <p class="text-slate-500 text-sm mt-1">Select the correct preposition to complete each sentence accurately.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="resetSection('fill')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-brandTeal/10 hover:bg-brandTeal/20 text-brandTeal border border-brandTeal/30 transition-all">
+                            🔄 Reset & Shuffle
+                        </button>
+                        <div class="flex items-center space-x-2 bg-slate-50 px-4 py-2 rounded-2xl border border-slate-200">
+                            <span class="text-xs font-semibold text-slate-500">Progress:</span>
+                            <span class="text-sm font-extrabold text-brandTeal" id="fill-score">0 / 10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="fill-container" class="space-y-6"></div>
+
+                <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between items-center">
+                    <button onclick="resetSection('fill')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-brandNavy transition-all">
+                        🔄 Reset Exercise
+                    </button>
+                    <button onclick="switchTab('mistakes')" class="px-6 py-3 bg-brandTeal hover:bg-brandTealHover text-white font-bold rounded-2xl shadow-md transition-all">
+                        Go to Spot the Mistake ➔
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPOT THE MISTAKE (A2) -->
+        <section id="tab-content-mistakes" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 pb-6 border-b border-slate-100 gap-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 bg-amber-50 px-3 py-1 rounded-full">Exercise 3</span>
+                        <h2 class="text-2xl font-extrabold text-brandNavy mt-2">Spot & Correct Spanglish Mistakes (A2)</h2>
+                        <p class="text-slate-500 text-sm mt-1">Tap the incorrect word in each sentence, and type the correction.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="resetSection('mistakes')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 border border-amber-500/30 transition-all">
+                            🔄 Reset & Shuffle
+                        </button>
+                        <div class="flex items-center space-x-2 bg-slate-50 px-4 py-2 rounded-2xl border border-slate-200">
+                            <span class="text-xs font-semibold text-slate-500">Progress:</span>
+                            <span class="text-sm font-extrabold text-amber-600" id="mistakes-score">0 / 10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="mistakes-container" class="space-y-6"></div>
+
+                <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between items-center">
+                    <button onclick="resetSection('mistakes')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-brandNavy transition-all">
+                        🔄 Reset Exercise
+                    </button>
+                    <button onclick="switchTab('travelling')" class="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-2xl shadow-md transition-all">
+                        Go to Travelling Sentences ➔
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRAVELLING SENTENCES (A2) -->
+        <section id="tab-content-travelling" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 pb-6 border-b border-slate-100 gap-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 bg-amber-50 px-3 py-1 rounded-full">Exercise 4</span>
+                        <h2 class="text-2xl font-extrabold text-brandNavy mt-2">Travelling Sentences & Questions (A2)</h2>
+                        <p class="text-slate-500 text-sm mt-1">Click the words from the bank in the correct order to form complete sentences.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="resetSection('travelling')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 border border-amber-500/30 transition-all">
+                            🔄 Reset & Shuffle
+                        </button>
+                        <div class="flex items-center space-x-2 bg-slate-50 px-4 py-2 rounded-2xl border border-slate-200">
+                            <span class="text-xs font-semibold text-slate-500">Progress:</span>
+                            <span class="text-sm font-extrabold text-amber-600" id="travelling-score">0 / 10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="travelling-container" class="space-y-6"></div>
+
+                <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between items-center">
+                    <button onclick="resetSection('travelling')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-brandNavy transition-all">
+                        🔄 Reset Exercise
+                    </button>
+                    <button onclick="switchTab('overview')" class="px-6 py-3 bg-brandNavy hover:bg-slate-800 text-white font-bold rounded-2xl shadow-md transition-all">
+                        Back to Overview ➔
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Dictionary Modal -->
+    <div id="dictionary-modal" class="fixed inset-0 bg-brandNavy/50 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-in">
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-xl bg-teal-50 text-brandTeal flex items-center justify-center">
+                        <i class="fa-solid fa-book-bookmark text-lg"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brandNavy">Quick Dictionary & Tips</h3>
+                </div>
+                <button onclick="closeDictionary()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-slate-600 text-sm mb-4">Search or review common tricky terms:</p>
+            <div class="mb-4">
+                <input type="text" id="dict-search" oninput="filterDictionary()" placeholder="Search word..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brandTeal text-sm">
+            </div>
+            <div id="dict-list" class="space-y-3 max-h-72 overflow-y-auto pr-1"></div>
+        </div>
+    </div>
+
+    <!-- Celebration Modal -->
+    <div id="celebration-modal" class="fixed inset-0 bg-brandNavy/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl border border-slate-200 text-center relative animate-in">
+            <div class="w-20 h-20 bg-amber-100 text-brandYellowHover rounded-3xl mx-auto flex items-center justify-center text-4xl mb-6 shadow-sm">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3 id="celebration-title" class="text-2xl font-extrabold text-brandNavy mb-2">Fantastic Job!</h3>
+            <p id="celebration-text" class="text-slate-600 text-sm mb-6 leading-relaxed">You successfully completed the exercise!</p>
+            <div class="flex space-x-3 justify-center">
+                <button onclick="closeCelebration()" class="px-6 py-3 bg-brandTeal hover:bg-brandTealHover text-white font-bold rounded-2xl shadow-md transition-all">
+                    Continue Practice
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 max-w-sm w-full bg-white rounded-2xl shadow-xl border border-slate-200 p-4 flex items-center space-x-3">
+        <div id="toast-icon" class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0"></div>
+        <div class="flex-1">
+            <h4 id="toast-title" class="text-sm font-bold text-brandNavy"></h4>
+            <p id="toast-message" class="text-xs text-slate-500"></p>
+        </div>
+    </div>
+
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                osc.type = 'sine'; osc.frequency.setValueAtTime(440, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.15); gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3); osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'incorrect') {
+                osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, audioCtx.currentTime); osc.frequency.setValueAtTime(160, audioCtx.currentTime + 0.1); gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25); osc.start(); osc.stop(audioCtx.currentTime + 0.25);
+            } else if (type === 'click') {
+                osc.type = 'sine'; osc.frequency.setValueAtTime(600, audioCtx.currentTime); gainNode.gain.setValueAtTime(0.05, audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05); osc.start(); osc.stop(audioCtx.currentTime + 0.05);
+            }
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-GB';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        const prepositionsGuide = [
+            { prep: "In", desc: "Inside a place (e.g., in the hostel)." },
+            { prep: "On", desc: "On a street (e.g., on Main Street)." },
+            { prep: "Next to", desc: "Beside something (e.g., next to the bank)." },
+            { prep: "Between", desc: "In the middle of two things." },
+            { prep: "Opposite", desc: "Across from something." },
+            { prep: "Under", desc: "Below something." }
+        ];
+
+        const matchingDataOriginal = [
+            { id: 1, question: "In the UK, where do you buy medicine and prescription items?", options: ["Chemist's", "Chemist", "Chemists"], answer: "Chemist's", hint: "Watch out for the possessive form ending in 's used for British shops." },
+            { id: 2, question: "In the US, what is a chemist's commonly called?", options: ["Drugstore", "Drug stor", "Droggist"], answer: "Drugstore", hint: "The American compound word for where you buy aspirin and toiletries." },
+            { id: 3, question: "What do you call an informal, self-serve dining area in a school, office, or large building?", options: ["Cafeteria", "Cafeteriy", "Caffeteria"], answer: "Cafeteria", hint: "Often self-serve with a tray line, distinct from a specialized artisanal coffee house." },
+            { id: 4, question: "What is an independent cozy establishment where baristas brew espresso and specialty lattes?", options: ["Coffee Shop", "Coffee Store", "Cofie Shop"], answer: "Coffee Shop", hint: "Focuses specifically on coffee beans, lattes, and cozy customer seating." },
+            { id: 5, question: "What do you call budget accommodation with shared dormitory beds for backpackers?", options: ["Hostel", "Hostal", "Hozstel"], answer: "Hostel", hint: "Very popular among young travelers looking for low-cost shared beds." },
+            { id: 6, question: "What do you call a private apartment or house booked online from a private owner for a trip?", options: ["Airbnb", "AirBnb", "Air and B"], answer: "Airbnb", hint: "A peer-to-peer lodging service platform name (Air Bed and Breakfast abbreviation)." },
+            { id: 7, question: "Where do you sit outside in the public park on a long wooden seat?", options: ["Park Bench", "Park Chair", "Bench Park"], answer: "Park Bench", hint: "An outdoor public seating fixture found on park pathways." },
+            { id: 8, question: "Where do commuters stand on the sidewalk waiting for scheduled city transit?", options: ["Bus Stop", "Bus Station", "Bus Point"], answer: "Bus Stop", hint: "A designated sidewalk spot with a sign or shelter for urban buses." },
+            { id: 9, question: "Is the chemist's next to the bus stop?", options: ["Yes, it is next to it.", "Yes, they are next.", "Yes, it is near by."], answer: "Yes, it is next to it.", hint: "Check pronoun agreement for singular places ('the chemist's' = it)." },
+            { id: 10, question: "Where are the backpackers staying tonight in town?", options: ["At the hostel on 5th Avenue.", "In the hostel in 5th Avenue.", "On the hostel at 5th Avenue."], answer: "At the hostel on 5th Avenue.", hint: "Use 'at' for buildings/locations and 'on' for avenue or street names." }
+        ];
+
+        const fillDataOriginal = [
+            { id: 1, sentence: "The hotel is ___ the bank and the supermarket.", options: ["between", "in", "on"], correct: "between", hint: "It is in the middle of two places." },
+            { id: 2, sentence: "The train station is ___ Main Street.", options: ["on", "under", "between"], correct: "on", hint: "We use 'on' for names of streets." },
+            { id: 3, sentence: "My keys are ___ my bag.", options: ["in", "next to", "opposite"], correct: "in", hint: "Inside a container or bag." },
+            { id: 4, sentence: "The cafe is ___ the restaurant (right beside it).", options: ["next to", "in", "on"], correct: "next to", hint: "Beside or adjacent." },
+            { id: 5, sentence: "The museum is ___ the park (across the street).", options: ["opposite", "between", "in"], correct: "opposite", hint: "Facing across the street." },
+            { id: 6, sentence: "There is a cat ___ the table.", options: ["under", "on", "in"], correct: "under", hint: "Below the surface." },
+            { id: 7, sentence: "We live ___ Buenos Aires.", options: ["in", "on", "next to"], correct: "in", hint: "For cities and countries." },
+            { id: 8, sentence: "The pharmacy is ___ the second floor.", options: ["on", "in", "between"], correct: "on", hint: "For floors in a building." },
+            { id: 9, sentence: "The post office is ___ the bank.", options: ["next to", "between", "in"], correct: "next to", hint: "Right beside." },
+            { id: 10, sentence: "There are many trees ___ the street.", options: ["on", "in", "under"], correct: "on", hint: "Along the street." }
+        ];
+
+        const mistakesDataOriginal = [
+            { id: 1, words: ["I", "don't", "know", "how", "much", "money", "my", "coworkers", "win."], targetWordIndex: 8, acceptedAnswers: ["make", "earn", "make.", "earn."], fullCorrectSentence: "I don't know how much money my coworkers make.", hint: "We earn or make money/salary; we only 'win' a game.", explanation: "Correct word: 'make' or 'earn'." },
+            { id: 2, words: ["Stacy", "and", "Carl", "have", "three", "years", "together."], targetWordIndex: 3, acceptedAnswers: ["have been", "are"], fullCorrectSentence: "Stacy and Carl have been together for three years.", hint: "To express duration up to now, use 'have been' instead of 'have'.", explanation: "Correct form: 'have been together'." },
+            { id: 3, words: ["She", "is", "married", "with", "an", "architect", "from", "Italy."], targetWordIndex: 3, acceptedAnswers: ["to"], fullCorrectSentence: "She is married to an architect from Italy.", hint: "In English, you are married ___ someone (not 'with').", explanation: "Correct preposition: 'to'." },
+            { id: 4, words: ["I", "have", "known", "my", "best", "friend", "since", "ten", "years."], targetWordIndex: 6, acceptedAnswers: ["for"], fullCorrectSentence: "I have known my best friend for ten years.", hint: "Use this preposition before a period or duration of time.", explanation: "Correct preposition: 'for'." },
+            { id: 5, words: ["I", "am", "completely", "agree", "with", "your", "decision."], targetWordIndex: 1, acceptedAnswers: ["do", "totally", "completely"], fullCorrectSentence: "I completely agree with your decision.", hint: "'Agree' is a verb, not an adjective, so we do not use 'am' before it.", explanation: "Never say 'I am agree'." },
+            { id: 6, words: ["It", "depends", "of", "the", "traffic", "in", "the", "morning."], targetWordIndex: 2, acceptedAnswers: ["on"], fullCorrectSentence: "It depends on the traffic in the morning.", hint: "The verb 'depend' is always followed by this preposition.", explanation: "Correct preposition: 'on'." },
+            { id: 7, words: ["Mozart", "had", "four", "years", "old", "when", "he", "started", "music."], targetWordIndex: 1, acceptedAnswers: ["was"], fullCorrectSentence: "Mozart was four years old when he started music.", hint: "When talking about age in English, we use the verb 'to be'.", explanation: "Correct verb: 'was'." },
+            { id: 8, words: ["Last", "night", "I", "dreamed", "with", "my", "next", "summer", "holiday."], targetWordIndex: 4, acceptedAnswers: ["about", "of"], fullCorrectSentence: "Last night I dreamed about my next summer holiday.", hint: "In English, you dream ___ something (not 'with').", explanation: "Correct preposition: 'about' (or 'of')." },
+            { id: 9, words: ["Worrying", "for", "money", "is", "very", "common", "nowadays."], targetWordIndex: 1, acceptedAnswers: ["about"], fullCorrectSentence: "Worrying about money is very common nowadays.", hint: "What preposition always follows the verb 'worry'?", explanation: "Correct preposition: 'about'." },
+            { id: 10, words: ["I", "play", "basketball", "with", "my", "friends", "in", "Sunday", "mornings."], targetWordIndex: 6, acceptedAnswers: ["on"], fullCorrectSentence: "I play basketball with my friends on Sunday mornings.", hint: "Which preposition do we use for specific days of the week?", explanation: "Correct preposition: 'on'." }
+        ];
+
+        const travellingDataOriginal = [
+            { id: 't1', typeLabel: "Sentence", context: "Asking for a one-way ticket to London:", scrambled: ["I'd", "like", "a", "one-way", "ticket", "to", "London,", "please."], correct: "I'd like a one-way ticket to London, please." },
+            { id: 't2', typeLabel: "Question", context: "Asking about the flight departure time:", scrambled: ["What", "time", "does", "the", "flight", "to", "Paris", "leave?"], correct: "What time does the flight to Paris leave?" },
+            { id: 't3', typeLabel: "Sentence", context: "At the hotel check-in desk:", scrambled: ["I", "have", "a", "reservation", "under", "my", "name."], correct: "I have a reservation under my name." },
+            { id: 't4', typeLabel: "Question", context: "Asking for the Wi-Fi password at a hotel:", scrambled: ["What", "is", "the", "Wi-Fi", "password", "for", "the", "hotel?"], correct: "What is the Wi-Fi password for the hotel?" },
+            { id: 't5', typeLabel: "Question", context: "Asking for directions to the nearest train station:", scrambled: ["Where", "is", "the", "nearest", "train", "station?"], correct: "Where is the nearest train station?" },
+            { id: 't6', typeLabel: "Question", context: "At a restaurant abroad, asking for the bill:", scrambled: ["Could", "we", "have", "the", "bill,", "please?"], correct: "Could we have the bill, please?" },
+            { id: 't7', typeLabel: "Question", context: "Asking for a table for two at a cafe:", scrambled: ["Could", "we", "have", "a", "table", "for", "two,", "please?"], correct: "Could we have a table for two, please?" },
+            { id: 't8', typeLabel: "Question", context: "Asking if breakfast is included in the room rate:", scrambled: ["Is", "breakfast", "included", "in", "the", "price?"], correct: "Is breakfast included in the price?" },
+            { id: 't9', typeLabel: "Sentence", context: "Requesting a taxi at the hotel reception:", scrambled: ["We", "need", "a", "taxi", "to", "the", "airport,", "please."], correct: "We need a taxi to the airport, please." },
+            { id: 't10', typeLabel: "Question", context: "Asking for the key to your hotel room:", scrambled: ["Could", "I", "have", "my", "room", "key,", "please?"], correct: "Could I have my room key, please?" }
+        ];
+
+        const dictionaryData = [
+            { term: "Depend on", def: "To rely on or be determined by (never 'depend of')." },
+            { term: "Married to", def: "Use 'to' instead of 'with' (e.g., She is married to John)." },
+            { term: "Dream about / of", def: "To see images while sleeping (never 'dream with')." },
+            { term: "Make / Earn money", def: "To receive money for working (never 'win money' for salary)." },
+            { term: "Have been", def: "Used with 'for' or 'since' to express duration up to the present." },
+            { term: "Check-in", def: "The process of registering at an airport or hotel." },
+            { term: "One-way ticket", def: "A ticket for travel to a place without a return ticket." },
+            { term: "Reservation", def: "An arrangement to have a room or table held for your use." }
+        ];
+
+        let state = {
+            matching: { list: [], progress: {}, errors: 0 },
+            fill: { list: [], progress: {}, errors: 0 },
+            mistakes: { list: [], progress: {}, errors: 0 },
+            travelling: { list: [], progress: {}, errors: 0 }
+        };
+
+        function shuffleArray(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex !== 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        function resetSection(section) {
+            playSound('click');
+            state[section].errors = 0;
+            state[section].progress = {};
+            if (section === 'matching') {
+                state.matching.list = JSON.parse(JSON.stringify(matchingDataOriginal));
+                shuffleArray(state.matching.list);
+                renderMatching();
+            } else if (section === 'fill') {
+                state.fill.list = JSON.parse(JSON.stringify(fillDataOriginal));
+                shuffleArray(state.fill.list);
+                renderFill();
+            } else if (section === 'mistakes') {
+                state.mistakes.list = JSON.parse(JSON.stringify(mistakesDataOriginal));
+                shuffleArray(state.mistakes.list);
+                renderMistakes();
+            } else if (section === 'travelling') {
+                state.travelling.list = JSON.parse(JSON.stringify(travellingDataOriginal));
+                shuffleArray(state.travelling.list);
+                renderTravelling();
+            }
+            updateBadges();
+            showToast("Reset & Shuffle", "Exercise has been reset and shuffled!", "bg-brandTeal");
+        }
+
+        function resetAllExercises() {
+            playSound('click');
+            resetSection('matching');
+            resetSection('fill');
+            resetSection('mistakes');
+            resetSection('travelling');
+            showToast("Reset All", "All exercises have been shuffled and reset!", "bg-brandTeal");
+        }
+
+        function switchTab(tabName) {
+            playSound('click');
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-brandTeal', 'text-brandTeal');
+                btn.classList.add('border-transparent', 'text-slate-500');
+            });
+            document.getElementById(`tab-content-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            activeBtn.classList.remove('border-transparent', 'text-slate-500');
+            activeBtn.classList.add('border-brandTeal', 'text-brandTeal');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderOverview() {
+            document.getElementById('prep-guide-list').innerHTML = prepositionsGuide.map(p => `
+                <div onclick="speakText('${p.prep}')" class="flex items-center space-x-3 p-3 bg-slate-50 rounded-xl cursor-pointer hover:bg-slate-100 transition-all border border-slate-100">
+                    <span class="font-bold text-brandNavy w-20">${p.prep} 🔊</span>
+                    <span class="text-xs text-slate-600">${p.desc}</span>
+                </div>
+            `).join('');
+        }
+
+        // MATCHING RENDER
+        function renderMatching() {
+            const container = document.getElementById('matching-container');
+            container.innerHTML = '';
+            state.matching.list.forEach((item, index) => {
+                const isCompleted = state.matching.progress[item.id]?.correct;
+                const userSelected = state.matching.progress[item.id]?.selected;
+                if (!item.shuffledOptions) { item.shuffledOptions = [...item.options]; shuffleArray(item.shuffledOptions); }
+
+                const card = document.createElement('div');
+                card.className = 'p-6 rounded-2xl border transition-all ' + (isCompleted ? 'bg-teal-50/50 border-teal-200' : 'bg-slate-50/50 border-slate-200');
+                card.innerHTML = `
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-bold uppercase text-slate-400">Question ${index + 1} of ${state.matching.list.length}</span>
+                        ${isCompleted ? '<span class="text-xs font-bold text-teal-600 bg-teal-100 px-2 py-1 rounded-full"><i class="fa-solid fa-check"></i> Correct</span>' : ''}
+                    </div>
+                    <h3 class="text-lg font-bold text-brandNavy mb-4">${item.question}</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                        ${item.shuffledOptions.map(opt => {
+                            let btnStyle = "bg-white hover:bg-teal-50 border-slate-200";
+                            if (userSelected === opt) btnStyle = (opt === item.answer) ? "bg-brandTeal text-white border-teal-600" : "bg-rose-500 text-white border-rose-600";
+                            if (isCompleted && opt === item.answer) btnStyle = "bg-teal-200 text-teal-900 border-teal-300 font-bold";
+                            return `<button onclick="${isCompleted ? '' : `checkMatching(${item.id}, '${opt.replace(/'/g, "\'")}')`}" class="p-3.5 rounded-xl border text-sm font-semibold transition-all ${btnStyle}">${opt}</button>`;
+                        }).join('')}
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-200/60">
+                        <button onclick="toggleHint('matching-hint-${item.id}')" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-bold text-slate-700">Hint</button>
+                        ${isCompleted ? `<button onclick="speakText('${item.question.replace(/'/g, "\'")} ${item.answer.replace(/'/g, "\'")}')" class="text-teal-800 text-xs font-bold bg-white px-3 py-1.5 rounded-lg border border-teal-200">Listen 🔊</button>` : ''}
+                    </div>
+                    <div id="matching-hint-${item.id}" class="hidden text-xs text-amber-800 bg-amber-50 p-3 rounded-xl border border-amber-200 mt-3"><strong>Hint:</strong> ${item.hint}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        function checkMatching(itemId, option) {
+            const item = state.matching.list.find(i => i.id === itemId);
+            if (!state.matching.progress[itemId]) state.matching.progress[itemId] = {};
+            state.matching.progress[itemId].selected = option;
+            if (option === item.answer) {
+                playSound('correct'); state.matching.progress[itemId].correct = true;
+                checkSectionCompletion('matching');
+            } else {
+                playSound('incorrect'); state.matching.errors++;
+            }
+            renderMatching(); updateBadges();
+        }
+
+        // FILL RENDER
+        function renderFill() {
+            const container = document.getElementById('fill-container');
+            container.innerHTML = '';
+            state.fill.list.forEach((item, index) => {
+                const isCompleted = state.fill.progress[item.id]?.correct;
+                const userAnswer = state.fill.progress[item.id]?.userAnswer || '...';
+                if (!item.shuffledOptions) { item.shuffledOptions = [...item.options]; shuffleArray(item.shuffledOptions); }
+                const sentenceHtml = item.sentence.replace('___', `<span class="inline-block px-3 py-1 mx-1 bg-white border-2 border-amber-400 rounded-xl font-bold text-amber-700">${userAnswer}</span>`);
+
+                const card = document.createElement('div');
+                card.className = 'p-6 rounded-2xl border transition-all ' + (isCompleted ? 'bg-amber-50/50 border-amber-200' : 'bg-slate-50/50 border-slate-200');
+                card.innerHTML = `
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-bold uppercase text-slate-400">Sentence ${index + 1} of ${state.fill.list.length}</span>
+                        ${isCompleted ? '<span class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-1 rounded-full"><i class="fa-solid fa-check"></i> Correct</span>' : ''}
+                    </div>
+                    <div class="text-lg font-medium text-brandNavy mb-4">${sentenceHtml}</div>
+                    ${!isCompleted ? `<div class="flex gap-2.5 mb-4">${item.shuffledOptions.map(opt => `<button onclick="selectFillOption(${item.id}, '${opt}')" class="px-4 py-2 bg-white border-2 border-slate-200 hover:border-amber-400 rounded-xl font-bold text-sm">${opt}</button>`).join('')}</div>` : ''}
+                    <div class="flex items-center justify-between pt-2">
+                        <div class="flex gap-2">
+                            <button onclick="toggleHint('fill-hint-${item.id}')" class="px-3.5 py-2 bg-slate-200 hover:bg-slate-300 rounded-xl text-xs font-bold text-slate-700">Hint</button>
+                            ${!isCompleted ? `<button onclick="showFillAnswer(${item.id})" class="px-3.5 py-2 bg-amber-100 rounded-xl text-xs font-bold text-amber-900">Show Answer</button>` : ''}
+                        </div>
+                        ${isCompleted ? `<button onclick="speakText('${item.sentence.replace('___', item.correct).replace(/'/g, "\'")}')" class="text-amber-900 text-xs font-bold bg-white px-3 py-1.5 rounded-lg border border-amber-300">Listen 🔊</button>` : ''}
+                    </div>
+                    <div id="fill-hint-${item.id}" class="hidden text-xs text-amber-800 bg-amber-50 p-3 rounded-xl border border-amber-200 mt-3"><strong>Hint:</strong> ${item.hint}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        function selectFillOption(itemId, opt) {
+            const item = state.fill.list.find(i => i.id === itemId);
+            if (!state.fill.progress[itemId]) state.fill.progress[itemId] = {};
+            state.fill.progress[itemId].userAnswer = opt;
+            if (opt.toLowerCase() === item.correct.toLowerCase()) {
+                playSound('correct'); state.fill.progress[itemId].correct = true; checkSectionCompletion('fill');
+            } else { playSound('incorrect'); state.fill.errors++; }
+            renderFill(); updateBadges();
+        }
+        function showFillAnswer(itemId) {
+            playSound('click'); const item = state.fill.list.find(i => i.id === itemId);
+            state.fill.progress[itemId] = { userAnswer: item.correct, correct: true }; state.fill.errors++;
+            renderFill(); updateBadges(); checkSectionCompletion('fill');
+        }
+
+        // MISTAKES RENDER
+        function renderMistakes() {
+            const container = document.getElementById('mistakes-container');
+            container.innerHTML = '';
+            state.mistakes.list.forEach((item, index) => {
+                const isCompleted = state.mistakes.progress[item.id]?.correct;
+                const selectedWordIdx = state.mistakes.progress[item.id]?.selectedWordIndex;
+                const wordsHtml = item.words.map((w, wIdx) => {
+                    let wCls = "px-3.5 py-2 mx-1 my-1 rounded-xl cursor-pointer border border-slate-200 bg-white hover:bg-teal-100 font-bold";
+                    if (selectedWordIdx === wIdx) wCls = "px-3.5 py-2 mx-1 my-1 rounded-xl font-extrabold text-white bg-brandTeal border-teal-600";
+                    if (isCompleted && wIdx === item.targetWordIndex) wCls = "px-3.5 py-2 mx-1 my-1 rounded-xl font-extrabold text-teal-900 bg-teal-200 border-teal-300";
+                    return `<span onclick="${isCompleted ? '' : `selectMistakeWord(${item.id}, ${wIdx})`}" class="${wCls}">${w}</span>`;
+                }).join('');
+
+                const card = document.createElement('div');
+                card.className = `p-6 rounded-2xl border transition-all ${isCompleted ? 'bg-teal-50/50 border-teal-200' : 'bg-slate-50/50 border-slate-200'}`;
+                card.innerHTML = `
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-bold uppercase text-slate-400">Sentence ${index + 1} of ${state.mistakes.list.length}</span>
+                        ${isCompleted ? '<span class="text-xs font-bold text-teal-600 bg-teal-100 px-2 py-1 rounded-full"><i class="fa-solid fa-check"></i> Correct</span>' : ''}
+                    </div>
+                    <div class="text-lg mb-4">${wordsHtml}</div>
+                    ${(selectedWordIdx !== undefined && !isCompleted) ? `
+                        <div class="p-4 bg-teal-50 rounded-2xl border border-teal-200 space-y-3 mb-3">
+                            <input type="text" id="mistake-input-${item.id}" oninput="checkMistakeInput(${item.id})" placeholder="Type correction..." class="w-full px-4 py-2.5 rounded-xl border border-teal-300 text-sm focus:outline-none focus:ring-2">
+                        </div>
+                    ` : ''}
+                    <div class="flex items-center justify-between pt-2">
+                        <div class="flex gap-2">
+                            <button onclick="toggleHint('mistake-hint-${item.id}')" class="px-3.5 py-2 bg-slate-200 rounded-xl text-xs font-bold text-slate-700">Hint</button>
+                            ${!isCompleted ? `<button onclick="showMistakeAnswer(${item.id})" class="px-3.5 py-2 bg-teal-100 rounded-xl text-xs font-bold text-teal-800">Show Answer</button>` : ''}
+                        </div>
+                        ${isCompleted ? `<button onclick="speakText('${item.fullCorrectSentence.replace(/'/g, "\'")}')" class="text-teal-800 text-xs font-bold bg-white px-3 py-1.5 rounded-lg border border-teal-200">Listen 🔊</button>` : ''}
+                    </div>
+                    <div id="mistake-hint-${item.id}" class="hidden text-xs text-amber-800 bg-amber-50 p-3 rounded-xl border border-amber-200 mt-3"><strong>Hint:</strong> ${item.hint}</div>
+                    <div id="mistake-feedback-${item.id}" class="text-xs font-medium mt-2">${isCompleted ? `<span class="text-teal-700 font-semibold">✅ ${item.explanation}</span>` : ''}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        function selectMistakeWord(itemId, wIdx) {
+            if (!state.mistakes.progress[itemId]) state.mistakes.progress[itemId] = {};
+            state.mistakes.progress[itemId].selectedWordIndex = wIdx;
+            if (wIdx === state.mistakes.list.find(i => i.id === itemId).targetWordIndex) { playSound('correct'); } else { playSound('incorrect'); state.mistakes.errors++; }
+            renderMistakes();
+        }
+        function checkMistakeInput(itemId) {
+            const item = state.mistakes.list.find(i => i.id === itemId);
+            const val = document.getElementById(`mistake-input-${itemId}`).value.trim().toLowerCase();
+            const isWordCorrect = state.mistakes.progress[itemId]?.selectedWordIndex === item.targetWordIndex;
+            const isTextCorrect = item.acceptedAnswers.some(ans => ans.toLowerCase() === val);
+            if (isWordCorrect && isTextCorrect) {
+                playSound('correct'); state.mistakes.progress[itemId].correct = true;
+                checkSectionCompletion('mistakes'); renderMistakes(); updateBadges();
+            }
+        }
+        function showMistakeAnswer(itemId) {
+            playSound('click'); const item = state.mistakes.list.find(i => i.id === itemId);
+            state.mistakes.progress[itemId] = { selectedWordIndex: item.targetWordIndex, correct: true }; state.mistakes.errors++;
+            renderMistakes(); updateBadges(); checkSectionCompletion('mistakes');
+        }
+
+        // TRAVELLING RENDER
+        function renderTravelling() {
+            const container = document.getElementById('travelling-container');
+            container.innerHTML = '';
+            state.travelling.list.forEach((item, index) => {
+                const isCompleted = state.travelling.progress[item.id]?.correct;
+                if (!item.shuffledIndexed) { item.shuffledIndexed = item.scrambled.map((w, idx) => ({ word: w, origIdx: idx })); shuffleArray(item.shuffledIndexed); }
+                
+                const placedTokens = state.travelling.progress[item.id]?.placedTokens || [];
+                const placedIndices = placedTokens.map(t => t.origIdx);
+                const availableTokens = item.shuffledIndexed.filter(t => !placedIndices.includes(t.origIdx));
+
+                const card = document.createElement('div');
+                card.className = `p-6 rounded-2xl border transition-all ${isCompleted ? 'bg-amber-50/50 border-amber-200' : 'bg-slate-50/50 border-slate-200'}`;
+                card.innerHTML = `
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-bold uppercase text-slate-400">${item.typeLabel} ${index + 1} of ${state.travelling.list.length}</span>
+                        ${isCompleted ? '<span class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-1 rounded-full"><i class="fa-solid fa-check"></i> Correct</span>' : ''}
+                    </div>
+                    <h3 class="text-base font-bold text-brandNavy mb-3">${item.context}</h3>
+                    <div class="min-h-[72px] p-4 bg-white border-2 border-dashed ${isCompleted ? 'border-amber-300' : 'border-slate-300'} rounded-2xl flex flex-wrap gap-2.5 mb-4">
+                        ${placedTokens.map((tok, pIdx) => `<span onclick="${isCompleted ? '' : `removeTravelWord('${item.id}', ${pIdx})`}" class="px-4 py-2.5 bg-brandNavy text-white rounded-xl font-bold cursor-pointer">${tok.word} ${!isCompleted ? '×' : ''}</span>`).join('')}
+                    </div>
+                    ${!isCompleted ? `<div class="flex flex-wrap gap-3 mb-4">${availableTokens.map(tok => `<button onclick="clickTravelWord('${item.id}', ${tok.origIdx})" class="px-5 py-3 bg-white border-2 border-slate-200 hover:border-amber-400 rounded-xl font-bold cursor-pointer">${tok.word}</button>`).join('')}</div>` : ''}
+                    <div class="flex items-center justify-between pt-2">
+                        <div class="flex gap-2">
+                            ${!isCompleted ? `<button onclick="resetTravellingItem('${item.id}')" class="px-4 py-2 bg-slate-200 rounded-xl text-xs font-bold">Reset</button>` : ''}
+                            ${!isCompleted ? `<button onclick="showTravellingAnswer('${item.id}')" class="px-4 py-2 bg-amber-100 text-amber-900 rounded-xl text-xs font-bold">Show Answer</button>` : ''}
+                        </div>
+                        ${isCompleted ? `<button onclick="speakText('${item.correct.replace(/'/g, "\'")}')" class="bg-white border border-amber-300 text-amber-900 px-3 py-1.5 rounded-lg text-xs font-bold">Listen 🔊</button>` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        function clickTravelWord(itemId, origIdx) {
+            const item = state.travelling.list.find(i => i.id === itemId);
+            if (!state.travelling.progress[itemId]) state.travelling.progress[itemId] = { placedTokens: [], correct: false };
+            const placedTokens = state.travelling.progress[itemId].placedTokens;
+            const tokenObj = item.shuffledIndexed.find(t => t.origIdx === origIdx);
+            if (tokenObj.word === item.scrambled[placedTokens.length]) {
+                playSound('correct'); placedTokens.push(tokenObj);
+                if (placedTokens.length === item.scrambled.length) { state.travelling.progress[itemId].correct = true; checkSectionCompletion('travelling'); }
+            } else { playSound('incorrect'); state.travelling.errors++; }
+            renderTravelling(); updateBadges();
+        }
+        function removeTravelWord(itemId, posIdx) {
+            playSound('click'); state.travelling.progress[itemId].placedTokens.splice(posIdx);
+            state.travelling.progress[itemId].correct = false; renderTravelling(); updateBadges();
+        }
+        function resetTravellingItem(itemId) {
+            playSound('click'); state.travelling.progress[itemId] = { placedTokens: [], correct: false }; renderTravelling(); updateBadges();
+        }
+        function showTravellingAnswer(itemId) {
+            playSound('click'); const item = state.travelling.list.find(i => i.id === itemId);
+            state.travelling.progress[itemId] = { placedTokens: item.scrambled.map((w, idx) => ({ word: w, origIdx: idx })), correct: true };
+            state.travelling.errors++; renderTravelling(); updateBadges(); checkSectionCompletion('travelling');
+        }
+
+        // UTILS
+        function updateBadges() {
+            ['matching', 'fill', 'mistakes', 'travelling'].forEach(sec => {
+                const comp = Object.values(state[sec].progress).filter(p => p.correct).length;
+                document.getElementById(`badge-${sec}`).innerText = `${comp}/10`;
+                document.getElementById(`${sec}-score`).innerText = `${comp} / 10`;
+            });
+        }
+        function checkSectionCompletion(sec) {
+            const comp = Object.values(state[sec].progress).filter(p => p.correct).length;
+            if (comp === state[sec].list.length) triggerCelebration(sec, state[sec].errors, comp);
+        }
+        function triggerCelebration(sectionName, errors, totalItems) {
+            const errorRatio = errors / totalItems;
+            let title = errors === 0 ? "🎉 Total Mastery! 100% Accuracy!" : (errorRatio <= 0.2 ? "🌟 Excellent Work!" : "💪 Great Perseverance!");
+            let text = errors === 0 ? "Flawless work!" : `You completed it with ${errors} mistake(s).`;
+            document.getElementById('celebration-title').innerText = title; document.getElementById('celebration-text').innerText = text;
+            document.getElementById('celebration-modal').classList.remove('hidden');
+            if (typeof confetti === 'function') confetti({ particleCount: 130, spread: 75, origin: { y: 0.6 } });
+        }
+        function closeCelebration() { playSound('click'); document.getElementById('celebration-modal').classList.add('hidden'); }
+        function toggleHint(id) { playSound('click'); document.getElementById(id).classList.toggle('hidden'); }
+        function showToast(title, msg, color) {
+            const t = document.getElementById('toast'); document.getElementById('toast-title').innerText = title; document.getElementById('toast-message').innerText = msg;
+            document.getElementById('toast-icon').className = `w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 ${color}`;
+            t.classList.remove('translate-y-20', 'opacity-0'); setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 3500);
+        }
+        function openDictionary() { playSound('click'); document.getElementById('dictionary-modal').classList.remove('hidden'); }
+        function closeDictionary() { playSound('click'); document.getElementById('dictionary-modal').classList.add('hidden'); }
+        function filterDictionary() {
+            const val = document.getElementById('dict-search').value.toLowerCase();
+            const listEl = document.getElementById('dict-list'); listEl.innerHTML = '';
+            const filtered = dictionaryData.filter(d => d.term.toLowerCase().includes(val) || d.def.toLowerCase().includes(val));
+            if (filtered.length === 0) { listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No matching terms found.</p>`; return; }
+            filtered.forEach(i => {
+                listEl.innerHTML += `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="flex justify-between items-center mb-1"><h4 class="text-sm font-bold text-brandNavy">${i.term}</h4><button onclick="speakText('${i.term.replace(/'/g, "\'")}')" class="text-brandTeal text-xs"><i class="fa-solid fa-volume-high"></i></button></div><p class="text-xs text-slate-600">${i.def}</p></div>`;
+            });
+        }
+
+        window.onload = () => { resetAllExercises(); renderOverview(); populateDictionary(); };
+        function populateDictionary() { filterDictionary(); }
+    </script>
+  <script type="module" src="firebase-sync.js"></script>
+</body>
+</html>
