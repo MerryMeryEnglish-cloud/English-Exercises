@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Mery English | Interactive Exercises</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #091526;
+      --navy-900: #0f2342;
+      --navy-800: #17345e;
+      --navy-700: #1e457c;
+      --teal-600: #0d9488;
+      --teal-500: #14b8a6;
+      --teal-100: #ccfbf1;
+      --teal-50: #f0fdfa;
+      --sky-500: #0ea5e9;
+      --coral-500: #f43f5e;
+      --amber-500: #f59e0b;
+      --violet-600: #7c3aed;
+      --slate-900: #0f172a;
+      --slate-600: #475569;
+      --slate-400: #94a3b8;
+      --slate-200: #e2e8f0;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+    }
+
+    *{
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(20, 184, 166, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(23, 52, 94, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+      color: var(--slate-900);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .topbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(15, 35, 66, 0.08);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .brand-logo-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--teal-500), var(--navy-800));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(15, 35, 66, 0.22);
+    }
+
+    .brand-logo {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffffff;
+      display: block;
+    }
+
+    .brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy-900);
+      line-height: 1.15;
+    }
+
+    .brand-title span {
+      color: var(--teal-600);
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      color: var(--slate-600);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-dictionary-top {
+      background: var(--teal-50);
+      color: var(--navy-900);
+      border: 1.5px solid var(--teal-500);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.14);
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .btn-dictionary-top:hover {
+      background: var(--teal-600);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-progress-top {
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(15, 35, 66, 0.2);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-progress-top:hover {
+      background: var(--teal-600);
+      transform: translateY(-2px);
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 24px 110px;
+    }
+
+    /* ================= HERO BANNER ================= */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 52%, var(--navy-800) 100%);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 36px 38px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px -15px rgba(9, 21, 38, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.35) 0%, transparent 70%);
+      top: -110px;
+      right: -40px;
+      pointer-events: none;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+      max-width: 620px;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.22);
+      border: 1px solid rgba(20, 184, 166, 0.45);
+      color: #5eead4;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-banner h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 8px;
+    }
+
+    .hero-banner p {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .hero-counters {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 14px;
+    }
+
+    .counter-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border-radius: 18px;
+      padding: 16px 22px;
+      text-align: center;
+      min-width: 118px;
+    }
+
+    .counter-box strong {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #5eead4;
+      line-height: 1.1;
+    }
+
+    .counter-box span {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.9;
+    }
+
+    /* ================= PYRAMID CATEGORY CARDS ================= */
+    .category-pyramid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .pyramid-row-1 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .pyramid-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .pyramid-row-3 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .pyramid-row-2,
+      .pyramid-row-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cat-card-btn {
+      appearance: none;
+      width: 100%;
+      background: var(--card);
+      border: 2px solid rgba(15, 35, 66, 0.08);
+      border-radius: 22px;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+      box-shadow: 0 10px 24px -8px rgba(15, 35, 66, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .cat-card-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--teal-500);
+      box-shadow: 0 16px 30px -10px rgba(13, 148, 136, 0.24);
+    }
+
+    .cat-card-btn.featured-all {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      border-color: var(--navy-800);
+      padding: 22px 30px;
+    }
+
+    .cat-card-btn.featured-all .cat-card-title {
+      color: #ffffff;
+      font-size: 1.42rem;
+    }
+
+    .cat-card-btn.featured-all .cat-card-sub {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .cat-card-btn.featured-all .cat-card-badge {
+      background: rgba(255, 255, 255, 0.14);
+      color: #5eead4;
+      border-color: rgba(94, 234, 212, 0.35);
+    }
+
+    .cat-card-btn.active {
+      box-shadow: 0 0 0 3px var(--teal-500), 0 16px 32px -10px rgba(13, 148, 136, 0.38);
+    }
+
+    .cat-card-btn.active:not(.featured-all) {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--teal-600) 100%);
+      border-color: transparent;
+    }
+
+    .cat-card-btn.active:not(.featured-all) .cat-card-title {
+      color: #ffffff;
+    }
+
+    .cat-card-btn.active:not(.featured-all) .cat-card-sub {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .cat-card-btn.active:not(.featured-all) .cat-card-badge {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .cat-card-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .cat-card-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .commandments-thumb {
+      width: 54px;
+      height: 68px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid #f59e0b;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    .cat-circle {
+      width: 54px;
+      height: 54px;
+      min-width: 54px;
+      border-radius: 50%;
+      background: var(--circle-bg, var(--navy-900));
+      color: #ffffff;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(15, 35, 66, 0.22);
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      flex-shrink: 0;
+    }
+
+    .cat-card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+
+    .cat-card-sub {
+      font-size: 0.86rem;
+      color: var(--slate-600);
+      font-weight: 500;
+    }
+
+    .cat-card-badge {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      background: var(--teal-50);
+      border: 1px solid var(--teal-100);
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* ================= EXERCISE LIST SECTIONS ================= */
+    .category-section {
+      background: #ffffff;
+      border: 1px solid rgba(15, 35, 66, 0.08);
+      border-radius: 22px;
+      margin-bottom: 26px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px -8px rgba(15, 35, 66, 0.07);
+    }
+
+    .category-section-header {
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(90deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: #ffffff;
+    }
+
+    .category-section-header h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .category-count {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      background: #5eead4;
+      padding: 4px 13px;
+      border-radius: 999px;
+    }
+
+    .exercise-list {
+      list-style: none;
+    }
+
+    .exercise-item {
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .exercise-item:last-child {
+      border-bottom: none;
+    }
+
+    .exercise-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 28px;
+      text-decoration: none;
+      color: var(--slate-900);
+      transition: all 0.16s ease;
+    }
+
+    .exercise-link:hover {
+      background: linear-gradient(90deg, var(--teal-50) 0%, #ffffff 100%);
+      padding-left: 34px;
+    }
+
+    .exercise-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .exercise-dot {
+      width: 14px;
+      height: 14px;
+      min-width: 14px;
+      border-radius: 50%;
+      background: var(--teal-500);
+      box-shadow: 0 0 0 4px var(--teal-50);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .exercise-link:hover .exercise-dot {
+      background: var(--navy-900);
+      transform: scale(1.15);
+    }
+
+    .exercise-info {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .exercise-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .exercise-link:hover .exercise-title {
+      color: var(--teal-600);
+    }
+
+    .exercise-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .skill-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--slate-600);
+      background: #f1f5f9;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .exercise-action {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      white-space: nowrap;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--teal-50);
+      border: 1.5px solid var(--teal-100);
+      transition: all 0.16s ease;
+    }
+
+    .exercise-action.done {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #bbf7d0;
+    }
+
+    .exercise-link:hover .exercise-action {
+      background: var(--navy-900);
+      color: #ffffff;
+      border-color: var(--navy-900);
+    }
+
+    /* ================= PROGRESS PANEL ================= */
+    #progress-panel {
+      margin-top: 40px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 35, 66, 0.08);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 10px 26px -8px rgba(15, 35, 66, 0.07);
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .progress-header h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .progress-summary {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      background: var(--teal-50);
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--teal-100);
+    }
+
+    .skills-list-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .skills-list-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 580px) {
+      .skills-list-grid {
+        grid-template-columns: 1fr;
+      }
+      .exercise-link {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .skill-row-card {
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 16px;
+      background: #f8fafc;
+    }
+
+    .skill-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .skill-row-top span:last-child {
+      color: var(--teal-600);
+    }
+
+    .bar-bg {
+      height: 8px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy-900), var(--teal-500));
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    .floating-progress {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--navy-900), var(--teal-600));
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 13px 22px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(15, 35, 66, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .floating-progress:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar" id="top">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-logo-circle">
+          <img src="logo_navidad.png" alt="Merry Mery English" class="brand-logo" />
+        </span>
+        <div>
+          <div class="brand-title">Merry Mery <span>English</span></div>
+          <div class="brand-subtitle">Interactive Practice Portal</div>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="btn-dictionary-top">📖 Dictionary</a>
+        <a href="#progress-panel" class="btn-progress-top">My Progress</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner">
+      <div class="hero-text">
+        <span class="hero-pill">Merry Mery English • Practice Hub</span>
+        <h1>Choose Your Practice Area</h1>
+        <p>Select a category below to explore the exercises and launch any interactive lesson.</p>
+      </div>
+      <div class="hero-counters">
+        <div class="counter-box">
+          <strong id="total-ex-stat">77</strong>
+          <span>Exercises</span>
+        </div>
+        <div class="counter-box">
+          <strong id="completed-ex-stat">0</strong>
+          <span>Completed</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIRÁMIDE DE BOTONES -->
+    <nav class="category-pyramid" aria-label="Exercise Categories" id="category-pyramid">
+      <!-- Fila 1A: Enlace directo a the_10_commandments_of_learning_english.html -->
+      <div class="pyramid-row-1">
+        <a href="the_10_commandments_of_learning_english.html" class="cat-card-btn featured-all">
+          <div class="cat-card-left">
+            <span class="cat-circle" style="--circle-bg: #f59e0b; color: #091526;">10</span>
+            <div>
+              <div class="cat-card-title">The 10 Commandments of Learning English</div>
+              <div class="cat-card-sub">Visual art, humor, audio pronunciation & golden study rules</div>
+            </div>
+          </div>
+          <div class="cat-card-right">
+            <span class="cat-card-badge">10 Rules • Audio</span>
+            <img src="10_commandments.png" alt="The 10 Commandments of Learning English" class="commandments-thumb" />
+          </div>
+        </a>
+
+        <!-- Fila 1B: All Exercises -->
+        <button type="button" class="cat-card-btn featured-all active" data-category="all">
+          <div class="cat-card-left">
+            <span class="cat-circle" style="--circle-bg: #0d9488;">ALL</span>
+            <div>
+              <div class="cat-card-title">All Exercises</div>
+              <div class="cat-card-sub">View the complete collection across every skill area</div>
+            </div>
+          </div>
+          <span class="cat-card-badge" id="badge-all">77 Activities</span>
+        </button>
+      </div>
+
+      <!-- Fila 2: 2 Títulos -->
+      <div class="pyramid-row-2">
+        <button type="button" class="cat-card-btn" data-category="grammar">
+          <div class="cat-card-left">
+            <span class="cat-circle" style="--circle-bg: #0f2342;">GR</span>
+            <div>
+              <div class="cat-card-title">Grammar</div>
+              <div class="cat-card-sub">Tenses, pronouns, demonstratives & structures</div>
+            </div>
+          </div>
+          <span class="cat-card-badge" id="badge-grammar">33</span>
+        </button>
+
+        <button type="button" class="cat-card-btn" data-category="vocabulary">
+          <div class="cat-card-left">
+            <span class="cat-circle" style="--circle-bg: #0d9488;">VC</span>
+            <div>
+              <div class="cat-card-title">Vocabulary</div>
+              <div class="cat-card-sub">Collocations, phrasal verbs & everyday idioms</div>
+            </div>
+          </div>
+          <span class="cat-card-badge" id="badge-vocabulary">17</span>
+        </button>
+      </div>
+
+      <!-- Fila 3: 4 Títulos (2x2) -->
+      <div class="pyramid-row-3">
+        <button type="button" class="cat-card-btn" data-category="reading">
+          <div class="cat-card-left">
+            <span class="cat-circle" style="--circle-bg: #17345e;">RD</span>
+            <div>
+              <div class="cat-card-title">Reading</div>
+              <div class="cat-card-sub">Passages, stories & comprehension</div>
+            </div>
+          </div>
+          <span class="cat-card-badge" id="badge-reading">11</span>
+        </button>
+
+        <button type="button" class="cat-card-btn" data-category="listening">
+          <div class="cat-card-left">
+            <span class="cat-circle" style="--circle-bg: #0284c7;">LS</span>
+            <div>
+              <div class="cat-card-title">Listening & Songs</div>
+              <div class="cat-card-sub">Music, lyrics & dictation practice</div>
+            </div>
+          </div>
+          <span class="cat-card-badge" id="badge-listening">6</span>
+        </button>
+
+        <button type="button" class="cat-card-btn" data-category="real-life">
+          <div class="cat-card-left">
+            <span class="cat-circle" style="--circle-bg: #7c3aed;">RL</span>
+            <div>
+              <div class="cat-card-title">Real Life Situations</div>
+              <div class="cat-card-sub">Authentic emails, workplace & everyday cases</div>
+            </div>
+          </div>
+          <span class="cat-card-badge" id="badge-real-life">6</span>
+        </button>
+
+        <button type="button" class="cat-card-btn" data-category="writing">
+          <div class="cat-card-left">
+            <span class="cat-circle" style="--circle-bg: #0f766e;">WR</span>
+            <div>
+              <div class="cat-card-title">Writing</div>
+              <div class="cat-card-sub">Essays, emails & guided composition</div>
+            </div>
+          </div>
+          <span class="cat-card-badge" id="badge-writing">4</span>
+        </button>
+      </div>
+    </nav>
+
+    <div id="catalog-container"></div>
+
+    <section id="progress-panel">
+      <div class="progress-header">
+        <h2>My Progress</h2>
+        <div class="progress-summary" id="progress-summary">Completed: 0 / 77</div>
+      </div>
+      <div class="skills-list-grid" id="skills-grid"></div>
+    </section>
+  </main>
+
+  <a href="#progress-panel" class="floating-progress">My Progress</a>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "mme_portal_scores_v1";
+
+      const CATEGORIES = [
+        {
+          id: "grammar",
+          name: "Grammar",
+          exercises: [
+            { id: "adverbs-of-frequency", title: "Adverbs & Prepositions of Frequency (B1+)", url: "adverbs_of_frequency.html", tags: ["Grammar", "Vocabulary", "Listening"] },
+            { id: "articles-and-nouns", title: "Articles & Nouns", url: "articles_and_nouns.html", tags: ["Grammar", "Vocabulary"] },
+            { id: "articles-no-article", title: "Articles: 'the' or No Article", url: "articles_or_no_article.html", tags: ["Grammar", "Listening"] },
+            { id: "b1-b2-challenge", title: "B1–B2 Challenge", url: "b1_b2_challenge.html", tags: ["Grammar", "Vocabulary"] },
+            { id: "b1-b2-challenge-2", title: "B1–B2 Challenge 2", url: "b1_b2_challenge_2.html", tags: ["Grammar", "Vocabulary"] },
+            { id: "conditionals", title: "Conditionals 0, 1 & 2 in Context", url: "conditionals.html", tags: ["Grammar"] },
+            { id: "countable-uncountable", title: "Countable & Uncountable Nouns", url: "countable_uncountable.html", tags: ["Grammar", "Vocabulary"] },
+            { id: "demonstratives", title: "Demonstratives (This, That, These, Those)", url: "demonstratives.html", tags: ["Grammar", "Vocabulary"] },
+            { id: "demonstratives-possessives-object-pronouns", title: "Demonstratives, Possessives & Object Pronouns (A1–A2)", url: "demonstratives_possessives_object_pronouns.html", tags: ["Grammar", "Vocabulary", "Listening"] },
+            { id: "english-practice-a2", title: "English Practice A2", url: "english_practice_A2.html", tags: ["Grammar", "Vocabulary"] },
+            { id: "future-forms", title: "Future Forms (B1)", url: "future_forms.html", tags: ["Grammar", "Listening"] },
+            { id: "have-got", title: "Have Got (British vs. American English)", url: "have_got.html", tags: ["Grammar", "Listening"] },
+            { id: "linking-words", title: "Linking Words", url: "linking_words.html", tags: ["Grammar", "Reading", "Vocabulary"] },
+            { id: "modals", title: "Modals of Obligation & Advice", url: "modals.html", tags: ["Grammar", "Listening"] },
+            { id: "object-pronouns-can-cant", title: "Object Pronouns & Modal Verb Can / Can't", url: "object_pronouns_and_can_cant.html", tags: ["Grammar", "Listening"] },
+            { id: "possessive-adjectives-pronouns", title: "Possessive Adjectives & Subject Pronouns", url: "possessive_adjectives_subject_pronouns.html", tags: ["Grammar", "Listening"] },
+            { id: "questions-present", title: "Questions, Present Simple & Present Continuous", url: "questions_present.html", tags: ["Grammar", "Vocabulary", "Listening"] },
+            { id: "simple-present-do-does", title: "Simple Present: Do & Does", url: "simple_present_do-does.html", tags: ["Grammar", "Listening"] },
+            { id: "to-be-pronouns-do-does", title: "To Be, Pronouns & Do / Does", url: "tobe_pronouns_dodoes.html", tags: ["Grammar", "Vocabulary", "Listening"] },
+            { id: "comparatives-superlatives", title: "Comparatives & Superlatives", url: "comparatives_and_superlatives.html", tags: ["Grammar"] },
+            { id: "direct-speech-overview", title: "Direct Speech Overview", url: "direct_speech_overview.html", tags: ["Grammar"] },
+            { id: "ing-infinitive-exercises", title: "-ing & Infinitive Exercises", url: "ing_infinitive_exercises.html", tags: ["Grammar", "Gerunds & -ing"] },
+            { id: "reported-speech-quiz", title: "Reported Speech Quiz", url: "merry_mery_english_reported_speech_quiz.html", tags: ["Grammar"] },
+            { id: "past-and-participle", title: "Past & Past Participle", url: "past_and_participle.html", tags: ["Grammar"] },
+            { id: "past-simple-excercises", title: "Past Simple Practice", url: "past_simple_exercises.html", tags: ["Grammar"] },
+            { id: "pastsimple-exercises", title: "Past Simple Exercises", url: "pastsimple_exercises.html", tags: ["Grammar"] },
+            { id: "pastsimple-and-pastperfect", title: "Past Simple & Past Perfect", url: "pastsimpleandpastperfect.html", tags: ["Grammar"] },
+            { id: "simplepast-and-presentperfect", title: "Simple Past & Present Perfect", url: "simplepastandpresentperfect.html", tags: ["Grammar"] },
+            { id: "verb-get-masterclass", title: "Verb 'Get' Masterclass", url: "verb_get_masterclass.html", tags: ["Grammar", "Vocabulary"] },
+            { id: "verb-mean-masterclass", title: "Verb 'Mean' Masterclass", url: "verb_mean_masterclass.html", tags: ["Grammar", "Vocabulary"] },
+            { id: "verbs-of-perception", title: "Verbs of Perception", url: "verbs_of_perception.html", tags: ["Grammar", "Gerunds & -ing"] },
+            { id: "verbs-prepositions", title: "Verbs & Prepositions", url: "verbs_prepositions.html", tags: ["Grammar", "Vocabulary"] },
+            { id: "wh-questions", title: "WH- Questions", url: "wh_questions.html", tags: ["Grammar", "Listening"] }
+          ]
+        },
+        {
+          id: "vocabulary",
+          name: "Vocabulary",
+          exercises: [
+            { id: "airport-notice", title: "Airport Notice Reading", url: "airport_notice_reading.html", tags: ["Vocabulary", "Reading"] },
+            { id: "business-acronyms", title: "Business Acronyms", url: "business_acronyms.html", tags: ["Vocabulary"] },
+            { id: "christmas-lesson", title: "Christmas Lesson", url: "christmas_lesson.html", tags: ["Vocabulary", "Reading"] },
+            { id: "do-make", title: "Do & Make – Collocations & Practice (A2)", url: "do_make.html", tags: ["Vocabulary", "Collocations", "Grammar", "Listening"] },
+            { id: "phrasal-verbs-master-game", title: "Dynamic English Phrasal Verbs Master Game", url: "dynamic_english_phrasal_verbs_master_game (1).html", tags: ["Vocabulary", "Phrasal Verbs"] },
+            { id: "daily-routine", title: "Daily Routine", url: "merry_mery_english_daily_routine.html", tags: ["Vocabulary"] },
+            { id: "noun-preposition-collocations", title: "Noun + Preposition Collocations (B1+ / B2)", url: "noun_preposition_collocations.html", tags: ["Vocabulary", "Collocations", "Grammar", "Listening"] },
+            { id: "omg-wheres-my-passport", title: "OMG, Where's My Passport?", url: "omg_wheres_my_passport.html", tags: ["Vocabulary", "Listening"] },
+            { id: "prepositions-city-places", title: "Prepositions & City Places", url: "prepositions_city_places.html", tags: ["Vocabulary", "Grammar"] },
+            { id: "seasons-greetings", title: "Season's Greetings & Festive Messages", url: "seasons_greetings.html", tags: ["Vocabulary", "Listening", "Writing"] },
+            { id: "sentence-word-formation-b2", title: "Sentence & Word Formation (B2)", url: "sentence_word_formation_b2.html", tags: ["Vocabulary", "Grammar"] },
+            { id: "travel-english", title: "Travel English", url: "travel_english.html", tags: ["Vocabulary"] },
+            { id: "travel-verbs-practice", title: "Travel Verbs Practice", url: "travel_verbs_practice.html", tags: ["Vocabulary"] },
+            { id: "ways-of-looking", title: "Ways of Looking", url: "ways_of_looking.html", tags: ["Vocabulary"] },
+            { id: "ways-of-speaking", title: "Ways of Speaking", url: "ways_of_speaking.html", tags: ["Vocabulary"] },
+            { id: "whatsapp-acronyms", title: "WhatsApp Acronyms", url: "whatsapp_accronyms.html", tags: ["Vocabulary", "Idioms"] },
+            { id: "working-on-a-cruise", title: "Working on a Cruise Ship (A1)", url: "working_on_a_cruise.html", tags: ["Vocabulary", "Grammar", "Reading", "Listening"] }
+          ]
+        },
+        {
+          id: "reading",
+          name: "Reading",
+          exercises: [
+            { id: "learning-english-tips", title: "Learning English Tips", url: "learning_english_tips.html", tags: ["Reading", "Vocabulary", "Listening"] },
+            { id: "little-prince-reading-comp", title: "The Little Prince – Reading Comprehension", url: "merry_mery_english_the_little_prince_reading_comprehension.html", tags: ["Reading", "Vocabulary"] },
+            { id: "edinburgh-travellers-guide", title: "Edinburgh Traveller's Guide", url: "edinburgh_travellers_guide.html", tags: ["Reading", "Vocabulary"] },
+            { id: "my-home", title: "My Home – Reading & Vocabulary", url: "my_home.html", tags: ["Reading", "Vocabulary"] },
+            { id: "must-visit-argentina", title: "Must Visit Argentina", url: "must_visit_argentina.html", tags: ["Reading", "Vocabulary"], image: "futbol_argentina.png" },
+            { id: "rene-favaloro", title: "René Favaloro: The Doctor Who Put People First (Past Simple)", url: "rene_favaloro.html", tags: ["Reading", "Grammar", "Listening"] },
+            { id: "snow-white-and-rose-red", title: "Snow White and Rose Red", url: "snow-white-and-rose-red.html", tags: ["Reading", "Vocabulary"] },
+            { id: "supply-chain-routines", title: "A Week in Supply Chain: Routines and Ongoing Projects", url: "supply-chain-routines.html", tags: ["Reading", "Vocabulary", "Grammar"] },
+            { id: "the-2026-world-cup", title: "The 2026 World Cup", url: "the_2026_world_cup.html", tags: ["Reading", "Vocabulary"] },
+            { id: "the-phone-in-the-drawer", title: "The Phone in the Drawer – Reading Comprehension", url: "the_phone_in_the_drawer.html", tags: ["Reading", "Listening"] },
+            { id: "the-world-cup", title: "The World Cup", url: "the_world_cup.html", tags: ["Reading", "Vocabulary"] }
+          ]
+        },
+        {
+          id: "listening",
+          name: "Listening & Songs",
+          exercises: [
+            { id: "animals-maroon", title: "Animals - Maroon 5", url: "animals_maroon.html", tags: ["Listening", "Vocabulary"] },
+            { id: "i-gonna-be", title: "I'm Gonna Be (500 Miles)", url: "I_gonna_be.html", tags: ["Listening", "Vocabulary"] },
+            { id: "somebody-used-to-know", title: "Somebody That I Used to Know", url: "CancionSomebodyusedtoknow.html", tags: ["Listening", "Vocabulary"] },
+            { id: "coldplay-paradise", title: "Paradise - Coldplay", url: "coldplay_paradise_exercise.html", tags: ["Listening", "Vocabulary"] },
+            { id: "lose-control-teddy-swims", title: "Lose Control - Teddy Swims", url: "lose_control_teddy_swims.html", tags: ["Listening", "Vocabulary"] },
+            { id: "yesterday-the-beatles", title: "Yesterday – The Beatles (Past Simple)", url: "yesterday_the_beatles.html", tags: ["Listening", "Vocabulary", "Grammar"], image: "beatles_1964.jpg" }
+          ]
+        },
+        {
+          id: "real-life",
+          name: "Real Life Situations",
+          exercises: [
+            { id: "at-the-airport", title: "At the Airport", url: "attheairport.html", tags: ["Real Life Situations", "Vocabulary"] },
+            { id: "baking-english-lesson", title: "Baking English Lesson", url: "baking_english_lesson.html", tags: ["Real Life Situations", "Vocabulary", "Reading"] },
+            { id: "delay-in-shipment", title: "Commercial Email: Delay in Shipment", url: "delay_in_shipment.html", tags: ["Real Life Situations", "Reading", "Grammar", "Listening"] },
+            { id: "flight-attendant", title: "Flight Attendant", url: "flight-attendant.html", tags: ["Real Life Situations", "Vocabulary"] },
+            { id: "hotel-exercises", title: "Hotel Exercises", url: "hotel_exercises.html", tags: ["Real Life Situations", "Vocabulary"] },
+            { id: "weekly-status", title: "Weekly Status Update – Roleplay (B2)", url: "weekly_status.html", tags: ["Real Life Situations", "Vocabulary", "Listening"] }
+          ]
+        },
+        {
+          id: "writing",
+          name: "Writing",
+          exercises: [
+            { id: "a-week-in-my-life", title: "A Week in My Life – Reading & Writing", url: "a_week.html", tags: ["Writing", "Reading", "Vocabulary"] },
+            { id: "balanced-essay", title: "Balanced Essay Practice", url: "Balanced_Essay.html", tags: ["Writing"] },
+            { id: "email-writing-shipment", title: "Email Writing: Shipment Delay (B2)", url: "email_writing_shipment.html", tags: ["Writing", "Vocabulary", "Listening"] },
+            { id: "writing-studio", title: "Writing Studio", url: "writing_studio.html", tags: ["Writing"] }
+          ]
+        }
+      ];
+
+      const SKILLS = [
+        { id: "grammar", label: "Grammar" },
+        { id: "gerunds", label: "Gerunds & -ing Forms" },
+        { id: "vocabulary", label: "Vocabulary" },
+        { id: "collocations", label: "Collocations" },
+        { id: "phrasal", label: "Phrasal Verbs" },
+        { id: "idioms", label: "Idioms" },
+        { id: "listening", label: "Listening" },
+        { id: "reading", label: "Reading Comprehension" },
+        { id: "writing", label: "Writing" }
+      ];
+
+      let activeCategory = "all";
+
+      function loadScores() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      const scores = loadScores();
+
+      function updateBadges() {
+        const allCount = CATEGORIES.reduce((sum, c) => sum + c.exercises.length, 0);
+        const badgeAll = document.getElementById("badge-all");
+        if (badgeAll) badgeAll.textContent = `${allCount} Activities`;
+
+        CATEGORIES.forEach((cat) => {
+          const el = document.getElementById(`badge-${cat.id}`);
+          if (el) el.textContent = String(cat.exercises.length);
+        });
+      }
+
+      function renderCatalog() {
+        const container = document.getElementById("catalog-container");
+        if (!container) return;
+
+        const visibleCategories = CATEGORIES.filter(
+          (cat) => activeCategory === "all" || cat.id === activeCategory
+        );
+
+        container.innerHTML = visibleCategories.map((cat) => {
+          const sortedExercises = [...cat.exercises].sort((a, b) =>
+            a.title.localeCompare(b.title, 'en', { sensitivity: 'base' })
+          );
+
+          const itemsHtml = sortedExercises.map((ex) => {
+            const tagsHtml = ex.tags.map((t) => `<span class="skill-pill">${t}</span>`).join("");
+            const rec = scores[ex.id];
+            let actionText = "Open Exercise";
+            let actionClass = "exercise-action";
+
+            if (rec) {
+              const vals = Object.values(rec).filter((v) => typeof v === "number");
+              if (vals.length) {
+                const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+                actionText = `Completed • ${avg}%`;
+                actionClass = "exercise-action done";
+              }
+            }
+
+            return `
+              <li class="exercise-item">
+                <a href="${ex.url}" class="exercise-link">
+                  <div class="exercise-left">
+                    <span class="exercise-dot" aria-hidden="true"></span>
+                    <div class="exercise-info">
+                      <span class="exercise-title">${ex.title}</span>
+                      <div class="exercise-meta">${tagsHtml}</div>
+                    </div>
+                  </div>
+                  <span class="${actionClass}">${actionText}</span>
+                </a>
+              </li>
+            `;
+          }).join("");
+
+          return `
+            <section class="category-section">
+              <div class="category-section-header">
+                <h2>${cat.name}</h2>
+                <span class="category-count">${sortedExercises.length} ${sortedExercises.length === 1 ? "exercise" : "exercises"}</span>
+              </div>
+              <ul class="exercise-list">
+                ${itemsHtml}
+              </ul>
+            </section>
+          `;
+        }).join("");
+      }
+
+      function renderProgress() {
+        const allExercises = CATEGORIES.flatMap((c) => c.exercises);
+        let completed = 0;
+        const buckets = {};
+        SKILLS.forEach((s) => { buckets[s.id] = []; });
+
+        Object.entries(scores).forEach(([exId, data]) => {
+          if (!data) return;
+          completed++;
+          SKILLS.forEach((s) => {
+            if (typeof data[s.id] === "number") {
+              buckets[s.id].push(data[s.id]);
+            }
+          });
+        });
+
+        const totalStat = document.getElementById("total-ex-stat");
+        const compStat = document.getElementById("completed-ex-stat");
+        if (totalStat) totalStat.textContent = String(allExercises.length);
+        if (compStat) compStat.textContent = String(completed);
+
+        const summaryEl = document.getElementById("progress-summary");
+        if (summaryEl) {
+          summaryEl.textContent = `Completed: ${completed} / ${allExercises.length}`;
+        }
+
+        const gridEl = document.getElementById("skills-grid");
+        if (!gridEl) return;
+
+        gridEl.innerHTML = SKILLS.map((s) => {
+          const arr = buckets[s.id];
+          const avg = arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
+          const labelRight = arr.length ? `${avg}%` : "No data";
+          return `
+            <div class="skill-row-card">
+              <div class="skill-row-top">
+                <span>${s.label}</span>
+                <span>${labelRight}</span>
+              </div>
+              <div class="bar-bg">
+                <div class="bar-fill" style="width:${avg}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function init() {
+        updateBadges();
+        renderCatalog();
+        renderProgress();
+
+        document.querySelectorAll("button.cat-card-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.getAttribute("data-category") || "all";
+            document.querySelectorAll("button.cat-card-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderCatalog();
+
+            const catalogEl = document.getElementById("catalog-container");
+            if (catalogEl) {
+              catalogEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+  <script type="module" src="firebase-sync.js"></script>
+</body>
+</html>
