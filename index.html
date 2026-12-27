@@ -29,7 +29,7 @@
       --card: #ffffff;
     }
 
-    *{
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -53,6 +53,10 @@
 
     h1, h2, h3, .brand-font {
       font-family: 'Outfit', sans-serif;
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     /* ================= TOP HEADER ================= */
@@ -128,7 +132,7 @@
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -155,22 +159,74 @@
       transform: translateY(-2px);
     }
 
-    .btn-progress-top {
+    .btn-progress-top, .btn-login-top {
       background: var(--navy-900);
       color: #ffffff;
+      border: none;
       padding: 11px 22px;
       border-radius: 999px;
       font-family: 'Outfit', sans-serif;
       font-weight: 700;
       font-size: 0.92rem;
       text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       box-shadow: 0 6px 16px rgba(15, 35, 66, 0.2);
       transition: transform 0.16s ease, background 0.16s ease;
     }
 
-    .btn-progress-top:hover {
+    .btn-progress-top:hover, .btn-login-top:hover {
       background: var(--teal-600);
       transform: translateY(-2px);
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--slate-200);
+      border-radius: 999px;
+      padding: 5px 12px 5px 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy-900);
+    }
+
+    .user-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--teal-600);
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+    }
+
+    .btn-logout {
+      background: transparent;
+      border: 1px solid var(--slate-200);
+      color: var(--slate-600);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-logout:hover {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fecaca;
     }
 
     /* ================= MAIN CONTAINER ================= */
@@ -288,13 +344,7 @@
       gap: 16px;
     }
 
-    .pyramid-row-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .pyramid-row-3 {
+    .pyramid-row-2, .pyramid-row-3 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 18px;
@@ -375,16 +425,10 @@
       border-color: rgba(255, 255, 255, 0.3);
     }
 
-    .cat-card-left {
+    .cat-card-left, .cat-card-right {
       display: flex;
       align-items: center;
-      gap: 18px;
-    }
-
-    .cat-card-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
+      gap: 16px;
     }
 
     .commandments-thumb {
@@ -601,7 +645,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--slate-200);
     }
@@ -621,6 +665,36 @@
       padding: 6px 16px;
       border-radius: 999px;
       border: 1px solid var(--teal-100);
+    }
+
+    .level-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .level-tab {
+      background: #f1f5f9;
+      color: var(--slate-600);
+      border: 1.5px solid transparent;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .level-tab:hover {
+      background: var(--teal-50);
+      color: var(--navy-900);
+    }
+
+    .level-tab.active {
+      background: var(--navy-900);
+      color: #ffffff;
     }
 
     .skills-list-grid {
@@ -701,6 +775,166 @@
     .floating-progress:hover {
       transform: translateY(-2px);
     }
+
+    /* ================= AUTH MODAL ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 21, 38, 0.65);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 420px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 48px rgba(9, 21, 38, 0.35);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--slate-600);
+    }
+
+    .modal-close:hover {
+      background: #e2e8f0;
+      color: var(--navy-900);
+    }
+
+    .auth-tabs {
+      display: flex;
+      background: #f1f5f9;
+      border-radius: 999px;
+      padding: 4px;
+      margin-bottom: 22px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px;
+      border-radius: 999px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--slate-600);
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: #ffffff;
+      color: var(--navy-900);
+      box-shadow: 0 2px 8px rgba(15, 35, 66, 0.1);
+    }
+
+    .auth-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .auth-sub {
+      font-size: 0.88rem;
+      color: var(--slate-600);
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .form-group input:focus {
+      border-color: var(--teal-500);
+    }
+
+    .auth-submit {
+      width: 100%;
+      margin-top: 6px;
+      background: linear-gradient(135deg, var(--navy-900), var(--teal-600));
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 999px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(13, 148, 136, 0.25);
+    }
+
+    .auth-submit:hover {
+      opacity: 0.95;
+    }
+
+    .auth-forgot {
+      display: block;
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--teal-600);
+      background: none;
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .auth-message {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .auth-message.error {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .auth-message.success {
+      background: #dcfce7;
+      color: #166534;
+    }
   </style>
 </head>
 <body>
@@ -718,8 +952,17 @@
       </a>
 
       <div class="topbar-actions">
-        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="btn-dictionary-top">📖 Dictionary</a>
-        <a href="#progress-panel" class="btn-progress-top">My Progress</a>
+        <!-- Visible SOLO cuando NO hay sesión iniciada -->
+        <button type="button" id="open-login-btn" class="btn-login-top">🔐 Log In / Sign Up</button>
+
+        <!-- Visibles SOLO cuando el alumno inicia sesión -->
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" id="btn-dict-auth" class="btn-dictionary-top hidden">📖 Dictionary</a>
+        <a href="#progress-panel" id="btn-progress-auth" class="btn-progress-top hidden">My Progress</a>
+        <div id="user-chip" class="user-chip hidden">
+          <span class="user-avatar" id="user-avatar">S</span>
+          <span id="user-name-label">Student</span>
+        </div>
+        <button type="button" id="logout-btn" class="btn-logout hidden">Log Out</button>
       </div>
     </div>
   </header>
@@ -745,7 +988,6 @@
 
     <!-- PIRÁMIDE DE BOTONES -->
     <nav class="category-pyramid" aria-label="Exercise Categories" id="category-pyramid">
-      <!-- Fila 1A: Enlace directo a the_10_commandments_of_learning_english.html -->
       <div class="pyramid-row-1">
         <a href="the_10_commandments_of_learning_english.html" class="cat-card-btn featured-all">
           <div class="cat-card-left">
@@ -761,7 +1003,6 @@
           </div>
         </a>
 
-        <!-- Fila 1B: All Exercises -->
         <button type="button" class="cat-card-btn featured-all active" data-category="all">
           <div class="cat-card-left">
             <span class="cat-circle" style="--circle-bg: #0d9488;">ALL</span>
@@ -774,7 +1015,6 @@
         </button>
       </div>
 
-      <!-- Fila 2: 2 Títulos -->
       <div class="pyramid-row-2">
         <button type="button" class="cat-card-btn" data-category="grammar">
           <div class="cat-card-left">
@@ -799,7 +1039,6 @@
         </button>
       </div>
 
-      <!-- Fila 3: 4 Títulos (2x2) -->
       <div class="pyramid-row-3">
         <button type="button" class="cat-card-btn" data-category="reading">
           <div class="cat-card-left">
@@ -849,305 +1088,553 @@
 
     <div id="catalog-container"></div>
 
-    <section id="progress-panel">
+    <!-- Panel de progreso (se muestra cuando el alumno inicia sesión) -->
+    <section id="progress-panel" class="hidden">
       <div class="progress-header">
         <h2>My Progress</h2>
         <div class="progress-summary" id="progress-summary">Completed: 0 / 78</div>
       </div>
+
+      <div class="level-tabs" id="level-tabs">
+        <button type="button" class="level-tab active" data-level="all">All Levels</button>
+        <button type="button" class="level-tab" data-level="A1">A1</button>
+        <button type="button" class="level-tab" data-level="A2">A2</button>
+        <button type="button" class="level-tab" data-level="B1">B1</button>
+        <button type="button" class="level-tab" data-level="B2">B2</button>
+      </div>
+
       <div class="skills-list-grid" id="skills-grid"></div>
     </section>
   </main>
 
-  <a href="#progress-panel" class="floating-progress">My Progress</a>
+  <a href="#progress-panel" id="floating-progress-btn" class="floating-progress hidden">My Progress</a>
 
-  <script>
-    (function () {
-      const STORAGE_KEY = "mme_portal_scores_v1";
+  <!-- MODAL DE LOGIN / REGISTRO -->
+  <div id="auth-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="close-auth-modal" aria-label="Close">×</button>
 
-      const CATEGORIES = [
-        {
-          id: "grammar",
-          name: "Grammar",
-          exercises: [
-            { id: "adverbs-of-frequency", title: "Adverbs & Prepositions of Frequency (B1+)", url: "adverbs_of_frequency.html", tags: ["Grammar", "Vocabulary", "Listening"] },
-            { id: "articles-and-nouns", title: "Articles & Nouns", url: "articles_and_nouns.html", tags: ["Grammar", "Vocabulary"] },
-            { id: "articles-no-article", title: "Articles: 'the' or No Article", url: "articles_or_no_article.html", tags: ["Grammar", "Listening"] },
-            { id: "b1-b2-challenge", title: "B1–B2 Challenge", url: "b1_b2_challenge.html", tags: ["Grammar", "Vocabulary"] },
-            { id: "b1-b2-challenge-2", title: "B1–B2 Challenge 2", url: "b1_b2_challenge_2.html", tags: ["Grammar", "Vocabulary"] },
-            { id: "conditionals", title: "Conditionals 0, 1 & 2 in Context", url: "conditionals.html", tags: ["Grammar"] },
-            { id: "countable-uncountable", title: "Countable & Uncountable Nouns", url: "countable_uncountable.html", tags: ["Grammar", "Vocabulary"] },
-            { id: "demonstratives", title: "Demonstratives (This, That, These, Those)", url: "demonstratives.html", tags: ["Grammar", "Vocabulary"] },
-            { id: "demonstratives-possessives-object-pronouns", title: "Demonstratives, Possessives & Object Pronouns (A1–A2)", url: "demonstratives_possessives_object_pronouns.html", tags: ["Grammar", "Vocabulary", "Listening"] },
-            { id: "english-practice-a2", title: "English Practice A2", url: "english_practice_A2.html", tags: ["Grammar", "Vocabulary"] },
-            { id: "future-forms", title: "Future Forms (B1)", url: "future_forms.html", tags: ["Grammar", "Listening"] },
-            { id: "have-got", title: "Have Got (British vs. American English)", url: "have_got.html", tags: ["Grammar", "Listening"] },
-            { id: "linking-words", title: "Linking Words", url: "linking_words.html", tags: ["Grammar", "Reading", "Vocabulary"] },
-            { id: "modals", title: "Modals of Obligation & Advice", url: "modals.html", tags: ["Grammar", "Listening"] },
-            { id: "object-pronouns-can-cant", title: "Object Pronouns & Modal Verb Can / Can't", url: "object_pronouns_and_can_cant.html", tags: ["Grammar", "Listening"] },
-            { id: "possessive-adjectives-pronouns", title: "Possessive Adjectives & Subject Pronouns", url: "possessive_adjectives_subject_pronouns.html", tags: ["Grammar", "Listening"] },
-            { id: "questions-present", title: "Questions, Present Simple & Present Continuous", url: "questions_present.html", tags: ["Grammar", "Vocabulary", "Listening"] },
-            { id: "simple-present-do-does", title: "Simple Present: Do & Does", url: "simple_present_do-does.html", tags: ["Grammar", "Listening"] },
-            { id: "to-be-pronouns-do-does", title: "To Be, Pronouns & Do / Does", url: "tobe_pronouns_dodoes.html", tags: ["Grammar", "Vocabulary", "Listening"] },
-            { id: "comparatives-superlatives", title: "Comparatives & Superlatives", url: "comparatives_and_superlatives.html", tags: ["Grammar"] },
-            { id: "direct-speech-overview", title: "Direct Speech Overview", url: "direct_speech_overview.html", tags: ["Grammar"] },
-            { id: "ing-infinitive-exercises", title: "-ing & Infinitive Exercises", url: "ing_infinitive_exercises.html", tags: ["Grammar", "Gerunds & -ing"] },
-            { id: "reported-speech-quiz", title: "Reported Speech Quiz", url: "merry_mery_english_reported_speech_quiz.html", tags: ["Grammar"] },
-            { id: "past-and-participle", title: "Past & Past Participle", url: "past_and_participle.html", tags: ["Grammar"] },
-            { id: "past-simple-excercises", title: "Past Simple Practice", url: "past_simple_exercises.html", tags: ["Grammar"] },
-            { id: "past-simple-practice-2", title: "Past Simple Practice 2", url: "past_simple_practice_2.html", tags: ["Grammar", "Listening"] },
-            { id: "pastsimple-exercises", title: "Past Simple Exercises", url: "pastsimple_exercises.html", tags: ["Grammar"] },
-            { id: "pastsimple-and-pastperfect", title: "Past Simple & Past Perfect", url: "pastsimpleandpastperfect.html", tags: ["Grammar"] },
-            { id: "simplepast-and-presentperfect", title: "Simple Past & Present Perfect", url: "simplepastandpresentperfect.html", tags: ["Grammar"] },
-            { id: "verb-get-masterclass", title: "Verb 'Get' Masterclass", url: "verb_get_masterclass.html", tags: ["Grammar", "Vocabulary"] },
-            { id: "verb-mean-masterclass", title: "Verb 'Mean' Masterclass", url: "verb_mean_masterclass.html", tags: ["Grammar", "Vocabulary"] },
-            { id: "verbs-of-perception", title: "Verbs of Perception", url: "verbs_of_perception.html", tags: ["Grammar", "Gerunds & -ing"] },
-            { id: "verbs-prepositions", title: "Verbs & Prepositions", url: "verbs_prepositions.html", tags: ["Grammar", "Vocabulary"] },
-            { id: "wh-questions", title: "WH- Questions", url: "wh_questions.html", tags: ["Grammar", "Listening"] }
-          ]
-        },
-        {
-          id: "vocabulary",
-          name: "Vocabulary",
-          exercises: [
-            { id: "airport-notice", title: "Airport Notice Reading", url: "airport_notice_reading.html", tags: ["Vocabulary", "Reading"] },
-            { id: "business-acronyms", title: "Business Acronyms", url: "business_acronyms.html", tags: ["Vocabulary"] },
-            { id: "christmas-lesson", title: "Christmas Lesson", url: "christmas_lesson.html", tags: ["Vocabulary", "Reading"] },
-            { id: "do-make", title: "Do & Make – Collocations & Practice (A2)", url: "do_make.html", tags: ["Vocabulary", "Collocations", "Grammar", "Listening"] },
-            { id: "phrasal-verbs-master-game", title: "Dynamic English Phrasal Verbs Master Game", url: "dynamic_english_phrasal_verbs_master_game (1).html", tags: ["Vocabulary", "Phrasal Verbs"] },
-            { id: "daily-routine", title: "Daily Routine", url: "merry_mery_english_daily_routine.html", tags: ["Vocabulary"] },
-            { id: "noun-preposition-collocations", title: "Noun + Preposition Collocations (B1+ / B2)", url: "noun_preposition_collocations.html", tags: ["Vocabulary", "Collocations", "Grammar", "Listening"] },
-            { id: "omg-wheres-my-passport", title: "OMG, Where's My Passport?", url: "omg_wheres_my_passport.html", tags: ["Vocabulary", "Listening"] },
-            { id: "prepositions-city-places", title: "Prepositions & City Places", url: "prepositions_city_places.html", tags: ["Vocabulary", "Grammar"] },
-            { id: "seasons-greetings", title: "Season's Greetings & Festive Messages", url: "seasons_greetings.html", tags: ["Vocabulary", "Listening", "Writing"] },
-            { id: "sentence-word-formation-b2", title: "Sentence & Word Formation (B2)", url: "sentence_word_formation_b2.html", tags: ["Vocabulary", "Grammar"] },
-            { id: "travel-english", title: "Travel English", url: "travel_english.html", tags: ["Vocabulary"] },
-            { id: "travel-verbs-practice", title: "Travel Verbs Practice", url: "travel_verbs_practice.html", tags: ["Vocabulary"] },
-            { id: "ways-of-looking", title: "Ways of Looking", url: "ways_of_looking.html", tags: ["Vocabulary"] },
-            { id: "ways-of-speaking", title: "Ways of Speaking", url: "ways_of_speaking.html", tags: ["Vocabulary"] },
-            { id: "whatsapp-acronyms", title: "WhatsApp Acronyms", url: "whatsapp_accronyms.html", tags: ["Vocabulary", "Idioms"] },
-            { id: "working-on-a-cruise", title: "Working on a Cruise Ship (A1)", url: "working_on_a_cruise.html", tags: ["Vocabulary", "Grammar", "Reading", "Listening"] }
-          ]
-        },
-        {
-          id: "reading",
-          name: "Reading",
-          exercises: [
-            { id: "learning-english-tips", title: "Learning English Tips", url: "learning_english_tips.html", tags: ["Reading", "Vocabulary", "Listening"] },
-            { id: "little-prince-reading-comp", title: "The Little Prince – Reading Comprehension", url: "merry_mery_english_the_little_prince_reading_comprehension.html", tags: ["Reading", "Vocabulary"] },
-            { id: "edinburgh-travellers-guide", title: "Edinburgh Traveller's Guide", url: "edinburgh_travellers_guide.html", tags: ["Reading", "Vocabulary"] },
-            { id: "my-home", title: "My Home – Reading & Vocabulary", url: "my_home.html", tags: ["Reading", "Vocabulary"] },
-            { id: "must-visit-argentina", title: "Must Visit Argentina", url: "must_visit_argentina.html", tags: ["Reading", "Vocabulary"], image: "futbol_argentina.png" },
-            { id: "rene-favaloro", title: "René Favaloro: The Doctor Who Put People First (Past Simple)", url: "rene_favaloro.html", tags: ["Reading", "Grammar", "Listening"] },
-            { id: "snow-white-and-rose-red", title: "Snow White and Rose Red", url: "snow-white-and-rose-red.html", tags: ["Reading", "Vocabulary"] },
-            { id: "supply-chain-routines", title: "A Week in Supply Chain: Routines and Ongoing Projects", url: "supply-chain-routines.html", tags: ["Reading", "Vocabulary", "Grammar"] },
-            { id: "the-2026-world-cup", title: "The 2026 World Cup", url: "the_2026_world_cup.html", tags: ["Reading", "Vocabulary"] },
-            { id: "the-phone-in-the-drawer", title: "The Phone in the Drawer – Reading Comprehension", url: "the_phone_in_the_drawer.html", tags: ["Reading", "Listening"] },
-            { id: "the-world-cup", title: "The World Cup", url: "the_world_cup.html", tags: ["Reading", "Vocabulary"] }
-          ]
-        },
-        {
-          id: "listening",
-          name: "Listening & Songs",
-          exercises: [
-            { id: "animals-maroon", title: "Animals - Maroon 5", url: "animals_maroon.html", tags: ["Listening", "Vocabulary"] },
-            { id: "i-gonna-be", title: "I'm Gonna Be (500 Miles)", url: "I_gonna_be.html", tags: ["Listening", "Vocabulary"] },
-            { id: "somebody-used-to-know", title: "Somebody That I Used to Know", url: "CancionSomebodyusedtoknow.html", tags: ["Listening", "Vocabulary"] },
-            { id: "coldplay-paradise", title: "Paradise - Coldplay", url: "coldplay_paradise_exercise.html", tags: ["Listening", "Vocabulary"] },
-            { id: "lose-control-teddy-swims", title: "Lose Control - Teddy Swims", url: "lose_control_teddy_swims.html", tags: ["Listening", "Vocabulary"] },
-            { id: "yesterday-the-beatles", title: "Yesterday – The Beatles (Past Simple)", url: "yesterday_the_beatles.html", tags: ["Listening", "Vocabulary", "Grammar"], image: "beatles_1964.jpg" }
-          ]
-        },
-        {
-          id: "real-life",
-          name: "Real Life Situations",
-          exercises: [
-            { id: "at-the-airport", title: "At the Airport", url: "attheairport.html", tags: ["Real Life Situations", "Vocabulary"] },
-            { id: "baking-english-lesson", title: "Baking English Lesson", url: "baking_english_lesson.html", tags: ["Real Life Situations", "Vocabulary", "Reading"] },
-            { id: "delay-in-shipment", title: "Commercial Email: Delay in Shipment", url: "delay_in_shipment.html", tags: ["Real Life Situations", "Reading", "Grammar", "Listening"] },
-            { id: "flight-attendant", title: "Flight Attendant", url: "flight-attendant.html", tags: ["Real Life Situations", "Vocabulary"] },
-            { id: "hotel-exercises", title: "Hotel Exercises", url: "hotel_exercises.html", tags: ["Real Life Situations", "Vocabulary"] },
-            { id: "weekly-status", title: "Weekly Status Update – Roleplay (B2)", url: "weekly_status.html", tags: ["Real Life Situations", "Vocabulary", "Listening"] }
-          ]
-        },
-        {
-          id: "writing",
-          name: "Writing",
-          exercises: [
-            { id: "a-week-in-my-life", title: "A Week in My Life – Reading & Writing", url: "a_week.html", tags: ["Writing", "Reading", "Vocabulary"] },
-            { id: "balanced-essay", title: "Balanced Essay Practice", url: "Balanced_Essay.html", tags: ["Writing"] },
-            { id: "email-writing-shipment", title: "Email Writing: Shipment Delay (B2)", url: "email_writing_shipment.html", tags: ["Writing", "Vocabulary", "Listening"] },
-            { id: "writing-studio", title: "Writing Studio", url: "writing_studio.html", tags: ["Writing"] }
-          ]
-        }
-      ];
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tab-login">Log In</button>
+        <button type="button" class="auth-tab" id="tab-signup">Sign Up</button>
+      </div>
 
-      const SKILLS = [
-        { id: "grammar", label: "Grammar" },
-        { id: "gerunds", label: "Gerunds & -ing Forms" },
-        { id: "vocabulary", label: "Vocabulary" },
-        { id: "collocations", label: "Collocations" },
-        { id: "phrasal", label: "Phrasal Verbs" },
-        { id: "idioms", label: "Idioms" },
-        { id: "listening", label: "Listening" },
-        { id: "reading", label: "Reading Comprehension" },
-        { id: "writing", label: "Writing" }
-      ];
+      <h3 class="auth-title" id="auth-modal-title">Welcome back!</h3>
+      <p class="auth-sub" id="auth-modal-sub">Log in to save your scores and track your progress.</p>
 
-      let activeCategory = "all";
+      <form id="auth-form">
+        <div class="form-group hidden" id="name-group">
+          <label for="auth-name">Full Name</label>
+          <input type="text" id="auth-name" placeholder="e.g. Camila Moyano" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="auth-email">Email</label>
+          <input type="email" id="auth-email" placeholder="your@email.com" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" placeholder="At least 6 characters" required minlength="6" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="auth-submit" id="auth-submit-btn">Log In</button>
+      </form>
 
-      function loadScores() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          return raw ? JSON.parse(raw) : {};
-        } catch (e) {
-          return {};
-        }
+      <button type="button" class="auth-forgot" id="auth-forgot-btn">Forgot your password?</button>
+      <div id="auth-message" class="auth-message hidden"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      sendPasswordResetEmail,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDocs,
+      collection
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDsdz-K8h112uGHxD07WML710DKyjLDPEY",
+      authDomain: "merry-mery-english.firebaseapp.com",
+      projectId: "merry-mery-english",
+      storageBucket: "merry-mery-english.firebasestorage.app",
+      messagingSenderId: "715913401967",
+      appId: "1:715913401967:web:d784ab7d29e7efb1ca9f9a"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const STORAGE_KEY = "mme_portal_scores_v1";
+
+    const CATEGORIES = [
+      {
+        id: "grammar",
+        name: "Grammar",
+        exercises: [
+          { id: "adverbs-of-frequency", title: "Adverbs & Prepositions of Frequency (B1+)", url: "adverbs_of_frequency.html", level: "B1", tags: ["Grammar", "Vocabulary", "Listening"] },
+          { id: "articles-and-nouns", title: "Articles & Nouns", url: "articles_and_nouns.html", level: "A2", tags: ["Grammar", "Vocabulary"] },
+          { id: "articles-no-article", title: "Articles: 'the' or No Article", url: "articles_or_no_article.html", level: "B1", tags: ["Grammar", "Listening"] },
+          { id: "b1-b2-challenge", title: "B1–B2 Challenge", url: "b1_b2_challenge.html", level: "B2", tags: ["Grammar", "Vocabulary"] },
+          { id: "b1-b2-challenge-2", title: "B1–B2 Challenge 2", url: "b1_b2_challenge_2.html", level: "B2", tags: ["Grammar", "Vocabulary"] },
+          { id: "conditionals", title: "Conditionals 0, 1 & 2 in Context", url: "conditionals.html", level: "B1", tags: ["Grammar"] },
+          { id: "countable-uncountable", title: "Countable & Uncountable Nouns", url: "countable_uncountable.html", level: "A2", tags: ["Grammar", "Vocabulary"] },
+          { id: "demonstratives", title: "Demonstratives (This, That, These, Those)", url: "demonstratives.html", level: "A1", tags: ["Grammar", "Vocabulary"] },
+          { id: "demonstratives-possessives-object-pronouns", title: "Demonstratives, Possessives & Object Pronouns (A1–A2)", url: "demonstratives_possessives_object_pronouns.html", level: "A1", tags: ["Grammar", "Vocabulary", "Listening"] },
+          { id: "english-practice-a2", title: "English Practice A2", url: "english_practice_A2.html", level: "A2", tags: ["Grammar", "Vocabulary"] },
+          { id: "future-forms", title: "Future Forms (B1)", url: "future_forms.html", level: "B1", tags: ["Grammar", "Listening"] },
+          { id: "have-got", title: "Have Got (British vs. American English)", url: "have_got.html", level: "A1", tags: ["Grammar", "Listening"] },
+          { id: "linking-words", title: "Linking Words", url: "linking_words.html", level: "B1", tags: ["Grammar", "Reading", "Vocabulary"] },
+          { id: "modals", title: "Modals of Obligation & Advice", url: "modals.html", level: "B1", tags: ["Grammar", "Listening"] },
+          { id: "object-pronouns-can-cant", title: "Object Pronouns & Modal Verb Can / Can't", url: "object_pronouns_and_can_cant.html", level: "A1", tags: ["Grammar", "Listening"] },
+          { id: "possessive-adjectives-pronouns", title: "Possessive Adjectives & Subject Pronouns", url: "possessive_adjectives_subject_pronouns.html", level: "A1", tags: ["Grammar", "Listening"] },
+          { id: "questions-present", title: "Questions, Present Simple & Present Continuous", url: "questions_present.html", level: "A2", tags: ["Grammar", "Vocabulary", "Listening"] },
+          { id: "simple-present-do-does", title: "Simple Present: Do & Does", url: "simple_present_do-does.html", level: "A1", tags: ["Grammar", "Listening"] },
+          { id: "to-be-pronouns-do-does", title: "To Be, Pronouns & Do / Does", url: "tobe_pronouns_dodoes.html", level: "A1", tags: ["Grammar", "Vocabulary", "Listening"] },
+          { id: "comparatives-superlatives", title: "Comparatives & Superlatives", url: "comparatives_and_superlatives.html", level: "A2", tags: ["Grammar"] },
+          { id: "direct-speech-overview", title: "Direct Speech Overview", url: "direct_speech_overview.html", level: "B1", tags: ["Grammar"] },
+          { id: "ing-infinitive-exercises", title: "-ing & Infinitive Exercises", url: "ing_infinitive_exercises.html", level: "B1", tags: ["Grammar", "Gerunds & -ing"] },
+          { id: "reported-speech-quiz", title: "Reported Speech Quiz", url: "merry_mery_english_reported_speech_quiz.html", level: "B2", tags: ["Grammar"] },
+          { id: "past-and-participle", title: "Past & Past Participle", url: "past_and_participle.html", level: "A2", tags: ["Grammar"] },
+          { id: "past-simple-excercises", title: "Past Simple Practice", url: "past_simple_exercises.html", level: "A2", tags: ["Grammar"] },
+          { id: "past-simple-practice-2", title: "Past Simple Practice 2", url: "past_simple_practice_2.html", level: "B2", tags: ["Grammar", "Listening"] },
+          { id: "pastsimple-exercises", title: "Past Simple Exercises", url: "pastsimple_exercises.html", level: "A2", tags: ["Grammar"] },
+          { id: "pastsimple-and-pastperfect", title: "Past Simple & Past Perfect", url: "pastsimpleandpastperfect.html", level: "B2", tags: ["Grammar"] },
+          { id: "simplepast-and-presentperfect", title: "Simple Past & Present Perfect", url: "simplepastandpresentperfect.html", level: "B1", tags: ["Grammar"] },
+          { id: "verb-get-masterclass", title: "Verb 'Get' Masterclass", url: "verb_get_masterclass.html", level: "B1", tags: ["Grammar", "Vocabulary"] },
+          { id: "verb-mean-masterclass", title: "Verb 'Mean' Masterclass", url: "verb_mean_masterclass.html", level: "B1", tags: ["Grammar", "Vocabulary"] },
+          { id: "verbs-of-perception", title: "Verbs of Perception", url: "verbs_of_perception.html", level: "B2", tags: ["Grammar", "Gerunds & -ing"] },
+          { id: "verbs-prepositions", title: "Verbs & Prepositions", url: "verbs_prepositions.html", level: "B1", tags: ["Grammar", "Vocabulary"] },
+          { id: "wh-questions", title: "WH- Questions", url: "wh_questions.html", level: "A1", tags: ["Grammar", "Listening"] }
+        ]
+      },
+      {
+        id: "vocabulary",
+        name: "Vocabulary",
+        exercises: [
+          { id: "airport-notice", title: "Airport Notice Reading", url: "airport_notice_reading.html", level: "A2", tags: ["Vocabulary", "Reading"] },
+          { id: "business-acronyms", title: "Business Acronyms", url: "business_acronyms.html", level: "B2", tags: ["Vocabulary"] },
+          { id: "christmas-lesson", title: "Christmas Lesson", url: "christmas_lesson.html", level: "A2", tags: ["Vocabulary", "Reading"] },
+          { id: "do-make", title: "Do & Make – Collocations & Practice (A2)", url: "do_make.html", level: "A2", tags: ["Vocabulary", "Collocations", "Grammar", "Listening"] },
+          { id: "phrasal-verbs-master-game", title: "Dynamic English Phrasal Verbs Master Game", url: "dynamic_english_phrasal_verbs_master_game (1).html", level: "B1", tags: ["Vocabulary", "Phrasal Verbs"] },
+          { id: "daily-routine", title: "Daily Routine", url: "merry_mery_english_daily_routine.html", level: "A1", tags: ["Vocabulary"] },
+          { id: "noun-preposition-collocations", title: "Noun + Preposition Collocations (B1+ / B2)", url: "noun_preposition_collocations.html", level: "B2", tags: ["Vocabulary", "Collocations", "Grammar", "Listening"] },
+          { id: "omg-wheres-my-passport", title: "OMG, Where's My Passport?", url: "omg_wheres_my_passport.html", level: "A2", tags: ["Vocabulary", "Listening"] },
+          { id: "prepositions-city-places", title: "Prepositions & City Places", url: "prepositions_city_places.html", level: "A1", tags: ["Vocabulary", "Grammar"] },
+          { id: "seasons-greetings", title: "Season's Greetings & Festive Messages", url: "seasons_greetings.html", level: "A2", tags: ["Vocabulary", "Listening", "Writing"] },
+          { id: "sentence-word-formation-b2", title: "Sentence & Word Formation (B2)", url: "sentence_word_formation_b2.html", level: "B2", tags: ["Vocabulary", "Grammar"] },
+          { id: "travel-english", title: "Travel English", url: "travel_english.html", level: "A2", tags: ["Vocabulary"] },
+          { id: "travel-verbs-practice", title: "Travel Verbs Practice", url: "travel_verbs_practice.html", level: "B1", tags: ["Vocabulary"] },
+          { id: "ways-of-looking", title: "Ways of Looking", url: "ways_of_looking.html", level: "B2", tags: ["Vocabulary"] },
+          { id: "ways-of-speaking", title: "Ways of Speaking", url: "ways_of_speaking.html", level: "B2", tags: ["Vocabulary"] },
+          { id: "whatsapp-acronyms", title: "WhatsApp Acronyms", url: "whatsapp_accronyms.html", level: "B1", tags: ["Vocabulary", "Idioms"] },
+          { id: "working-on-a-cruise", title: "Working on a Cruise Ship (A1)", url: "working_on_a_cruise.html", level: "A1", tags: ["Vocabulary", "Grammar", "Reading", "Listening"] }
+        ]
+      },
+      {
+        id: "reading",
+        name: "Reading",
+        exercises: [
+          { id: "learning-english-tips", title: "Learning English Tips", url: "learning_english_tips.html", level: "B1", tags: ["Reading", "Vocabulary", "Listening"] },
+          { id: "little-prince-reading-comp", title: "The Little Prince – Reading Comprehension", url: "merry_mery_english_the_little_prince_reading_comprehension.html", level: "B1", tags: ["Reading", "Vocabulary"] },
+          { id: "edinburgh-travellers-guide", title: "Edinburgh Traveller's Guide", url: "edinburgh_travellers_guide.html", level: "B1", tags: ["Reading", "Vocabulary"] },
+          { id: "my-home", title: "My Home – Reading & Vocabulary", url: "my_home.html", level: "A1", tags: ["Reading", "Vocabulary"] },
+          { id: "must-visit-argentina", title: "Must Visit Argentina", url: "must_visit_argentina.html", level: "B1", tags: ["Reading", "Vocabulary"], image: "futbol_argentina.png" },
+          { id: "rene-favaloro", title: "René Favaloro: The Doctor Who Put People First (Past Simple)", url: "rene_favaloro.html", level: "B1", tags: ["Reading", "Grammar", "Listening"] },
+          { id: "snow-white-and-rose-red", title: "Snow White and Rose Red", url: "snow-white-and-rose-red.html", level: "A2", tags: ["Reading", "Vocabulary"] },
+          { id: "supply-chain-routines", title: "A Week in Supply Chain: Routines and Ongoing Projects", url: "supply-chain-routines.html", level: "B1", tags: ["Reading", "Vocabulary", "Grammar"] },
+          { id: "the-2026-world-cup", title: "The 2026 World Cup", url: "the_2026_world_cup.html", level: "B1", tags: ["Reading", "Vocabulary"] },
+          { id: "the-phone-in-the-drawer", title: "The Phone in the Drawer – Reading Comprehension", url: "the_phone_in_the_drawer.html", level: "B1", tags: ["Reading", "Listening"] },
+          { id: "the-world-cup", title: "The World Cup", url: "the_world_cup.html", level: "A2", tags: ["Reading", "Vocabulary"] }
+        ]
+      },
+      {
+        id: "listening",
+        name: "Listening & Songs",
+        exercises: [
+          { id: "animals-maroon", title: "Animals - Maroon 5", url: "animals_maroon.html", level: "B1", tags: ["Listening", "Vocabulary"] },
+          { id: "i-gonna-be", title: "I'm Gonna Be (500 Miles)", url: "I_gonna_be.html", level: "A2", tags: ["Listening", "Vocabulary"] },
+          { id: "somebody-used-to-know", title: "Somebody That I Used to Know", url: "CancionSomebodyusedtoknow.html", level: "B1", tags: ["Listening", "Vocabulary"] },
+          { id: "coldplay-paradise", title: "Paradise - Coldplay", url: "coldplay_paradise_exercise.html", level: "A2", tags: ["Listening", "Vocabulary"] },
+          { id: "lose-control-teddy-swims", title: "Lose Control - Teddy Swims", url: "lose_control_teddy_swims.html", level: "B1", tags: ["Listening", "Vocabulary"] },
+          { id: "yesterday-the-beatles", title: "Yesterday – The Beatles (Past Simple)", url: "yesterday_the_beatles.html", level: "A2", tags: ["Listening", "Vocabulary", "Grammar"], image: "beatles_1964.jpg" }
+        ]
+      },
+      {
+        id: "real-life",
+        name: "Real Life Situations",
+        exercises: [
+          { id: "at-the-airport", title: "At the Airport", url: "attheairport.html", level: "A2", tags: ["Real Life Situations", "Vocabulary"] },
+          { id: "baking-english-lesson", title: "Baking English Lesson", url: "baking_english_lesson.html", level: "A2", tags: ["Real Life Situations", "Vocabulary", "Reading"] },
+          { id: "delay-in-shipment", title: "Commercial Email: Delay in Shipment", url: "delay_in_shipment.html", level: "B2", tags: ["Real Life Situations", "Reading", "Grammar", "Listening"] },
+          { id: "flight-attendant", title: "Flight Attendant", url: "flight-attendant.html", level: "B1", tags: ["Real Life Situations", "Vocabulary"] },
+          { id: "hotel-exercises", title: "Hotel Exercises", url: "hotel_exercises.html", level: "A2", tags: ["Real Life Situations", "Vocabulary"] },
+          { id: "weekly-status", title: "Weekly Status Update – Roleplay (B2)", url: "weekly_status.html", level: "B2", tags: ["Real Life Situations", "Vocabulary", "Listening"] }
+        ]
+      },
+      {
+        id: "writing",
+        name: "Writing",
+        exercises: [
+          { id: "a-week-in-my-life", title: "A Week in My Life – Reading & Writing", url: "a_week.html", level: "A2", tags: ["Writing", "Reading", "Vocabulary"] },
+          { id: "balanced-essay", title: "Balanced Essay Practice", url: "Balanced_Essay.html", level: "B2", tags: ["Writing"] },
+          { id: "email-writing-shipment", title: "Email Writing: Shipment Delay (B2)", url: "email_writing_shipment.html", level: "B2", tags: ["Writing", "Vocabulary", "Listening"] },
+          { id: "writing-studio", title: "Writing Studio", url: "writing_studio.html", level: "B1", tags: ["Writing"] }
+        ]
       }
+    ];
 
-      const scores = loadScores();
+    const SKILLS = [
+      { id: "grammar", label: "Grammar" },
+      { id: "gerunds", label: "Gerunds & -ing Forms" },
+      { id: "vocabulary", label: "Vocabulary" },
+      { id: "collocations", label: "Collocations" },
+      { id: "phrasal", label: "Phrasal Verbs" },
+      { id: "idioms", label: "Idioms" },
+      { id: "listening", label: "Listening" },
+      { id: "reading", label: "Reading Comprehension" },
+      { id: "writing", label: "Writing" }
+    ];
 
-      function updateBadges() {
-        const allCount = CATEGORIES.reduce((sum, c) => sum + c.exercises.length, 0);
-        const badgeAll = document.getElementById("badge-all");
-        if (badgeAll) badgeAll.textContent = `${allCount} Activities`;
+    const EX_BY_ID = {};
+    CATEGORIES.flatMap((c) => c.exercises).forEach((ex) => { EX_BY_ID[ex.id] = ex; });
 
-        CATEGORIES.forEach((cat) => {
-          const el = document.getElementById(`badge-${cat.id}`);
-          if (el) el.textContent = String(cat.exercises.length);
-        });
+    let activeCategory = "all";
+    let activeLevel = "all";
+    let authMode = "login";
+    let currentUser = null;
+    let scores = loadLocalScores();
+
+    function loadLocalScores() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
       }
+    }
 
-      function renderCatalog() {
-        const container = document.getElementById("catalog-container");
-        if (!container) return;
+    async function loadCloudScores(uid) {
+      try {
+        const snap = await getDocs(collection(db, "users", uid, "scores"));
+        const cloud = {};
+        snap.forEach((d) => { cloud[d.id] = d.data(); });
+        scores = { ...loadLocalScores(), ...cloud };
+      } catch (e) {
+        console.warn("Could not load cloud scores:", e);
+      }
+      renderCatalog();
+      renderProgress();
+    }
 
-        const visibleCategories = CATEGORIES.filter(
-          (cat) => activeCategory === "all" || cat.id === activeCategory
+    function updateBadges() {
+      const allCount = CATEGORIES.reduce((sum, c) => sum + c.exercises.length, 0);
+      const badgeAll = document.getElementById("badge-all");
+      if (badgeAll) badgeAll.textContent = `${allCount} Activities`;
+
+      CATEGORIES.forEach((cat) => {
+        const el = document.getElementById(`badge-${cat.id}`);
+        if (el) el.textContent = String(cat.exercises.length);
+      });
+    }
+
+    function renderCatalog() {
+      const container = document.getElementById("catalog-container");
+      if (!container) return;
+
+      const visibleCategories = CATEGORIES.filter(
+        (cat) => activeCategory === "all" || cat.id === activeCategory
+      );
+
+      container.innerHTML = visibleCategories.map((cat) => {
+        const sortedExercises = [...cat.exercises].sort((a, b) =>
+          a.title.localeCompare(b.title, 'en', { sensitivity: 'base' })
         );
 
-        container.innerHTML = visibleCategories.map((cat) => {
-          const sortedExercises = [...cat.exercises].sort((a, b) =>
-            a.title.localeCompare(b.title, 'en', { sensitivity: 'base' })
-          );
+        const itemsHtml = sortedExercises.map((ex) => {
+          const tagsHtml = ex.tags.map((t) => `<span class="skill-pill">${t}</span>`).join("");
+          const rec = scores[ex.id];
+          let actionText = "Open Exercise";
+          let actionClass = "exercise-action";
 
-          const itemsHtml = sortedExercises.map((ex) => {
-            const tagsHtml = ex.tags.map((t) => `<span class="skill-pill">${t}</span>`).join("");
-            const rec = scores[ex.id];
-            let actionText = "Open Exercise";
-            let actionClass = "exercise-action";
-
-            if (rec) {
-              const vals = Object.values(rec).filter((v) => typeof v === "number");
-              if (vals.length) {
-                const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
-                actionText = `Completed • ${avg}%`;
-                actionClass = "exercise-action done";
-              }
+          if (currentUser && rec) {
+            const vals = Object.values(rec).filter((v) => typeof v === "number");
+            if (vals.length) {
+              const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+              actionText = `Completed • ${avg}%`;
+              actionClass = "exercise-action done";
             }
+          }
 
-            return `
-              <li class="exercise-item">
-                <a href="${ex.url}" class="exercise-link">
-                  <div class="exercise-left">
-                    <span class="exercise-dot" aria-hidden="true"></span>
-                    <div class="exercise-info">
-                      <span class="exercise-title">${ex.title}</span>
-                      <div class="exercise-meta">${tagsHtml}</div>
-                    </div>
+          return `
+            <li class="exercise-item">
+              <a href="${ex.url}" class="exercise-link">
+                <div class="exercise-left">
+                  <span class="exercise-dot" aria-hidden="true"></span>
+                  <div class="exercise-info">
+                    <span class="exercise-title">${ex.title}</span>
+                    <div class="exercise-meta">${tagsHtml}</div>
                   </div>
-                  <span class="${actionClass}">${actionText}</span>
-                </a>
-              </li>
-            `;
-          }).join("");
-
-          return `
-            <section class="category-section">
-              <div class="category-section-header">
-                <h2>${cat.name}</h2>
-                <span class="category-count">${sortedExercises.length} ${sortedExercises.length === 1 ? "exercise" : "exercises"}</span>
-              </div>
-              <ul class="exercise-list">
-                ${itemsHtml}
-              </ul>
-            </section>
+                </div>
+                <span class="${actionClass}">${actionText}</span>
+              </a>
+            </li>
           `;
         }).join("");
-      }
 
-      function renderProgress() {
-        const allExercises = CATEGORIES.flatMap((c) => c.exercises);
-        let completed = 0;
-        const buckets = {};
-        SKILLS.forEach((s) => { buckets[s.id] = []; });
-
-        Object.entries(scores).forEach(([exId, data]) => {
-          if (!data) return;
-          completed++;
-          SKILLS.forEach((s) => {
-            if (typeof data[s.id] === "number") {
-              buckets[s.id].push(data[s.id]);
-            }
-          });
-        });
-
-        const totalStat = document.getElementById("total-ex-stat");
-        const compStat = document.getElementById("completed-ex-stat");
-        if (totalStat) totalStat.textContent = String(allExercises.length);
-        if (compStat) compStat.textContent = String(completed);
-
-        const summaryEl = document.getElementById("progress-summary");
-        if (summaryEl) {
-          summaryEl.textContent = `Completed: ${completed} / ${allExercises.length}`;
-        }
-
-        const gridEl = document.getElementById("skills-grid");
-        if (!gridEl) return;
-
-        gridEl.innerHTML = SKILLS.map((s) => {
-          const arr = buckets[s.id];
-          const avg = arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
-          const labelRight = arr.length ? `${avg}%` : "No data";
-          return `
-            <div class="skill-row-card">
-              <div class="skill-row-top">
-                <span>${s.label}</span>
-                <span>${labelRight}</span>
-              </div>
-              <div class="bar-bg">
-                <div class="bar-fill" style="width:${avg}%"></div>
-              </div>
+        return `
+          <section class="category-section">
+            <div class="category-section-header">
+              <h2>${cat.name}</h2>
+              <span class="category-count">${sortedExercises.length} ${sortedExercises.length === 1 ? "exercise" : "exercises"}</span>
             </div>
-          `;
-        }).join("");
+            <ul class="exercise-list">
+              ${itemsHtml}
+            </ul>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function renderProgress() {
+      const allExercises = CATEGORIES.flatMap((c) => c.exercises);
+      const filteredExercises = activeLevel === "all"
+        ? allExercises
+        : allExercises.filter((ex) => ex.level === activeLevel);
+
+      let completed = 0;
+      const buckets = {};
+      SKILLS.forEach((s) => { buckets[s.id] = []; });
+
+      filteredExercises.forEach((ex) => {
+        const data = scores[ex.id];
+        if (!data) return;
+        completed++;
+        SKILLS.forEach((s) => {
+          if (typeof data[s.id] === "number") {
+            buckets[s.id].push(data[s.id]);
+          }
+        });
+      });
+
+      const totalStat = document.getElementById("total-ex-stat");
+      const compStat = document.getElementById("completed-ex-stat");
+      if (totalStat) totalStat.textContent = String(allExercises.length);
+      if (compStat) compStat.textContent = String(currentUser ? Object.keys(scores).length : 0);
+
+      const summaryEl = document.getElementById("progress-summary");
+      if (summaryEl) {
+        const label = activeLevel === "all" ? "All Levels" : `Level ${activeLevel}`;
+        summaryEl.textContent = `${label} • Completed: ${completed} / ${filteredExercises.length}`;
       }
 
-      function init() {
-        updateBadges();
+      const gridEl = document.getElementById("skills-grid");
+      if (!gridEl) return;
+
+      gridEl.innerHTML = SKILLS.map((s) => {
+        const arr = buckets[s.id];
+        const avg = arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
+        const labelRight = arr.length ? `${avg}%` : "No data";
+        return `
+          <div class="skill-row-card">
+            <div class="skill-row-top">
+              <span>${s.label}</span>
+              <span>${labelRight}</span>
+            </div>
+            <div class="bar-bg">
+              <div class="bar-fill" style="width:${avg}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ================= AUTH UI & MODAL =================
+    const openLoginBtn = document.getElementById("open-login-btn");
+    const btnDictAuth = document.getElementById("btn-dict-auth");
+    const btnProgressAuth = document.getElementById("btn-progress-auth");
+    const floatingProgressBtn = document.getElementById("floating-progress-btn");
+    const userChip = document.getElementById("user-chip");
+    const userAvatar = document.getElementById("user-avatar");
+    const userNameLabel = document.getElementById("user-name-label");
+    const logoutBtn = document.getElementById("logout-btn");
+    const progressPanel = document.getElementById("progress-panel");
+
+    const authModal = document.getElementById("auth-modal");
+    const closeAuthModal = document.getElementById("close-auth-modal");
+    const tabLogin = document.getElementById("tab-login");
+    const tabSignup = document.getElementById("tab-signup");
+    const nameGroup = document.getElementById("name-group");
+    const authTitle = document.getElementById("auth-modal-title");
+    const authSub = document.getElementById("auth-modal-sub");
+    const authSubmitBtn = document.getElementById("auth-submit-btn");
+    const authForgotBtn = document.getElementById("auth-forgot-btn");
+    const authForm = document.getElementById("auth-form");
+    const authMsg = document.getElementById("auth-message");
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      authMsg.classList.add("hidden");
+      if (mode === "login") {
+        tabLogin.classList.add("active");
+        tabSignup.classList.remove("active");
+        nameGroup.classList.add("hidden");
+        authTitle.textContent = "Welcome back!";
+        authSub.textContent = "Log in to save your scores and track your progress.";
+        authSubmitBtn.textContent = "Log In";
+        authForgotBtn.classList.remove("hidden");
+      } else {
+        tabSignup.classList.add("active");
+        tabLogin.classList.remove("active");
+        nameGroup.classList.remove("hidden");
+        authTitle.textContent = "Create your account";
+        authSub.textContent = "Track your progress across A1 to B2 exercises.";
+        authSubmitBtn.textContent = "Sign Up";
+        authForgotBtn.classList.add("hidden");
+      }
+    }
+
+    function showAuthMessage(text, type) {
+      authMsg.textContent = text;
+      authMsg.className = `auth-message ${type}`;
+      authMsg.classList.remove("hidden");
+    }
+
+    openLoginBtn.addEventListener("click", () => {
+      setAuthMode("login");
+      authModal.classList.remove("hidden");
+    });
+
+    closeAuthModal.addEventListener("click", () => authModal.classList.add("hidden"));
+    authModal.addEventListener("click", (e) => {
+      if (e.target === authModal) authModal.classList.add("hidden");
+    });
+
+    tabLogin.addEventListener("click", () => setAuthMode("login"));
+    tabSignup.addEventListener("click", () => setAuthMode("signup"));
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+      const fullName = document.getElementById("auth-name").value.trim();
+
+      authMsg.classList.add("hidden");
+      authSubmitBtn.disabled = true;
+
+      try {
+        if (authMode === "login") {
+          await signInWithEmailAndPassword(auth, email, password);
+        } else {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          if (fullName) {
+            await updateProfile(cred.user, { displayName: fullName });
+          }
+          await setDoc(doc(db, "users", cred.user.uid), {
+            name: fullName || email.split("@")[0],
+            email: email,
+            createdAt: new Date().toISOString()
+          });
+        }
+        authModal.classList.add("hidden");
+        authForm.reset();
+      } catch (err) {
+        let msg = "Something went wrong. Please check your details.";
+        if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password" || err.code === "auth/user-not-found") {
+          msg = "Incorrect email or password.";
+        } else if (err.code === "auth/email-already-in-use") {
+          msg = "This email is already registered. Try logging in.";
+        } else if (err.code === "auth/weak-password") {
+          msg = "Password should be at least 6 characters.";
+        }
+        showAuthMessage(msg, "error");
+      } finally {
+        authSubmitBtn.disabled = false;
+      }
+    });
+
+    authForgotBtn.addEventListener("click", async () => {
+      const email = document.getElementById("auth-email").value.trim();
+      if (!email) {
+        showAuthMessage("Please type your email address above first.", "error");
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showAuthMessage("Password reset email sent! Check your inbox.", "success");
+      } catch (err) {
+        showAuthMessage("Could not send reset email. Check the address.", "error");
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (user) {
+        const displayName = user.displayName || user.email.split("@")[0];
+        openLoginBtn.classList.add("hidden");
+        btnDictAuth.classList.remove("hidden");
+        btnProgressAuth.classList.remove("hidden");
+        floatingProgressBtn.classList.remove("hidden");
+        userChip.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+        progressPanel.classList.remove("hidden");
+
+        userNameLabel.textContent = displayName;
+        userAvatar.textContent = displayName.charAt(0).toUpperCase();
+
+        await loadCloudScores(user.uid);
+      } else {
+        openLoginBtn.classList.remove("hidden");
+        btnDictAuth.classList.add("hidden");
+        btnProgressAuth.classList.add("hidden");
+        floatingProgressBtn.classList.add("hidden");
+        userChip.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        progressPanel.classList.add("hidden");
+
         renderCatalog();
         renderProgress();
-
-        document.querySelectorAll("button.cat-card-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            activeCategory = btn.getAttribute("data-category") || "all";
-            document.querySelectorAll("button.cat-card-btn").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            renderCatalog();
-
-            const catalogEl = document.getElementById("catalog-container");
-            if (catalogEl) {
-              catalogEl.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
-          });
-        });
       }
+    });
 
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
-      } else {
-        init();
-      }
-    })();
+    // ================= INIT =================
+    updateBadges();
+    renderCatalog();
+    renderProgress();
+
+    document.querySelectorAll("button.cat-card-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.getAttribute("data-category") || "all";
+        document.querySelectorAll("button.cat-card-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCatalog();
+        const catalogEl = document.getElementById("catalog-container");
+        if (catalogEl) catalogEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    document.querySelectorAll(".level-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeLevel = tab.getAttribute("data-level") || "all";
+        document.querySelectorAll(".level-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderProgress();
+      });
+    });
   </script>
 </body>
 </html>
