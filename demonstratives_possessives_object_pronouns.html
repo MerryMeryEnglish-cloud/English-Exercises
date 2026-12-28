@@ -1552,6 +1552,23 @@
     renderMC();
     renderSpeaking();
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncDemoPossObj() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const ddDone = document.querySelectorAll("#ddContainer .ex-item.correct").length;
+    if (ddDone > 0) window.MMESync.saveSkill("demonstratives_possessives_object_pronouns", "grammar", Math.round((ddDone / 10) * 100), "Drag & Drop");
+    const mcDone = document.querySelectorAll("#mcContainer .ex-item.correct").length;
+    if (mcDone > 0) window.MMESync.saveSkill("demonstratives_possessives_object_pronouns", "grammar", Math.round((mcDone / 10) * 100), "Multiple Choice");
+  }
+  document.addEventListener("input", () => setTimeout(syncDemoPossObj, 200));
+  document.addEventListener("drop", () => setTimeout(syncDemoPossObj, 250));
+  document.addEventListener("click", () => setTimeout(syncDemoPossObj, 250));
+})();
+</script>
+
 </body>
 </html>

@@ -1864,6 +1864,23 @@
   initTab4(false);
   initTab5(false);
 </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncParadise() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const ddDone = document.querySelectorAll("#exercisesContainer4 .exercise-item.solved").length;
+    if (ddDone > 0) window.MMESync.saveSkill("coldplay_paradise_exercise", "vocabulary", Math.round((ddDone / 8) * 100), "Song Drag & Drop");
+    const dictDone = document.querySelectorAll("#exercisesContainer5 .exercise-item.solved").length;
+    if (dictDone > 0) window.MMESync.saveSkill("coldplay_paradise_exercise", "listening", Math.round((dictDone / 10) * 100), "Dictation Practice");
+  }
+  document.addEventListener("input", () => setTimeout(syncParadise, 200));
+  document.addEventListener("drop", () => setTimeout(syncParadise, 250));
+  document.addEventListener("click", () => setTimeout(syncParadise, 250));
+})();
+</script>
+
 </body>
 </html>

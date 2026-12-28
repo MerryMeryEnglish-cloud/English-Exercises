@@ -1348,6 +1348,30 @@ renderGaps();
 renderConnectors();
 renderDictation();
 </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncDelayShipment() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const gapScore = document.getElementById("gap-score");
+    if (gapScore) {
+      const done = parseInt(gapScore.textContent, 10) || 0;
+      if (done > 0) window.MMESync.saveSkill("delay_in_shipment", "grammar", Math.round((done / 27) * 100), "Fill in the Gaps");
+    }
+    const connDone = document.querySelectorAll("#conn-list .conn-item.solved").length;
+    if (connDone > 0) window.MMESync.saveSkill("delay_in_shipment", "grammar", Math.round((connDone / 8) * 100), "Connectors");
+    const dictScore = document.getElementById("dict-score");
+    if (dictScore) {
+      const done = parseInt(dictScore.textContent, 10) || 0;
+      if (done > 0) window.MMESync.saveSkill("delay_in_shipment", "listening", Math.round((done / 8) * 100), "Dictation Practice");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncDelayShipment, 200));
+  document.addEventListener("click", () => setTimeout(syncDelayShipment, 250));
+})();
+</script>
+
 </body>
 </html>

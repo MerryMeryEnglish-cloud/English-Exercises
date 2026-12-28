@@ -1214,6 +1214,33 @@
       renderDictation();
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncChristmas() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const mcEl = document.getElementById("mc-score");
+    if (mcEl) {
+      const done = parseInt(mcEl.textContent, 10) || 0;
+      if (done > 0) window.MMESync.saveSkill("christmas_lesson", "reading", Math.round((done / 5) * 100), "Reading Comprehension");
+    }
+    const vEl = document.getElementById("verbs-progress");
+    if (vEl) {
+      const done = parseInt(vEl.textContent, 10) || 0;
+      if (done > 0) window.MMESync.saveSkill("christmas_lesson", "grammar", Math.round((done / 12) * 100), "Past Tenses");
+    }
+    const dEl = document.getElementById("dict-progress");
+    if (dEl) {
+      const done = parseInt(dEl.textContent, 10) || 0;
+      if (done > 0) window.MMESync.saveSkill("christmas_lesson", "listening", Math.round((done / 8) * 100), "Listening Dictation");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncChristmas, 250));
+  document.addEventListener("click", () => setTimeout(syncChristmas, 250));
+})();
+</script>
+
 </body>
 </html>

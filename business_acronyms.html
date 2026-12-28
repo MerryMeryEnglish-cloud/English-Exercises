@@ -919,6 +919,24 @@
             startApp();
         }
     </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncBusinessAcronyms() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const totalMatch = document.querySelectorAll("#terms-list .match-row").length || 17;
+    const matched = document.querySelectorAll(".draggable-item.matched").length;
+    if (matched > 0) window.MMESync.saveSkill("business_acronyms", "vocabulary", Math.round((matched / totalMatch) * 100), "Definition Match");
+    const totalMC = document.querySelectorAll("#mc-container .mc-question").length || 17;
+    const solvedMC = document.querySelectorAll("#mc-container .mc-question.solved").length;
+    if (solvedMC > 0) window.MMESync.saveSkill("business_acronyms", "vocabulary", Math.round((solvedMC / totalMC) * 100), "Multiple Choice");
+  }
+  document.addEventListener("drop", () => setTimeout(syncBusinessAcronyms, 250));
+  document.addEventListener("click", () => setTimeout(syncBusinessAcronyms, 250));
+})();
+</script>
+
 </body>
 </html>

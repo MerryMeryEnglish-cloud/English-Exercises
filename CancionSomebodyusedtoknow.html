@@ -1037,6 +1037,27 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncSomebody() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const scoreEl = document.getElementById("score-counter");
+    if (scoreEl) {
+      const m = scoreEl.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+      if (m) {
+        const done = parseInt(m[1], 10);
+        const total = parseInt(m[2], 10) || 13;
+        if (done > 0) window.MMESync.saveSkill("CancionSomebodyusedtoknow", "listening", Math.round((done / total) * 100), "Song Practice & Quiz");
+      }
+    }
+  }
+  document.addEventListener("change", () => setTimeout(syncSomebody, 250));
+  document.addEventListener("click", () => setTimeout(syncSomebody, 250));
+})();
+</script>
+
 </body>
 </html>

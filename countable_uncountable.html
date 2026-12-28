@@ -2292,6 +2292,24 @@
       initDictationExercise();
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncCountable() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const fillDone = document.querySelectorAll("#fill-container .gap-input.correct").length;
+    if (fillDone > 0) window.MMESync.saveSkill("countable_uncountable", "grammar", Math.round((fillDone / 10) * 100), "Fill in the Gaps");
+    const mcDone = document.querySelectorAll("#mc-container .mc-opt-btn.correct").length;
+    if (mcDone > 0) window.MMESync.saveSkill("countable_uncountable", "grammar", Math.round((mcDone / 10) * 100), "Multiple Choice");
+    const dictDone = document.querySelectorAll("#dictation-container .dictation-input.correct").length;
+    if (dictDone > 0) window.MMESync.saveSkill("countable_uncountable", "listening", Math.round((dictDone / 10) * 100), "A2 Dictation");
+  }
+  document.addEventListener("input", () => setTimeout(syncCountable, 200));
+  document.addEventListener("click", () => setTimeout(syncCountable, 250));
+})();
+</script>
+
 </body>
 </html>

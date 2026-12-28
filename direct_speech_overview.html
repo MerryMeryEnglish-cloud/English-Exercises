@@ -1836,6 +1836,22 @@
       initExercises();
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncDirectSpeech() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const mcDone = document.querySelectorAll("#mc-container .exercise-card.correct").length;
+    if (mcDone > 0) window.MMESync.saveSkill("direct_speech_overview", "grammar", Math.round((mcDone / 10) * 100), "Punctuation & Reporting Verbs");
+    const blanksDone = document.querySelectorAll("#blanks-container .exercise-card.correct").length;
+    if (blanksDone > 0) window.MMESync.saveSkill("direct_speech_overview", "vocabulary", Math.round((blanksDone / 10) * 100), "Fill in the Blanks");
+  }
+  document.addEventListener("click", () => setTimeout(syncDirectSpeech, 250));
+  document.addEventListener("keydown", () => setTimeout(syncDirectSpeech, 250));
+})();
+</script>
+
 </body>
 </html>

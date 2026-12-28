@@ -1783,6 +1783,29 @@
         renderListeningExercise();
     });
 </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncDemonstratives() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const gapInputs = document.querySelectorAll("#tab-gaps .gap-input");
+    if (gapInputs.length) {
+      const done = document.querySelectorAll("#tab-gaps .gap-input.correct").length;
+      if (done > 0) window.MMESync.saveSkill("demonstratives", "grammar", Math.round((done / gapInputs.length) * 100), "Fill in the Gaps");
+    }
+    const dictInputs = document.querySelectorAll("#tab-listening .dictation-input");
+    if (dictInputs.length) {
+      const done = document.querySelectorAll("#tab-listening .dictation-input.correct").length;
+      if (done > 0) window.MMESync.saveSkill("demonstratives", "listening", Math.round((done / dictInputs.length) * 100), "Office Listening Dictation");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncDemonstratives, 200));
+  document.addEventListener("drop", () => setTimeout(syncDemonstratives, 250));
+  document.addEventListener("click", () => setTimeout(syncDemonstratives, 250));
+})();
+</script>
+
 </body>
 </html>

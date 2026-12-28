@@ -1329,6 +1329,25 @@
             renderTab4();
         });
     </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncConditionals() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const t2Done = document.querySelectorAll("#tab2-container .opt-btn.correct").length;
+    if (t2Done > 0) window.MMESync.saveSkill("conditionals", "grammar", Math.round((t2Done / 8) * 100), "Complete the Sentences");
+    const t3Done = document.querySelectorAll("#tab3-container [id^='builder-listen-']").length
+      ? Array.from(document.querySelectorAll("#tab3-container [id^='builder-listen-']")).filter(el => el.style.display !== "none").length
+      : 0;
+    if (t3Done > 0) window.MMESync.saveSkill("conditionals", "grammar", Math.round((t3Done / 8) * 100), "Sentence Builder");
+    const t4Done = document.querySelectorAll("#tab4-container .quiz-option.selected-correct").length;
+    if (t4Done > 0) window.MMESync.saveSkill("conditionals", "grammar", Math.round((t4Done / 5) * 100), "Usage Quiz");
+  }
+  document.addEventListener("click", () => setTimeout(syncConditionals, 250));
+})();
+</script>
+
 </body>
 </html>
