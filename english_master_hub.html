@@ -757,6 +757,33 @@
         window.onload = () => { resetAllExercises(); renderOverview(); populateDictionary(); };
         function populateDictionary() { filterDictionary(); }
     </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncMasterHub() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const map = [
+      { id: "badge-matching", skill: "vocabulary", label: "Look & Match (A1)" },
+      { id: "badge-fill", skill: "grammar", label: "Fill in (A1)" },
+      { id: "badge-mistakes", skill: "grammar", label: "Spot the Mistake (A2)" },
+      { id: "badge-travelling", skill: "grammar", label: "Travelling (A2)" }
+    ];
+    map.forEach(item => {
+      const el = document.getElementById(item.id);
+      if (el) {
+        const m = el.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+        if (m && parseInt(m[1], 10) > 0) {
+          window.MMESync.saveSkill("english_master_hub", item.skill, Math.round((parseInt(m[1], 10) / parseInt(m[2], 10)) * 100), item.label);
+        }
+      }
+    });
+  }
+  document.addEventListener("click", () => setTimeout(syncMasterHub, 250));
+  document.addEventListener("input", () => setTimeout(syncMasterHub, 200));
+})();
+</script>
+
 </body>
 </html>

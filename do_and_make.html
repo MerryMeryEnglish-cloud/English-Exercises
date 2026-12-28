@@ -1570,6 +1570,40 @@
       initEx3();
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncDoAndMake() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const ex1 = document.getElementById("badge-ex1");
+    if (ex1) {
+      const m = ex1.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+      if (m && parseInt(m[1], 10) > 0) {
+        window.MMESync.saveSkill("do_and_make", "collocations", Math.round((parseInt(m[1], 10) / parseInt(m[2], 10)) * 100), "Multiple Choice");
+      }
+    }
+    const ex2 = document.getElementById("badge-ex2");
+    if (ex2) {
+      const m = ex2.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+      if (m && parseInt(m[1], 10) > 0) {
+        window.MMESync.saveSkill("do_and_make", "collocations", Math.round((parseInt(m[1], 10) / parseInt(m[2], 10)) * 100), "Fill in the Gaps");
+      }
+    }
+    const ex3 = document.getElementById("badge-ex3");
+    if (ex3) {
+      const m = ex3.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+      if (m && parseInt(m[1], 10) > 0) {
+        window.MMESync.saveSkill("do_and_make", "collocations", Math.round((parseInt(m[1], 10) / parseInt(m[2], 10)) * 100), "Noun Sorting");
+      }
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncDoAndMake, 200));
+  document.addEventListener("drop", () => setTimeout(syncDoAndMake, 250));
+  document.addEventListener("click", () => setTimeout(syncDoAndMake, 250));
+})();
+</script>
+
 </body>
 </html>

@@ -1897,6 +1897,30 @@
   initOrderTab(false);
   initDictationTab(false);
 </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncEdinburgh() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const quizDone = document.querySelectorAll("#quizContainer .quiz-card.solved").length;
+    if (quizDone > 0) window.MMESync.saveSkill("edinburgh_travellers_guide", "reading", Math.round((quizDone / 8) * 100), "Comprehension Quiz");
+    const matchDone = document.querySelectorAll("#vocabMatchContainer .match-card.solved").length;
+    if (matchDone > 0) window.MMESync.saveSkill("edinburgh_travellers_guide", "vocabulary", Math.round((matchDone / 10) * 100), "Vocabulary Match");
+    const fillDone = document.querySelectorAll("#vocabFillContainer .exercise-item.solved").length;
+    if (fillDone > 0) window.MMESync.saveSkill("edinburgh_travellers_guide", "vocabulary", Math.round((fillDone / 6) * 100), "Vocabulary Fill-in");
+    const orderDone = document.querySelectorAll("#orderContainer .order-item-card.solved").length;
+    if (orderDone > 0) window.MMESync.saveSkill("edinburgh_travellers_guide", "reading", Math.round((orderDone / 6) * 100), "Put Text in Order");
+    const dictDone = document.querySelectorAll("#dictationContainer .exercise-item.solved").length;
+    if (dictDone > 0) window.MMESync.saveSkill("edinburgh_travellers_guide", "listening", Math.round((dictDone / 8) * 100), "Listening Dictation");
+  }
+  document.addEventListener("change", () => setTimeout(syncEdinburgh, 250));
+  document.addEventListener("input", () => setTimeout(syncEdinburgh, 200));
+  document.addEventListener("drop", () => setTimeout(syncEdinburgh, 250));
+  document.addEventListener("click", () => setTimeout(syncEdinburgh, 250));
+})();
+</script>
+
 </body>
 </html>

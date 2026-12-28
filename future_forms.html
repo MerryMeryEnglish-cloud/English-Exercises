@@ -1769,6 +1769,34 @@
       renderDict();
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncFutureForms() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const map = [
+      { id: "badge-drag", skill: "grammar", label: "Drag & Drop" },
+      { id: "badge-mc", skill: "grammar", label: "Multiple Choice" },
+      { id: "badge-fill", skill: "grammar", label: "Fill in the Gaps" },
+      { id: "badge-dict", skill: "listening", label: "Dictation" }
+    ];
+    map.forEach(item => {
+      const el = document.getElementById(item.id);
+      if (el) {
+        const m = el.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+        if (m && parseInt(m[1], 10) > 0) {
+          window.MMESync.saveSkill("future_forms", item.skill, Math.round((parseInt(m[1], 10) / parseInt(m[2], 10)) * 100), item.label);
+        }
+      }
+    });
+  }
+  document.addEventListener("input", () => setTimeout(syncFutureForms, 200));
+  document.addEventListener("drop", () => setTimeout(syncFutureForms, 250));
+  document.addEventListener("click", () => setTimeout(syncFutureForms, 250));
+})();
+</script>
+
 </body>
 </html>

@@ -791,6 +791,32 @@
             initApp();
         };
     </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncPracticeA2() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const mEl = document.getElementById("badge-mistakes");
+    if (mEl) {
+      const m = mEl.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+      if (m && parseInt(m[1], 10) > 0) {
+        window.MMESync.saveSkill("english_practice_a2", "grammar", Math.round((parseInt(m[1], 10) / parseInt(m[2], 10)) * 100), "Spot the Mistake");
+      }
+    }
+    const tEl = document.getElementById("badge-travelling");
+    if (tEl) {
+      const m = tEl.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+      if (m && parseInt(m[1], 10) > 0) {
+        window.MMESync.saveSkill("english_practice_a2", "grammar", Math.round((parseInt(m[1], 10) / parseInt(m[2], 10)) * 100), "Travelling Sentences");
+      }
+    }
+  }
+  document.addEventListener("click", () => setTimeout(syncPracticeA2, 250));
+  document.addEventListener("input", () => setTimeout(syncPracticeA2, 200));
+})();
+</script>
+
 </body>
 </html>

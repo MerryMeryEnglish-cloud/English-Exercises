@@ -1155,6 +1155,29 @@
             renderCard();
         };
     </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncFlightAttendant2() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof gameFirstAttemptsCorrect !== "undefined" && typeof cards !== "undefined" && cards.length > 0 && typeof currentIndex !== "undefined") {
+      const pct = Math.min(100, Math.round((gameFirstAttemptsCorrect / cards.length) * 100));
+      if (pct > 0) window.MMESync.saveSkill("flight_attendant_says_merry_mery_english", "listening", pct, "Cabin Crew Says");
+    }
+    if (typeof menuFirstAttemptsCorrect !== "undefined" && typeof menuQuestions !== "undefined" && menuQuestions.length > 0) {
+      const pct = Math.min(100, Math.round((menuFirstAttemptsCorrect / menuQuestions.length) * 100));
+      if (pct > 0) window.MMESync.saveSkill("flight_attendant_says_merry_mery_english", "vocabulary", pct, "In-Flight Menu");
+    }
+    if (typeof vocabFirstAttemptsCorrect !== "undefined" && typeof vocabQuizQuestions !== "undefined" && vocabQuizQuestions.length > 0) {
+      const pct = Math.min(100, Math.round((vocabFirstAttemptsCorrect / vocabQuizQuestions.length) * 100));
+      if (pct > 0) window.MMESync.saveSkill("flight_attendant_says_merry_mery_english", "vocabulary", pct, "Cabin Vocabulary Quiz");
+    }
+  }
+  document.addEventListener("click", () => setTimeout(syncFlightAttendant2, 250));
+})();
+</script>
+
 </body>
 </html>
