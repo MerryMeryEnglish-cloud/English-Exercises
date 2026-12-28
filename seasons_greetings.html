@@ -1559,6 +1559,32 @@
         initEx4(false);
     });
 </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncSeasons() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof ex1Solved !== "undefined" && ex1Solved.size > 0) {
+      window.MMESync.saveSkill("seasons_greetings", "vocabulary", Math.round((ex1Solved.size / 8) * 100), "Practice 1: Context");
+    }
+    if (typeof ex2Solved !== "undefined" && ex2Solved.size > 0) {
+      window.MMESync.saveSkill("seasons_greetings", "vocabulary", Math.round((ex2Solved.size / 8) * 100), "Practice 2: Tone Makeover");
+    }
+    if (typeof ex3Solved !== "undefined" && ex3Solved.size > 0) {
+      window.MMESync.saveSkill("seasons_greetings", "collocations", Math.round((ex3Solved.size / 8) * 100), "Practice 3: Collocations & Order");
+    }
+    if (typeof ex4Solved !== "undefined" && ex4Solved.size > 0) {
+      window.MMESync.saveSkill("seasons_greetings", "listening", Math.round((ex4Solved.size / 8) * 100), "Practice 4: Dictation");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncSeasons, 200));
+  document.addEventListener("change", () => setTimeout(syncSeasons, 200));
+  document.addEventListener("drop", () => setTimeout(syncSeasons, 250));
+  document.addEventListener("click", () => setTimeout(syncSeasons, 250));
+})();
+</script>
+
 </body>
 </html>

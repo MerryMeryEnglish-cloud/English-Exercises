@@ -1566,6 +1566,28 @@
       initDictationExercise();
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncObjPronouns() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof dragStats !== "undefined" && typeof dragItems !== "undefined" && dragItems.length > 0 && dragStats.solved > 0) {
+      window.MMESync.saveSkill("object_pronouns_and_can_cant", "grammar", Math.round((dragStats.solved / dragItems.length) * 100), "Drag & Drop Practice");
+    }
+    if (typeof quizStats !== "undefined" && typeof quizItems !== "undefined" && quizItems.length > 0 && quizStats.solved > 0) {
+      window.MMESync.saveSkill("object_pronouns_and_can_cant", "grammar", Math.round((quizStats.solved / quizItems.length) * 100), "Everyday & Workplace Quiz");
+    }
+    if (typeof dictationStats !== "undefined" && typeof dictationItems !== "undefined" && dictationItems.length > 0 && dictationStats.solved > 0) {
+      window.MMESync.saveSkill("object_pronouns_and_can_cant", "listening", Math.round((dictationStats.solved / dictationItems.length) * 100), "Dictation Practice");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncObjPronouns, 200));
+  document.addEventListener("drop", () => setTimeout(syncObjPronouns, 250));
+  document.addEventListener("click", () => setTimeout(syncObjPronouns, 250));
+})();
+</script>
+
 </body>
 </html>

@@ -840,6 +840,31 @@
             initApp();
         };
     </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncPrepCity() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const mEl = document.getElementById("badge-matching");
+    if (mEl) {
+      const m = mEl.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+      if (m && parseInt(m[1], 10) > 0) {
+        window.MMESync.saveSkill("prepositions_city_places", "vocabulary", Math.round((parseInt(m[1], 10) / parseInt(m[2], 10)) * 100), "Look & Match");
+      }
+    }
+    const fEl = document.getElementById("badge-fill");
+    if (fEl) {
+      const m = fEl.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+      if (m && parseInt(m[1], 10) > 0) {
+        window.MMESync.saveSkill("prepositions_city_places", "grammar", Math.round((parseInt(m[1], 10) / parseInt(m[2], 10)) * 100), "Fill in the Prepositions");
+      }
+    }
+  }
+  document.addEventListener("click", () => setTimeout(syncPrepCity, 250));
+})();
+</script>
+
 </body>
 </html>

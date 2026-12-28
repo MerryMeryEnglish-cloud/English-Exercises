@@ -2015,6 +2015,36 @@
       initTab(4);
     };
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncWordFormation() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof appState === "undefined" || !appState.parts) return;
+    const p1 = appState.parts[1];
+    if (p1 && p1.solved > 0 && p1.items && p1.items.length > 0) {
+      window.MMESync.saveSkill("sentence_word_formation_b2", "grammar", Math.round((p1.solved / p1.items.length) * 100), "Multiple Choice");
+    }
+    const p2 = appState.parts[2];
+    if (p2 && p2.solved > 0 && p2.items && p2.items.length > 0) {
+      window.MMESync.saveSkill("sentence_word_formation_b2", "grammar", Math.round((p2.solved / p2.items.length) * 100), "Context Gap Fill");
+    }
+    const p3 = appState.parts[3];
+    if (p3 && p3.solved > 0 && p3.items && p3.items.length > 0) {
+      window.MMESync.saveSkill("sentence_word_formation_b2", "grammar", Math.round((p3.solved / p3.items.length) * 100), "Sentence Builder");
+    }
+    const p4 = appState.parts[4];
+    if (p4 && p4.solved > 0 && p4.items && p4.items.length > 0) {
+      window.MMESync.saveSkill("sentence_word_formation_b2", "vocabulary", Math.round((p4.solved / p4.items.length) * 100), "Word Formation");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncWordFormation, 200));
+  document.addEventListener("drop", () => setTimeout(syncWordFormation, 250));
+  document.addEventListener("click", () => setTimeout(syncWordFormation, 250));
+})();
+</script>
+
 </body>
 </html>

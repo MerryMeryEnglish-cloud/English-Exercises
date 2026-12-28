@@ -913,6 +913,27 @@
       renderGaps();
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncPastSimple() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof scrambleStats !== "undefined" && scrambleStats.correct > 0) {
+      window.MMESync.saveSkill("pastsimple_exercises", "grammar", Math.round((scrambleStats.correct / 10) * 100), "Sentence Builder");
+    }
+    if (typeof mcStats !== "undefined" && mcStats.correct > 0) {
+      window.MMESync.saveSkill("pastsimple_exercises", "grammar", Math.round((mcStats.correct / 10) * 100), "Multiple Choice Challenge");
+    }
+    if (typeof gapsStats !== "undefined" && gapsStats.correct > 0) {
+      window.MMESync.saveSkill("pastsimple_exercises", "grammar", Math.round((gapsStats.correct / 10) * 100), "Fill in the Blanks");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncPastSimple, 200));
+  document.addEventListener("click", () => setTimeout(syncPastSimple, 250));
+})();
+</script>
+
 </body>
 </html>

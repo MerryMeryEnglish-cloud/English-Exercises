@@ -1956,6 +1956,25 @@
       renderGaps();
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncPossessive() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof mcSolvedCount !== "undefined" && typeof mcItems !== "undefined" && mcItems.length > 0 && mcSolvedCount > 0) {
+      window.MMESync.saveSkill("possessive_adjectives_subject_pronouns", "grammar", Math.round((mcSolvedCount / mcItems.length) * 100), "Multiple Choice");
+    }
+    if (typeof gapSolvedCount !== "undefined" && typeof gapItems !== "undefined" && gapItems.length > 0 && gapSolvedCount > 0) {
+      window.MMESync.saveSkill("possessive_adjectives_subject_pronouns", "grammar", Math.round((gapSolvedCount / gapItems.length) * 100), "Fill in the Gaps");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncPossessive, 200));
+  document.addEventListener("drop", () => setTimeout(syncPossessive, 250));
+  document.addEventListener("click", () => setTimeout(syncPossessive, 250));
+})();
+</script>
+
 </body>
 </html>

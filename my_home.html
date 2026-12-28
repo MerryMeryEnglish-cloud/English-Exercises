@@ -2081,6 +2081,24 @@ window.addEventListener('DOMContentLoaded', () => {
   initWordSearch();
 });
 </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncMyHome() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof quizSolvedCount !== "undefined" && typeof BASE_QUESTIONS !== "undefined" && BASE_QUESTIONS.length > 0 && quizSolvedCount > 0) {
+      window.MMESync.saveSkill("my_home", "reading", Math.round((quizSolvedCount / BASE_QUESTIONS.length) * 100), "Comprehension Questions");
+    }
+    if (typeof wsFoundCount !== "undefined" && typeof ALL_WS_WORDS !== "undefined" && ALL_WS_WORDS.length > 0 && wsFoundCount > 0) {
+      window.MMESync.saveSkill("my_home", "vocabulary", Math.round((wsFoundCount / ALL_WS_WORDS.length) * 100), "Vocabulary Word Search");
+    }
+  }
+  document.addEventListener("click", () => setTimeout(syncMyHome, 250));
+  document.addEventListener("mouseup", () => setTimeout(syncMyHome, 250));
+})();
+</script>
+
 </body>
 </html>

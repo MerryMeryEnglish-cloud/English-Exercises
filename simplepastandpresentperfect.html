@@ -1055,6 +1055,40 @@
             initCrossword();
         };
     </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncPastVsPerfect() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof quizAnswers !== "undefined") {
+      let correct = 0;
+      for (let i = 1; i <= 5; i++) {
+        const sel = document.querySelector(`input[name="q${i}"]:checked`);
+        if (sel && sel.value === quizAnswers['q' + i]) correct++;
+      }
+      if (correct > 0) window.MMESync.saveSkill("simplepastandpresentperfect", "reading", Math.round((correct / 5) * 100), "Comprehension Check");
+    }
+    if (typeof crosswordData !== "undefined" && crosswordData.words && crosswordData.words.length > 0) {
+      let locked = 0;
+      crosswordData.words.forEach(w => {
+        let r = w.row - 1, c = w.col - 1, ok = true;
+        for (let i = 0; i < w.word.length; i++) {
+          const inp = document.querySelector(`input[data-row="${r}"][data-col="${c}"]`);
+          if (!inp || !inp.classList.contains('locked')) { ok = false; break; }
+          if (w.dir === 'across') c++; else r++;
+        }
+        if (ok) locked++;
+      });
+      if (locked > 0) window.MMESync.saveSkill("simplepastandpresentperfect", "vocabulary", Math.round((locked / crosswordData.words.length) * 100), "20-Verb Crossword");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncPastVsPerfect, 200));
+  document.addEventListener("change", () => setTimeout(syncPastVsPerfect, 200));
+  document.addEventListener("click", () => setTimeout(syncPastVsPerfect, 250));
+})();
+</script>
+
 </body>
 </html>

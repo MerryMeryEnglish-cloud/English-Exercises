@@ -881,6 +881,23 @@
             updateScoreboard();
         };
     </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncLittlePrince() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof state !== "undefined" && state.completedQuestions && state.totalQuestions > 0) {
+      const done = state.completedQuestions.size;
+      if (done > 0) {
+        window.MMESync.saveSkill("merry_mery_english_the_little_prince_reading_comprehension", "reading", Math.round((done / state.totalQuestions) * 100), "Comprehension Questions");
+      }
+    }
+  }
+  document.addEventListener("click", () => setTimeout(syncLittlePrince, 250));
+})();
+</script>
+
 </body>
 </html>

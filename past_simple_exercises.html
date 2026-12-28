@@ -1713,6 +1713,32 @@
       initTab3(false);
     })();
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncPastSimpleEx() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const map = [
+      { id: "badge-tab-1", label: "Odd One Out" },
+      { id: "badge-tab-2", label: "Error Correction" },
+      { id: "badge-tab-3", label: "A Holiday in Rome" }
+    ];
+    map.forEach(item => {
+      const el = document.getElementById(item.id);
+      if (el) {
+        const m = el.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+        if (m && parseInt(m[1], 10) > 0) {
+          window.MMESync.saveSkill("past_simple_exercises", "grammar", Math.round((parseInt(m[1], 10) / parseInt(m[2], 10)) * 100), item.label);
+        }
+      }
+    });
+  }
+  document.addEventListener("input", () => setTimeout(syncPastSimpleEx, 200));
+  document.addEventListener("click", () => setTimeout(syncPastSimpleEx, 250));
+})();
+</script>
+
 </body>
 </html>

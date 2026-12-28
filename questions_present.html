@@ -2225,6 +2225,37 @@
   initWordSearch();
   initDictation(false);
 </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncQuestionsPresent() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof dragItems !== "undefined" && dragItems.length > 0) {
+      const done = dragItems.filter(i => i.solved).length;
+      if (done > 0) window.MMESync.saveSkill("questions_present", "grammar", Math.round((done / dragItems.length) * 100), "Question & Tense Practice");
+    }
+    if (typeof spottedFound !== "undefined" && typeof spottedTotal !== "undefined" && spottedTotal > 0 && spottedFound > 0) {
+      window.MMESync.saveSkill("questions_present", "grammar", Math.round((spottedFound / spottedTotal) * 100), "Present Continuous Spotting");
+    }
+    if (typeof quizAnsweredCount !== "undefined" && typeof quizQuestions !== "undefined" && quizQuestions.length > 0 && quizAnsweredCount > 0) {
+      window.MMESync.saveSkill("questions_present", "reading", Math.round((quizAnsweredCount / quizQuestions.length) * 100), "Scene Quiz");
+    }
+    if (typeof wsFound !== "undefined" && typeof wsWords !== "undefined" && wsWords.length > 0 && wsFound.size > 0) {
+      window.MMESync.saveSkill("questions_present", "vocabulary", Math.round((wsFound.size / wsWords.length) * 100), "Word Search");
+    }
+    if (typeof dictItems !== "undefined" && dictItems.length > 0) {
+      const done = dictItems.filter(d => d.solved).length;
+      if (done > 0) window.MMESync.saveSkill("questions_present", "listening", Math.round((done / dictItems.length) * 100), "Dictation Check");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncQuestionsPresent, 200));
+  document.addEventListener("drop", () => setTimeout(syncQuestionsPresent, 250));
+  document.addEventListener("click", () => setTimeout(syncQuestionsPresent, 250));
+  document.addEventListener("mouseup", () => setTimeout(syncQuestionsPresent, 250));
+})();
+</script>
+
 </body>
 </html>

@@ -1419,5 +1419,31 @@
     renderSpot();
     renderDictation();
   </script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncPastSimpleP2() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof state === "undefined") return;
+    const map = [
+      { key: "gaps", skill: "grammar", label: "Fill in the Gaps" },
+      { key: "order", skill: "grammar", label: "Order the Sentence" },
+      { key: "spot", skill: "grammar", label: "Spot the Mistake" },
+      { key: "dictation", skill: "listening", label: "Dictation Practice" }
+    ];
+    map.forEach(item => {
+      const s = state[item.key];
+      if (s && s.solved && s.solved.size > 0 && s.list && s.list.length > 0) {
+        window.MMESync.saveSkill("past_simple_practice_2", item.skill, Math.round((s.solved.size / s.list.length) * 100), item.label);
+      }
+    });
+  }
+  document.addEventListener("input", () => setTimeout(syncPastSimpleP2, 200));
+  document.addEventListener("click", () => setTimeout(syncPastSimpleP2, 250));
+})();
+</script>
+
 </body>
 </html>

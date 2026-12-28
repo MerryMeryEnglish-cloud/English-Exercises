@@ -1156,6 +1156,26 @@
       }
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncArgentina() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof compState !== "undefined" && typeof currentCompItems !== "undefined" && currentCompItems.length > 0) {
+      const done = Object.keys(compState.answered).length;
+      if (done > 0) window.MMESync.saveSkill("must_visit_argentina", "reading", Math.round((done / currentCompItems.length) * 100), "Text Questions");
+    }
+    if (typeof gapState !== "undefined" && typeof currentGapItems !== "undefined" && currentGapItems.length > 0) {
+      const done = Object.values(gapState.answered).filter(a => a && a.isCorrect).length;
+      if (done > 0) window.MMESync.saveSkill("must_visit_argentina", "vocabulary", Math.round((done / currentGapItems.length) * 100), "Add a Word");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncArgentina, 200));
+  document.addEventListener("click", () => setTimeout(syncArgentina, 250));
+})();
+</script>
+
 </body>
 </html>

@@ -1293,6 +1293,28 @@
       updateTabStats(3);
     };
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncPastSimplePerfect() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof completed === "undefined") return;
+    if (completed[1] > 0 && typeof spotData !== "undefined" && spotData.length > 0) {
+      window.MMESync.saveSkill("pastsimpleandpastperfect", "grammar", Math.round((completed[1] / spotData.length) * 100), "Spot & Fix");
+    }
+    if (completed[2] > 0 && typeof blankData !== "undefined" && blankData.length > 0) {
+      window.MMESync.saveSkill("pastsimpleandpastperfect", "grammar", Math.round((completed[2] / blankData.length) * 100), "Fill in the Blank");
+    }
+    if (completed[3] > 0 && typeof narrativeData !== "undefined" && narrativeData.length > 0) {
+      window.MMESync.saveSkill("pastsimpleandpastperfect", "reading", Math.round((completed[3] / narrativeData.length) * 100), "Narrative Challenge");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncPastSimplePerfect, 200));
+  document.addEventListener("click", () => setTimeout(syncPastSimplePerfect, 250));
+})();
+</script>
+
 </body>
 </html>

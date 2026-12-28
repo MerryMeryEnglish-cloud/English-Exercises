@@ -1837,6 +1837,33 @@
       resetDictation(false);
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncFavaloro() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof compSolvedCount !== "undefined" && typeof compQuestions !== "undefined" && compQuestions.length > 0 && compSolvedCount > 0) {
+      window.MMESync.saveSkill("rene_favaloro", "reading", Math.round((compSolvedCount / compQuestions.length) * 100), "Comprehension Quiz");
+    }
+    if (typeof foundSpotTargets !== "undefined" && typeof totalSpotTargets !== "undefined" && totalSpotTargets > 0 && foundSpotTargets > 0) {
+      window.MMESync.saveSkill("rene_favaloro", "grammar", Math.round((foundSpotTargets / totalSpotTargets) * 100), "Past Simple Detective");
+    }
+    if (typeof gapsSolvedCount !== "undefined" && typeof gapsItems !== "undefined" && gapsItems.length > 0 && gapsSolvedCount > 0) {
+      window.MMESync.saveSkill("rene_favaloro", "grammar", Math.round((gapsSolvedCount / gapsItems.length) * 100), "Irregular Verbs Gaps");
+    }
+    if (typeof dictSolvedCount !== "undefined" && typeof dictItems !== "undefined" && dictItems.length > 0 && dictSolvedCount > 0) {
+      window.MMESync.saveSkill("rene_favaloro", "listening", Math.round((dictSolvedCount / dictItems.length) * 100), "Dictation Practice");
+    }
+    if (typeof dictContextSolvedCount !== "undefined" && typeof dictationContextQuestions !== "undefined" && dictationContextQuestions.length > 0 && dictContextSolvedCount > 0) {
+      window.MMESync.saveSkill("rene_favaloro", "reading", Math.round((dictContextSolvedCount / dictationContextQuestions.length) * 100), "Dictation Context Questions");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncFavaloro, 200));
+  document.addEventListener("click", () => setTimeout(syncFavaloro, 250));
+})();
+</script>
+
 </body>
 </html>

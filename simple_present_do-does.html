@@ -1941,6 +1941,27 @@
   initGaps();
   initDictation();
 </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncDoDoes() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof mcState !== "undefined" && typeof mcItems !== "undefined" && mcItems.length > 0 && mcState.solved && mcState.solved.size > 0) {
+      window.MMESync.saveSkill("simple_present_do-does", "grammar", Math.round((mcState.solved.size / mcItems.length) * 100), "Multiple Choice");
+    }
+    if (typeof gapsState !== "undefined" && typeof gapsItems !== "undefined" && gapsItems.length > 0 && gapsState.solved && gapsState.solved.size > 0) {
+      window.MMESync.saveSkill("simple_present_do-does", "grammar", Math.round((gapsState.solved.size / gapsItems.length) * 100), "Fill in the Gaps");
+    }
+    if (typeof dictState !== "undefined" && typeof dictItems !== "undefined" && dictItems.length > 0 && dictState.solved && dictState.solved.size > 0) {
+      window.MMESync.saveSkill("simple_present_do-does", "listening", Math.round((dictState.solved.size / dictItems.length) * 100), "Listening Dictation");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncDoDoes, 200));
+  document.addEventListener("click", () => setTimeout(syncDoDoes, 250));
+})();
+</script>
+
 </body>
 </html>

@@ -1542,6 +1542,20 @@
       renderQuestions(false);
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncPassport() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof solvedCount !== "undefined" && typeof currentQuestions !== "undefined" && currentQuestions.length > 0 && solvedCount > 0) {
+      window.MMESync.saveSkill("omg_wheres_my_passport", "reading", Math.round((solvedCount / currentQuestions.length) * 100), "Comprehension Questions");
+    }
+  }
+  document.addEventListener("click", () => setTimeout(syncPassport, 250));
+})();
+</script>
+
 </body>
 </html>

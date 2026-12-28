@@ -1700,6 +1700,31 @@
     renderStory();
     renderDictation();
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncNounPrep() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof mcSolved !== "undefined" && typeof mcOrder !== "undefined" && mcOrder.length > 0 && mcSolved.size > 0) {
+      window.MMESync.saveSkill("noun_preposition_collocations", "collocations", Math.round((mcSolved.size / mcOrder.length) * 100), "Multiple Choice");
+    }
+    if (typeof ddSolved !== "undefined" && typeof ddOrder !== "undefined" && ddOrder.length > 0 && ddSolved.size > 0) {
+      window.MMESync.saveSkill("noun_preposition_collocations", "collocations", Math.round((ddSolved.size / ddOrder.length) * 100), "Drag & Drop");
+    }
+    if (typeof storySolved !== "undefined" && storySolved.size > 0) {
+      window.MMESync.saveSkill("noun_preposition_collocations", "reading", Math.round((storySolved.size / 27) * 100), "Complete the Text");
+    }
+    if (typeof dictSolved !== "undefined" && typeof dictOrder !== "undefined" && dictOrder.length > 0 && dictSolved.size > 0) {
+      window.MMESync.saveSkill("noun_preposition_collocations", "listening", Math.round((dictSolved.size / dictOrder.length) * 100), "Dictation Practice");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncNounPrep, 200));
+  document.addEventListener("drop", () => setTimeout(syncNounPrep, 250));
+  document.addEventListener("click", () => setTimeout(syncNounPrep, 250));
+})();
+</script>
+
 </body>
 </html>

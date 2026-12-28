@@ -1689,6 +1689,32 @@
     initWriting();
     initHangman(true);
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncModals() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof dragSolved !== "undefined" && typeof dragItems !== "undefined" && dragItems.length > 0 && dragSolved > 0) {
+      window.MMESync.saveSkill("modals", "grammar", Math.round((dragSolved / dragItems.length) * 100), "Drag & Drop");
+    }
+    if (typeof mcSolved !== "undefined" && typeof mcItems !== "undefined" && mcItems.length > 0 && mcSolved > 0) {
+      window.MMESync.saveSkill("modals", "grammar", Math.round((mcSolved / mcItems.length) * 100), "Multiple Choice");
+    }
+    if (typeof writingSolved !== "undefined" && typeof writingItems !== "undefined" && writingItems.length > 0 && writingSolved > 0) {
+      window.MMESync.saveSkill("modals", "grammar", Math.round((writingSolved / writingItems.length) * 100), "Fill in the Gaps");
+    }
+    if (typeof hmSolvedCount !== "undefined" && typeof hmQueue !== "undefined" && hmQueue.length > 0 && hmSolvedCount > 0) {
+      window.MMESync.saveSkill("modals", "vocabulary", Math.round((hmSolvedCount / hmQueue.length) * 100), "Hangman");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncModals, 200));
+  document.addEventListener("drop", () => setTimeout(syncModals, 250));
+  document.addEventListener("click", () => setTimeout(syncModals, 250));
+  document.addEventListener("keydown", () => setTimeout(syncModals, 250));
+})();
+</script>
+
 </body>
 </html>
