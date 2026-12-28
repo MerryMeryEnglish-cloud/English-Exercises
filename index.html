@@ -1320,19 +1320,137 @@
       };
 
       const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+      const CEFR_POSITION = {
+        "A1": 16,
+        "A1–A2": 24,
+        "A2": 32,
+        "A2+": 40,
+        "B1": 50,
+        "B1+": 58,
+        "B1–B2": 60,
+        "B2": 68,
+        "B2+": 76,
+        "C1": 84,
+        "C2": 100
+      };
 
-      function getCefrLevel(pct) {
+      const EXERCISE_LEVEL_MAP = {
+        // A1
+        "to-be-pronouns-do-does": "A1",
+        "simple-present-do-does": "A1",
+        "demonstratives": "A1",
+        "possessive-adjectives-pronouns": "A1",
+        "object-pronouns-can-cant": "A1",
+        "working-on-a-cruise": "A1",
+        "my-home": "A1",
+        "daily-routine": "A1",
+        "wh-questions": "A1",
+        // A2
+        "adverbs-of-frequency": "A2",
+        "articles-and-nouns": "A2",
+        "articles-no-article": "A2",
+        "countable-uncountable": "A2",
+        "demonstratives-possessives-object-pronouns": "A2",
+        "english-practice-a2": "A2",
+        "have-got": "A2",
+        "questions-present": "A2",
+        "comparatives-superlatives": "A2",
+        "past-simple-excercises": "A2",
+        "pastsimple-exercises": "A2",
+        "do-make": "A2",
+        "prepositions-city-places": "A2",
+        "airport-notice": "A2",
+        "christmas-lesson": "A2",
+        "at-the-airport": "A2",
+        "hotel-exercises": "A2",
+        "a-week-in-my-life": "A2",
+        // B1
+        "future-forms": "B1",
+        "modals": "B1",
+        "linking-words": "B1",
+        "past-and-participle": "B1",
+        "simplepast-and-presentperfect": "B1",
+        "verb-get-masterclass": "B1",
+        "verbs-prepositions": "B1",
+        "omg-wheres-my-passport": "B1",
+        "travel-english": "B1",
+        "travel-verbs-practice": "B1",
+        "seasons-greetings": "B1",
+        "learning-english-tips": "B1",
+        "edinburgh-travellers-guide": "B1",
+        "must-visit-argentina": "B1",
+        "the-2026-world-cup": "B1",
+        "the-phone-in-the-drawer": "B1",
+        "the-world-cup": "B1",
+        "animals-maroon": "B1",
+        "i-gonna-be": "B1",
+        "somebody-used-to-know": "B1",
+        "coldplay-paradise": "B1",
+        "lose-control-teddy-swims": "B1",
+        "yesterday-the-beatles": "B1",
+        "baking-english-lesson": "B1",
+        "flight-attendant": "B1",
+        "whatsapp-acronyms": "B1",
+        // B1–B2 / B2
+        "b1-b2-challenge": "B1–B2",
+        "b1-b2-challenge-2": "B1–B2",
+        "conditionals": "B2",
+        "direct-speech-overview": "B2",
+        "ing-infinitive-exercises": "B2",
+        "reported-speech-quiz": "B2",
+        "pastsimple-and-pastperfect": "B2",
+        "verb-mean-masterclass": "B2",
+        "verbs-of-perception": "B2",
+        "business-acronyms": "B2",
+        "phrasal-verbs-master-game": "B2",
+        "noun-preposition-collocations": "B2",
+        "sentence-word-formation-b2": "B2",
+        "ways-of-looking": "B2",
+        "ways-of-speaking": "B2",
+        "little-prince-reading-comp": "B2",
+        "rene-favaloro": "B2",
+        "snow-white-and-rose-red": "B2",
+        "supply-chain-routines": "B2",
+        "delay-in-shipment": "B2",
+        "weekly-status": "B2",
+        "balanced-essay": "B2",
+        "email-writing-shipment": "B2",
+        "writing-studio": "B2"
+      };
+
+      function detectExerciseLevel(ex) {
+        if (!ex) return "A1–A2";
+        if (EXERCISE_LEVEL_MAP[ex.id]) return EXERCISE_LEVEL_MAP[ex.id];
+        const t = ex.title || "";
+        if (/\bC2\b/i.test(t)) return "C2";
+        if (/\bC1\b/i.test(t)) return "C1";
+        if (/\bB2\+/i.test(t)) return "B2+";
+        if (/\bB1\s*[–-]\s*B2\b/i.test(t)) return "B1–B2";
+        if (/\bB2\b/i.test(t)) return "B2";
+        if (/\bB1\+/i.test(t)) return "B1+";
+        if (/\bB1\b/i.test(t)) return "B1";
+        if (/\bA1\s*[–-]\s*A2\b/i.test(t)) return "A1–A2";
+        if (/\bA2\+/i.test(t)) return "A2+";
+        if (/\bA2\b/i.test(t)) return "A2";
+        if (/\bA1\b/i.test(t)) return "A1";
+        return "A1–A2";
+      }
+
+      function getCefrLevelFromPct(pct) {
         if (pct <= 0) return "A1";
-        if (pct < 20) return "A1";
-        if (pct < 36) return "A2";
-        if (pct < 54) return "B1";
-        if (pct < 72) return "B2";
-        if (pct < 88) return "C1";
+        if (pct < 24) return "A1";
+        if (pct < 42) return "A2";
+        if (pct < 60) return "B1";
+        if (pct < 78) return "B2";
+        if (pct < 92) return "C1";
         return "C2";
       }
 
       function renderProgress() {
         const allExercises = CATEGORIES.flatMap((c) => c.exercises);
+        const exerciseById = {};
+        allExercises.forEach((ex) => { exerciseById[ex.id] = ex; });
+
         let completed = 0;
         const buckets = {};
         const skillTotals = {};
@@ -1348,9 +1466,13 @@
         Object.entries(scores).forEach(([exId, data]) => {
           if (!data) return;
           completed++;
+          const exObj = exerciseById[exId];
+          const lvl = detectExerciseLevel(exObj);
+          const lvlPos = CEFR_POSITION[lvl] || 24;
+
           SKILLS.forEach((s) => {
             if (typeof data[s.id] === "number") {
-              buckets[s.id].push(data[s.id]);
+              buckets[s.id].push({ score: data[s.id], lvlPos });
             }
           });
         });
@@ -1372,14 +1494,20 @@
           const arr = buckets[s.id];
           const doneCount = arr.length;
           const totalForSkill = skillTotals[s.id];
-          const avgScore = doneCount ? Math.round(arr.reduce((a, b) => a + b, 0) / doneCount) : 0;
+          const avgScore = doneCount
+            ? Math.round(arr.reduce((a, b) => a + b.score, 0) / doneCount)
+            : 0;
 
-          // Progreso ponderado en la línea A1 -> C2 según ejercicios completados y su nota
-          const weightedSum = arr.reduce((sum, val) => sum + (val / 100), 0);
-          const progressPct = doneCount ? Math.min(100, Math.round((weightedSum / totalForSkill) * 100)) : 0;
-          const barWidth = doneCount ? Math.max(4, progressPct) : 0;
+          // La barra y la insignia CEFR reflejan el nivel de los ejercicios realizados (ponderado por su nota).
+          // Si el ejercicio no indica nivel en el título, suma en el tramo básico A1–A2.
+          const progressPct = doneCount
+            ? Math.min(100, Math.round(
+                arr.reduce((sum, item) => sum + item.lvlPos * (0.4 + 0.6 * (item.score / 100)), 0) / doneCount
+              ))
+            : 0;
+          const barWidth = doneCount ? Math.max(8, progressPct) : 0;
 
-          const currentLevel = getCefrLevel(progressPct);
+          const currentLevel = getCefrLevelFromPct(progressPct);
           const badgeHtml = doneCount
             ? `<span class="level-pill">${currentLevel}</span>`
             : `<span>No data</span>`;
