@@ -727,6 +727,33 @@
             renderStoryChallenge();
         };
     </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncIngInfinitive() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof fibState !== "undefined" && typeof fibQuestions !== "undefined" && fibQuestions.length > 0) {
+      const done = fibQuestions.filter(q => fibState[q.id] && fibState[q.id].completed).length;
+      if (done > 0) window.MMESync.saveSkill("ing_infinitive_exercises", "gerunds", Math.round((done / fibQuestions.length) * 100), "Fill in the Blanks");
+    }
+    if (typeof mcState !== "undefined" && typeof mcQuestions !== "undefined" && mcQuestions.length > 0) {
+      const done = mcQuestions.filter(q => mcState[q.id] && mcState[q.id].completed).length;
+      if (done > 0) window.MMESync.saveSkill("ing_infinitive_exercises", "gerunds", Math.round((done / mcQuestions.length) * 100), "Structure Mastery");
+    }
+    if (typeof storyState !== "undefined" && storyState.length > 0) {
+      const targets = storyState.filter(t => t.isTarget);
+      const found = targets.filter(t => t.found).length;
+      if (targets.length > 0 && found > 0) {
+        window.MMESync.saveSkill("ing_infinitive_exercises", "gerunds", Math.round((found / targets.length) * 100), "Interactive Story Challenge");
+      }
+    }
+  }
+  document.addEventListener("change", () => setTimeout(syncIngInfinitive, 200));
+  document.addEventListener("click", () => setTimeout(syncIngInfinitive, 250));
+})();
+</script>
+
 </body>
 </html>

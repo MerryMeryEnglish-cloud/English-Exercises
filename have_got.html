@@ -2000,6 +2000,32 @@
     renderTab1(false);
     renderTab2(false);
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncHaveGot() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const t1 = document.getElementById("badge-tab1");
+    if (t1) {
+      const m = t1.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+      if (m && parseInt(m[1], 10) > 0) {
+        window.MMESync.saveSkill("have_got", "grammar", Math.round((parseInt(m[1], 10) / parseInt(m[2], 10)) * 100), "US to UK Practice");
+      }
+    }
+    const t2 = document.getElementById("badge-tab2");
+    if (t2) {
+      const m = t2.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+      if (m && parseInt(m[1], 10) > 0) {
+        window.MMESync.saveSkill("have_got", "listening", Math.round((parseInt(m[1], 10) / parseInt(m[2], 10)) * 100), "Dictation Listening");
+      }
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncHaveGot, 200));
+  document.addEventListener("click", () => setTimeout(syncHaveGot, 250));
+})();
+</script>
+
 </body>
 </html>

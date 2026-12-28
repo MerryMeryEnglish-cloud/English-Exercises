@@ -937,6 +937,32 @@
             resetSec4();
         };
     </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncHotel() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const s2 = document.getElementById("sec2-score");
+    if (s2) {
+      const done = parseInt(s2.textContent, 10) || 0;
+      if (done > 0) window.MMESync.saveSkill("hotel_exercises", "listening", Math.round((done / 10) * 100), "Who Said It?");
+    }
+    const s3 = document.getElementById("sec3-score");
+    if (s3) {
+      const done = parseInt(s3.textContent, 10) || 0;
+      if (done > 0) window.MMESync.saveSkill("hotel_exercises", "reading", Math.round((done / 10) * 100), "Logical Matching");
+    }
+    const s4 = document.getElementById("sec4-score");
+    if (s4) {
+      const done = parseInt(s4.textContent, 10) || 0;
+      if (done > 0) window.MMESync.saveSkill("hotel_exercises", "vocabulary", Math.round((done / 10) * 100), "Visual Scenario Puzzles");
+    }
+  }
+  document.addEventListener("click", () => setTimeout(syncHotel, 300));
+})();
+</script>
+
 </body>
 </html>

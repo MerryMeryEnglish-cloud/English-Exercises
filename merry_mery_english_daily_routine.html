@@ -1175,6 +1175,28 @@
             }
         };
     </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncDailyRoutine() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const total = (typeof dictationSentences !== "undefined" && dictationSentences.length) ? dictationSentences.length : 10;
+    const done = document.querySelectorAll("#dictationExercisesContainer .exercise-input.correct").length;
+    if (done > 0) {
+      window.MMESync.saveSkill("merry_mery_english_daily_routine", "listening", Math.round((done / total) * 100), "Dictation Practice");
+    }
+    const ta = document.getElementById("studentWritingText");
+    if (ta && ta.value.trim().length > 0) {
+      const words = ta.value.trim().split(/\s+/).length;
+      window.MMESync.saveSkill("merry_mery_english_daily_routine", "writing", Math.min(100, Math.round((words / 50) * 100)), "Daily Routine Writing");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncDailyRoutine, 250));
+  document.addEventListener("click", () => setTimeout(syncDailyRoutine, 250));
+})();
+</script>
+
 </body>
 </html>

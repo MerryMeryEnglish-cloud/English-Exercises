@@ -766,6 +766,30 @@
             startApp();
         }
     </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncReportedSpeech() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const mDone = document.querySelectorAll('#matching-list [data-matched="true"]').length;
+    if (mDone > 0) {
+      window.MMESync.saveSkill("merry_mery_english_reported_speech_quiz", "grammar", Math.round((mDone / 10) * 100), "Backshift Rules Match");
+    }
+    if (typeof tab2Solved !== "undefined" && typeof quizData !== "undefined" && quizData.length > 0 && tab2Solved > 0) {
+      window.MMESync.saveSkill("merry_mery_english_reported_speech_quiz", "grammar", Math.round((tab2Solved / quizData.length) * 100), "Transformation Quiz");
+    }
+    const sDone = document.querySelectorAll('#scenario-container [data-correct="true"]').length;
+    if (sDone > 0) {
+      window.MMESync.saveSkill("merry_mery_english_reported_speech_quiz", "grammar", Math.round((sDone / 4) * 100), "Business Meeting Reporter");
+    }
+  }
+  document.addEventListener("click", () => setTimeout(syncReportedSpeech, 250));
+  document.addEventListener("drop", () => setTimeout(syncReportedSpeech, 250));
+  document.addEventListener("change", () => setTimeout(syncReportedSpeech, 200));
+})();
+</script>
+
 </body>
 </html>

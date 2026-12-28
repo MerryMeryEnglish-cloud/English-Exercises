@@ -1793,6 +1793,42 @@
       initHangman(false);
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncLinkingWords() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const p1 = document.getElementById("progress-text-1");
+    if (p1) {
+      const m = p1.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+      if (m && parseInt(m[1], 10) > 0) {
+        window.MMESync.saveSkill("linking_words", "grammar", Math.round((parseInt(m[1], 10) / parseInt(m[2], 10)) * 100), "The Missing Word");
+      }
+    }
+    const p2 = document.getElementById("progress-text-2");
+    if (p2) {
+      const m = p2.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+      if (m && parseInt(m[1], 10) > 0) {
+        window.MMESync.saveSkill("linking_words", "reading", Math.round((parseInt(m[1], 10) / parseInt(m[2], 10)) * 100), "Reading: Panama");
+      }
+    }
+    const p3 = document.getElementById("progress-text-3");
+    if (p3) {
+      const m = p3.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+      if (m && parseInt(m[1], 10) > 0) {
+        window.MMESync.saveSkill("linking_words", "vocabulary", Math.round((parseInt(m[1], 10) / parseInt(m[2], 10)) * 100), "Hangman Challenge");
+      }
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncLinkingWords, 200));
+  document.addEventListener("change", () => setTimeout(syncLinkingWords, 200));
+  document.addEventListener("drop", () => setTimeout(syncLinkingWords, 250));
+  document.addEventListener("click", () => setTimeout(syncLinkingWords, 250));
+  document.addEventListener("keydown", () => setTimeout(syncLinkingWords, 250));
+})();
+</script>
+
 </body>
 </html>

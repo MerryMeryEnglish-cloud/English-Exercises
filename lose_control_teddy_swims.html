@@ -596,6 +596,22 @@
       if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncLoseControl() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const total = (typeof gameQuestions !== "undefined" && gameQuestions.length) ? gameQuestions.length : 8;
+    const done = document.querySelectorAll("#game-questions-container input.is-valid").length;
+    if (done > 0) {
+      window.MMESync.saveSkill("lose_control_teddy_swims", "listening", Math.round((done / total) * 100), "Fill in the Gaps");
+    }
+  }
+  document.addEventListener("click", () => setTimeout(syncLoseControl, 250));
+})();
+</script>
+
 </body>
 </html>

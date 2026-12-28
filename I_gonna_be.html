@@ -1425,6 +1425,24 @@ To fall down at your door</div>
             renderQuiz();
         };
     </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncGonnaBe() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const fillDone = document.querySelectorAll("#fillBlanksContainer .input-exercise.input-correct").length;
+    if (fillDone > 0) window.MMESync.saveSkill("I_gonna_be", "listening", Math.round((fillDone / 10) * 100), "Fill in the Blanks");
+    const matchDone = document.querySelectorAll("#fixedPairsList .fixed-pair").length;
+    if (matchDone > 0) window.MMESync.saveSkill("I_gonna_be", "vocabulary", Math.round((matchDone / 8) * 100), "Match Definitions");
+    const quizDone = document.querySelectorAll("#quizContainer .quiz-label.correct").length;
+    if (quizDone > 0) window.MMESync.saveSkill("I_gonna_be", "reading", Math.round((quizDone / 5) * 100), "Song Quiz & Meaning");
+  }
+  document.addEventListener("input", () => setTimeout(syncGonnaBe, 200));
+  document.addEventListener("click", () => setTimeout(syncGonnaBe, 250));
+})();
+</script>
+
 </body>
 </html>
