@@ -916,6 +916,20 @@
             renderQuiz();
         };
     </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncAtTheAirport() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const totalQ = document.querySelectorAll("#quizContainer .quiz-item").length || 10;
+    const doneQ = document.querySelectorAll("#quizContainer .option-btn.correct").length;
+    if (doneQ > 0) window.MMESync.saveSkill("attheairport", "grammar", Math.round((doneQ / totalQ) * 100), "Grammar Challenge");
+  }
+  document.addEventListener("click", () => setTimeout(syncAtTheAirport, 250));
+})();
+</script>
+
 </body>
 </html>

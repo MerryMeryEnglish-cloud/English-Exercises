@@ -2154,6 +2154,29 @@
     renderTab1(false);
     renderTab2(false);
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncArticlesOrNo() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const gaps = document.querySelectorAll("#tab1List .gap-input");
+    if (gaps.length) {
+      const done = document.querySelectorAll("#tab1List .gap-input.correct").length;
+      if (done > 0) window.MMESync.saveSkill("articles_or_no_article", "grammar", Math.round((done / gaps.length) * 100), "the or - Practice");
+    }
+    const dicts = document.querySelectorAll("#tab2List .dictation-input");
+    if (dicts.length) {
+      const done = document.querySelectorAll("#tab2List .dictation-input.correct").length;
+      if (done > 0) window.MMESync.saveSkill("articles_or_no_article", "listening", Math.round((done / dicts.length) * 100), "Dictation Listening");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncArticlesOrNo, 200));
+  document.addEventListener("drop", () => setTimeout(syncArticlesOrNo, 250));
+  document.addEventListener("click", () => setTimeout(syncArticlesOrNo, 250));
+})();
+</script>
+
 </body>
 </html>

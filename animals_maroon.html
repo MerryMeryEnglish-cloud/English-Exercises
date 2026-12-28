@@ -1160,6 +1160,25 @@
       renderEx3();
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncAnimals() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const ex1 = document.querySelectorAll("#ex1Container input[readonly]").length;
+    if (ex1 > 0) window.MMESync.saveSkill("animals_maroon", "listening", Math.round((ex1 / 10) * 100), "Fill in Gaps");
+    const ex2 = document.querySelectorAll("#ex2Container .drop-slot.filled-correct").length;
+    if (ex2 > 0) window.MMESync.saveSkill("animals_maroon", "vocabulary", Math.round((ex2 / 10) * 100), "Drag & Drop");
+    const ex3 = document.querySelectorAll("#ex3Container [id^='ex3-listen-ans-']:not(.hidden)").length;
+    if (ex3 > 0) window.MMESync.saveSkill("animals_maroon", "reading", Math.round((ex3 / 5) * 100), "Song Quiz");
+  }
+  document.addEventListener("input", () => setTimeout(syncAnimals, 250));
+  document.addEventListener("drop", () => setTimeout(syncAnimals, 250));
+  document.addEventListener("click", () => setTimeout(syncAnimals, 250));
+})();
+</script>
+
 </body>
 </html>

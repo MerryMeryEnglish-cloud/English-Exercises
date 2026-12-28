@@ -1163,6 +1163,35 @@
     initBuildExercise();
     initDictExercise();
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncAdverbs() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const dropEl = document.getElementById("drop-progress");
+    if (dropEl) {
+      const done = parseInt(dropEl.textContent, 10) || 0;
+      if (done > 0) window.MMESync.saveSkill("adverbs_of_frequency", "grammar", Math.round((done / 10) * 100), "Drop Option");
+    }
+    const buildEl = document.getElementById("build-progress");
+    if (buildEl) {
+      const done = parseInt(buildEl.textContent, 10) || 0;
+      if (done > 0) window.MMESync.saveSkill("adverbs_of_frequency", "grammar", Math.round((done / 10) * 100), "Build the Sentence");
+    }
+    const dictEl = document.getElementById("dict-progress");
+    if (dictEl) {
+      const done = parseInt(dictEl.textContent, 10) || 0;
+      if (done > 0) window.MMESync.saveSkill("adverbs_of_frequency", "listening", Math.round((done / 10) * 100), "Listening Dictation");
+    }
+  }
+  document.addEventListener("change", () => setTimeout(syncAdverbs, 250));
+  document.addEventListener("input", () => setTimeout(syncAdverbs, 250));
+  document.addEventListener("drop", () => setTimeout(syncAdverbs, 250));
+  document.addEventListener("click", () => setTimeout(syncAdverbs, 250));
+})();
+</script>
+
 </body>
 </html>

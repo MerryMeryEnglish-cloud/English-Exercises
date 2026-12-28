@@ -1145,6 +1145,24 @@
             resetOrderingGame();
         };
     </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncBaking() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const correctHitsEl = document.getElementById("stat-correct");
+    if (correctHitsEl) {
+      const hits = parseInt(correctHitsEl.textContent, 10) || 0;
+      if (hits > 0) window.MMESync.saveSkill("baking_english_lesson", "vocabulary", Math.round((hits / 10) * 100), "Interactive Quiz");
+    }
+    const locked = document.querySelectorAll("#ordering-list-container .locked-card").length;
+    if (locked > 0) window.MMESync.saveSkill("baking_english_lesson", "reading", Math.round((locked / 10) * 100), "Step Ordering");
+  }
+  document.addEventListener("click", () => setTimeout(syncBaking, 250));
+})();
+</script>
+
 </body>
 </html>

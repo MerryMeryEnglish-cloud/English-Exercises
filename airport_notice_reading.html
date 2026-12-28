@@ -1643,6 +1643,27 @@
       initFillBlanks();
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncAirportNotice() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const matchedEl = document.getElementById("matched-count");
+    if (matchedEl) {
+      const done = parseInt(matchedEl.textContent, 10) || 0;
+      if (done > 0) window.MMESync.saveSkill("airport_notice_reading", "vocabulary", Math.round((done / 10) * 100), "Match Definitions");
+    }
+    const mcDone = document.querySelectorAll("#mc-list .question-card.answered-correct").length;
+    if (mcDone > 0) window.MMESync.saveSkill("airport_notice_reading", "reading", Math.round((mcDone / 10) * 100), "Multiple Choice");
+    const fibDone = document.querySelectorAll("#fib-list .question-card.answered-correct").length;
+    if (fibDone > 0) window.MMESync.saveSkill("airport_notice_reading", "reading", Math.round((fibDone / 10) * 100), "Fill in the Blanks");
+  }
+  document.addEventListener("click", () => setTimeout(syncAirportNotice, 250));
+  document.addEventListener("keydown", () => setTimeout(syncAirportNotice, 250));
+})();
+</script>
+
 </body>
 </html>

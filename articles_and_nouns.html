@@ -3006,6 +3006,28 @@
       initHangmanExercise();
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncArticlesAndNouns() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const fillInputs = document.querySelectorAll("#fillContainer .gap-input");
+    if (fillInputs.length) {
+      const done = document.querySelectorAll("#fillContainer .gap-input.correct").length;
+      if (done > 0) window.MMESync.saveSkill("articles_and_nouns", "grammar", Math.round((done / fillInputs.length) * 100), "Fill in the Gaps");
+    }
+    const targets = document.querySelectorAll('#readingPassageContainer .spot-word[data-role="article"], #readingPassageContainer .spot-word[data-role="noun"]');
+    if (targets.length) {
+      const found = document.querySelectorAll('#readingPassageContainer .spot-word[data-found="true"]').length;
+      if (found > 0) window.MMESync.saveSkill("articles_and_nouns", "reading", Math.round((found / targets.length) * 100), "Reading & Spotting");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncArticlesAndNouns, 200));
+  document.addEventListener("click", () => setTimeout(syncArticlesAndNouns, 250));
+})();
+</script>
+
 </body>
 </html>

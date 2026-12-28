@@ -564,6 +564,18 @@
       if (e.key === "ArrowLeft") changeSlide(-1);
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncCommandments() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    window.MMESync.saveSkill("10_commandments", "reading", 100, "Visual Guide");
+  }
+  document.addEventListener("click", () => setTimeout(syncCommandments, 300));
+})();
+</script>
+
 </body>
 </html>
