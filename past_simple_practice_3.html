@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Past Simple Practice 2 — Merry Mery English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B2E59;
+      --navy-dark: #071F3D;
+      --turquoise: #15B7B4;
+      --turquoise-dark: #0F9390;
+      --yellow: #FFC329;
+      --yellow-soft: #FFF6D6;
+      --ivory: #F8F6EF;
+      --sky: #D9EEF4;
+      --white: #FFFFFF;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --error: #DC2626;
+      --error-bg: #FEE2E2;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #CBD5E1;
+      --shadow: 0 10px 28px rgba(11, 46, 89, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito Sans', 'Poppins', sans-serif;
+      background: linear-gradient(135deg, var(--ivory) 0%, #EEF7FA 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: 60px;
+    }
+
+    /* HEADER */
+    .site-header {
+      background: linear-gradient(120deg, var(--navy) 0%, #10427A 100%);
+      color: var(--white);
+      padding: 16px 24px;
+      box-shadow: 0 4px 18px rgba(11, 46, 89, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-img {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--turquoise);
+      background: var(--white);
+      flex-shrink: 0;
+    }
+
+    .logo-fallback {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 3px solid var(--turquoise);
+      background: var(--yellow);
+      color: var(--navy);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Fredoka', 'Baloo 2', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-subtitle {
+      font-size: 0.85rem;
+      color: var(--sky);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .voice-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .voice-select {
+      background: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hdr-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .hdr-btn:hover {
+      background: var(--turquoise);
+      border-color: var(--turquoise);
+      transform: translateY(-1px);
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1060px;
+      margin: 26px auto 0;
+      padding: 0 18px;
+    }
+
+    /* TABS */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+      background: var(--white);
+      padding: 10px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(21, 183, 180, 0.2);
+    }
+
+    .tab-btn {
+      flex: 1 1 200px;
+      background: var(--ivory);
+      color: var(--navy);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--sky);
+      border-color: var(--turquoise);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+      box-shadow: 0 4px 12px rgba(11, 46, 89, 0.22);
+    }
+
+    .tab-badge {
+      background: var(--yellow);
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.28s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* INTRO BANNER */
+    .section-banner {
+      background: var(--white);
+      border-left: 6px solid var(--turquoise);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .section-banner h2 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    .section-banner p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 720px;
+    }
+
+    .progress-pill {
+      background: var(--sky);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--turquoise);
+      white-space: nowrap;
+    }
+
+    /* EXERCISE CARDS */
+    .exercise-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border: 2px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .exercise-card.solved {
+      border-color: var(--success);
+      background: #F6FEF9;
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .item-badge {
+      background: var(--sky);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .item-badge.done {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mini-btn {
+      border: 1.5px solid var(--border);
+      background: var(--ivory);
+      color: var(--navy);
+      border-radius: 10px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .mini-btn:hover:not(:disabled) {
+      border-color: var(--turquoise);
+      background: var(--sky);
+    }
+
+    .mini-btn.hint-btn:hover { background: var(--yellow-soft); border-color: var(--yellow); }
+    .mini-btn.listen-btn {
+      background: var(--turquoise);
+      color: var(--white);
+      border-color: var(--turquoise);
+    }
+    .mini-btn.listen-btn:hover {
+      background: var(--turquoise-dark);
+      border-color: var(--turquoise-dark);
+    }
+
+    .hint-box {
+      display: none;
+      margin-top: 10px;
+      background: var(--yellow-soft);
+      border-left: 4px solid var(--yellow);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .hint-box.show { display: block; }
+
+    /* INPUTS */
+    .sentence-text {
+      font-size: 1.08rem;
+      color: var(--navy);
+      font-weight: 600;
+      line-height: 1.85;
+    }
+
+    .verb-cue {
+      color: var(--turquoise-dark);
+      font-weight: 800;
+      font-size: 0.92rem;
+      background: var(--sky);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 4px;
+      white-space: nowrap;
+    }
+
+    .gap-input {
+      border: 2px solid var(--border);
+      border-bottom-width: 3px;
+      border-radius: 10px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--ivory);
+      width: 155px;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .gap-input:focus {
+      outline: none;
+      border-color: var(--turquoise);
+      background: var(--white);
+    }
+
+    .gap-input.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532D;
+    }
+
+    .gap-input.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: #7F1D1D;
+      animation: shake 0.3s ease;
+    }
+
+    .dictation-input {
+      width: 100%;
+      margin-top: 10px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--ivory);
+      transition: all 0.2s ease;
+    }
+
+    .dictation-input:focus {
+      outline: none;
+      border-color: var(--turquoise);
+      background: var(--white);
+    }
+
+    .dictation-input.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532D;
+    }
+
+    .dictation-input.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: #7F1D1D;
+    }
+
+    /* ORDER THE SENTENCE */
+    .order-dropzone {
+      min-height: 54px;
+      border: 2px dashed var(--turquoise);
+      background: var(--ivory);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .order-dropzone.correct {
+      border-style: solid;
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .order-dropzone.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      animation: shake 0.3s ease;
+    }
+
+    .order-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .word-chip {
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+
+    .word-chip:hover {
+      background: var(--sky);
+      border-color: var(--turquoise);
+      transform: translateY(-1px);
+    }
+
+    .word-chip.placed {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .word-chip.used-hidden {
+      opacity: 0.28;
+      text-decoration: line-through;
+      pointer-events: none;
+    }
+
+    /* SPOT THE MISTAKE */
+    .spot-sentence {
+      font-size: 1.08rem;
+      line-height: 2;
+      color: var(--navy);
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .spot-word {
+      padding: 2px 7px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .spot-word:hover {
+      background: var(--sky);
+      border-color: var(--turquoise);
+    }
+
+    .spot-word.wrong-pick {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+      animation: shake 0.3s ease;
+    }
+
+    .spot-word.found-error {
+      background: var(--yellow-soft);
+      color: var(--navy);
+      border-color: var(--yellow);
+      text-decoration: line-through;
+      font-weight: 800;
+    }
+
+    .spot-word.fixed-word {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success);
+      font-weight: 800;
+    }
+
+    .spot-fix-row {
+      display: none;
+      margin-top: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--sky);
+      padding: 10px 14px;
+      border-radius: 12px;
+    }
+
+    .spot-fix-row.show { display: flex; }
+
+    /* FOOTER NAV */
+    .tab-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 2px dashed rgba(11, 46, 89, 0.15);
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reset {
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--border);
+    }
+    .btn-reset:hover { border-color: var(--navy); background: var(--sky); }
+
+    .btn-next {
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(11, 46, 89, 0.22);
+    }
+    .btn-next:hover { background: var(--turquoise-dark); transform: translateY(-1px); }
+
+    /* MODALS */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 31, 61, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 22px;
+      max-width: 520px;
+      width: 100%;
+      padding: 28px 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(7, 31, 61, 0.3);
+      border: 4px solid var(--turquoise);
+      position: relative;
+      z-index: 202;
+    }
+
+    .modal-box h3 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-box p {
+      color: var(--text);
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+    }
+
+    .help-list {
+      text-align: left;
+      background: var(--ivory);
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .help-list li { margin-bottom: 8px; }
+
+    .stat-badge {
+      display: inline-block;
+      background: var(--yellow-soft);
+      color: var(--navy);
+      border: 2px solid var(--yellow);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 201;
+    }
+
+    .feedback-note {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 6px;
+      min-height: 20px;
+    }
+    .feedback-note.ok { color: var(--success); }
+    .feedback-note.err { color: var(--error); }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    @media (max-width: 720px) {
+      .header-inner { flex-direction: column; align-items: flex-start; }
+      .header-controls { margin-left: 0; justify-content: flex-start; }
+      .gap-input { width: 130px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-left">
+        <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.style.display='none'; document.getElementById('logo-fb').style.display='flex';" />
+        <div id="logo-fb" class="logo-fallback">MM</div>
+        <div>
+          <div class="brand-title">Merry Mery English</div>
+          <div class="brand-subtitle">Interactive Grammar &amp; Listening • Past Simple Practice 2</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="voice-box">
+          <span>🎙️ Voice:</span>
+          <select id="voice-select" class="voice-select" aria-label="Select voice accent and gender">
+            <option value="en-GB-F">British Female (UK)</option>
+            <option value="en-GB-M">British Male (UK)</option>
+            <option value="en-US-F">American Female (US)</option>
+            <option value="en-US-M">American Male (US)</option>
+          </select>
+        </div>
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="hdr-btn">📖 Dictionary</a>
+        <button type="button" class="hdr-btn" onclick="openHelpModal()">❓ Help</button>
+        <a href="index.html" class="hdr-btn">🏠 Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs-bar" aria-label="Exercise tabs">
+      <button type="button" class="tab-btn active" data-tab="tab-gaps">1. Fill in the Gaps <span class="tab-badge">10 Verbs</span></button>
+      <button type="button" class="tab-btn" data-tab="tab-order">2. Order the Sentence <span class="tab-badge">10 Verbs</span></button>
+      <button type="button" class="tab-btn" data-tab="tab-spot">3. Spot the Mistake <span class="tab-badge">B2 Top 10</span></button>
+      <button type="button" class="tab-btn" data-tab="tab-dictation">4. Dictation Practice <span class="tab-badge">Travel</span></button>
+    </nav>
+
+    <!-- TAB 1: FILL IN THE GAPS -->
+    <section id="tab-gaps" class="tab-panel active">
+      <div class="section-banner">
+        <div>
+          <h2>Fill in the Gaps — Tricky Past Simple Verbs</h2>
+          <p>Type the correct <strong>Past Simple</strong> form of the verb in parentheses. Checking is automatic as you type. Once a sentence is solved, the <strong>Listen</strong> button will appear so you can check pronunciation.</p>
+        </div>
+        <div class="progress-pill" id="prog-gaps">0 / 10 completed</div>
+      </div>
+      <div id="gaps-container"></div>
+      <div class="tab-footer">
+        <button type="button" class="action-btn btn-reset" onclick="resetTab('gaps')">🔄 Reset &amp; Shuffle</button>
+        <button type="button" class="action-btn btn-next" onclick="switchTab('tab-order')">Next Exercise: Order the Sentence ➔</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: ORDER THE SENTENCE -->
+    <section id="tab-order" class="tab-panel">
+      <div class="section-banner">
+        <div>
+          <h2>Order the Sentence — Advanced Past Simple</h2>
+          <p>Click the word chips in the correct order to form each sentence using challenging irregular and regular Past Simple verbs. Click a placed word to send it back.</p>
+        </div>
+        <div class="progress-pill" id="prog-order">0 / 10 completed</div>
+      </div>
+      <div id="order-container"></div>
+      <div class="tab-footer">
+        <button type="button" class="action-btn btn-reset" onclick="resetTab('order')">🔄 Reset &amp; Shuffle</button>
+        <button type="button" class="action-btn btn-next" onclick="switchTab('tab-spot')">Next Exercise: Spot the Mistake ➔</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: SPOT THE MISTAKE -->
+    <section id="tab-spot" class="tab-panel">
+      <div class="section-banner">
+        <div>
+          <h2>Spot the Mistake — High-Frequency B2 Verbs</h2>
+          <p>Each sentence contains <strong>one Past Simple verb error</strong>. Click the incorrect word in the sentence, then type the correct Past Simple form in the box that appears.</p>
+        </div>
+        <div class="progress-pill" id="prog-spot">0 / 10 completed</div>
+      </div>
+      <div id="spot-container"></div>
+      <div class="tab-footer">
+        <button type="button" class="action-btn btn-reset" onclick="resetTab('spot')">🔄 Reset &amp; Shuffle</button>
+        <button type="button" class="action-btn btn-next" onclick="switchTab('tab-dictation')">Next Exercise: Dictation Practice ➔</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: DICTATION PRACTICE -->
+    <section id="tab-dictation" class="tab-panel">
+      <div class="section-banner">
+        <div>
+          <h2>Dictation Practice — Holidays &amp; Anecdotes</h2>
+          <p>Listen carefully to each sentence featuring common Past Simple verbs in travel and holiday anecdotes. Type exactly what you hear. Use <strong>Hint</strong> or <strong>+1 Letter</strong> whenever you need support.</p>
+        </div>
+        <div class="progress-pill" id="prog-dictation">0 / 10 completed</div>
+      </div>
+      <div id="dictation-container"></div>
+      <div class="tab-footer">
+        <button type="button" class="action-btn btn-reset" onclick="resetTab('dictation')">🔄 Reset &amp; Shuffle</button>
+        <button type="button" class="action-btn btn-next" onclick="switchTab('tab-gaps')">Back to Start ↺</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- HELP MODAL -->
+  <div id="help-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-box">
+      <h3 id="help-title">How to Use This Practice</h3>
+      <ul class="help-list">
+        <li><strong>Voice Selector:</strong> Choose UK or US (Female or Male) in the top-right bar for all listening exercises.</li>
+        <li><strong>Instant Verification:</strong> There is no Check button. Your answers turn green as soon as they are correct.</li>
+        <li><strong>Fill in the Gaps:</strong> Type the Past Simple form of the verb in brackets. <em>Listen</em> unlocks after you solve each sentence.</li>
+        <li><strong>Order the Sentence:</strong> Click the shuffled chips in order to build each sentence.</li>
+        <li><strong>Spot the Mistake:</strong> Click the wrong verb in the sentence, then type its corrected Past Simple form.</li>
+        <li><strong>Dictation Practice:</strong> Click <em>Listen</em>, then type the full sentence. Use <em>Hint</em> or <em>+1 Letter</em> if you get stuck.</li>
+      </ul>
+      <button type="button" class="action-btn btn-next" onclick="closeModal('help-modal')">Got it!</button>
+    </div>
+  </div>
+
+  <!-- CONGRATS MODAL -->
+  <div id="congrats-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="congrats-title">
+    <div class="modal-box">
+      <h3 id="congrats-title">🎉 Fantastic Work!</h3>
+      <p id="congrats-msg">You completed all 10 sentences in this exercise.</p>
+      <div class="stat-badge" id="congrats-stat">100% Accuracy</div>
+      <br />
+      <button type="button" class="action-btn btn-next" onclick="closeModal('congrats-modal')">Continue</button>
+    </div>
+  </div>
+
+  <script>
+    // ---------- AUDIO & FEEDBACK ----------
+    let audioCtx = null;
+    function playSound(type) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+          osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08);
+          osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.35);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+          osc.frequency.setValueAtTime(175, audioCtx.currentTime + 0.1);
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.25);
+        }
+      } catch (e) {}
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const val = document.getElementById('voice-select').value;
+      const isUK = val.startsWith('en-GB');
+      const isFemale = val.endsWith('-F');
+      utter.lang = isUK ? 'en-GB' : 'en-US';
+      utter.rate = 0.94;
+      utter.pitch = isFemale ? 1.08 : 0.88;
+      const voices = window.speechSynthesis.getVoices();
+      const match = voices.find(v => v.lang.replace('_', '-').startsWith(utter.lang) &&
+        (isFemale ? /female|serena|kate|martha|samantha|zira|susan|aria|libby/i.test(v.name) : /male|daniel|george|oliver|david|mark|ryan|thomas/i.test(v.name)))
+        || voices.find(v => v.lang.replace('_', '-').startsWith(utter.lang));
+      if (match) utter.voice = match;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ---------- CONFETTI ----------
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#0B2E59', '#15B7B4', '#FFC329', '#16A34A', '#FF6B6B'];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.5,
+        w: Math.random() * 9 + 5,
+        h: Math.random() * 6 + 4,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 4 + 2.5,
+        vx: (Math.random() - 0.5) * 3,
+        rot: Math.random() * 360
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += 4;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 160) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // ---------- MODALS & TABS ----------
+    function openHelpModal() { document.getElementById('help-modal').classList.add('show'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+    function showCongrats(tabName, errors, total) {
+      const accuracy = Math.max(0, Math.round(((total) / (total + errors)) * 100));
+      document.getElementById('congrats-title').textContent = errors === 0 ? '🏆 Flawless First Try!' : '🎉 Exercise Complete!';
+      document.getElementById('congrats-msg').textContent = 'You completed all ' + total + ' items in ' + tabName + (errors === 0 ? ' without a single mistake.' : ' with ' + errors + ' correction' + (errors === 1 ? '' : 's') + '.');
+      document.getElementById('congrats-stat').textContent = accuracy + '% Accuracy';
+      document.getElementById('congrats-modal').classList.add('show');
+      launchConfetti();
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function normalizeText(str) {
+      return str.toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9'\s]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    // ---------- DATA ----------
+    const gapsData = [
+      { before: 'The outdated brochure ', cue: '(mislead)', after: ' many tourists about the actual distance to the beach.', answer: ['misled'], hint: 'Irregular verb: it drops one vowel from the root, similar to lead → led.' },
+      { before: 'Strict safety regulations ', cue: '(forbid)', after: ' visitors from entering the cave after sunset.', answer: ['forbade'], hint: 'Irregular A-B-C pattern ending in -ade.' },
+      { before: 'The board ', cue: '(withdraw)', after: ' its original proposal after reviewing the quarterly figures.', answer: ['withdrew'], hint: 'Compound verb following the same pattern as draw → drew.' },
+      { before: 'An unexpected technical glitch ', cue: '(arise)', after: ' during the final minutes of the presentation.', answer: ['arose'], hint: 'Same irregular vowel change as rise → rose.' },
+      { before: 'Despite the initial setbacks, the team ', cue: '(overcome)', after: ' every logistical hurdle.', answer: ['overcame'], hint: 'Compound verb following the exact pattern of come → came.' },
+      { before: 'The engineers ', cue: '(undertake)', after: ' a complete renovation of the historic bridge last winter.', answer: ['undertook'], hint: 'Compound verb following the same pattern as take → took.' },
+      { before: 'After the merger, the company ', cue: '(seek)', after: ' legal advice from an international firm.', answer: ['sought'], hint: 'Irregular verb ending in -ought (rhymes with bought and thought).' },
+      { before: 'The campers ', cue: '(flee)', after: ' the valley immediately when the heavy storm approached.', answer: ['fled'], hint: 'Short irregular verb: long /i:/ changes to short /e/ + d.' },
+      { before: 'She deeply ', cue: '(regret)', after: ' turning down the scholarship opportunity in Dublin.', answer: ['regretted'], hint: 'Two-syllable verb stressed on the last syllable (CVC): double the final consonant before -ed.' },
+      { before: 'The witness ', cue: '(swear)', after: ' that the documents had remained locked inside the safe.', answer: ['swore'], hint: 'Same -ear → -ore pattern as wear → wore.' }
+    ];
+
+    const orderData = [
+      { words: ['Lightning', 'struck', 'the', 'tall', 'oak', 'tree', 'near', 'the', 'cabin.'], full: 'Lightning struck the tall oak tree near the cabin.', hint: 'Starts with the natural phenomenon, followed by the irregular past of strike.' },
+      { words: ['The', 'fox', 'crept', 'silently', 'across', 'the', 'snowy', 'garden.'], full: 'The fox crept silently across the snowy garden.', hint: 'Subject + irregular past of creep + adverb of manner + location.' },
+      { words: ['The', 'gardener', 'knelt', 'beside', 'the', 'roses', 'to', 'trim', 'the', 'leaves.'], full: 'The gardener knelt beside the roses to trim the leaves.', hint: 'Irregular past of kneel comes right after the subject.' },
+      { words: ['The', 'little', 'boy', 'clung', 'tightly', 'to', 'his', 'mother\'s', 'coat.'], full: 'The little boy clung tightly to his mother\'s coat.', hint: 'Irregular past of cling (u-vowel change) + adverb.' },
+      { words: ['They', 'bound', 'the', 'old', 'manuscripts', 'with', 'thick', 'linen', 'ribbon.'], full: 'They bound the old manuscripts with thick linen ribbon.', hint: 'Uses the irregular past of bind (rhymes with found).' },
+      { words: ['The', 'cyclist', 'overtook', 'two', 'competitors', 'on', 'the', 'final', 'climb.'], full: 'The cyclist overtook two competitors on the final climb.', hint: 'Compound verb derived from take → took.' },
+      { words: ['A', 'water', 'pipe', 'burst', 'in', 'the', 'basement', 'during', 'the', 'freeze.'], full: 'A water pipe burst in the basement during the freeze.', hint: 'Invariable A-A-A verb: same form in infinitive and past simple.' },
+      { words: ['The', 'power', 'outage', 'occurred', 'just', 'before', 'midnight.'], full: 'The power outage occurred just before midnight.', hint: 'Double consonant rule for occur + time phrase at the end.' },
+      { words: ['The', 'editor', 'omitted', 'two', 'minor', 'details', 'from', 'the', 'article.'], full: 'The editor omitted two minor details from the article.', hint: 'Double t in the past form of omit.' },
+      { words: ['A', 'sudden', 'idea', 'sprang', 'to', 'mind', 'during', 'the', 'morning', 'walk.'], full: 'A sudden idea sprang to mind during the morning walk.', hint: 'I-A-U vowel progression: spring → sprang.' }
+    ];
+
+    const spotData = [
+      { tokens: ['Our', 'department', 'achived', 'all', 'its', 'annual', 'targets', 'ahead', 'of', 'schedule.'], wrongIdx: 2, correct: 'achieved', full: 'Our department achieved all its annual targets ahead of schedule.', hint: 'Check the spelling of the regular verb achieve (silent -e rule).' },
+      { tokens: ['The', 'director', 'acknowleged', 'the', 'delay', 'in', 'his', 'official', 'statement.'], wrongIdx: 2, correct: 'acknowledged', full: 'The director acknowledged the delay in his official statement.', hint: 'A consonant letter is missing inside this regular B2 verb.' },
+      { tokens: ['He', 'admited', 'that', 'the', 'previous', 'report', 'contained', 'several', 'errors.'], wrongIdx: 1, correct: 'admitted', full: 'He admitted that the previous report contained several errors.', hint: 'Stressed final CVC syllable: you must double the final consonant.' },
+      { tokens: ['They', 'avoid', 'any', 'unnecessary', 'expenses', 'during', 'the', 'first', 'quarter.'], wrongIdx: 1, correct: 'avoided', full: 'They avoided any unnecessary expenses during the first quarter.', hint: 'This sentence describes a completed past action; add the regular ending.' },
+      { tokens: ['The', 'contractor', 'commited', 'to', 'delivering', 'the', 'materials', 'by', 'Friday.'], wrongIdx: 2, correct: 'committed', full: 'The contractor committed to delivering the materials by Friday.', hint: 'Remember the doubling rule for commit in Past Simple.' },
+      { tokens: ['The', 'hotel', 'reception', 'confirm', 'our', 'late', 'check-in', 'by', 'email.'], wrongIdx: 3, correct: 'confirmed', full: 'The hotel reception confirmed our late check-in by email.', hint: 'Needs the regular -ed past simple ending.' },
+      { tokens: ['The', 'spokesperson', 'denyed', 'all', 'rumours', 'about', 'the', 'office', 'closure.'], wrongIdx: 2, correct: 'denied', full: 'The spokesperson denied all rumours about the office closure.', hint: 'Consonant + y rule: change -y to -i before adding -ed.' },
+      { tokens: ['Both', 'teams', 'negotiate', 'a', 'fair', 'timeline', 'yesterday', 'afternoon.'], wrongIdx: 2, correct: 'negotiated', full: 'Both teams negotiated a fair timeline yesterday afternoon.', hint: 'The time expression "yesterday afternoon" requires the Past Simple form.' },
+      { tokens: ['Her', 'clear', 'arguments', 'persuade', 'the', 'committee', 'to', 'approve', 'the', 'plan.'], wrongIdx: 3, correct: 'persuaded', full: 'Her clear arguments persuaded the committee to approve the plan.', hint: 'Regular verb ending in silent -e: just add -d.' },
+      { tokens: ['The', 'candidates', 'submited', 'their', 'portfolios', 'before', 'the', 'deadline.'], wrongIdx: 2, correct: 'submitted', full: 'The candidates submitted their portfolios before the deadline.', hint: 'Stressed final CVC syllable: double the final t before -ed.' }
+    ];
+
+    const dictationData = [
+      { text: 'We travelled along the coast and visited three quiet villages.', alt: ['we traveled along the coast and visited three quiet villages'], hint: 'Verb: travel (British -ll- or American -l- both accepted).' },
+      { text: 'Our flight arrived late because of heavy fog at the airport.', hint: 'Verb: arrive + reason for a travel delay.' },
+      { text: 'Last summer we stayed in a charming wooden cabin by the lake.', hint: 'Verb: stay + holiday accommodation vocabulary.' },
+      { text: 'They planned every excursion carefully before leaving home.', hint: 'Verb: plan (double n in past simple).' },
+      { text: 'Unfortunately I forgot my sunglasses on the ferry deck.', hint: 'Irregular verb: forget → forgot.' },
+      { text: 'During the hike he lost his map near the waterfall.', hint: 'Irregular verb: lose → lost.' },
+      { text: 'We ran to the station and caught the very last train.', hint: 'Irregular verb: catch → caught (-aught family).' },
+      { text: 'My sister took dozens of breathtaking photos at sunrise.', hint: 'Irregular verb: take → took.' },
+      { text: 'At the local market we met a friendly potter from Córdoba.', hint: 'Irregular verb: meet → met.' },
+      { text: 'We spent two unforgettable evenings watching the sunset over the river.', hint: 'Irregular verb: spend → spent.' }
+    ];
+
+    // ---------- STATE ----------
+    const state = {
+      gaps: { list: [], solved: new Set(), errors: 0, celebrated: false },
+      order: { list: [], solved: new Set(), errors: 0, celebrated: false },
+      spot: { list: [], solved: new Set(), errors: 0, celebrated: false },
+      dictation: { list: [], solved: new Set(), errors: 0, celebrated: false }
+    };
+
+    function updateProgress(key) {
+      const el = document.getElementById('prog-' + key);
+      const count = state[key].solved.size;
+      el.textContent = count + ' / 10 completed';
+      if (count === 10 && !state[key].celebrated) {
+        state[key].celebrated = true;
+        const labels = {
+          gaps: 'Fill in the Gaps',
+          order: 'Order the Sentence',
+          spot: 'Spot the Mistake',
+          dictation: 'Dictation Practice'
+        };
+        setTimeout(() => showCongrats(labels[key], state[key].errors, 10), 300);
+      }
+    }
+
+    function resetTab(key) {
+      state[key].solved.clear();
+      state[key].errors = 0;
+      state[key].celebrated = false;
+      if (key === 'gaps') renderGaps();
+      if (key === 'order') renderOrder();
+      if (key === 'spot') renderSpot();
+      if (key === 'dictation') renderDictation();
+      updateProgress(key);
+    }
+
+    // ---------- RENDER TAB 1: GAPS ----------
+    function renderGaps() {
+      state.gaps.list = shuffle(gapsData);
+      const container = document.getElementById('gaps-container');
+      container.innerHTML = '';
+      state.gaps.list.forEach((item, idx) => {
+        const fullSentence = item.before + item.answer[0] + item.after;
+        const card = document.createElement('div');
+        card.className = 'exercise-card';
+        card.id = 'gap-card-' + idx;
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="item-badge" id="gap-badge-${idx}">Sentence ${idx + 1} of 10</span>
+            <div class="card-actions">
+              <button type="button" class="mini-btn hint-btn" onclick="toggleHint('gap-hint-${idx}')">💡 Hint</button>
+              <button type="button" class="mini-btn" onclick="revealLetterGap(${idx})">+1 Letter</button>
+              <button type="button" class="mini-btn listen-btn" id="gap-listen-${idx}" style="display:none;">🔊 Listen</button>
+            </div>
+          </div>
+          <div class="sentence-text">
+            ${item.before}
+            <input type="text" class="gap-input" id="gap-input-${idx}" placeholder="..." autocomplete="off" spellcheck="false" />
+            <span class="verb-cue">${item.cue}</span>
+            ${item.after}
+          </div>
+          <div class="hint-box" id="gap-hint-${idx}">💡 ${item.hint}</div>
+        `;
+        container.appendChild(card);
+
+        const listenBtn = document.getElementById('gap-listen-' + idx);
+        listenBtn.onclick = () => speakText(fullSentence);
+
+        const input = document.getElementById('gap-input-' + idx);
+        input.addEventListener('input', () => checkGap(idx, false));
+        input.addEventListener('blur', () => checkGap(idx, true));
+      });
+    }
+
+    function checkGap(idx, onBlur) {
+      if (state.gaps.solved.has(idx)) return;
+      const item = state.gaps.list[idx];
+      const input = document.getElementById('gap-input-' + idx);
+      const val = input.value.trim().toLowerCase();
+      if (!val) { input.classList.remove('wrong'); return; }
+      if (item.answer.includes(val)) {
+        input.value = item.answer[0];
+        input.classList.remove('wrong');
+        input.classList.add('correct');
+        input.disabled = true;
+        document.getElementById('gap-card-' + idx).classList.add('solved');
+        const badge = document.getElementById('gap-badge-' + idx);
+        badge.classList.add('done');
+        badge.textContent = '✓ Sentence ' + (idx + 1) + ' of 10';
+        document.getElementById('gap-listen-' + idx).style.display = 'inline-flex';
+        state.gaps.solved.add(idx);
+        playSound('success');
+        updateProgress('gaps');
+      } else if (onBlur || val.length >= item.answer[0].length) {
+        input.classList.add('wrong');
+        if (onBlur) { state.gaps.errors++; playSound('error'); }
+      }
+    }
+
+    function revealLetterGap(idx) {
+      if (state.gaps.solved.has(idx)) return;
+      const target = state.gaps.list[idx].answer[0];
+      const input = document.getElementById('gap-input-' + idx);
+      const cur = input.value.trim().toLowerCase();
+      let nextLen = 1;
+      for (let i = 0; i < Math.min(cur.length, target.length); i++) {
+        if (cur[i] === target[i]) nextLen = i + 2;
+        else break;
+      }
+      input.value = target.slice(0, Math.min(nextLen, target.length));
+      input.focus();
+      checkGap(idx, false);
+    }
+
+    // ---------- RENDER TAB 2: ORDER ----------
+    function renderOrder() {
+      state.order.list = shuffle(orderData);
+      const container = document.getElementById('order-container');
+      container.innerHTML = '';
+      state.order.list.forEach((item, idx) => {
+        const shuffledWords = shuffle(item.words.map((w, i) => ({ w, id: i })));
+        const card = document.createElement('div');
+        card.className = 'exercise-card';
+        card.id = 'order-card-' + idx;
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="item-badge" id="order-badge-${idx}">Sentence ${idx + 1} of 10</span>
+            <div class="card-actions">
+              <button type="button" class="mini-btn hint-btn" onclick="toggleHint('order-hint-${idx}')">💡 Hint</button>
+              <button type="button" class="mini-btn" onclick="clearOrder(${idx})">↺ Clear</button>
+              <button type="button" class="mini-btn listen-btn" id="order-listen-${idx}" style="display:none;">🔊 Listen</button>
+            </div>
+          </div>
+          <div class="order-dropzone" id="order-zone-${idx}"></div>
+          <div class="order-bank" id="order-bank-${idx}"></div>
+          <div class="feedback-note" id="order-fb-${idx}"></div>
+          <div class="hint-box" id="order-hint-${idx}">💡 ${item.hint}</div>
+        `;
+        container.appendChild(card);
+
+        document.getElementById('order-listen-' + idx).onclick = () => speakText(item.full);
+        const bank = document.getElementById('order-bank-' + idx);
+        shuffledWords.forEach(obj => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'word-chip';
+          chip.textContent = obj.w;
+          chip.dataset.id = obj.id;
+          chip.onclick = () => placeOrderWord(idx, chip);
+          bank.appendChild(chip);
+        });
+      });
+    }
+
+    function placeOrderWord(idx, bankChip) {
+      if (state.order.solved.has(idx)) return;
+      const zone = document.getElementById('order-zone-' + idx);
+      bankChip.classList.add('used-hidden');
+      const placed = document.createElement('button');
+      placed.type = 'button';
+      placed.className = 'word-chip placed';
+      placed.textContent = bankChip.textContent;
+      placed.dataset.refId = bankChip.dataset.id;
+      placed.onclick = () => {
+        if (state.order.solved.has(idx)) return;
+        placed.remove();
+        bankChip.classList.remove('used-hidden');
+        zone.classList.remove('wrong');
+        document.getElementById('order-fb-' + idx).textContent = '';
+      };
+      zone.appendChild(placed);
+      checkOrder(idx);
+    }
+
+    function clearOrder(idx) {
+      if (state.order.solved.has(idx)) return;
+      const zone = document.getElementById('order-zone-' + idx);
+      const bank = document.getElementById('order-bank-' + idx);
+      zone.innerHTML = '';
+      zone.classList.remove('wrong');
+      bank.querySelectorAll('.word-chip').forEach(c => c.classList.remove('used-hidden'));
+      document.getElementById('order-fb-' + idx).textContent = '';
+    }
+
+    function checkOrder(idx) {
+      const item = state.order.list[idx];
+      const zone = document.getElementById('order-zone-' + idx);
+      const placed = Array.from(zone.querySelectorAll('.word-chip')).map(c => c.textContent);
+      if (placed.length < item.words.length) return;
+      const built = placed.join(' ');
+      const fb = document.getElementById('order-fb-' + idx);
+      if (built === item.full) {
+        zone.classList.remove('wrong');
+        zone.classList.add('correct');
+        document.getElementById('order-card-' + idx).classList.add('solved');
+        const badge = document.getElementById('order-badge-' + idx);
+        badge.classList.add('done');
+        badge.textContent = '✓ Sentence ' + (idx + 1) + ' of 10';
+        document.getElementById('order-listen-' + idx).style.display = 'inline-flex';
+        fb.className = 'feedback-note ok';
+        fb.textContent = 'Correct! Great word order.';
+        state.order.solved.add(idx);
+        playSound('success');
+        updateProgress('order');
+      } else {
+        zone.classList.add('wrong');
+        state.order.errors++;
+        fb.className = 'feedback-note err';
+        fb.textContent = 'Not quite right yet. Click any word to move it back and try again.';
+        playSound('error');
+      }
+    }
+
+    // ---------- RENDER TAB 3: SPOT THE MISTAKE ----------
+    function renderSpot() {
+      state.spot.list = shuffle(spotData);
+      const container = document.getElementById('spot-container');
+      container.innerHTML = '';
+      state.spot.list.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'exercise-card';
+        card.id = 'spot-card-' + idx;
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="item-badge" id="spot-badge-${idx}">Sentence ${idx + 1} of 10</span>
+            <div class="card-actions">
+              <button type="button" class="mini-btn hint-btn" onclick="toggleHint('spot-hint-${idx}')">💡 Hint</button>
+              <button type="button" class="mini-btn listen-btn" id="spot-listen-${idx}" style="display:none;">🔊 Listen</button>
+            </div>
+          </div>
+          <div class="spot-sentence" id="spot-sent-${idx}"></div>
+          <div class="spot-fix-row" id="spot-fix-${idx}">
+            <span>Correction:</span>
+            <input type="text" class="gap-input" id="spot-input-${idx}" placeholder="Type correct verb" autocomplete="off" spellcheck="false" />
+            <button type="button" class="mini-btn" onclick="revealLetterSpot(${idx})">+1 Letter</button>
+          </div>
+          <div class="hint-box" id="spot-hint-${idx}">💡 ${item.hint}</div>
+        `;
+        container.appendChild(card);
+
+        document.getElementById('spot-listen-' + idx).onclick = () => speakText(item.full);
+        const sentDiv = document.getElementById('spot-sent-' + idx);
+        item.tokens.forEach((tok, tIdx) => {
+          const span = document.createElement('span');
+          span.className = 'spot-word';
+          span.textContent = tok;
+          span.id = 'spot-tok-' + idx + '-' + tIdx;
+          span.onclick = () => clickSpotWord(idx, tIdx, span);
+          sentDiv.appendChild(span);
+        });
+
+        const input = document.getElementById('spot-input-' + idx);
+        input.addEventListener('input', () => checkSpotFix(idx, false));
+        input.addEventListener('blur', () => checkSpotFix(idx, true));
+      });
+    }
+
+    function clickSpotWord(idx, tIdx, span) {
+      if (state.spot.solved.has(idx)) return;
+      const item = state.spot.list[idx];
+      if (tIdx === item.wrongIdx) {
+        span.classList.add('found-error');
+        const fixRow = document.getElementById('spot-fix-' + idx);
+        fixRow.classList.add('show');
+        document.getElementById('spot-input-' + idx).focus();
+        playSound('success');
+      } else {
+        span.classList.add('wrong-pick');
+        state.spot.errors++;
+        playSound('error');
+        setTimeout(() => span.classList.remove('wrong-pick'), 450);
+      }
+    }
+
+    function checkSpotFix(idx, onBlur) {
+      if (state.spot.solved.has(idx)) return;
+      const item = state.spot.list[idx];
+      const input = document.getElementById('spot-input-' + idx);
+      const val = input.value.trim().toLowerCase();
+      if (!val) { input.classList.remove('wrong'); return; }
+      if (val === item.correct.toLowerCase()) {
+        input.value = item.correct;
+        input.classList.remove('wrong');
+        input.classList.add('correct');
+        input.disabled = true;
+        const tok = document.getElementById('spot-tok-' + idx + '-' + item.wrongIdx);
+        tok.classList.remove('found-error');
+        tok.classList.add('fixed-word');
+        tok.textContent = item.correct;
+        document.getElementById('spot-card-' + idx).classList.add('solved');
+        const badge = document.getElementById('spot-badge-' + idx);
+        badge.classList.add('done');
+        badge.textContent = '✓ Sentence ' + (idx + 1) + ' of 10';
+        document.getElementById('spot-listen-' + idx).style.display = 'inline-flex';
+        state.spot.solved.add(idx);
+        playSound('success');
+        updateProgress('spot');
+      } else if (onBlur || val.length >= item.correct.length) {
+        input.classList.add('wrong');
+        if (onBlur) { state.spot.errors++; playSound('error'); }
+      }
+    }
+
+    function revealLetterSpot(idx) {
+      if (state.spot.solved.has(idx)) return;
+      const target = state.spot.list[idx].correct;
+      const input = document.getElementById('spot-input-' + idx);
+      const cur = input.value.trim().toLowerCase();
+      let nextLen = 1;
+      for (let i = 0; i < Math.min(cur.length, target.length); i++) {
+        if (cur[i] === target[i].toLowerCase()) nextLen = i + 2;
+        else break;
+      }
+      input.value = target.slice(0, Math.min(nextLen, target.length));
+      input.focus();
+      checkSpotFix(idx, false);
+    }
+
+    // ---------- RENDER TAB 4: DICTATION ----------
+    function renderDictation() {
+      state.dictation.list = shuffle(dictationData);
+      const container = document.getElementById('dictation-container');
+      container.innerHTML = '';
+      state.dictation.list.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'exercise-card';
+        card.id = 'dict-card-' + idx;
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="item-badge" id="dict-badge-${idx}">Sentence ${idx + 1} of 10</span>
+            <div class="card-actions">
+              <button type="button" class="mini-btn listen-btn" onclick="speakDictation(${idx})">🔊 Listen</button>
+              <button type="button" class="mini-btn hint-btn" onclick="toggleHint('dict-hint-${idx}')">💡 Hint</button>
+              <button type="button" class="mini-btn" onclick="revealLetterDict(${idx})">+1 Letter</button>
+            </div>
+          </div>
+          <input type="text" class="dictation-input" id="dict-input-${idx}" placeholder="Type what you hear..." autocomplete="off" spellcheck="false" />
+          <div class="hint-box" id="dict-hint-${idx}">💡 ${item.hint}</div>
+        `;
+        container.appendChild(card);
+
+        const input = document.getElementById('dict-input-' + idx);
+        input.addEventListener('input', () => checkDictation(idx, false));
+        input.addEventListener('blur', () => checkDictation(idx, true));
+      });
+    }
+
+    function speakDictation(idx) {
+      speakText(state.dictation.list[idx].text);
+    }
+
+    function checkDictation(idx, onBlur) {
+      if (state.dictation.solved.has(idx)) return;
+      const item = state.dictation.list[idx];
+      const input = document.getElementById('dict-input-' + idx);
+      const norm = normalizeText(input.value);
+      if (!norm) { input.classList.remove('wrong'); return; }
+      const accepted = [normalizeText(item.text)].concat(item.alt || []);
+      if (accepted.includes(norm)) {
+        input.value = item.text;
+        input.classList.remove('wrong');
+        input.classList.add('correct');
+        input.disabled = true;
+        document.getElementById('dict-card-' + idx).classList.add('solved');
+        const badge = document.getElementById('dict-badge-' + idx);
+        badge.classList.add('done');
+        badge.textContent = '✓ Sentence ' + (idx + 1) + ' of 10';
+        state.dictation.solved.add(idx);
+        playSound('success');
+        updateProgress('dictation');
+      } else if (onBlur) {
+        input.classList.add('wrong');
+        state.dictation.errors++;
+        playSound('error');
+      }
+    }
+
+    function revealLetterDict(idx) {
+      if (state.dictation.solved.has(idx)) return;
+      const target = state.dictation.list[idx].text;
+      const input = document.getElementById('dict-input-' + idx);
+      const cur = input.value;
+      let nextLen = 1;
+      for (let i = 0; i < Math.min(cur.length, target.length); i++) {
+        if (cur[i].toLowerCase() === target[i].toLowerCase()) nextLen = i + 2;
+        else break;
+      }
+      input.value = target.slice(0, Math.min(nextLen, target.length));
+      input.focus();
+      checkDictation(idx, false);
+    }
+
+    function toggleHint(id) {
+      document.getElementById(id).classList.toggle('show');
+    }
+
+    // ---------- INIT ----------
+    renderGaps();
+    renderOrder();
+    renderSpot();
+    renderDictation();
+  </script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncPastSimpleP2() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof state === "undefined") return;
+    const map = [
+      { key: "gaps", skill: "grammar", label: "Fill in the Gaps (B2+)" },
+      { key: "order", skill: "grammar", label: "Order the Sentence (B2+)" },
+      { key: "spot", skill: "grammar", label: "Spot the Mistake (B2)" },
+      { key: "dictation", skill: "listening", label: "Dictation Practice (A2–B1)" }
+    ];
+    map.forEach(item => {
+      const s = state[item.key];
+      if (s && s.solved && s.solved.size > 0 && s.list && s.list.length > 0) {
+        window.MMESync.saveSkill("past_simple_practice_2", item.skill, Math.round((s.solved.size / s.list.length) * 100), item.label);
+      }
+    });
+  }
+  document.addEventListener("input", () => setTimeout(syncPastSimpleP2, 200));
+  document.addEventListener("click", () => setTimeout(syncPastSimpleP2, 250));
+})();
+</script>
+
+</body>
+</html>
