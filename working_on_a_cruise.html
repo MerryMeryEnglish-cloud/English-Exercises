@@ -1955,5 +1955,35 @@
       loadVoices();
     });
   </script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncCruise() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof tfSolved !== "undefined" && typeof tfData !== "undefined" && tfData.length > 0 && tfSolved > 0) {
+      window.MMESync.saveSkill("working_on_a_cruise", "reading", Math.round((tfSolved / tfData.length) * 100), "True or False");
+    }
+    if (typeof ddSolved !== "undefined" && typeof ddData !== "undefined" && ddData.length > 0 && ddSolved > 0) {
+      window.MMESync.saveSkill("working_on_a_cruise", "grammar", Math.round((ddSolved / ddData.length) * 100), "There is / There are & Prepositions");
+    }
+    if (typeof matchSolved !== "undefined" && typeof matchingData !== "undefined" && matchingData.length > 0 && matchSolved > 0) {
+      window.MMESync.saveSkill("working_on_a_cruise", "vocabulary", Math.round((matchSolved / matchingData.length) * 100), "Word Matching");
+    }
+    if (typeof listenSolved !== "undefined" && typeof listeningData !== "undefined" && listeningData.length > 0 && listenSolved > 0) {
+      window.MMESync.saveSkill("working_on_a_cruise", "listening", Math.round((listenSolved / listeningData.length) * 100), "Simple Listening");
+    }
+    if (typeof wsFound !== "undefined" && typeof wsWords !== "undefined" && wsWords.length > 0 && wsFound.size > 0) {
+      window.MMESync.saveSkill("working_on_a_cruise", "vocabulary", Math.round((wsFound.size / wsWords.length) * 100), "Word Search");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncCruise, 200));
+  document.addEventListener("drop", () => setTimeout(syncCruise, 250));
+  document.addEventListener("click", () => setTimeout(syncCruise, 250));
+  document.addEventListener("mouseup", () => setTimeout(syncCruise, 250));
+})();
+</script>
+
 </body>
 </html>

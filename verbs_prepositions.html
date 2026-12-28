@@ -1458,6 +1458,28 @@
     resetAndShuffleAll();
   });
 </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncVerbsPreps() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof stats === "undefined") return;
+    if (stats.fib && stats.fib.correct > 0) {
+      window.MMESync.saveSkill("verbs_prepositions", "collocations", Math.round((stats.fib.correct / stats.fib.total) * 100), "Fill in the Blanks");
+    }
+    if (stats.mc && stats.mc.correct > 0) {
+      window.MMESync.saveSkill("verbs_prepositions", "collocations", Math.round((stats.mc.correct / stats.mc.total) * 100), "Multiple Choice Challenge");
+    }
+    if (stats.match && stats.match.correct > 0) {
+      window.MMESync.saveSkill("verbs_prepositions", "collocations", Math.round((stats.match.correct / stats.match.total) * 100), "Match the Definitions");
+    }
+  }
+  document.addEventListener("click", () => setTimeout(syncVerbsPreps, 250));
+  document.addEventListener("keydown", () => setTimeout(syncVerbsPreps, 250));
+})();
+</script>
+
 </body>
 </html>

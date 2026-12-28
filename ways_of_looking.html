@@ -1086,6 +1086,29 @@
       initMemoryGame();
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncWaysLooking() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof mcSolvedCount !== "undefined" && typeof mcQuestions !== "undefined" && mcQuestions.length > 0 && mcSolvedCount > 0) {
+      window.MMESync.saveSkill("ways_of_looking", "vocabulary", Math.round((mcSolvedCount / mcQuestions.length) * 100), "Multiple Choice Challenge");
+    }
+    const cwInputs = document.querySelectorAll(".cw-cell input");
+    if (cwInputs.length > 0) {
+      const ok = document.querySelectorAll(".cw-cell.correct-cell").length;
+      if (ok > 0) window.MMESync.saveSkill("ways_of_looking", "vocabulary", Math.round((ok / cwInputs.length) * 100), "Crossword Puzzle");
+    }
+    if (typeof matchedPairs !== "undefined" && typeof memorySourcePairs !== "undefined" && memorySourcePairs.length > 0 && matchedPairs > 0) {
+      window.MMESync.saveSkill("ways_of_looking", "vocabulary", Math.round((matchedPairs / memorySourcePairs.length) * 100), "Memory Match Game");
+    }
+  }
+  document.addEventListener("click", () => setTimeout(syncWaysLooking, 250));
+  document.addEventListener("input", () => setTimeout(syncWaysLooking, 200));
+})();
+</script>
+
 </body>
 </html>

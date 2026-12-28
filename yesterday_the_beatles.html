@@ -1680,6 +1680,24 @@
     renderComprehension();
     renderGaps();
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncYesterday() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof compSolved !== "undefined" && typeof comprehensionData !== "undefined" && comprehensionData.length > 0 && compSolved.size > 0) {
+      window.MMESync.saveSkill("yesterday_the_beatles", "reading", Math.round((compSolved.size / comprehensionData.length) * 100), "Comprehension");
+    }
+    if (typeof gapsSolved !== "undefined" && typeof gapsData !== "undefined" && gapsData.length > 0 && gapsSolved.size > 0) {
+      window.MMESync.saveSkill("yesterday_the_beatles", "grammar", Math.round((gapsSolved.size / gapsData.length) * 100), "Past Simple Gaps");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncYesterday, 200));
+  document.addEventListener("click", () => setTimeout(syncYesterday, 250));
+})();
+</script>
+
 </body>
 </html>

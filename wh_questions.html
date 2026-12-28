@@ -2118,6 +2118,31 @@
       resetListen(false);
     };
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncWhQuestions() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof ddSolved !== "undefined" && typeof ddQuestions !== "undefined" && ddQuestions.length > 0) {
+      const done = Object.keys(ddSolved).length;
+      if (done > 0) window.MMESync.saveSkill("wh_questions", "grammar", Math.round((done / ddQuestions.length) * 100), "Fill in the Gaps");
+    }
+    if (typeof ordState !== "undefined" && typeof ordQuestions !== "undefined" && ordQuestions.length > 0) {
+      const done = Object.values(ordState).filter(s => s && s.solved).length;
+      if (done > 0) window.MMESync.saveSkill("wh_questions", "grammar", Math.round((done / ordQuestions.length) * 100), "Order the Question");
+    }
+    if (typeof lsState !== "undefined" && typeof lsQuestions !== "undefined" && lsQuestions.length > 0) {
+      const done = Object.values(lsState).filter(s => s && s.solved).length;
+      if (done > 0) window.MMESync.saveSkill("wh_questions", "listening", Math.round((done / lsQuestions.length) * 100), "Listening Practice");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncWhQuestions, 200));
+  document.addEventListener("drop", () => setTimeout(syncWhQuestions, 250));
+  document.addEventListener("click", () => setTimeout(syncWhQuestions, 250));
+})();
+</script>
+
 </body>
 </html>

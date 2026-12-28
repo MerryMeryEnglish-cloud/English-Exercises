@@ -778,6 +778,29 @@
             renderChatStep();
         };
     </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncAcronyms() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof mcqState !== "undefined" && typeof mcqQuestions !== "undefined" && mcqQuestions.length > 0) {
+      const done = mcqQuestions.filter(q => mcqState[q.id] && mcqState[q.id].completed).length;
+      if (done > 0) window.MMESync.saveSkill("whatsapp_accronyms", "vocabulary", Math.round((done / mcqQuestions.length) * 100), "Activity 1: Meaning Quiz");
+    }
+    if (typeof fillState !== "undefined" && typeof fillQuestions !== "undefined" && fillQuestions.length > 0) {
+      const done = fillQuestions.filter(q => fillState[q.id] && fillState[q.id].completed).length;
+      if (done > 0) window.MMESync.saveSkill("whatsapp_accronyms", "vocabulary", Math.round((done / fillQuestions.length) * 100), "Activity 2: Context Fill");
+    }
+    if (typeof currentChatStep !== "undefined" && typeof chatScript !== "undefined" && chatScript.length > 0 && currentChatStep > 0) {
+      window.MMESync.saveSkill("whatsapp_accronyms", "reading", Math.round((currentChatStep / chatScript.length) * 100), "Activity 3: WhatsApp Chat Simulator");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncAcronyms, 200));
+  document.addEventListener("click", () => setTimeout(syncAcronyms, 250));
+})();
+</script>
+
 </body>
 </html>

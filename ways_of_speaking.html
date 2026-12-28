@@ -1664,6 +1664,32 @@
             initPart(4);
         };
     </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncWaysSpeaking() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof state === "undefined" || !state.parts) return;
+    const map = [
+      { key: 1, skill: "vocabulary", label: "Part 1: Soft & Nuanced Voices" },
+      { key: 2, skill: "vocabulary", label: "Part 2: Contextual Match" },
+      { key: 3, skill: "listening", label: "Part 3: Listen & Fill Gaps" },
+      { key: 4, skill: "vocabulary", label: "Part 4: Fill in the Blanks" }
+    ];
+    map.forEach(item => {
+      const p = state.parts[item.key];
+      if (p && p.solved > 0 && p.items && p.items.length > 0) {
+        window.MMESync.saveSkill("ways_of_speaking", item.skill, Math.round((p.solved / p.items.length) * 100), item.label);
+      }
+    });
+  }
+  document.addEventListener("change", () => setTimeout(syncWaysSpeaking, 200));
+  document.addEventListener("drop", () => setTimeout(syncWaysSpeaking, 250));
+  document.addEventListener("click", () => setTimeout(syncWaysSpeaking, 250));
+})();
+</script>
+
 </body>
 </html>

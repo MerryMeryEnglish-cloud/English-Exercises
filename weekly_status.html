@@ -1824,6 +1824,26 @@
       initDictation();
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncWeeklyStatus() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof compState !== "undefined" && compState.items && compState.items.length > 0) {
+      const done = Object.keys(compState.solved || {}).length;
+      if (done > 0) window.MMESync.saveSkill("weekly_status", "reading", Math.round((done / compState.items.length) * 100), "Comprehension");
+    }
+    if (typeof dictState !== "undefined" && dictState.items && dictState.items.length > 0) {
+      const done = Object.keys(dictState.solved || {}).length;
+      if (done > 0) window.MMESync.saveSkill("weekly_status", "listening", Math.round((done / dictState.items.length) * 100), "Dictation Practice");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncWeeklyStatus, 200));
+  document.addEventListener("click", () => setTimeout(syncWeeklyStatus, 250));
+})();
+</script>
+
 </body>
 </html>
