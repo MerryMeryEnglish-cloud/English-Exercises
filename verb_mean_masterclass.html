@@ -1076,6 +1076,30 @@
             updateScoreboard();
         };
     </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncVerbMean() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof state === "undefined" || !state.completedQuestions) return;
+    if (typeof mcqData !== "undefined" && mcqData.length > 0) {
+      const done = mcqData.filter(q => state.completedQuestions.has(q.id)).length;
+      if (done > 0) window.MMESync.saveSkill("verb_mean_masterclass", "grammar", Math.round((done / mcqData.length) * 100), "Activity 1: Context MCQ");
+    }
+    if (typeof matchingData !== "undefined" && matchingData.length > 0) {
+      const done = matchingData.filter(q => state.completedQuestions.has(q.id)).length;
+      if (done > 0) window.MMESync.saveSkill("verb_mean_masterclass", "vocabulary", Math.round((done / matchingData.length) * 100), "Activity 2: Matching");
+    }
+    if (typeof spotterData !== "undefined" && spotterData.length > 0) {
+      const done = spotterData.filter(q => state.completedQuestions.has(q.id)).length;
+      if (done > 0) window.MMESync.saveSkill("verb_mean_masterclass", "grammar", Math.round((done / spotterData.length) * 100), "Activity 3: Spot Mistake");
+    }
+  }
+  document.addEventListener("click", () => setTimeout(syncVerbMean, 250));
+})();
+</script>
+
 </body>
 </html>

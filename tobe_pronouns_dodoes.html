@@ -1407,6 +1407,28 @@ renderQuiz();
 renderDictation();
 renderSpeaking();
 </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncToBePronouns() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof dragStats !== "undefined" && typeof dragOrder !== "undefined" && dragOrder.length > 0 && dragStats.solved > 0) {
+      window.MMESync.saveSkill("tobe_pronouns_dodoes", "grammar", Math.round((dragStats.solved / dragOrder.length) * 100), "Drag & Drop");
+    }
+    if (typeof quizStats !== "undefined" && typeof quizOrder !== "undefined" && quizOrder.length > 0 && quizStats.solved > 0) {
+      window.MMESync.saveSkill("tobe_pronouns_dodoes", "grammar", Math.round((quizStats.solved / quizOrder.length) * 100), "Quick Quiz");
+    }
+    if (typeof dictStats !== "undefined" && typeof dictOrder !== "undefined" && dictOrder.length > 0 && dictStats.solved > 0) {
+      window.MMESync.saveSkill("tobe_pronouns_dodoes", "listening", Math.round((dictStats.solved / dictOrder.length) * 100), "Dictation");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncToBePronouns, 200));
+  document.addEventListener("drop", () => setTimeout(syncToBePronouns, 250));
+  document.addEventListener("click", () => setTimeout(syncToBePronouns, 250));
+})();
+</script>
+
 </body>
 </html>

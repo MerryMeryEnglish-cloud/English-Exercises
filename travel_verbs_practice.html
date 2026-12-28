@@ -1552,6 +1552,27 @@
       renderExercise3();
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncTravelVerbs() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof ex1Completed !== "undefined" && typeof ex1Data !== "undefined" && ex1Data.length > 0 && ex1Completed.size > 0) {
+      window.MMESync.saveSkill("travel_verbs_practice", "vocabulary", Math.round((ex1Completed.size / ex1Data.length) * 100), "Travel Verbs");
+    }
+    if (typeof ex2Completed !== "undefined" && typeof ex2Data !== "undefined" && ex2Data.length > 0 && ex2Completed.size > 0) {
+      window.MMESync.saveSkill("travel_verbs_practice", "vocabulary", Math.round((ex2Completed.size / ex2Data.length) * 100), "Uses of Get");
+    }
+    if (typeof ex3Completed !== "undefined" && typeof ex3Data !== "undefined" && ex3Data.length > 0 && ex3Completed.size > 0) {
+      window.MMESync.saveSkill("travel_verbs_practice", "grammar", Math.round((ex3Completed.size / ex3Data.length) * 100), "Sentence Formation");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncTravelVerbs, 200));
+  document.addEventListener("click", () => setTimeout(syncTravelVerbs, 250));
+})();
+</script>
+
 </body>
 </html>

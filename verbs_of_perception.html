@@ -967,6 +967,27 @@
       initCrossword();
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncPerception() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof quizItems !== "undefined" && quizItems.length > 0) {
+      const done = quizItems.filter(i => i.solved).length;
+      if (done > 0) window.MMESync.saveSkill("verbs_of_perception", "vocabulary", Math.round((done / quizItems.length) * 100), "Multiple Choice Challenge");
+    }
+    const cwCells = document.querySelectorAll(".crossword-cell[data-answer]");
+    if (cwCells.length > 0) {
+      const locked = Array.from(cwCells).filter(c => c.readOnly).length;
+      if (locked > 0) window.MMESync.saveSkill("verbs_of_perception", "vocabulary", Math.round((locked / cwCells.length) * 100), "Interactive Crossword");
+    }
+  }
+  document.addEventListener("input", () => setTimeout(syncPerception, 200));
+  document.addEventListener("click", () => setTimeout(syncPerception, 250));
+})();
+</script>
+
 </body>
 </html>

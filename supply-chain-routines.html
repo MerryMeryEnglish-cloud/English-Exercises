@@ -2219,6 +2219,26 @@
       initVocabulary(false);
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncSupplyChain() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof compState !== "undefined" && compState.solvedIds && compState.solvedIds.size > 0) {
+      const total = (compState.tfList ? compState.tfList.length : 4) + (compState.mcList ? compState.mcList.length : 7);
+      window.MMESync.saveSkill("supply-chain-routines", "reading", Math.round((compState.solvedIds.size / total) * 100), "Reading Comprehension");
+    }
+    if (typeof vocabState !== "undefined" && vocabState.matchedIds && vocabState.matchedIds.size > 0) {
+      const total = (vocabState.items && vocabState.items.length) ? vocabState.items.length : 6;
+      window.MMESync.saveSkill("supply-chain-routines", "vocabulary", Math.round((vocabState.matchedIds.size / total) * 100), "Vocabulary Studio");
+    }
+  }
+  document.addEventListener("click", () => setTimeout(syncSupplyChain, 250));
+  document.addEventListener("change", () => setTimeout(syncSupplyChain, 200));
+})();
+</script>
+
 </body>
 </html>

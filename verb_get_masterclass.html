@@ -1489,6 +1489,24 @@
       shuffleQuestions('ex3-questions');
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncVerbGet() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const ex1 = document.querySelectorAll("#ex1-questions .gap-input.correct").length;
+    if (ex1 > 0) window.MMESync.saveSkill("verb_get_masterclass", "grammar", Math.round((ex1 / 10) * 100), "Ex 1: Fill Gaps");
+    const ex2 = document.querySelectorAll('#ex2-questions .mc-option[data-selected="correct"]').length;
+    if (ex2 > 0) window.MMESync.saveSkill("verb_get_masterclass", "phrasal", Math.round((ex2 / 10) * 100), "Ex 2: Phrasal Verbs");
+    const ex3 = document.querySelectorAll('#ex3-questions .mc-option[data-selected="correct"]').length;
+    if (ex3 > 0) window.MMESync.saveSkill("verb_get_masterclass", "vocabulary", Math.round((ex3 / 10) * 100), "Ex 3: Identify Meaning");
+  }
+  document.addEventListener("input", () => setTimeout(syncVerbGet, 200));
+  document.addEventListener("click", () => setTimeout(syncVerbGet, 250));
+})();
+</script>
+
 </body>
 </html>

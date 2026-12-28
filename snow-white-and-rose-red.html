@@ -702,6 +702,25 @@
       initCompPractice();
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncSnowWhite() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof vocabAnswersState !== "undefined" && typeof currentVocabQuestions !== "undefined" && currentVocabQuestions.length > 0) {
+      const done = currentVocabQuestions.filter(q => vocabAnswersState[q.id] && vocabAnswersState[q.id].solved).length;
+      if (done > 0) window.MMESync.saveSkill("snow-white-and-rose-red", "vocabulary", Math.round((done / currentVocabQuestions.length) * 100), "Vocab Practice");
+    }
+    if (typeof compAnswersState !== "undefined" && typeof currentCompQuestions !== "undefined" && currentCompQuestions.length > 0) {
+      const done = currentCompQuestions.filter(q => compAnswersState[q.id] && compAnswersState[q.id].solved).length;
+      if (done > 0) window.MMESync.saveSkill("snow-white-and-rose-red", "reading", Math.round((done / currentCompQuestions.length) * 100), "Comprehension");
+    }
+  }
+  document.addEventListener("click", () => setTimeout(syncSnowWhite, 250));
+})();
+</script>
+
 </body>
 </html>

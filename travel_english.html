@@ -1096,6 +1096,22 @@
       renderExercises();
     });
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncTravelEnglish() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    if (typeof exercisesData !== "undefined" && typeof exerciseState !== "undefined" && exercisesData.length > 0) {
+      const done = exercisesData.filter(i => exerciseState[i.id] && exerciseState[i.id].solved).length;
+      if (done > 0) window.MMESync.saveSkill("travel_english", "grammar", Math.round((done / exercisesData.length) * 100), "Spot & Edit Exercise");
+    }
+  }
+  document.addEventListener("click", () => setTimeout(syncTravelEnglish, 250));
+  document.addEventListener("keydown", () => setTimeout(syncTravelEnglish, 250));
+})();
+</script>
+
 </body>
 </html>

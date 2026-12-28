@@ -1061,6 +1061,24 @@
       renderQuestions();
     })();
   </script>
-  <script type="module" src="firebase-sync.js"></script>
+
+<!-- Conexión automática con Firebase (Merry Mery English) -->
+<script type="module" src="firebase-sync.js"></script>
+<script>
+(function () {
+  function syncPhoneDrawer() {
+    if (!window.MMESync || typeof window.MMESync.saveSkill !== "function") return;
+    const badge = document.getElementById("badge-q");
+    if (badge) {
+      const m = badge.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+      if (m && parseInt(m[1], 10) > 0) {
+        window.MMESync.saveSkill("the_phone_in_the_drawer", "reading", Math.round((parseInt(m[1], 10) / parseInt(m[2], 10)) * 100), "Comprehension Questions");
+      }
+    }
+  }
+  document.addEventListener("click", () => setTimeout(syncPhoneDrawer, 250));
+})();
+</script>
+
 </body>
 </html>
