@@ -681,6 +681,42 @@
       transition: width 0.4s ease;
     }
 
+
+    .cefr-scale {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--slate-400);
+      letter-spacing: 0.02em;
+    }
+
+    .cefr-scale span.active-level {
+      color: var(--navy-900);
+    }
+
+    .skill-meta-sub {
+      margin-top: 5px;
+      font-size: 0.72rem;
+      color: var(--slate-600);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .level-pill {
+      display: inline-block;
+      background: var(--navy-900);
+      color: #5eead4;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
     .floating-progress {
       position: fixed;
       right: 24px;
@@ -1271,11 +1307,43 @@
         }).join("");
       }
 
+      const SKILL_TAG_MAP = {
+        grammar: "Grammar",
+        gerunds: "Gerunds & -ing",
+        vocabulary: "Vocabulary",
+        collocations: "Collocations",
+        phrasal: "Phrasal Verbs",
+        idioms: "Idioms",
+        listening: "Listening",
+        reading: "Reading",
+        writing: "Writing"
+      };
+
+      const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+
+      function getCefrLevel(pct) {
+        if (pct <= 0) return "A1";
+        if (pct < 20) return "A1";
+        if (pct < 36) return "A2";
+        if (pct < 54) return "B1";
+        if (pct < 72) return "B2";
+        if (pct < 88) return "C1";
+        return "C2";
+      }
+
       function renderProgress() {
         const allExercises = CATEGORIES.flatMap((c) => c.exercises);
         let completed = 0;
         const buckets = {};
-        SKILLS.forEach((s) => { buckets[s.id] = []; });
+        const skillTotals = {};
+
+        SKILLS.forEach((s) => {
+          buckets[s.id] = [];
+          const tagName = SKILL_TAG_MAP[s.id];
+          skillTotals[s.id] = allExercises.filter((ex) =>
+            ex.tags && ex.tags.includes(tagName)
+          ).length || 1;
+        });
 
         Object.entries(scores).forEach(([exId, data]) => {
           if (!data) return;
@@ -1302,17 +1370,39 @@
 
         gridEl.innerHTML = SKILLS.map((s) => {
           const arr = buckets[s.id];
-          const avg = arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
-          const labelRight = arr.length ? `${avg}%` : "No data";
+          const doneCount = arr.length;
+          const totalForSkill = skillTotals[s.id];
+          const avgScore = doneCount ? Math.round(arr.reduce((a, b) => a + b, 0) / doneCount) : 0;
+
+          // Progreso ponderado en la línea A1 -> C2 según ejercicios completados y su nota
+          const weightedSum = arr.reduce((sum, val) => sum + (val / 100), 0);
+          const progressPct = doneCount ? Math.min(100, Math.round((weightedSum / totalForSkill) * 100)) : 0;
+          const barWidth = doneCount ? Math.max(4, progressPct) : 0;
+
+          const currentLevel = getCefrLevel(progressPct);
+          const badgeHtml = doneCount
+            ? `<span class="level-pill">${currentLevel}</span>`
+            : `<span>No data</span>`;
+
+          const scaleHtml = CEFR_LEVELS.map((lvl) =>
+            `<span class="${doneCount && lvl === currentLevel ? 'active-level' : ''}">${lvl}</span>`
+          ).join("");
+
+          const subText = doneCount
+            ? `<span>${doneCount} / ${totalForSkill} exercises</span><span>Avg: ${avgScore}%</span>`
+            : `<span>0 / ${totalForSkill} exercises</span><span>A1 → C2</span>`;
+
           return `
             <div class="skill-row-card">
               <div class="skill-row-top">
                 <span>${s.label}</span>
-                <span>${labelRight}</span>
+                ${badgeHtml}
               </div>
               <div class="bar-bg">
-                <div class="bar-fill" style="width:${avg}%"></div>
+                <div class="bar-fill" style="width:${barWidth}%"></div>
               </div>
+              <div class="cefr-scale">${scaleHtml}</div>
+              <div class="skill-meta-sub">${subText}</div>
             </div>
           `;
         }).join("");
