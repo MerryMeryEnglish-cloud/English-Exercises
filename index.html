@@ -173,6 +173,29 @@
       transform: translateY(-2px);
     }
 
+    .btn-coach-top {
+      background: #fef3c7;
+      color: #091526;
+      border: 1.5px solid #f59e0b;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.22);
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .btn-coach-top:hover {
+      background: #f59e0b;
+      color: #091526;
+      transform: translateY(-2px);
+    }
+
     /* ================= MAIN CONTAINER ================= */
     .container {
       max-width: 1120px;
@@ -681,7 +704,6 @@
       transition: width 0.4s ease;
     }
 
-
     .cefr-scale {
       display: flex;
       justify-content: space-between;
@@ -952,6 +974,7 @@
       <div class="topbar-actions">
         <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="btn-dictionary-top">📖 Dictionary</a>
         <a href="#progress-panel" class="btn-progress-top">My Progress</a>
+        <a href="admin.html" id="btn-coach-panel" class="btn-coach-top">👩‍🏫 Panel Alumnos</a>
         <button type="button" id="btn-logout" class="btn-logout-top" title="Cerrar sesión">Salir</button>
       </div>
     </div>
@@ -966,7 +989,7 @@
       </div>
       <div class="hero-counters">
         <div class="counter-box">
-          <strong id="total-ex-stat">80</strong>
+          <strong id="total-ex-stat">77</strong>
           <span>Exercises</span>
         </div>
         <div class="counter-box">
@@ -1003,7 +1026,7 @@
               <div class="cat-card-sub">View the complete collection across every skill area</div>
             </div>
           </div>
-          <span class="cat-card-badge" id="badge-all">80 Activities</span>
+          <span class="cat-card-badge" id="badge-all">77 Activities</span>
         </button>
       </div>
 
@@ -1017,7 +1040,7 @@
               <div class="cat-card-sub">Tenses, pronouns, demonstratives & structures</div>
             </div>
           </div>
-          <span class="cat-card-badge" id="badge-grammar">35</span>
+          <span class="cat-card-badge" id="badge-grammar">33</span>
         </button>
 
         <button type="button" class="cat-card-btn" data-category="vocabulary">
@@ -1053,7 +1076,7 @@
               <div class="cat-card-sub">Music, lyrics & dictation practice</div>
             </div>
           </div>
-          <span class="cat-card-badge" id="badge-listening">7</span>
+          <span class="cat-card-badge" id="badge-listening">6</span>
         </button>
 
         <button type="button" class="cat-card-btn" data-category="real-life">
@@ -1085,7 +1108,7 @@
     <section id="progress-panel">
       <div class="progress-header">
         <h2>My Progress</h2>
-        <div class="progress-summary" id="progress-summary">Completed: 0 / 80</div>
+        <div class="progress-summary" id="progress-summary">Completed: 0 / 77</div>
       </div>
       <div class="skills-list-grid" id="skills-grid"></div>
     </section>
@@ -1118,7 +1141,6 @@
             { id: "modals", title: "Modals of Obligation & Advice", url: "modals.html", tags: ["Grammar", "Listening"] },
             { id: "object-pronouns-can-cant", title: "Object Pronouns & Modal Verb Can / Can't", url: "object_pronouns_and_can_cant.html", tags: ["Grammar", "Listening"] },
             { id: "possessive-adjectives-pronouns", title: "Possessive Adjectives & Subject Pronouns", url: "possessive_adjectives_subject_pronouns.html", tags: ["Grammar", "Listening"] },
-            { id: "present_perfect_a2plus", title: "Present Perfect (A2+)", url: "present_perfect_a2plus.html", tags: ["Grammar", "Listening"] },
             { id: "questions-present", title: "Questions, Present Simple & Present Continuous", url: "questions_present.html", tags: ["Grammar", "Vocabulary", "Listening"] },
             { id: "simple-present-do-does", title: "Simple Present: Do & Does", url: "simple_present_do-does.html", tags: ["Grammar", "Listening"] },
             { id: "to-be-pronouns-do-does", title: "To Be, Pronouns & Do / Does", url: "tobe_pronouns_dodoes.html", tags: ["Grammar", "Vocabulary", "Listening"] },
@@ -1128,7 +1150,6 @@
             { id: "reported-speech-quiz", title: "Reported Speech Quiz", url: "merry_mery_english_reported_speech_quiz.html", tags: ["Grammar"] },
             { id: "past-and-participle", title: "Past & Past Participle", url: "past_and_participle.html", tags: ["Grammar"] },
             { id: "past-simple-excercises", title: "Past Simple Practice", url: "past_simple_exercises.html", tags: ["Grammar"] },
-            { id: "past-simple-practice-3", title: "Past Simple Practice 3", url: "past_simple_practice_3.html", tags: ["Grammar"] },
             { id: "pastsimple-exercises", title: "Past Simple Exercises", url: "pastsimple_exercises.html", tags: ["Grammar"] },
             { id: "pastsimple-and-pastperfect", title: "Past Simple & Past Perfect", url: "pastsimpleandpastperfect.html", tags: ["Grammar"] },
             { id: "simplepast-and-presentperfect", title: "Simple Past & Present Perfect", url: "simplepastandpresentperfect.html", tags: ["Grammar"] },
@@ -1184,7 +1205,6 @@
           name: "Listening & Songs",
           exercises: [
             { id: "animals-maroon", title: "Animals - Maroon 5", url: "animals_maroon.html", tags: ["Listening", "Vocabulary"] },
-            { id: "have-you-ever-seen-the-rain-present-continuous", title: "Have You Ever Seen the Rain? – Creedence Clearwater Revival (Present Continuous, A2+)", url: "have_you_ever_seen_the_rain_present_continuous.html", tags: ["Listening", "Vocabulary", "Grammar"] },
             { id: "i-gonna-be", title: "I'm Gonna Be (500 Miles)", url: "I_gonna_be.html", tags: ["Listening", "Vocabulary"] },
             { id: "somebody-used-to-know", title: "Somebody That I Used to Know", url: "CancionSomebodyusedtoknow.html", tags: ["Listening", "Vocabulary"] },
             { id: "coldplay-paradise", title: "Paradise - Coldplay", url: "coldplay_paradise_exercise.html", tags: ["Listening", "Vocabulary"] },
@@ -1356,8 +1376,6 @@
         "demonstratives-possessives-object-pronouns": "A2",
         "english-practice-a2": "A2",
         "have-got": "A2",
-        "have-you-ever-seen-the-rain-present-continuous": "A2+",
-        "present_perfect_a2plus": "A2+",
         "questions-present": "A2",
         "comparatives-superlatives": "A2",
         "past-simple-excercises": "A2",
@@ -1374,7 +1392,6 @@
         "modals": "B1",
         "linking-words": "B1",
         "past-and-participle": "B1",
-        "past-simple-practice-3": "B1",
         "simplepast-and-presentperfect": "B1",
         "verb-get-masterclass": "B1",
         "verbs-prepositions": "B1",
@@ -1504,8 +1521,6 @@
             ? Math.round(arr.reduce((a, b) => a + b.score, 0) / doneCount)
             : 0;
 
-          // La barra y la insignia CEFR reflejan el nivel de los ejercicios realizados (ponderado por su nota).
-          // Si el ejercicio no indica nivel en el título, suma en el tramo básico A1–A2.
           const progressPct = doneCount
             ? Math.min(100, Math.round(
                 arr.reduce((sum, item) => sum + item.lvlPos * (0.4 + 0.6 * (item.score / 100)), 0) / doneCount
@@ -1573,6 +1588,7 @@
   <script>
     (function () {
       const SESSION_KEY = "mme_student_session_v1";
+      const ADMIN_EMAIL = "mdcarmesto@gmail.com";
       const gate = document.getElementById("login-gate");
       const form = document.getElementById("login-form");
       const nameInput = document.getElementById("student-name");
@@ -1580,6 +1596,7 @@
       const rememberCheck = document.getElementById("remember-me");
       const errorEl = document.getElementById("login-error");
       const logoutBtn = document.getElementById("btn-logout");
+      const coachBtn = document.getElementById("btn-coach-panel");
       const headerEl = document.querySelector("header.topbar");
       const mainEl = document.querySelector("main.container");
       const floatEl = document.querySelector(".floating-progress");
@@ -1605,6 +1622,10 @@
             heroPill.textContent = "Welcome back, " + session.name + " • Practice Hub";
           }
         }
+        if (coachBtn) {
+          const isAdmin = session && (session.email || "").toLowerCase().trim() === ADMIN_EMAIL;
+          coachBtn.style.display = isAdmin ? "inline-flex" : "none";
+        }
       }
 
       function showLogin() {
@@ -1612,6 +1633,7 @@
         if (headerEl) headerEl.classList.add("portal-locked");
         if (mainEl) mainEl.classList.add("portal-locked");
         if (floatEl) floatEl.classList.add("portal-locked");
+        if (coachBtn) coachBtn.style.display = "none";
       }
 
       const existing = getSavedSession();
@@ -1669,3 +1691,4 @@
   <script type="module" src="firebase-sync.js"></script>
 </body>
 </html>
+```[cite: 17]
