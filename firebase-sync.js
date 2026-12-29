@@ -1,4 +1,4 @@
-// firebase-sync.js - Merry Mery English (Progreso por solapa y habilidad)
+// firebase-sync.js - Merry Mery English (Progreso por solapa, habilidad y feedback)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getFirestore,
@@ -57,8 +57,8 @@ async function pullScoresFromCloud() {
   }
 }
 
-// Guarda una solapa o habilidad puntual (NO pisa las demás solapas)
-async function saveSkill(exerciseId, skillName, percent, tabName = "") {
+// Guarda una solapa o habilidad puntual + resultado/mensaje de felicitación opcional
+async function saveSkill(exerciseId, skillName, percent, tabName = "", feedback = "") {
   const skill = skillName.toLowerCase().trim();
   if (!exerciseId || !VALID_SKILLS.includes(skill)) {
     console.warn("[firebase-sync] exerciseId o skill inválido:", exerciseId, skillName);
@@ -75,10 +75,27 @@ async function saveSkill(exerciseId, skillName, percent, tabName = "") {
   if (!allScores[exerciseId]) allScores[exerciseId] = {};
   const prev = allScores[exerciseId][skill];
   allScores[exerciseId][skill] = typeof prev === "number" ? Math.max(prev, score) : score;
+
   if (tabName) {
     if (!allScores[exerciseId].tabs) allScores[exerciseId].tabs = {};
     allScores[exerciseId].tabs[tabName] = score;
   }
+
+  // Guarda el mensaje de felicitación / resultado real si viene desde el ejercicio
+  if (feedback) {
+    const fbText = typeof feedback === "string"
+      ? feedback.trim()
+      : (feedback.message || feedback.text || JSON.stringify(feedback));
+
+    if (fbText) {
+      allScores[exerciseId].lastFeedback = fbText;
+      if (tabName) {
+        if (!allScores[exerciseId].tabsFeedback) allScores[exerciseId].tabsFeedback = {};
+        allScores[exerciseId].tabsFeedback[tabName] = fbText;
+      }
+    }
+  }
+
   allScores[exerciseId].updatedAt = new Date().toISOString();
   localStorage.setItem(SCORES_KEY, JSON.stringify(allScores));
 
