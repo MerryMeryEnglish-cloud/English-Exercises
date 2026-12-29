@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Have You Ever Seen the Rain? – Present Continuous | Merry Mery English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B2E59;
+      --navy-dark: #072040;
+      --turquoise: #15B7B4;
+      --turquoise-dark: #0F9391;
+      --yellow: #FFC329;
+      --yellow-soft: #FFF6DC;
+      --ivory: #F8F6EF;
+      --sky: #D9EEF4;
+      --white: #FFFFFF;
+      --text: #1F2D3D;
+      --muted: #5B6B7D;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --error: #DC2626;
+      --error-bg: #FEE2E2;
+      --border: #E2E8F0;
+      --shadow: 0 8px 24px rgba(11, 46, 89, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--sky) 0%, var(--ivory) 320px, var(--ivory) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, .brand-title, .tab-btn {
+      font-family: 'Fredoka', system-ui, sans-serif;
+    }
+
+    .app-header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 24px;
+      box-shadow: 0 4px 16px rgba(11, 46, 89, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-block { display: flex; align-items: center; gap: 14px; }
+
+    .logo-img {
+      width: 54px; height: 54px; border-radius: 50%;
+      border: 3px solid var(--turquoise); background: var(--white);
+      object-fit: cover; flex-shrink: 0;
+    }
+
+    .logo-fallback {
+      width: 54px; height: 54px; border-radius: 50%;
+      border: 3px solid var(--turquoise); background: var(--yellow);
+      color: var(--navy); display: flex; align-items: center; justify-content: center;
+      font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.25rem; flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 1.45rem; font-weight: 700; letter-spacing: 0.3px; line-height: 1.15; }
+    .brand-subtitle { font-size: 0.88rem; color: var(--sky); font-weight: 600; }
+
+    .controls-block {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: flex-end; gap: 10px; margin-left: auto;
+    }
+
+    .voice-box {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px; padding: 6px 10px; font-size: 0.88rem; font-weight: 700;
+    }
+
+    .voice-box select {
+      background: var(--white); color: var(--navy); border: none;
+      border-radius: 8px; padding: 5px 8px; font-family: inherit;
+      font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+
+    .header-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.14); color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 12px;
+      padding: 8px 13px; font-family: inherit; font-size: 0.88rem;
+      font-weight: 700; text-decoration: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .header-btn:hover { background: var(--turquoise); border-color: var(--turquoise); transform: translateY(-1px); }
+
+    .tabs-wrapper { max-width: 1200px; margin: 22px auto 0; padding: 0 20px; }
+
+    .tabs-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; background: var(--white);
+      padding: 10px; border-radius: var(--radius); box-shadow: var(--shadow);
+      border: 2px solid var(--sky);
+    }
+
+    .tab-btn {
+      flex: 1 1 auto; min-width: 120px; border: 2px solid transparent;
+      background: var(--ivory); color: var(--navy); padding: 10px 14px;
+      border-radius: 12px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      transition: all 0.2s ease; display: inline-flex; align-items: center;
+      justify-content: center; gap: 6px;
+    }
+
+    .tab-btn:hover { background: var(--sky); }
+
+    .tab-btn.active {
+      background: var(--navy); color: var(--white); border-color: var(--turquoise);
+      box-shadow: 0 4px 12px rgba(11, 46, 89, 0.2);
+    }
+
+    .main-container { max-width: 1200px; margin: 20px auto 60px; padding: 0 20px; }
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card-surface {
+      background: var(--white); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 28px;
+      border: 1px solid rgba(11, 46, 89, 0.08);
+    }
+
+    .section-title { color: var(--navy); font-size: 1.75rem; margin-bottom: 6px; }
+    .section-subtitle { color: var(--muted); font-size: 1rem; margin-bottom: 18px; font-weight: 600; }
+
+    .info-banner {
+      background: var(--sky); border-left: 5px solid var(--turquoise);
+      border-radius: 12px; padding: 14px 18px; margin-bottom: 20px;
+      font-size: 0.96rem; color: var(--navy);
+    }
+
+    .audio-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      background: var(--ivory); border: 2px solid var(--sky);
+      border-radius: 14px; padding: 12px 16px; margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      background: var(--turquoise); color: var(--white); border: none;
+      border-radius: 10px; padding: 9px 18px; font-family: inherit;
+      font-weight: 700; font-size: 0.95rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:hover { background: var(--turquoise-dark); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: var(--white); color: var(--navy); border: 2px solid var(--navy);
+      border-radius: 10px; padding: 7px 16px; font-family: inherit;
+      font-weight: 700; font-size: 0.92rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;
+    }
+
+    .btn-secondary:hover { background: var(--navy); color: var(--white); }
+
+    .btn-yellow {
+      background: var(--yellow); color: var(--navy); border: none;
+      border-radius: 10px; padding: 9px 18px; font-family: inherit;
+      font-weight: 800; font-size: 0.95rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: filter 0.2s;
+    }
+
+    .btn-yellow:hover { filter: brightness(0.95); }
+
+    .status-pill {
+      font-size: 0.85rem; font-weight: 700; color: var(--navy);
+      background: var(--white); padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--border); margin-left: auto;
+    }
+
+    .lyrics-grid {
+      display: flex; flex-direction: column;
+      gap: 16px; margin: 0 auto 28px; max-width: 680px;
+    }
+
+    .stanza-card {
+      background: var(--ivory); border: 1px solid rgba(11, 46, 89, 0.1);
+      border-radius: 14px; padding: 20px; font-size: 1.08rem;
+      line-height: 1.9; color: var(--navy);
+    }
+
+    .stanza-label {
+      font-family: 'Fredoka', sans-serif; font-size: 0.8rem;
+      text-transform: uppercase; letter-spacing: 0.8px;
+      color: var(--turquoise-dark); margin-bottom: 8px; display: block;
+    }
+
+    .vocab-trigger {
+      background: var(--yellow-soft); border-bottom: 2px dashed var(--turquoise-dark);
+      color: var(--navy); font-weight: 700; padding: 1px 6px;
+      border-radius: 6px; cursor: pointer; transition: background 0.2s;
+    }
+
+    .vocab-trigger:hover { background: var(--yellow); }
+
+    .grammar-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px; margin-top: 24px;
+    }
+
+    .grammar-card {
+      background: var(--white); border: 2px solid var(--sky);
+      border-radius: 16px; padding: 20px; display: flex;
+      flex-direction: column; gap: 10px; transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .grammar-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .grammar-card-head { display: flex; align-items: center; justify-content: space-between; }
+
+    .num-badge {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--sky);
+      color: var(--navy); font-family: 'Fredoka', sans-serif; font-weight: 700;
+      font-size: 1rem; display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    .audio-circle-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: var(--turquoise); color: var(--white); font-size: 1rem;
+      cursor: pointer; display: inline-flex; align-items: center;
+      justify-content: center; transition: background 0.2s, transform 0.15s;
+    }
+
+    .audio-circle-btn:hover { background: var(--navy); transform: scale(1.06); }
+    .grammar-title { font-size: 1.15rem; color: var(--navy); font-weight: 700; }
+
+    .structure-pill {
+      display: inline-block; align-self: flex-start;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem; font-weight: 700; color: var(--turquoise-dark);
+      background: var(--sky); padding: 4px 10px; border-radius: 999px;
+    }
+
+    .grammar-example {
+      background: var(--ivory); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-style: italic;
+      color: var(--navy); font-size: 0.94rem; margin-top: auto;
+    }
+
+    .pos-pill {
+      display: inline-block; align-self: flex-start;
+      background: var(--yellow-soft); color: var(--navy);
+      border: 1px solid var(--yellow); border-radius: 999px;
+      padding: 2px 10px; font-size: 0.78rem; font-weight: 800; text-transform: lowercase;
+    }
+
+    .vocab-example {
+      background: var(--ivory); border-radius: 10px; padding: 10px 12px;
+      font-style: italic; font-size: 0.94rem; border: 1px solid var(--border);
+    }
+
+    .video-frame-wrap {
+      position: relative; width: 100%; padding-bottom: 56.25%;
+      border-radius: 16px; overflow: hidden; background: var(--navy-dark);
+      box-shadow: var(--shadow); margin-bottom: 16px;
+    }
+
+    .video-frame-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .yt-fallback { display: inline-flex; align-items: center; gap: 6px; color: var(--turquoise-dark); font-weight: 700; text-decoration: none; }
+    .yt-fallback:hover { text-decoration: underline; }
+
+    .word-bank {
+      position: sticky; top: 86px; z-index: 40; background: var(--white);
+      border: 2px solid var(--turquoise); border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 22px;
+      box-shadow: 0 8px 20px rgba(21, 183, 180, 0.14);
+    }
+
+    .word-bank-title {
+      font-family: 'Fredoka', sans-serif; font-size: 0.95rem; color: var(--navy);
+      margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .word-chip {
+      background: var(--sky); color: var(--navy); border: 2px solid var(--turquoise);
+      border-radius: 10px; padding: 7px 14px; font-weight: 800; font-size: 0.94rem;
+      cursor: grab; user-select: none; transition: transform 0.15s, background 0.15s, opacity 0.2s;
+    }
+
+    .word-chip:hover { background: var(--yellow); border-color: var(--navy); transform: translateY(-1px); }
+    .word-chip.used { text-decoration: line-through; opacity: 0.4; pointer-events: none; background: #E2E8F0; border-color: #CBD5E1; }
+
+    .exercise-list { display: flex; flex-direction: column; gap: 16px; }
+
+    .ex-card {
+      background: var(--ivory); border: 2px solid var(--border);
+      border-radius: 14px; padding: 18px 20px; transition: border-color 0.2s, background 0.2s;
+    }
+
+    .ex-card.solved { background: var(--success-bg); border-color: var(--success); }
+    .ex-card.wrong { border-color: var(--error); animation: shake 0.3s ease; }
+
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+    .ex-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+
+    .item-badge {
+      background: var(--navy); color: var(--white); font-size: 0.8rem;
+      font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    }
+
+    .ex-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .mini-btn {
+      background: var(--white); border: 1.5px solid var(--turquoise); color: var(--navy);
+      border-radius: 8px; padding: 5px 10px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; transition: all 0.15s;
+    }
+
+    .mini-btn:hover { background: var(--turquoise); color: var(--white); }
+    .mini-btn.listen-unlock { display: none; background: var(--success); border-color: var(--success); color: var(--white); }
+    .ex-card.solved .mini-btn.listen-unlock { display: inline-flex; align-items: center; gap: 4px; }
+
+    .ex-sentence { font-size: 1.08rem; color: var(--navy); font-weight: 600; line-height: 1.8; }
+
+    .blank-input {
+      display: inline-block; min-width: 145px; padding: 5px 10px;
+      border: 2px dashed var(--turquoise-dark); border-radius: 8px;
+      background: var(--white); color: var(--navy); font-family: inherit;
+      font-size: 1rem; font-weight: 700; text-align: center; margin: 0 4px;
+    }
+
+    .blank-input.drag-over { background: var(--yellow-soft); border-style: solid; border-color: var(--navy); }
+    .blank-input.correct { background: var(--success-bg); border: 2px solid var(--success); color: #166534; }
+    .blank-input.incorrect { background: var(--error-bg); border: 2px solid var(--error); color: #991B1B; }
+
+    .dictation-input {
+      width: 100%; padding: 11px 14px; border: 2px solid var(--border);
+      border-radius: 10px; font-family: inherit; font-size: 1rem; font-weight: 600;
+      color: var(--navy); background: var(--white); margin-top: 8px;
+    }
+
+    .dictation-input:focus { outline: none; border-color: var(--turquoise); }
+    .dictation-input.correct { border-color: var(--success); background: var(--success-bg); color: #166534; }
+    .dictation-input.incorrect { border-color: var(--error); background: var(--error-bg); }
+
+    .hint-box {
+      display: none; margin-top: 8px; background: var(--yellow-soft);
+      border-left: 4px solid var(--yellow); padding: 8px 12px;
+      border-radius: 8px; font-size: 0.9rem; color: var(--navy);
+    }
+
+    .hint-box.visible { display: block; }
+
+    .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+
+    .quiz-opt {
+      text-align: left; background: var(--white); border: 2px solid var(--border);
+      border-radius: 10px; padding: 10px 14px; font-family: inherit;
+      font-size: 0.96rem; font-weight: 600; color: var(--navy); cursor: pointer;
+    }
+
+    .quiz-opt:hover:not(:disabled) { border-color: var(--turquoise); background: var(--sky); }
+    .quiz-opt.correct { background: var(--success-bg); border-color: var(--success); color: #166534; }
+    .quiz-opt.wrong { background: var(--error-bg); border-color: var(--error); color: #991B1B; }
+
+    .feedback-note { display: none; margin-top: 10px; font-size: 0.92rem; font-weight: 700; color: #166534; }
+    .feedback-note.visible { display: block; }
+
+    .about-grid { display: grid; grid-template-columns: 320px 1fr; gap: 28px; align-items: start; }
+    @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; } }
+
+    .band-photo-card { background: var(--ivory); border: 2px solid var(--sky); border-radius: 16px; overflow: hidden; text-align: center; }
+    .band-photo-card img { width: 100%; height: auto; display: block; object-fit: cover; }
+    .band-photo-caption { padding: 12px 14px; font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+
+    .facts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 18px 0; }
+    .fact-box { background: var(--sky); border-radius: 12px; padding: 12px 14px; border-left: 4px solid var(--navy); }
+    .fact-label { font-size: 0.78rem; text-transform: uppercase; font-weight: 800; color: var(--turquoise-dark); letter-spacing: 0.5px; }
+    .fact-val { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-top: 2px; }
+
+    .about-article h3 { color: var(--navy); margin: 18px 0 6px; font-size: 1.25rem; }
+    .about-article p { margin-bottom: 10px; color: var(--text); font-size: 0.98rem; }
+
+    .panel-footer {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 2px solid var(--sky);
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(11, 46, 89, 0.62);
+      display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+
+    .modal-box {
+      background: var(--white); border-radius: 20px; max-width: 520px; width: 100%;
+      padding: 28px; box-shadow: 0 20px 50px rgba(11, 46, 89, 0.3);
+      border: 3px solid var(--turquoise); position: relative; text-align: left;
+    }
+
+    .modal-close {
+      position: absolute; top: 14px; right: 16px; background: var(--ivory);
+      border: none; width: 34px; height: 34px; border-radius: 50%;
+      font-size: 1.1rem; font-weight: 800; color: var(--navy); cursor: pointer;
+    }
+
+    .modal-title { color: var(--navy); font-size: 1.45rem; margin-bottom: 10px; }
+    #confetti-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1000; }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-block">
+      <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';" />
+      <div id="logoFallback" class="logo-fallback" style="display:none;">M</div>
+      <div>
+        <div class="brand-title">Merry Mery English</div>
+        <div class="brand-subtitle">Interactive Grammar &amp; Listening &bull; Present Continuous &bull; Creedence Clearwater Revival</div>
+      </div>
+    </div>
+    <div class="controls-block">
+      <div class="voice-box">
+        <label for="voiceSelect">🎙️ Voice:</label>
+        <select id="voiceSelect">
+          <option value="en-GB-female">British Female (UK)</option>
+          <option value="en-GB-male">British Male (UK)</option>
+          <option value="en-US-female" selected>American Female (US)</option>
+          <option value="en-US-male">American Male (US)</option>
+        </select>
+      </div>
+      <a class="header-btn" href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer">📖 Dictionary</a>
+      <button class="header-btn" type="button" onclick="openModal('helpModal')">❓ Help</button>
+      <a class="header-btn" href="index.html">🏠 Home</a>
+    </div>
+  </div>
+</header>
+
+<div class="tabs-wrapper">
+  <nav class="tabs-bar" role="tablist">
+    <button class="tab-btn active" type="button" data-tab="lyrics">🎵 Lyrics</button>
+    <button class="tab-btn" type="button" data-tab="listen">▶️ Song</button>
+    <button class="tab-btn" type="button" data-tab="karaoke">🎤 Karaoke</button>
+    <button class="tab-btn" type="button" data-tab="dragdrop">🧩 Song Drag &amp; Drop</button>
+    <button class="tab-btn" type="button" data-tab="dictation">✍️ Dictation</button>
+    <button class="tab-btn" type="button" data-tab="comprehension">🧠 Comprehension</button>
+    <button class="tab-btn" type="button" data-tab="about">🎸 About the Band</button>
+  </nav>
+</div>
+
+<main class="main-container">
+
+  <section id="tab-lyrics" class="tab-panel active">
+    <div class="card-surface">
+      <h1 class="section-title">Have You Ever Seen the Rain? – Lyrics</h1>
+      <p class="section-subtitle">Creedence Clearwater Revival &bull; Click any highlighted expression for its meaning and audio.</p>
+
+      <div class="info-banner">
+        <strong>How to use this tab:</strong> Read the complete lyrics below and click on the highlighted phrases to open an interactive vocabulary pop-up. Then review the <strong>Present Continuous</strong> grammar cards at the bottom before moving to the exercises.
+      </div>
+
+      <div class="audio-bar">
+        <button class="btn-primary" type="button" id="lyricsPlayBtn" onclick="toggleSpeech('lyrics')">Play</button>
+        <button class="btn-secondary" type="button" onclick="stopSpeech('lyrics')">Stop</button>
+        <span class="status-pill" id="lyricsStatus">Ready to play</span>
+      </div>
+
+      <div class="lyrics-grid">
+        <div class="stanza-card">
+          <span class="stanza-label">Verse 1</span>
+          Someone told me long ago<br>
+          There's a calm before the storm<br>
+          I know, <span class="vocab-trigger" onclick="openVocabPopup('coming')">it's been comin' for some time</span><br>
+          When it's over, so they say<br>
+          It'll rain a sunny day<br>
+          I know, <span class="vocab-trigger" onclick="openVocabPopup('shining')">shinin' down like water</span>
+        </div>
+
+        <div class="stanza-card">
+          <span class="stanza-label">Chorus</span>
+          I wanna know, have you ever seen the rain?<br>
+          I wanna know, have you ever seen the rain<br>
+          Comin' down on a sunny day?
+        </div>
+
+        <div class="stanza-card">
+          <span class="stanza-label">Verse 2</span>
+          Yesterday and days before<br>
+          Sun is cold and rain is hard<br>
+          I know, been that way for all my time<br>
+          <span class="vocab-trigger" onclick="openVocabPopup('forever')">Till forever on it goes</span><br>
+          <span class="vocab-trigger" onclick="openVocabPopup('circle')">Through the circle, fast and slow</span><br>
+          I know, it can't stop, I wonder
+        </div>
+
+        <div class="stanza-card">
+          <span class="stanza-label">Chorus</span>
+          I wanna know, have you ever seen the rain?<br>
+          I wanna know, have you ever seen the rain<br>
+          Comin' down on a sunny day?
+        </div>
+
+        <div class="stanza-card">
+          <span class="stanza-label">Outro</span>
+          Yeah<br>
+          I wanna know, have you ever seen the rain?<br>
+          I wanna know, have you ever seen the rain<br>
+          Comin' down on a sunny day?
+        </div>
+      </div>
+
+      <h2 class="section-title" style="font-size:1.45rem; margin-top:10px;">Present Continuous Grammar Guide</h2>
+      <p class="section-subtitle">Key structures used to describe actions happening now, around now, and spoken contractions.</p>
+
+      <div class="grammar-grid">
+        <div class="grammar-card">
+          <div class="grammar-card-head">
+            <span class="num-badge">1</span>
+            <button class="audio-circle-btn" type="button" onclick="speakText('Actions Happening Now. Subject plus am, is, or are plus verb with ing. We use the Present Continuous for actions in progress at the moment of speaking. Example: The rain is coming down on a sunny day.')">🔊</button>
+          </div>
+          <div class="grammar-title">Actions Happening Now</div>
+          <span class="structure-pill">am / is / are + verb-ing</span>
+          <p>Describes an action in progress right at this moment or happening around the present time.</p>
+          <div class="grammar-example">"The rain <strong>is coming down</strong> on a sunny day."</div>
+        </div>
+
+        <div class="grammar-card">
+          <div class="grammar-card-head">
+            <span class="num-badge">2</span>
+            <button class="audio-circle-btn" type="button" onclick="speakText('Dropping the Final G in Songs. In informal speech and rock lyrics, the ending i-n-g is often written and pronounced as in with an apostrophe. Example: comin means coming, and shinin means shining.')">🔊</button>
+          </div>
+          <div class="grammar-title">Informal "-in'" in Lyrics</div>
+          <span class="structure-pill">comin' = coming &bull; shinin' = shining</span>
+          <p>In songs and casual speech, writers often drop the final "g" and add an apostrophe to match natural rhythm.</p>
+          <div class="grammar-example">"I know, <strong>shinin' down</strong> like water."</div>
+        </div>
+
+        <div class="grammar-card">
+          <div class="grammar-card-head">
+            <span class="num-badge">3</span>
+            <button class="audio-circle-btn" type="button" onclick="speakText('Present Perfect Continuous. It has been plus verb with ing. Connects the past to the present to show something started earlier and continues now. Example: It has been coming for some time.')">🔊</button>
+          </div>
+          <div class="grammar-title">Present Perfect Continuous</div>
+          <span class="structure-pill">has / have + been + verb-ing</span>
+          <p>In "it's been comin' for some time", it describes a storm or conflict that began in the past and continues into the present.</p>
+          <div class="grammar-example">"<strong>It's been comin'</strong> for some time."</div>
+        </div>
+
+        <div class="grammar-card">
+          <div class="grammar-card-head">
+            <span class="num-badge">4</span>
+            <button class="audio-circle-btn" type="button" onclick="speakText('Spelling Rule: Drop Silent E. When a verb ends in a silent e, drop the e before adding ing. Example: come becomes coming, and shine becomes shining.')">🔊</button>
+          </div>
+          <div class="grammar-title">Spelling Rule: Drop Silent -e</div>
+          <span class="structure-pill">come → coming &bull; shine → shining</span>
+          <p>When a base verb ends in a single silent <em>-e</em>, remove it before adding <em>-ing</em>.</p>
+          <div class="grammar-example">"The sun is <strong>shining</strong> while the storm is <strong>coming</strong>."</div>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <span></span>
+        <button class="btn-primary" type="button" onclick="switchTab('listen')">Next: Song Video ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-listen" class="tab-panel">
+    <div class="card-surface">
+      <h2 class="section-title">Listen to the Song</h2>
+      <p class="section-subtitle">Have You Ever Seen the Rain? – Creedence Clearwater Revival</p>
+      <div class="video-frame-wrap">
+        <iframe src="https://www.youtube.com/embed/a11nBxc8kDQ" title="Have You Ever Seen the Rain? - Creedence Clearwater Revival" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p>
+        <a class="yt-fallback" href="https://www.youtube.com/watch?v=a11nBxc8kDQ&amp;list=RDa11nBxc8kDQ&amp;start_radio=1" target="_blank" rel="noopener noreferrer">Open directly on YouTube ↗</a>
+      </p>
+      <div class="panel-footer">
+        <button class="btn-secondary" type="button" onclick="switchTab('lyrics')">⬅ Back to Lyrics</button>
+        <button class="btn-primary" type="button" onclick="switchTab('karaoke')">Next: Karaoke ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-karaoke" class="tab-panel">
+    <div class="card-surface">
+      <h2 class="section-title">Sing Along – Karaoke</h2>
+      <p class="section-subtitle">Practice your pronunciation and rhythm using the karaoke version.</p>
+      <div class="video-frame-wrap">
+        <iframe src="https://www.youtube.com/embed/P9UUrX4lwPk" title="Have You Ever Seen the Rain? - Karaoke" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p>
+        <a class="yt-fallback" href="https://www.youtube.com/watch?v=P9UUrX4lwPk&amp;list=RDP9UUrX4lwPk&amp;start_radio=1" target="_blank" rel="noopener noreferrer">Open directly on YouTube ↗</a>
+      </p>
+      <div class="panel-footer">
+        <button class="btn-secondary" type="button" onclick="switchTab('listen')">⬅ Back to Song</button>
+        <button class="btn-primary" type="button" onclick="switchTab('dragdrop')">Next: Song Drag &amp; Drop ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-dragdrop" class="tab-panel">
+    <div class="card-surface">
+      <h2 class="section-title">Song Drag &amp; Drop – Present Continuous</h2>
+      <p class="section-subtitle">Drag the correct verb form from the Word Bank (or click a chip to fill the active blank). Checking is automatic!</p>
+
+      <div class="word-bank">
+        <div class="word-bank-title">
+          <span>📦 Sticky Word Bank</span>
+          <span id="ddProgress" style="color: var(--turquoise-dark);">0 / 6 completed</span>
+        </div>
+        <div class="chips-wrap" id="wordBankChips"></div>
+      </div>
+
+      <div class="exercise-list" id="dragDropList"></div>
+
+      <div class="panel-footer">
+        <button class="btn-yellow" type="button" onclick="initDragDrop()">🔄 Reset &amp; Shuffle</button>
+        <button class="btn-primary" type="button" onclick="switchTab('dictation')">Next: Dictation Practice ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-dictation" class="tab-panel">
+    <div class="card-surface">
+      <h2 class="section-title">Dictation Practice – Present Continuous</h2>
+      <p class="section-subtitle">Listen to each short sentence and type exactly what you hear. Use <strong>💡 Hint</strong> or <strong>+1 Letter</strong> whenever you need help.</p>
+
+      <div class="info-banner" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span>Sentences use the Present Continuous and vocabulary inspired by the song.</span>
+        <strong id="dictProgress">0 / 10 completed</strong>
+      </div>
+
+      <div class="exercise-list" id="dictationList"></div>
+
+      <div class="panel-footer">
+        <button class="btn-yellow" type="button" onclick="initDictation()">🔄 Reset &amp; Shuffle</button>
+        <button class="btn-primary" type="button" onclick="switchTab('comprehension')">Next: Comprehension ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-comprehension" class="tab-panel">
+    <div class="card-surface">
+      <h2 class="section-title">Song Comprehension Questions</h2>
+      <p class="section-subtitle">Five deeper questions about the lyrics and meaning of <em>Have You Ever Seen the Rain?</em></p>
+
+      <div class="info-banner" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span>Read each question carefully—some answers rely on metaphor and context rather than literal words.</span>
+        <strong id="quizProgress">0 / 5 completed</strong>
+      </div>
+
+      <div class="exercise-list" id="quizList"></div>
+
+      <div class="panel-footer">
+        <button class="btn-yellow" type="button" onclick="initQuiz()">🔄 Reset &amp; Shuffle</button>
+        <button class="btn-primary" type="button" onclick="switchTab('about')">Next: About the Band ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-about" class="tab-panel">
+    <div class="card-surface">
+      <h2 class="section-title">About the Band – Creedence Clearwater Revival</h2>
+      <p class="section-subtitle">Roots-rock legends, their biggest hits, the real story behind the song, and their connection to Argentina.</p>
+
+      <div class="audio-bar">
+        <button class="btn-primary" type="button" id="aboutPlayBtn" onclick="toggleSpeech('about')">Play</button>
+        <button class="btn-secondary" type="button" onclick="stopSpeech('about')">Stop</button>
+        <span class="status-pill" id="aboutStatus">Ready to play</span>
+      </div>
+
+      <div class="about-grid">
+        <div class="band-photo-card">
+          <img src="creedence.jpg" alt="Creedence Clearwater Revival band members" onerror="this.style.display='none'; document.getElementById('bandPhotoNote').innerHTML='Keep <strong>creedence.jpg</strong> in the same folder as this HTML file to display the band photo.';" />
+          <div class="band-photo-caption" id="bandPhotoNote">Creedence Clearwater Revival (John Fogerty, Tom Fogerty, Stu Cook, and Doug Clifford)</div>
+        </div>
+
+        <div class="about-article">
+          <p><strong>Creedence Clearwater Revival (CCR)</strong> was an iconic American rock band formed in El Cerrito, California, in 1967. Despite being from California, they became famous for their gritty, Southern-inspired "swamp rock" sound and released an astonishing string of classic hits between 1968 and 1972.</p>
+
+          <div class="facts-grid">
+            <div class="fact-box">
+              <div class="fact-label">Classic Hits</div>
+              <div class="fact-val">Fortunate Son, Proud Mary, Bad Moon Rising, Down on the Corner</div>
+            </div>
+            <div class="fact-box">
+              <div class="fact-label">Song Release</div>
+              <div class="fact-val">December 1970 (<em>Pendulum</em>) / Single in 1971</div>
+            </div>
+            <div class="fact-box">
+              <div class="fact-label">Main Songwriter</div>
+              <div class="fact-val">John Fogerty (Lead vocals &amp; guitar)</div>
+            </div>
+            <div class="fact-box">
+              <div class="fact-label">Argentina Visits</div>
+              <div class="fact-val">Revisited toured regularly (~every 2 years) until 2019–2020</div>
+            </div>
+          </div>
+
+          <h3>The Song &amp; The Controversy: Vietnam War vs. Band Breakup</h3>
+          <p>When <em>"Have You Ever Seen the Rain?"</em> came out at the end of 1970, the Vietnam War was raging. Many listeners and soldiers immediately assumed the "rain coming down on a sunny day" was a protest metaphor for bombs and napalm falling from clear skies in Vietnam.</p>
+          <p>However, John Fogerty later clarified in a famous 1993 <em>Rolling Stone</em> interview that the song was actually about the <strong>painful breakup of Creedence Clearwater Revival</strong>. At the height of their fame ("a sunny day"), the band members were bitter and fighting over creative control. His brother, Tom Fogerty, was preparing to leave the group—so "the rain" represented the sadness and collapse happening right when everything should have been bright.</p>
+
+          <h3>Have They Ever Played in Argentina?</h3>
+          <p>The original Creedence Clearwater Revival never visited Argentina before breaking up in 1972. However, the spin-off band <strong>Creedence Clearwater Revisited</strong>—formed by original members Stu Cook (bass) and Doug Clifford (drums)—visited Argentina numerous times over more than two decades (roughly every two years, playing iconic venues like Estadio Luna Park), before announcing their farewell tour ("Final Revival Tour") scheduled for March 2020.</p>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <button class="btn-secondary" type="button" onclick="switchTab('comprehension')">⬅ Back to Comprehension</button>
+        <button class="btn-primary" type="button" onclick="switchTab('lyrics')">↺ Back to Lyrics</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal-backdrop" id="vocabModal" onclick="if(event.target===this) closeModal('vocabModal')">
+  <div class="modal-box">
+    <button class="modal-close" type="button" onclick="closeModal('vocabModal')">✕</button>
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px;">
+      <h3 class="modal-title" id="vocabModalTerm" style="margin:0;">Phrase</h3>
+      <button class="audio-circle-btn" type="button" id="vocabModalSpeakBtn" title="Listen">🔊</button>
+    </div>
+    <span class="pos-pill" id="vocabModalPos" style="margin-bottom:12px;">expression</span>
+    <p id="vocabModalDef" style="margin-bottom:12px; color:var(--text);"></p>
+    <div class="vocab-example" id="vocabModalExample"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="helpModal" onclick="if(event.target===this) closeModal('helpModal')">
+  <div class="modal-box">
+    <button class="modal-close" type="button" onclick="closeModal('helpModal')">✕</button>
+    <h3 class="modal-title">How to Use This Interactive Lesson</h3>
+    <ul style="padding-left:20px; display:flex; flex-direction:column; gap:8px; color:var(--text); font-size:0.95rem;">
+      <li><strong>Voice Selector:</strong> Choose UK or US (Female/Male) in the top bar. It controls every audio button on the page.</li>
+      <li><strong>Lyrics Tab:</strong> Click the yellow highlighted expressions to open a pop-up with meaning, example, and audio.</li>
+      <li><strong>Song Drag &amp; Drop:</strong> Drag chips from the Sticky Word Bank into the blanks, or click a chip to fill the active blank. Checking is automatic! Audio unlocks once each sentence is correct.</li>
+      <li><strong>Dictation Practice:</strong> Listen carefully and type the full sentence. Use <em>Hint</em> for a clue or <em>+1 Letter</em> to reveal the next character.</li>
+      <li><strong>Comprehension:</strong> Select the best answer to check your understanding immediately.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="congratsModal" onclick="if(event.target===this) closeModal('congratsModal')">
+  <div class="modal-box" style="text-align:center;">
+    <button class="modal-close" type="button" onclick="closeModal('congratsModal')">✕</button>
+    <div style="font-size:3rem; margin-bottom:8px;">🎉</div>
+    <h3 class="modal-title" id="congratsTitle">Congratulations!</h3>
+    <p id="congratsText" style="font-size:1.05rem; margin-bottom:18px; color:var(--text);"></p>
+    <button class="btn-primary" type="button" onclick="closeModal('congratsModal')">Awesome, keep going!</button>
+  </div>
+</div>
+
+<script>
+  let speechVoicePref = 'en-US-female';
+  let activeSpeechKey = null;
+
+  document.getElementById('voiceSelect').addEventListener('change', (e) => {
+    speechVoicePref = e.target.value;
+    window.speechSynthesis.cancel();
+    resetAudioStatuses();
+  });
+
+  function pickVoice() {
+    const voices = window.speechSynthesis.getVoices();
+    const isUK = speechVoicePref.startsWith('en-GB');
+    const wantMale = speechVoicePref.endsWith('male') && !speechVoicePref.endsWith('female');
+    const langPrefix = isUK ? 'en-GB' : 'en-US';
+    let match = voices.find(v => v.lang.startsWith(langPrefix) && (wantMale ? /male|david|daniel|george|james|mark/i.test(v.name) : /female|samantha|victoria|kate|serena|zira|hazel/i.test(v.name)));
+    if (!match) match = voices.find(v => v.lang.startsWith(langPrefix));
+    if (!match) match = voices.find(v => v.lang.startsWith('en'));
+    return match || null;
+  }
+
+  function speakText(text) {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    const v = pickVoice();
+    if (v) utter.voice = v;
+    utter.lang = speechVoicePref.startsWith('en-GB') ? 'en-GB' : 'en-US';
+    utter.pitch = speechVoicePref.endsWith('male') && !speechVoicePref.endsWith('female') ? 0.85 : 1.05;
+    utter.rate = 0.96;
+    window.speechSynthesis.speak(utter);
+  }
+
+  const longTexts = {
+    lyrics: "Someone told me long ago. There's a calm before the storm. I know, it's been coming for some time. When it's over, so they say. It'll rain a sunny day. I know, shining down like water. I wanna know, have you ever seen the rain? I wanna know, have you ever seen the rain coming down on a sunny day? Yesterday and days before. Sun is cold and rain is hard. I know, been that way for all my time. Till forever on it goes. Through the circle, fast and slow. I know, it can't stop, I wonder. I wanna know, have you ever seen the rain? I wanna know, have you ever seen the rain coming down on a sunny day? Yeah. I wanna know, have you ever seen the rain? I wanna know, have you ever seen the rain coming down on a sunny day?",
+    about: "Creedence Clearwater Revival was an iconic American rock band formed in California in 1967. They became famous for hits like Fortunate Son, Proud Mary, Bad Moon Rising, and Down on the Corner. When Have You Ever Seen the Rain came out in late 1970, many listeners thought it was about the Vietnam War. However, songwriter John Fogerty explained that it was really about the painful breakup of the band right at the height of their fame. The original band never toured Argentina, but Creedence Clearwater Revisited, led by original members Stu Cook and Doug Clifford, visited Argentina many times over the years."
+  };
+
+  function resetAudioStatuses() {
+    ['lyrics', 'about'].forEach(k => {
+      const btn = document.getElementById(k + 'PlayBtn');
+      const st = document.getElementById(k + 'Status');
+      if (btn) btn.textContent = 'Play';
+      if (st) st.textContent = 'Ready to play';
+    });
+    activeSpeechKey = null;
+  }
+
+  function toggleSpeech(key) {
+    const btn = document.getElementById(key + 'PlayBtn');
+    const st = document.getElementById(key + 'Status');
+    if (activeSpeechKey === key && window.speechSynthesis.speaking) {
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        btn.textContent = 'Pause';
+        st.textContent = 'Playing aloud...';
+      } else {
+        window.speechSynthesis.pause();
+        btn.textContent = 'Resume';
+        st.textContent = 'Paused';
+      }
+      return;
+    }
+    window.speechSynthesis.cancel();
+    resetAudioStatuses();
+    activeSpeechKey = key;
+    const utter = new SpeechSynthesisUtterance(longTexts[key]);
+    const v = pickVoice();
+    if (v) utter.voice = v;
+    utter.lang = speechVoicePref.startsWith('en-GB') ? 'en-GB' : 'en-US';
+    utter.pitch = speechVoicePref.endsWith('male') && !speechVoicePref.endsWith('female') ? 0.85 : 1.05;
+    utter.rate = 0.94;
+    utter.onend = () => resetAudioStatuses();
+    btn.textContent = 'Pause';
+    st.textContent = 'Playing aloud...';
+    window.speechSynthesis.speak(utter);
+  }
+
+  function stopSpeech(key) {
+    window.speechSynthesis.cancel();
+    resetAudioStatuses();
+  }
+
+  function playSound(type) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      if (type === 'success') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+      } else {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(160, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.09, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.2);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.2);
+      }
+    } catch (e) {}
+  }
+
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colors = ['#0B2E59', '#15B7B4', '#FFC329', '#16A34A', '#FF6B6B'];
+    const particles = Array.from({ length: 120 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * -canvas.height,
+      w: 8 + Math.random() * 6,
+      h: 8 + Math.random() * 6,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      vy: 3 + Math.random() * 4,
+      vx: -2 + Math.random() * 4,
+      rot: Math.random() * 360
+    }));
+    let frames = 0;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.y += p.vy;
+        p.x += p.vx;
+        p.rot += 5;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      frames++;
+      if (frames < 130) requestAnimationFrame(draw);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    draw();
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function showCongrats(title, solved, errors) {
+    const pct = Math.max(0, Math.round((solved / (solved + errors)) * 100));
+    const msg = errors === 0
+      ? `100% Flawless First Try! You completed all ${solved} items with zero mistakes.`
+      : `You completed all ${solved} items with ${pct}% accuracy (${errors} correction${errors === 1 ? '' : 's'} needed). Great job!`;
+    document.getElementById('congratsTitle').textContent = title;
+    document.getElementById('congratsText').textContent = msg;
+    openModal('congratsModal');
+    launchConfetti();
+  }
+
+  const vocabData = {
+    shining: {
+      term: "shinin' down like water",
+      pos: "poetic image / present participle",
+      def: "Falling brightly and smoothly, combining sunlight and rain at the same time—a metaphor for bittersweet beauty or sadness during good times.",
+      example: "The golden drops were shinin' down like water across the garden."
+    },
+    coming: {
+      term: "it's been comin' for some time",
+      pos: "present perfect continuous",
+      def: "Something (like a storm, change, or problem) has been approaching or building up gradually for a while before finally arriving.",
+      example: "Everyone saw the conflict growing; it's been comin' for some time."
+    },
+    forever: {
+      term: "Till forever on it goes",
+      pos: "poetic expression",
+      def: "Until the end of time, continuing without stopping. It emphasizes a cycle that seems endless.",
+      example: "Seasons change, and till forever on it goes."
+    },
+    circle: {
+      term: "Through the circle, fast and slow",
+      pos: "metaphor / phrase",
+      def: "Moving through life's repeated cycle of ups and downs—sometimes rushing quickly, sometimes dragging slowly.",
+      example: "We keep moving through the circle, fast and slow, learning along the way."
+    }
+  };
+
+  function openVocabPopup(key) {
+    const item = vocabData[key];
+    document.getElementById('vocabModalTerm').textContent = item.term;
+    document.getElementById('vocabModalPos').textContent = item.pos;
+    document.getElementById('vocabModalDef').textContent = item.def;
+    document.getElementById('vocabModalExample').textContent = '"' + item.example + '"';
+    document.getElementById('vocabModalSpeakBtn').onclick = () => speakText(item.term + '. ' + item.example);
+    openModal('vocabModal');
+  }
+
+  const ddItems = [
+    { before: "I know, it's been ", answer: "comin'", after: " for some time.", hint: "Informal song contraction of 'coming' (with apostrophe).", full: "I know, it's been comin' for some time." },
+    { before: "I know, ", answer: "shinin'", after: " down like water.", hint: "Informal song contraction of 'shining' (with apostrophe).", full: "I know, shinin' down like water." },
+    { before: "Have you ever seen the rain ", answer: "comin'", after: " down on a sunny day?", hint: "Same -in' contraction meaning 'moving down toward us'.", full: "Have you ever seen the rain comin' down on a sunny day?" },
+    { before: "Right now, the dark clouds are ", answer: "forming", after: " over the quiet town.", hint: "Present Continuous of 'form' (standard spelling with -ing).", full: "Right now, the dark clouds are forming over the quiet town." },
+    { before: "Listen! The musicians are ", answer: "playing", after: " that classic guitar riff again.", hint: "Present Continuous of 'play'.", full: "Listen! The musicians are playing that classic guitar riff again." },
+    { before: "The sun is ", answer: "shining", after: ", even though the rain is falling.", hint: "Standard Present Continuous of 'shine' (drop silent -e, add -ing).", full: "The sun is shining, even though the rain is falling." }
+  ];
+
+  let ddSolved = 0;
+  let ddErrors = 0;
+  let activeInput = null;
+  let draggedChip = null;
+
+  function shuffle(arr) {
+    return arr.map(v => ({ v, r: Math.random() })).sort((a, b) => a.r - b.r).map(x => x.v);
+  }
+
+  function initDragDrop() {
+    ddSolved = 0;
+    ddErrors = 0;
+    activeInput = null;
+    document.getElementById('ddProgress').textContent = '0 / ' + ddItems.length + ' completed';
+    const chipsWrap = document.getElementById('wordBankChips');
+    chipsWrap.innerHTML = '';
+    const words = shuffle(ddItems.map((item, idx) => ({ word: item.answer, id: idx })));
+    words.forEach((wObj, i) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'word-chip';
+      chip.textContent = wObj.word;
+      chip.draggable = true;
+      chip.dataset.chipId = 'chip-' + i;
+      chip.addEventListener('dragstart', () => { draggedChip = chip; });
+      chip.addEventListener('click', () => {
+        const target = activeInput && !activeInput.disabled ? activeInput : document.querySelector('.blank-input:not(:disabled)');
+        if (!target) return;
+        target.value = chip.textContent;
+        checkBlank(target, chip);
+      });
+      chipsWrap.appendChild(chip);
+    });
+
+    const list = document.getElementById('dragDropList');
+    list.innerHTML = '';
+    ddItems.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'ex-card';
+      card.id = 'dd-card-' + idx;
+      card.innerHTML = `
+        <div class="ex-head">
+          <span class="item-badge">Sentence ${idx + 1} of ${ddItems.length}</span>
+          <div class="ex-actions">
+            <button class="mini-btn" type="button" onclick="toggleHint('dd-hint-${idx}')">💡 Hint</button>
+            <button class="mini-btn listen-unlock" type="button" onclick="speakText(ddItems[${idx}].full)">🔊 Listen</button>
+          </div>
+        </div>
+        <div class="ex-sentence">
+          ${item.before}
+          <input type="text" class="blank-input" data-idx="${idx}" data-answer="${item.answer}" autocomplete="off" placeholder="drop here" />
+          ${item.after}
+        </div>
+        <div class="hint-box" id="dd-hint-${idx}">${item.hint}</div>
+      `;
+      list.appendChild(card);
+    });
+
+    document.querySelectorAll('.blank-input').forEach(input => {
+      input.addEventListener('focus', () => { activeInput = input; });
+      input.addEventListener('dragover', e => { e.preventDefault(); input.classList.add('drag-over'); });
+      input.addEventListener('dragleave', () => input.classList.remove('drag-over'));
+      input.addEventListener('drop', e => {
+        e.preventDefault();
+        input.classList.remove('drag-over');
+        if (draggedChip && !draggedChip.classList.contains('used')) {
+          input.value = draggedChip.textContent;
+          checkBlank(input, draggedChip);
+        }
+      });
+      input.addEventListener('input', () => {
+        if (input.value.trim().toLowerCase() === input.dataset.answer.toLowerCase()) {
+          const chip = Array.from(document.querySelectorAll('.word-chip:not(.used)')).find(c => c.textContent.toLowerCase() === input.dataset.answer.toLowerCase());
+          checkBlank(input, chip || null);
+        }
+      });
+      input.addEventListener('blur', () => {
+        if (input.value.trim() !== '' && !input.disabled) {
+          checkBlank(input, null);
+        }
+      });
+    });
+  }
+
+  function checkBlank(input, chip) {
+    const idx = Number(input.dataset.idx);
+    const card = document.getElementById('dd-card-' + idx);
+    const expected = input.dataset.answer.trim().toLowerCase();
+    const actual = input.value.trim().toLowerCase();
+    if (actual === expected) {
+      input.classList.remove('incorrect');
+      input.classList.add('correct');
+      input.disabled = true;
+      card.classList.remove('wrong');
+      card.classList.add('solved');
+      if (chip) chip.classList.add('used');
+      else {
+        const matchChip = Array.from(document.querySelectorAll('.word-chip:not(.used)')).find(c => c.textContent.toLowerCase() === expected);
+        if (matchChip) matchChip.classList.add('used');
+      }
+      ddSolved++;
+      playSound('success');
+      document.getElementById('ddProgress').textContent = ddSolved + ' / ' + ddItems.length + ' completed';
+      if (ddSolved === ddItems.length) {
+        setTimeout(() => showCongrats('Song Drag & Drop Complete!', ddSolved, ddErrors), 350);
+      }
+    } else {
+      ddErrors++;
+      input.classList.add('incorrect');
+      card.classList.add('wrong');
+      playSound('error');
+      setTimeout(() => card.classList.remove('wrong'), 350);
+    }
+  }
+
+  function toggleHint(id) { document.getElementById(id).classList.toggle('visible'); }
+
+  const dictItems = [
+    { text: "The rain is falling on the warm street.", hint: "Starts with 'The rain is...' + -ing verb for drop/come down." },
+    { text: "A bright storm is coming very soon.", hint: "Uses 'is coming' to describe an approaching event." },
+    { text: "The sun is shining behind those gray clouds.", hint: "Drop the silent -e from 'shine' before adding -ing." },
+    { text: "They are singing the chorus together.", hint: "Plural subject 'They are...' + verb-ing." },
+    { text: "He is playing an old acoustic guitar.", hint: "Singular subject 'He is...' + verb-ing." },
+    { text: "People are wondering about the real meaning.", hint: "Uses 'wonder' in the Present Continuous." },
+    { text: "She is listening to classic rock music.", hint: "Subject 'She is...' + 'listening to'." },
+    { text: "The band members are arguing in the studio.", hint: "Drop the silent -e from 'argue' before adding -ing." },
+    { text: "We are learning English with a great song.", hint: "Subject 'We are...' + 'learning'." },
+    { text: "Time is moving fast through the circle.", hint: "Drop the silent -e from 'move' before adding -ing." }
+  ];
+
+  let dictSolved = 0;
+  let dictErrors = 0;
+
+  function normalizeText(s) {
+    return s.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function initDictation() {
+    dictSolved = 0;
+    dictErrors = 0;
+    document.getElementById('dictProgress').textContent = '0 / ' + dictItems.length + ' completed';
+    const list = document.getElementById('dictationList');
+    list.innerHTML = '';
+    dictItems.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'ex-card';
+      card.id = 'dict-card-' + idx;
+      card.innerHTML = `
+        <div class="ex-head">
+          <span class="item-badge">Sentence ${idx + 1} of ${dictItems.length}</span>
+          <div class="ex-actions">
+            <button class="mini-btn" type="button" onclick="speakText(dictItems[${idx}].text)">🔊 Listen</button>
+            <button class="mini-btn" type="button" onclick="toggleHint('dict-hint-${idx}')">💡 Hint</button>
+            <button class="mini-btn" type="button" onclick="revealNextLetter(${idx})">+1 Letter</button>
+          </div>
+        </div>
+        <input type="text" class="dictation-input" id="dict-input-${idx}" placeholder="Type what you hear..." autocomplete="off" />
+        <div class="hint-box" id="dict-hint-${idx}">${item.hint}</div>
+      `;
+      list.appendChild(card);
+      const input = card.querySelector('.dictation-input');
+      input.addEventListener('input', () => checkDictation(idx, false));
+      input.addEventListener('blur', () => checkDictation(idx, true));
+    });
+  }
+
+  function revealNextLetter(idx) {
+    const input = document.getElementById('dict-input-' + idx);
+    if (input.disabled) return;
+    const target = dictItems[idx].text;
+    const curLen = input.value.length;
+    if (curLen < target.length) {
+      input.value = target.slice(0, curLen + 1);
+      checkDictation(idx, false);
+    }
+  }
+
+  function checkDictation(idx, isBlur) {
+    const input = document.getElementById('dict-input-' + idx);
+    const card = document.getElementById('dict-card-' + idx);
+    if (input.disabled || input.value.trim() === '') return;
+    if (normalizeText(input.value) === normalizeText(dictItems[idx].text)) {
+      input.value = dictItems[idx].text;
+      input.classList.remove('incorrect');
+      input.classList.add('correct');
+      input.disabled = true;
+      card.classList.remove('wrong');
+      card.classList.add('solved');
+      dictSolved++;
+      playSound('success');
+      document.getElementById('dictProgress').textContent = dictSolved + ' / ' + dictItems.length + ' completed';
+      if (dictSolved === dictItems.length) {
+        setTimeout(() => showCongrats('Dictation Practice Complete!', dictSolved, dictErrors), 350);
+      }
+    } else if (isBlur) {
+      dictErrors++;
+      input.classList.add('incorrect');
+      card.classList.add('wrong');
+      playSound('error');
+      setTimeout(() => card.classList.remove('wrong'), 350);
+    }
+  }
+
+  const quizItems = [
+    {
+      q: "Why does the singer say 'there's a calm before the storm' at the very beginning of the song?",
+      opts: [
+        "Because the weather forecast predicted rain for the weekend.",
+        "Because peace or success often hides tension that is about to explode.",
+        "Because he enjoys sitting quietly inside his house during summer."
+      ],
+      answer: 1,
+      note: "Correct! In the song, the 'calm' represents CCR's huge success right before the band began falling apart."
+    },
+    {
+      q: "What is the paradox in the chorus line 'rain comin' down on a sunny day'?",
+      opts: [
+        "It describes experiencing sadness or conflict right when life looks bright and successful.",
+        "It means the singer prefers cold winters over hot summers.",
+        "It literally explains how tropical islands get rain every afternoon."
+      ],
+      answer: 0,
+      note: "Spot on! The image captures the contradiction of feeling miserable during a moment that should feel triumphant."
+    },
+    {
+      q: "What does the phrase 'Sun is cold and rain is hard' suggest about the singer's past ('Yesterday and days before')?",
+      opts: [
+        "He moved to a warmer country years ago.",
+        "Even the bright moments felt distant or harsh, and difficult times felt relentless.",
+        "He stopped caring about the seasons completely."
+      ],
+      answer: 1,
+      note: "Exactly! A 'cold sun' implies that even good things lacked warmth or real happiness."
+    },
+    {
+      q: "In Verse 2, what idea is expressed by 'Through the circle, fast and slow / I know, it can't stop'?",
+      opts: [
+        "Time and emotional cycles keep repeating endlessly, beyond our control.",
+        "The singer is learning how to ride a bicycle in a park.",
+        "The band planned to play only fast songs on their next tour."
+      ],
+      answer: 0,
+      note: "Well done! The 'circle' symbolizes life's unstoppable cycle of highs and lows."
+    },
+    {
+      q: "Why did so many listeners think the song was about the Vietnam War when it was released?",
+      opts: [
+        "Because the lyrics explicitly mention soldiers, helicopters, and jungle battles.",
+        "Because the war was happening in 1970–1971, and people interpreted the 'rain' as bombs falling from clear skies.",
+        "Because John Fogerty wrote a note on the album cover dedicating it to the army."
+      ],
+      answer: 1,
+      note: "Yes! Even though Fogerty meant it about the band's breakup, the historical moment gave the metaphor a powerful second meaning."
+    }
+  ];
+
+  let quizSolved = 0;
+  let quizErrors = 0;
+
+  function initQuiz() {
+    quizSolved = 0;
+    quizErrors = 0;
+    document.getElementById('quizProgress').textContent = '0 / ' + quizItems.length + ' completed';
+    const list = document.getElementById('quizList');
+    list.innerHTML = '';
+    quizItems.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'ex-card';
+      card.id = 'quiz-card-' + idx;
+      const optsHtml = item.opts.map((o, oi) => `<button type="button" class="quiz-opt" onclick="checkQuiz(${idx}, ${oi}, this)">${o}</button>`).join('');
+      card.innerHTML = `
+        <div class="ex-head">
+          <span class="item-badge">Question ${idx + 1} of ${quizItems.length}</span>
+        </div>
+        <div class="ex-sentence">${item.q}</div>
+        <div class="quiz-options">${optsHtml}</div>
+        <div class="feedback-note" id="quiz-note-${idx}">${item.note}</div>
+      `;
+      list.appendChild(card);
+    });
+  }
+
+  function checkQuiz(qIdx, oIdx, btn) {
+    const card = document.getElementById('quiz-card-' + qIdx);
+    if (card.classList.contains('solved')) return;
+    if (oIdx === quizItems[qIdx].answer) {
+      btn.classList.add('correct');
+      card.classList.add('solved');
+      card.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+      document.getElementById('quiz-note-' + qIdx).classList.add('visible');
+      quizSolved++;
+      playSound('success');
+      document.getElementById('quizProgress').textContent = quizSolved + ' / ' + quizItems.length + ' completed';
+      if (quizSolved === quizItems.length) {
+        setTimeout(() => showCongrats('Comprehension Quiz Complete!', quizSolved, quizErrors), 350);
+      }
+    } else {
+      quizErrors++;
+      btn.classList.add('wrong');
+      card.classList.add('wrong');
+      playSound('error');
+      setTimeout(() => card.classList.remove('wrong'), 350);
+    }
+  }
+
+  initDragDrop();
+  initDictation();
+  initQuiz();
+</script>
+<script type="module" src="firebase-sync.js"></script>
+</body>
+</html>
