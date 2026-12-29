@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Present Perfect (A2+) – Merry Mery English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --navy: #0B2E59;
+    --turquoise: #15B7B4;
+    --turquoise-dark: #0e8e8b;
+    --yellow: #FFC329;
+    --ivory: #F8F6EF;
+    --sky: #D9EEF4;
+    --red-accent: #E11D48;
+    --green-accent: #059669;
+  }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--navy);
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: 'Fredoka', 'Baloo 2', sans-serif;
+  }
+
+  .logo-img {
+    width: 56px;
+    height: 56px;
+    border-radius: 9999px;
+    border: 3px solid var(--turquoise);
+    object-fit: cover;
+    background: #ffffff;
+  }
+
+  .header-bar {
+    background: linear-gradient(135deg, #0B2E59 0%, #103e75 65%, #15B7B4 130%);
+    color: #ffffff;
+  }
+
+  .tab-btn {
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+  }
+  .tab-btn.active {
+    background: var(--navy);
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(11, 46, 89, 0.2);
+  }
+  .tab-btn:not(.active) {
+    background: #ffffff;
+    color: var(--navy);
+    border-color: #cbd5e1;
+  }
+  .tab-btn:not(.active):hover {
+    border-color: var(--turquoise);
+    background: var(--sky);
+  }
+
+  .grammar-card {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(11, 46, 89, 0.05);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .grammar-card:hover {
+    border-color: var(--turquoise);
+    transform: translateY(-2px);
+  }
+
+  .structure-pill {
+    font-family: 'Courier New', monospace;
+    background: var(--sky);
+    color: #0e7490;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 8px;
+    display: inline-block;
+  }
+
+  .example-box {
+    background: var(--ivory);
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--turquoise);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-style: italic;
+  }
+
+  .exercise-card {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 10px rgba(11, 46, 89, 0.04);
+    transition: all 0.2s ease;
+  }
+  .exercise-card.correct {
+    border-color: var(--green-accent);
+    background: #ecfdf5;
+  }
+  .exercise-card.wrong-shake {
+    animation: shake 0.35s ease;
+    border-color: var(--red-accent);
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+
+  .mc-option {
+    border: 2px solid #e2e8f0;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--navy);
+    transition: all 0.15s ease;
+    cursor: pointer;
+  }
+  .mc-option:hover:not(:disabled) {
+    border-color: var(--turquoise);
+    background: var(--sky);
+  }
+  .mc-option.selected-correct {
+    background: #d1fae5;
+    border-color: var(--green-accent);
+    color: #065f46;
+  }
+  .mc-option.selected-wrong {
+    background: #ffe4e6;
+    border-color: var(--red-accent);
+    color: #9f1239;
+  }
+
+  .gap-input, .dictation-input {
+    border: 2px solid #94a3b8;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-weight: 700;
+    color: var(--navy);
+    background: #ffffff;
+    outline: none;
+    transition: all 0.15s ease;
+  }
+  .gap-input:focus, .dictation-input:focus {
+    border-color: var(--turquoise);
+    box-shadow: 0 0 0 3px rgba(21, 183, 180, 0.2);
+  }
+  .gap-input.is-correct, .dictation-input.is-correct {
+    border-color: var(--green-accent);
+    background: #d1fae5;
+    color: #065f46;
+  }
+  .gap-input.is-wrong, .dictation-input.is-wrong {
+    border-color: var(--red-accent);
+    background: #ffe4e6;
+    color: #9f1239;
+  }
+
+  .word-chip {
+    display: inline-block;
+    padding: 5px 10px;
+    margin: 3px 2px;
+    border-radius: 10px;
+    border: 2px solid #e2e8f0;
+    background: #f8fafc;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+  .word-chip:hover:not(.locked) {
+    border-color: var(--turquoise);
+    background: var(--sky);
+    transform: translateY(-1px);
+  }
+  .word-chip.mistake-found {
+    background: #ffe4e6;
+    border-color: var(--red-accent);
+    color: #9f1239;
+    text-decoration: line-through;
+  }
+  .word-chip.wrong-click {
+    background: #fef3c7;
+    border-color: #d97706;
+    color: #92400e;
+  }
+
+  #confettiCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 999;
+  }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<canvas id="confettiCanvas"></canvas>
+
+<!-- HEADER -->
+<header class="header-bar shadow-lg sticky top-0 z-40">
+  <div class="max-w-6xl mx-auto px-4 py-3 w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+    <!-- Left -->
+    <div class="flex items-center gap-3">
+      <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%230B2E59%22 stroke=%22%2315B7B4%22 stroke-width=%224%22/><text x=%2250%22 y=%2258%22 font-family=%22Arial%22 font-size=%2228%22 font-weight=%22bold%22 fill=%22%23FFC329%22 text-anchor=%22middle%22>MME</text></svg>'">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold leading-tight text-white">Merry Mery English</h1>
+        <p class="text-xs sm:text-sm text-[#D9EEF4] font-semibold">Interactive Grammar &amp; Listening • Present Perfect (A2+)</p>
+      </div>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="flex flex-wrap items-center gap-2 lg:ml-auto justify-end">
+      <div class="flex items-center gap-2 bg-white/15 border border-white/25 rounded-[12px] px-2.5 py-1.5 backdrop-blur-sm">
+        <span class="text-xs font-bold text-white whitespace-nowrap">🎙️ Voice:</span>
+        <select id="voiceSelector" class="bg-white text-[#0B2E59] text-xs font-bold rounded-lg px-2 py-1 outline-none cursor-pointer">
+          <option value="en-GB-female" selected>British Female (UK)</option>
+          <option value="en-GB-male">British Male (UK)</option>
+          <option value="en-US-female">American Female (US)</option>
+          <option value="en-US-male">American Male (US)</option>
+        </select>
+      </div>
+      <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer"
+         class="bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold px-3 py-2 rounded-[12px] transition whitespace-nowrap">
+        📖 Dictionary
+      </a>
+      <button onclick="openModal('helpModal')"
+              class="bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold px-3 py-2 rounded-[12px] transition whitespace-nowrap cursor-pointer">
+        ❓ Help
+      </button>
+      <a href="index.html"
+         class="bg-[#FFC329] hover:bg-[#eab308] text-[#0B2E59] text-xs font-extrabold px-3 py-2 rounded-[12px] transition whitespace-nowrap">
+        🏠 Home
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="max-w-6xl mx-auto px-4 py-6 w-full flex-grow">
+
+  <!-- TABS -->
+  <nav class="flex flex-wrap gap-2 mb-6" aria-label="Lesson Tabs">
+    <button class="tab-btn active px-4 py-2.5 rounded-xl font-heading font-semibold text-sm cursor-pointer" data-tab="guide">
+      1. Visual Guide &amp; Rules
+    </button>
+    <button class="tab-btn px-4 py-2.5 rounded-xl font-heading font-semibold text-sm cursor-pointer" data-tab="mc">
+      2. Multiple Choice (10)
+    </button>
+    <button class="tab-btn px-4 py-2.5 rounded-xl font-heading font-semibold text-sm cursor-pointer" data-tab="gaps">
+      3. Fill in the Gaps (10)
+    </button>
+    <button class="tab-btn px-4 py-2.5 rounded-xl font-heading font-semibold text-sm cursor-pointer" data-tab="spot">
+      4. Spot the Mistake (10)
+    </button>
+    <button class="tab-btn px-4 py-2.5 rounded-xl font-heading font-semibold text-sm cursor-pointer" data-tab="dictation">
+      5. Dictation (10)
+    </button>
+  </nav>
+
+  <!-- TAB 1: VISUAL GUIDE & RULES -->
+  <section id="tab-guide" class="tab-panel space-y-6">
+
+    <!-- Intro Banner -->
+    <div class="bg-white border-2 border-[#15B7B4] rounded-2xl p-5 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="inline-block bg-[#FFC329] text-[#0B2E59] font-extrabold text-xs px-3 py-1 rounded-full mb-2">LEVEL A2+ • ADULT CAREER &amp; LIFE</span>
+        <h2 class="text-2xl font-bold text-[#0B2E59]">Present Perfect: Past Events Connected to Now</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          We use <strong>have / has + past participle</strong> to talk about recent work news, life experiences, and situations that started in the past and are still true today.
+        </p>
+      </div>
+      <div class="bg-[#D9EEF4] rounded-xl px-4 py-3 text-center shrink-0">
+        <div class="text-xs font-bold text-[#0B2E59] uppercase tracking-wider">Golden Formula</div>
+        <div class="font-mono font-extrabold text-[#0e7490] text-sm mt-1">S + have/has + V3 (-ed / 3rd col.)</div>
+      </div>
+    </div>
+
+    <!-- VISUAL TIMELINES WITH DESCRIPTIVE COLORED ARROWS -->
+    <div class="bg-white border-2 border-slate-200 rounded-2xl p-5 shadow-sm">
+      <h3 class="text-xl font-bold text-[#0B2E59] mb-4">Visual Timelines: When Does It Happen?</h3>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+        <!-- Arrow 1: Recent Events & News (Blue/Turquoise) -->
+        <div class="rounded-2xl border-2 border-[#15B7B4]/40 bg-[#f0fdfa] p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="bg-[#15B7B4] text-white text-xs font-extrabold px-2.5 py-1 rounded-full uppercase">1. Recent Events &amp; News</span>
+            <button onclick="speakText('Recent events and news. We do not say when. Keywords: just, already, yet. For example: I have just sent the updated invoice.')" class="w-8 h-8 rounded-full bg-[#D9EEF4] hover:bg-[#15B7B4] hover:text-white text-[#0B2E59] font-bold transition cursor-pointer" title="Listen">🔊</button>
+          </div>
+          <!-- SVG Arrow 1 -->
+          <svg viewBox="0 0 320 95" class="w-full h-auto my-2">
+            <line x1="20" y1="62" x2="295" y2="62" stroke="#0B2E59" stroke-width="3" stroke-linecap="round"/>
+            <line x1="245" y1="35" x2="245" y2="75" stroke="#0B2E59" stroke-width="3"/>
+            <text x="20" y="82" font-family="Nunito Sans" font-size="11" font-weight="800" fill="#64748b">PAST</text>
+            <text x="232" y="88" font-family="Nunito Sans" font-size="11" font-weight="800" fill="#0B2E59">NOW</text>
+            <text x="275" y="82" font-family="Nunito Sans" font-size="10" font-weight="700" fill="#94a3b8">FUTURE</text>
+            <!-- Curved teal arrow pointing right to NOW -->
+            <path d="M 160 48 Q 200 10 238 44" fill="none" stroke="#15B7B4" stroke-width="5" stroke-linecap="round"/>
+            <polygon points="244,49 231,48 239,37" fill="#15B7B4"/>
+            <circle cx="160" cy="62" r="7" fill="#15B7B4"/>
+            <text x="128" y="20" font-family="Fredoka" font-size="11" font-weight="600" fill="#0e7490">Impact RIGHT NOW!</text>
+          </svg>
+          <p class="text-xs text-slate-700">Something happened recently (no exact time) and matters <strong>now</strong>.</p>
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            <span class="structure-pill">just</span>
+            <span class="structure-pill">already</span>
+            <span class="structure-pill">yet</span>
+          </div>
+          <div class="example-box mt-3 text-xs">
+            "We have <strong>just signed</strong> a new supplier contract."
+          </div>
+        </div>
+
+        <!-- Arrow 2: Life & Career Experiences (Purple/Navy) -->
+        <div class="rounded-2xl border-2 border-[#0B2E59]/25 bg-[#eff6ff] p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="bg-[#0B2E59] text-white text-xs font-extrabold px-2.5 py-1 rounded-full uppercase">2. Life Experiences</span>
+            <button onclick="speakText('Life experiences. Anytime before now without saying when. Keywords: ever, never, before. For example: She has never managed a remote team before.')" class="w-8 h-8 rounded-full bg-[#D9EEF4] hover:bg-[#0B2E59] hover:text-white text-[#0B2E59] font-bold transition cursor-pointer" title="Listen">🔊</button>
+          </div>
+          <!-- SVG Arrow 2 -->
+          <svg viewBox="0 0 320 95" class="w-full h-auto my-2">
+            <line x1="20" y1="62" x2="295" y2="62" stroke="#0B2E59" stroke-width="3" stroke-linecap="round"/>
+            <line x1="245" y1="35" x2="245" y2="75" stroke="#0B2E59" stroke-width="3"/>
+            <text x="20" y="82" font-family="Nunito Sans" font-size="11" font-weight="800" fill="#64748b">BIRTH / START</text>
+            <text x="232" y="88" font-family="Nunito Sans" font-size="11" font-weight="800" fill="#0B2E59">NOW</text>
+            <!-- Spanning bracket bar with dots -->
+            <path d="M 35 42 L 235 42" stroke="#FFC329" stroke-width="5" stroke-linecap="round"/>
+            <polygon points="243,42 231,35 231,49" fill="#FFC329"/>
+            <circle cx="65" cy="42" r="5" fill="#0B2E59"/>
+            <circle cx="120" cy="42" r="5" fill="#0B2E59"/>
+            <circle cx="185" cy="42" r="5" fill="#0B2E59"/>
+            <text x="72" y="25" font-family="Fredoka" font-size="11" font-weight="600" fill="#0B2E59">Anytime up to NOW (no date)</text>
+          </svg>
+          <p class="text-xs text-slate-700">Achievements, travel, or skills at <strong>any point</strong> in your life/career.</p>
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            <span class="structure-pill">ever</span>
+            <span class="structure-pill">never</span>
+            <span class="structure-pill">before</span>
+          </div>
+          <div class="example-box mt-3 text-xs">
+            "Have you <strong>ever led</strong> a project abroad?"
+          </div>
+        </div>
+
+        <!-- Arrow 3: Unfinished Situations (Rose/Red) -->
+        <div class="rounded-2xl border-2 border-[#E11D48]/30 bg-[#fff1f2] p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="bg-[#E11D48] text-white text-xs font-extrabold px-2.5 py-1 rounded-full uppercase">3. Unfinished Actions</span>
+            <button onclick="speakText('Unfinished actions. They started in the past and continue now. Keywords: how long, for, since. For example: He has worked in logistics since 2019.')" class="w-8 h-8 rounded-full bg-rose-100 hover:bg-[#E11D48] hover:text-white text-[#9f1239] font-bold transition cursor-pointer" title="Listen">🔊</button>
+          </div>
+          <!-- SVG Arrow 3 -->
+          <svg viewBox="0 0 320 95" class="w-full h-auto my-2">
+            <line x1="20" y1="62" x2="295" y2="62" stroke="#0B2E59" stroke-width="3" stroke-linecap="round"/>
+            <line x1="245" y1="35" x2="245" y2="75" stroke="#0B2E59" stroke-width="3"/>
+            <text x="20" y="82" font-family="Nunito Sans" font-size="11" font-weight="800" fill="#64748b">PAST</text>
+            <text x="232" y="88" font-family="Nunito Sans" font-size="11" font-weight="800" fill="#0B2E59">NOW</text>
+            <text x="270" y="82" font-family="Nunito Sans" font-size="10" font-weight="700" fill="#94a3b8">FUTURE</text>
+            <!-- Solid continuous arrow passing NOW -->
+            <rect x="65" y="42" width="185" height="10" rx="5" fill="#E11D48"/>
+            <polygon points="268,47 248,35 248,59" fill="#E11D48"/>
+            <circle cx="65" cy="47" r="6" fill="#0B2E59"/>
+            <text x="48" y="30" font-family="Fredoka" font-size="11" font-weight="600" fill="#be123c">SINCE (start) • FOR (duration)</text>
+          </svg>
+          <p class="text-xs text-slate-700">Started in the past and <strong>still true today</strong> (not finished!).</p>
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            <span class="structure-pill">how long</span>
+            <span class="structure-pill">for + period</span>
+            <span class="structure-pill">since + point</span>
+          </div>
+          <div class="example-box mt-3 text-xs">
+            "Marco <strong>has worked</strong> in logistics <strong>since</strong> 2019."
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- GRAMMAR CARDS GRID (6 CARDS) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+      <!-- Card 1: Form (+) (-) (?) -->
+      <div class="grammar-card p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-xl bg-[#D9EEF4] text-[#0B2E59] font-extrabold flex items-center justify-center">1</span>
+            <button onclick="speakText('Form: Positive, Negative, and Question. Use have for I, you, we, they. Use has for he, she, it. Always add the past participle.')" class="w-9 h-9 rounded-full bg-[#D9EEF4] hover:bg-[#15B7B4] hover:text-white transition cursor-pointer">🔊</button>
+          </div>
+          <h3 class="text-lg font-bold text-[#0B2E59]">Form: (+) (-) (?)</h3>
+          <div class="structure-pill my-2">have / has + V3 (past participle)</div>
+          <p class="text-sm text-slate-600">
+            Regular verbs end in <strong>-ed</strong> (<em>finished, updated</em>). Irregular verbs use the <strong>3rd column</strong> (<em>written, gone, built</em>).
+          </p>
+        </div>
+        <div class="example-box mt-3 text-sm">
+          (+) She <strong>has built</strong> a strong client base.<br/>
+          (-) They <strong>haven’t reviewed</strong> the draft.<br/>
+          (?) <strong>Have</strong> you <strong>updated</strong> your CV?
+        </div>
+      </div>
+
+      <!-- Card 2: Just -->
+      <div class="grammar-card p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-xl bg-[#FFC329]/40 text-[#0B2E59] font-extrabold flex items-center justify-center">2</span>
+            <button onclick="speakText('Just. Used in positive sentences to say something happened a few moments ago. For example: Our manager has just approved the budget.')" class="w-9 h-9 rounded-full bg-[#D9EEF4] hover:bg-[#15B7B4] hover:text-white transition cursor-pointer">🔊</button>
+          </div>
+          <h3 class="text-lg font-bold text-[#0B2E59]">Just (A Moment Ago)</h3>
+          <div class="structure-pill my-2">have/has + just + V3 (+)</div>
+          <p class="text-sm text-slate-600">Used in <strong>positive sentences</strong> to express something that happened very recently (minutes ago).</p>
+        </div>
+        <div class="example-box mt-3 text-sm">
+          "Our manager has <strong>just approved</strong> the annual budget."
+        </div>
+      </div>
+
+      <!-- Card 3: Already & Yet -->
+      <div class="grammar-card p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-xl bg-[#D9EEF4] text-[#0B2E59] font-extrabold flex items-center justify-center">3</span>
+            <button onclick="speakText('Already and Yet. Use already in positive sentences for something earlier than expected. Use yet at the end of negative sentences and questions.')" class="w-9 h-9 rounded-full bg-[#D9EEF4] hover:bg-[#15B7B4] hover:text-white transition cursor-pointer">🔊</button>
+          </div>
+          <h3 class="text-lg font-bold text-[#0B2E59]">Already &amp; Yet</h3>
+          <div class="structure-pill my-2">already (+) / yet (-, ?)</div>
+          <p class="text-sm text-slate-600"><strong>Already</strong> = sooner than expected. <strong>Yet</strong> = until now (always goes at the <strong>end</strong> of the sentence).</p>
+        </div>
+        <div class="example-box mt-3 text-sm">
+          "I have <strong>already uploaded</strong> the slides."<br/>
+          "Has the client replied <strong>yet</strong>?"
+        </div>
+      </div>
+
+      <!-- Card 4: Ever, Never & Before -->
+      <div class="grammar-card p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-xl bg-[#FFC329]/40 text-[#0B2E59] font-extrabold flex items-center justify-center">4</span>
+            <button onclick="speakText('Ever, Never, and Before. Use ever in questions about life experience. Use never for zero experience. Use before at the end of a sentence.')" class="w-9 h-9 rounded-full bg-[#D9EEF4] hover:bg-[#15B7B4] hover:text-white transition cursor-pointer">🔊</button>
+          </div>
+          <h3 class="text-lg font-bold text-[#0B2E59]">Ever, Never &amp; Before</h3>
+          <div class="structure-pill my-2">ever (?) / never (+) / before (end)</div>
+          <p class="text-sm text-slate-600">Ask about experiences with <strong>ever</strong>. Say zero experience with <strong>never</strong> (don't use <em>not</em> + <em>never</em>).</p>
+        </div>
+        <div class="example-box mt-3 text-sm">
+          "Have you <strong>ever worked</strong> remotely?"<br/>
+          "We have <strong>never hired</strong> an agency <strong>before</strong>."
+        </div>
+      </div>
+
+      <!-- Card 5: For vs Since -->
+      <div class="grammar-card p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-xl bg-[#D9EEF4] text-[#0B2E59] font-extrabold flex items-center justify-center">5</span>
+            <button onclick="speakText('For versus Since. Use for with a period of time, like five years or three weeks. Use since with a starting point, like 2021 or last Monday.')" class="w-9 h-9 rounded-full bg-[#D9EEF4] hover:bg-[#15B7B4] hover:text-white transition cursor-pointer">🔊</button>
+          </div>
+          <h3 class="text-lg font-bold text-[#0B2E59]">How Long / For / Since</h3>
+          <div class="structure-pill my-2">for + duration | since + start</div>
+          <p class="text-sm text-slate-600"><strong>For:</strong> <em>for 6 months, for a few days</em>.<br/><strong>Since:</strong> <em>since 2021, since last Monday, since I started</em>.</p>
+        </div>
+        <div class="example-box mt-3 text-sm">
+          "They have rented that office <strong>for</strong> five years."<br/>
+          "She has led the department <strong>since</strong> January."
+        </div>
+      </div>
+
+      <!-- Card 6: Past Simple Contrast & Common Mistakes -->
+      <div class="grammar-card p-5 flex flex-col justify-between border-rose-200 bg-rose-50/40">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-800 font-extrabold flex items-center justify-center">⚠️</span>
+            <button onclick="speakText('Be careful with common mistakes. Never use Present Simple with since or for. Never use since with ago. Use Past Simple when you mention a finished time like yesterday or last year.')" class="w-9 h-9 rounded-full bg-rose-100 hover:bg-rose-600 hover:text-white text-rose-800 transition cursor-pointer">🔊</button>
+          </div>
+          <h3 class="text-lg font-bold text-rose-900">Common Mistakes &amp; Past Simple</h3>
+          <div class="structure-pill my-2 !bg-rose-100 !text-rose-800">Present Perfect ≠ Past Simple</div>
+          <p class="text-sm text-slate-700">
+            ❌ <em>I work here since 2020.</em><br/>
+            ✅ I <strong>have worked</strong> here since 2020.<br/>
+            ❌ <em>They opened since two years ago.</em><br/>
+            ✅ They <strong>have been open for</strong> two years.
+          </p>
+        </div>
+        <div class="example-box mt-3 text-sm !border-l-rose-500">
+          Finished time = Past Simple:<br/>
+          "He <strong>got</strong> promoted <strong>last month</strong>."
+        </div>
+      </div>
+
+    </div>
+
+    <div class="flex justify-end pt-2">
+      <button onclick="switchTab('mc')" class="bg-[#0B2E59] hover:bg-[#15B7B4] text-white font-bold px-6 py-3 rounded-xl shadow transition cursor-pointer">
+        Next: Multiple Choice ➔
+      </button>
+    </div>
+  </section>
+
+  <!-- TAB 2: MULTIPLE CHOICE (10 items, 5 options each) -->
+  <section id="tab-mc" class="tab-panel hidden space-y-4">
+    <div class="bg-white border-2 border-[#15B7B4] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        <h2 class="text-xl font-bold text-[#0B2E59]">Multiple Choice Practice</h2>
+        <p class="text-sm text-slate-600">Select the correct option out of 5 choices. Instant feedback — no Check button needed!</p>
+      </div>
+      <div class="bg-[#D9EEF4] px-3 py-1.5 rounded-xl font-bold text-sm text-[#0B2E59]" id="mcProgress">0 / 10 completed</div>
+    </div>
+    <div id="mcContainer" class="space-y-4"></div>
+    <div class="flex flex-wrap justify-between items-center gap-3 pt-4">
+      <button onclick="resetMC()" class="bg-slate-200 hover:bg-slate-300 text-[#0B2E59] font-bold px-5 py-2.5 rounded-xl transition cursor-pointer">🔄 Reset &amp; Shuffle</button>
+      <button onclick="switchTab('gaps')" class="bg-[#0B2E59] hover:bg-[#15B7B4] text-white font-bold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">Next: Fill in the Gaps ➔</button>
+    </div>
+  </section>
+
+  <!-- TAB 3: FILL IN THE GAPS (10 items) -->
+  <section id="tab-gaps" class="tab-panel hidden space-y-4">
+    <div class="bg-white border-2 border-[#15B7B4] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        <h2 class="text-xl font-bold text-[#0B2E59]">Fill in the Gaps (Type the Answer)</h2>
+        <p class="text-sm text-slate-600">Type the missing word(s). Use contractions like <em>haven't / hasn't</em> or full forms where appropriate.</p>
+      </div>
+      <div class="bg-[#D9EEF4] px-3 py-1.5 rounded-xl font-bold text-sm text-[#0B2E59]" id="gapsProgress">0 / 10 completed</div>
+    </div>
+    <div id="gapsContainer" class="space-y-4"></div>
+    <div class="flex flex-wrap justify-between items-center gap-3 pt-4">
+      <button onclick="resetGaps()" class="bg-slate-200 hover:bg-slate-300 text-[#0B2E59] font-bold px-5 py-2.5 rounded-xl transition cursor-pointer">🔄 Reset &amp; Shuffle</button>
+      <button onclick="switchTab('spot')" class="bg-[#0B2E59] hover:bg-[#15B7B4] text-white font-bold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">Next: Spot the Mistake ➔</button>
+    </div>
+  </section>
+
+  <!-- TAB 4: SPOT THE MISTAKE (10 items) -->
+  <section id="tab-spot" class="tab-panel hidden space-y-4">
+    <div class="bg-white border-2 border-[#15B7B4] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        <h2 class="text-xl font-bold text-[#0B2E59]">Spot the Mistake</h2>
+        <p class="text-sm text-slate-600">1) Click the <strong>incorrect word</strong> in each sentence. 2) Use <strong>💡 Hint</strong> if needed. 3) Type the <strong>correct form</strong> (or type <strong>-</strong> if it is an extra word to remove)!</p>
+      </div>
+      <div class="bg-[#D9EEF4] px-3 py-1.5 rounded-xl font-bold text-sm text-[#0B2E59]" id="spotProgress">0 / 10 completed</div>
+    </div>
+    <div id="spotContainer" class="space-y-4"></div>
+    <div class="flex flex-wrap justify-between items-center gap-3 pt-4">
+      <button onclick="resetSpot()" class="bg-slate-200 hover:bg-slate-300 text-[#0B2E59] font-bold px-5 py-2.5 rounded-xl transition cursor-pointer">🔄 Reset &amp; Shuffle</button>
+      <button onclick="switchTab('dictation')" class="bg-[#0B2E59] hover:bg-[#15B7B4] text-white font-bold px-6 py-2.5 rounded-xl shadow transition cursor-pointer">Next: Dictation ➔</button>
+    </div>
+  </section>
+
+  <!-- TAB 5: DICTATION (10 items) -->
+  <section id="tab-dictation" class="tab-panel hidden space-y-4">
+    <div class="bg-white border-2 border-[#15B7B4] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        <h2 class="text-xl font-bold text-[#0B2E59]">Dictation Practice</h2>
+        <p class="text-sm text-slate-600">Listen carefully and type the complete sentence. Use <strong>💡 Hint</strong> or <strong>+1 Letter</strong> if you get stuck!</p>
+      </div>
+      <div class="bg-[#D9EEF4] px-3 py-1.5 rounded-xl font-bold text-sm text-[#0B2E59]" id="dictProgress">0 / 10 completed</div>
+    </div>
+    <div id="dictContainer" class="space-y-4"></div>
+    <div class="flex flex-wrap justify-between items-center gap-3 pt-4">
+      <button onclick="resetDictation()" class="bg-slate-200 hover:bg-slate-300 text-[#0B2E59] font-bold px-5 py-2.5 rounded-xl transition cursor-pointer">🔄 Reset &amp; Shuffle</button>
+      <a href="index.html" class="bg-[#FFC329] hover:bg-[#eab308] text-[#0B2E59] font-extrabold px-6 py-2.5 rounded-xl shadow transition">🏠 Back to Portal</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-white border-t border-slate-200 py-4 mt-8">
+  <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-500 font-semibold">
+    Merry Mery English • "Learn English with confidence!" • Present Perfect Interactive Module (A2+)
+  </div>
+</footer>
+
+<!-- HELP MODAL -->
+<div id="helpModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border-2 border-[#15B7B4]">
+    <div class="flex justify-between items-center mb-3">
+      <h3 class="text-xl font-bold text-[#0B2E59]">How to Use This Exercise</h3>
+      <button onclick="closeModal('helpModal')" class="text-slate-400 hover:text-slate-700 font-bold text-xl cursor-pointer">&times;</button>
+    </div>
+    <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5">
+      <li><strong>Voice Selector:</strong> Choose British or American English (Female or Male) at the top right.</li>
+      <li><strong>Visual Guide:</strong> Click any 🔊 icon on the timeline arrows or grammar cards to hear the explanation and example.</li>
+      <li><strong>Multiple Choice &amp; Gaps:</strong> Answers are checked automatically as soon as you click or type the correct form. The 🔊 button unlocks <em>after</em> you solve each item!</li>
+      <li><strong>Spot the Mistake:</strong> Click the word that contains the grammar error in each sentence.</li>
+      <li><strong>Dictation:</strong> Press <strong>🔊 Listen</strong>, then type what you hear. Use <strong>💡 Hint</strong> for a clue or <strong>+1 Letter</strong> to reveal the next character.</li>
+    </ul>
+    <div class="mt-5 flex justify-end">
+      <button onclick="closeModal('helpModal')" class="bg-[#0B2E59] text-white font-bold px-5 py-2 rounded-xl cursor-pointer">Got it!</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONGRATS MODAL -->
+<div id="congratsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+  <div class="bg-white rounded-3xl max-w-md w-full p-7 text-center shadow-2xl border-4 border-[#FFC329]">
+    <div class="text-5xl mb-2">🎉</div>
+    <h3 class="text-2xl font-bold text-[#0B2E59]" id="congratsTitle">Section Complete!</h3>
+    <p class="text-slate-600 text-sm mt-2" id="congratsStats"></p>
+    <div class="mt-6 flex justify-center gap-3">
+      <button onclick="closeModal('congratsModal')" class="bg-[#15B7B4] hover:bg-[#0e8e8b] text-white font-bold px-6 py-2.5 rounded-xl shadow cursor-pointer">Awesome!</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================
+   SPEECH & SOUND UTILITIES
+   ============================ */
+function getSelectedVoiceConfig() {
+  const val = document.getElementById("voiceSelector").value;
+  if (val === "en-GB-female") return { lang: "en-GB", gender: "female", pitch: 1.08 };
+  if (val === "en-GB-male") return { lang: "en-GB", gender: "male", pitch: 0.9 };
+  if (val === "en-US-female") return { lang: "en-US", gender: "female", pitch: 1.06 };
+  return { lang: "en-US", gender: "male", pitch: 0.88 };
+}
+
+function speakText(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const cfg = getSelectedVoiceConfig();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = cfg.lang;
+  utter.rate = 0.95;
+  utter.pitch = cfg.pitch;
+
+  const voices = window.speechSynthesis.getVoices();
+  const matchingLang = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(cfg.lang.toLowerCase().slice(0, 2)));
+  const exactLang = voices.filter(v => v.lang && v.lang.toLowerCase().replace("_", "-") === cfg.lang.toLowerCase());
+  const pool = exactLang.length ? exactLang : matchingLang;
+
+  let chosen = null;
+  if (cfg.gender === "female") {
+    chosen = pool.find(v => /female|libby|sonia|kate|serena|samantha|aria|zira|hazel/i.test(v.name));
+  } else {
+    chosen = pool.find(v => /male|george|ryan|daniel|david|mark|guy|oliver/i.test(v.name));
+  }
+  if (chosen || pool[0]) utter.voice = chosen || pool[0];
+  window.speechSynthesis.speak(utter);
+}
+
+let audioCtx = null;
+function playSound(type) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (type === "success") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.28);
+    } else {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(190, audioCtx.currentTime);
+      osc.frequency.linearRampToValueAtTime(140, audioCtx.currentTime + 0.16);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.18);
+    }
+  } catch (e) {}
+}
+
+function launchConfetti() {
+  const canvas = document.getElementById("confettiCanvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ["#15B7B4", "#FFC329", "#0B2E59", "#E11D48", "#10B981"];
+  const pieces = Array.from({ length: 120 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * -canvas.height,
+    w: 8 + Math.random() * 6,
+    h: 5 + Math.random() * 5,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    vy: 3 + Math.random() * 4,
+    vx: (Math.random() - 0.5) * 3,
+    rot: Math.random() * 360
+  }));
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.y += p.vy;
+      p.x += p.vx;
+      p.rot += 4;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rot * Math.PI) / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    frame++;
+    if (frame < 160) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+function openModal(id) {
+  const m = document.getElementById(id);
+  m.classList.remove("hidden");
+  m.classList.add("flex");
+}
+function closeModal(id) {
+  const m = document.getElementById(id);
+  m.classList.add("hidden");
+  m.classList.remove("flex");
+}
+
+function showCongrats(title, total, errors, skill, sectionLabel) {
+  const acc = Math.max(0, Math.round(((total) / (total + errors)) * 100));
+  document.getElementById("congratsTitle").textContent = title;
+  document.getElementById("congratsStats").innerHTML =
+    errors === 0
+      ? `<strong>100% Flawless First Try!</strong><br/>You completed all ${total} items without a single mistake.`
+      : `Accuracy: <strong>${acc}%</strong> (${errors} mistake${errors === 1 ? "" : "s"} before getting everything right).`;
+  openModal("congratsModal");
+  launchConfetti();
+  if (window.MMESync && typeof window.MMESync.saveSkill === "function") {
+    window.MMESync.saveSkill("present_perfect_a2plus", skill, acc, sectionLabel);
+  }
+}
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+/* ============================
+   TAB SWITCHING
+   ============================ */
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tabName);
+  });
+  document.querySelectorAll(".tab-panel").forEach(panel => {
+    panel.classList.toggle("hidden", panel.id !== "tab-" + tabName);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+/* ============================
+   DATA (100% ORIGINAL, ADULT/CAREER A2+)
+   ============================ */
+const mcData = [
+  {
+    q: "Sofia ___ a new marketing proposal to the board of directors.",
+    options: ["has just sent", "just sends", "have just sent", "did just send", "is just sent"],
+    answer: "has just sent",
+    full: "Sofia has just sent a new marketing proposal to the board of directors."
+  },
+  {
+    q: "___ you ever worked with clients from another country?",
+    options: ["Have", "Has", "Did", "Do", "Are"],
+    answer: "Have",
+    full: "Have you ever worked with clients from another country?"
+  },
+  {
+    q: "We haven't received the supplier's updated catalogue ___.",
+    options: ["yet", "already", "just", "ever", "since"],
+    answer: "yet",
+    full: "We haven't received the supplier's updated catalogue yet."
+  },
+  {
+    q: "David has been the operations manager ___ March 2022.",
+    options: ["since", "for", "ago", "during", "from"],
+    answer: "since",
+    full: "David has been the operations manager since March 2022."
+  },
+  {
+    q: "Our team has collaborated with that design studio ___ four years.",
+    options: ["for", "since", "ago", "ever", "yet"],
+    answer: "for",
+    full: "Our team has collaborated with that design studio for four years."
+  },
+  {
+    q: "Lucas ___ an online course in project management before.",
+    options: ["has never taken", "never took", "have never taken", "never has take", "didn't never take"],
+    answer: "has never taken",
+    full: "Lucas has never taken an online course in project management before."
+  },
+  {
+    q: "___ has Elena lived in her new apartment near the city centre?",
+    options: ["How long", "When", "How many", "Since when ago", "What time"],
+    answer: "How long",
+    full: "How long has Elena lived in her new apartment near the city centre?"
+  },
+  {
+    q: "Don't worry about the quarterly report; I have ___ printed the copies.",
+    options: ["already", "yet", "ever", "since", "ago"],
+    answer: "already",
+    full: "Don't worry about the quarterly report; I have already printed the copies."
+  },
+  {
+    q: "My colleague ___ her laptop at the office yesterday afternoon.",
+    options: ["left", "has left", "have left", "has leave", "leaves"],
+    answer: "left",
+    full: "My colleague left her laptop at the office yesterday afternoon."
+  },
+  {
+    q: "They ___ three international conferences this year.",
+    options: ["have attended", "attended", "has attended", "have attend", "are attend"],
+    answer: "have attended",
+    full: "They have attended three international conferences this year."
+  }
+];
+
+const gapsData = [
+  {
+    before: "Laura has worked in human resources",
+    after: "seven years.",
+    answers: ["for"],
+    hint: "Use for or since for a period of time.",
+    full: "Laura has worked in human resources for seven years."
+  },
+  {
+    before: "Have you replied to the client's message",
+    after: "?",
+    answers: ["yet"],
+    hint: "Goes at the end of a question (meaning until now).",
+    full: "Have you replied to the client's message yet?"
+  },
+  {
+    before: "I have",
+    after: "finished editing the training video; it took half the time I expected!",
+    answers: ["already"],
+    hint: "Means sooner than expected (+ sentence).",
+    full: "I have already finished editing the training video; it took half the time I expected!"
+  },
+  {
+    before: "Martin",
+    after: "his driving licence since 2018. (have)",
+    answers: ["has had", "'s had"],
+    hint: "Third person singular + past participle of have.",
+    full: "Martin has had his driving licence since 2018."
+  },
+  {
+    before: "We have",
+    after: "moved into our new co-working space — the boxes are still on the floor!",
+    answers: ["just"],
+    hint: "Happened a very short time ago.",
+    full: "We have just moved into our new co-working space — the boxes are still on the floor!"
+  },
+  {
+    before: "Has Valeria",
+    after: "given a presentation in English?",
+    answers: ["ever"],
+    hint: "Used in questions about life experiences.",
+    full: "Has Valeria ever given a presentation in English?"
+  },
+  {
+    before: "Tom hasn't spoken to his former boss",
+    after: "last December.",
+    answers: ["since"],
+    hint: "Used with a specific starting moment in the past.",
+    full: "Tom hasn't spoken to his former boss since last December."
+  },
+  {
+    before: "They",
+    after: "five new branches across the country since 2020. (open)",
+    answers: ["have opened", "'ve opened"],
+    hint: "Plural subject + present perfect of open.",
+    full: "They have opened five new branches across the country since 2020."
+  },
+  {
+    before: "No, I have",
+    after: "visited a trade fair abroad, but I hope to go next year.",
+    answers: ["never"],
+    hint: "Zero life experience (no 'not').",
+    full: "No, I have never visited a trade fair abroad, but I hope to go next year."
+  },
+  {
+    before: "She",
+    after: "her diploma in graphic design in 2021. (complete)",
+    answers: ["completed"],
+    hint: "Notice the finished year 'in 2021' — use Past Simple!",
+    full: "She completed her diploma in graphic design in 2021."
+  }
+];
+
+const spotData = [
+  {
+    sentence: "We are friends since we started university together.",
+    mistakeIndex: 1,
+    hint: "Started in the past and still true now — do not use Present Simple.",
+    correctionAnswers: ["have been", "'ve been"],
+    correction: "have been (Present Perfect, not Present Simple)",
+    full: "We have been friends since we started university together."
+  },
+  {
+    sentence: "She have already booked the flight for the conference.",
+    mistakeIndex: 1,
+    hint: "Check the auxiliary verb for 'she' (third person singular).",
+    correctionAnswers: ["has", "'s"],
+    correction: "has (she takes has, not have)",
+    full: "She has already booked the flight for the conference."
+  },
+  {
+    sentence: "They have lived in that coastal town since five years ago.",
+    mistakeIndex: 6,
+    hint: "Don't use 'since + ago' for a period of time. Use 'for' (without 'ago').",
+    correctionAnswers: ["for", "for five years"],
+    correction: "for five years (don't use since + ago)",
+    full: "They have lived in that coastal town for five years."
+  },
+  {
+    sentence: "Have you ever went to a job interview online?",
+    mistakeIndex: 3,
+    hint: "Use the past participle (3rd column) for life experiences.",
+    correctionAnswers: ["been", "gone"],
+    correction: "been / gone (past participle, not past simple)",
+    full: "Have you ever been to a job interview online?"
+  },
+  {
+    sentence: "Daniel hasn't submitted the final budget already.",
+    mistakeIndex: 5,
+    hint: "Which word goes at the end of a negative sentence?",
+    correctionAnswers: ["yet"],
+    correction: "yet (use yet in negative sentences)",
+    full: "Daniel hasn't submitted the final budget yet."
+  },
+  {
+    sentence: "I have finished my diploma last November.",
+    mistakeIndex: 1,
+    hint: "'Last November' is a finished time in the past (Past Simple). Type '-' to remove 'have'!",
+    correctionAnswers: ["-", "finished"],
+    correction: "remove 'have' (Past Simple for finished time 'last November')",
+    full: "I finished my diploma last November."
+  },
+  {
+    sentence: "My sister has worked as an architect since eight years.",
+    mistakeIndex: 6,
+    hint: "'Eight years' is a period of time (duration), not a starting point.",
+    correctionAnswers: ["for"],
+    correction: "for (use for with a period of time)",
+    full: "My sister has worked as an architect for eight years."
+  },
+  {
+    sentence: "He hasn't never missed an important deadline.",
+    mistakeIndex: 2,
+    hint: "Avoid a double negative after 'hasn't' — replace 'never' with 'ever', or type '-' to remove it.",
+    correctionAnswers: ["ever", "-"],
+    correction: "ever (or remove 'never' so it reads: He hasn't missed an important deadline.)",
+    full: "He hasn't ever missed an important deadline."
+  },
+  {
+    sentence: "How long have you know your business partner?",
+    mistakeIndex: 4,
+    hint: "Use the past participle (3rd column) of the verb 'know'.",
+    correctionAnswers: ["known"],
+    correction: "known (past participle of know)",
+    full: "How long have you known your business partner?"
+  },
+  {
+    sentence: "Our supervisor has just wrote a positive reference letter.",
+    mistakeIndex: 4,
+    hint: "Use the past participle (3rd column) of the verb 'write'.",
+    correctionAnswers: ["written"],
+    correction: "written (3rd column of write)",
+    full: "Our supervisor has just written a positive reference letter."
+  }
+];
+
+const dictationData = [
+  { text: "I have just updated my CV with my latest experience.", hint: "Starts with 'I have just...' and mentions a document for jobs." },
+  { text: "Have you ever managed a remote team before?", hint: "Question about life experience with 'ever' and 'before'." },
+  { text: "She has worked at that company since 2021.", hint: "Unfinished action using 'since' + a year." },
+  { text: "We haven't received the client's confirmation yet.", hint: "Negative sentence ending with 'yet'." },
+  { text: "He has already finished the quarterly sales report.", hint: "Positive sentence with 'already'." },
+  { text: "How long have you owned this small business?", hint: "Question asking about duration ('How long...')." },
+  { text: "They have been partners for more than ten years.", hint: "Use 'for' + period of time." },
+  { text: "I have never missed a morning meeting this month.", hint: "Zero experience with 'never'." },
+  { text: "Has your colleague sent the updated invoice yet?", hint: "Question with 'Has' and 'yet' at the end." },
+  { text: "We have learnt many practical skills at this workshop.", hint: "British past participle 'learnt' (or 'learned')." }
+];
+
+/* ============================
+   TAB 2: MULTIPLE CHOICE
+   ============================ */
+let mcSolved = 0, mcErrors = 0, mcOrder = [];
+function renderMC() {
+  const c = document.getElementById("mcContainer");
+  c.innerHTML = "";
+  mcSolved = 0; mcErrors = 0;
+  document.getElementById("mcProgress").textContent = "0 / 10 completed";
+  mcOrder = shuffleArray(mcData);
+
+  mcOrder.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "exercise-card";
+    card.id = `mc-card-${idx}`;
+    const opts = shuffleArray(item.options);
+    card.innerHTML = `
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="bg-[#D9EEF4] text-[#0B2E59] text-xs font-extrabold px-2.5 py-1 rounded-full">Question ${idx + 1} of ${mcOrder.length}</span>
+        <button id="mc-audio-${idx}" onclick="speakText(${JSON.stringify(item.full).replace(/"/g, '&quot;')})" class="hidden bg-[#15B7B4] text-white text-xs font-bold px-3 py-1 rounded-full cursor-pointer">🔊 Listen</button>
+      </div>
+      <p class="font-bold text-[#0B2E59] mb-3">${item.q}</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2" id="mc-opts-${idx}"></div>
+    `;
+    c.appendChild(card);
+
+    const optWrap = document.getElementById(`mc-opts-${idx}`);
+    opts.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.className = "mc-option text-sm";
+      btn.textContent = opt;
+      btn.onclick = () => {
+        if (card.classList.contains("correct")) return;
+        if (opt === item.answer) {
+          btn.classList.add("selected-correct");
+          card.classList.add("correct");
+          Array.from(optWrap.children).forEach(b => b.disabled = true);
+          document.getElementById(`mc-audio-${idx}`).classList.remove("hidden");
+          playSound("success");
+          mcSolved++;
+          document.getElementById("mcProgress").textContent = `${mcSolved} / ${mcOrder.length} completed`;
+          if (mcSolved === mcOrder.length) {
+            showCongrats("Multiple Choice Complete!", mcOrder.length, mcErrors, "grammar", "Present Perfect MC (A2+)");
+          }
+        } else {
+          btn.classList.add("selected-wrong");
+          btn.disabled = true;
+          card.classList.remove("wrong-shake");
+          void card.offsetWidth;
+          card.classList.add("wrong-shake");
+          playSound("error");
+          mcErrors++;
+        }
+      };
+      optWrap.appendChild(btn);
+    });
+  });
+}
+function resetMC() { renderMC(); }
+
+/* ============================
+   TAB 3: FILL IN THE GAPS
+   ============================ */
+let gapsSolved = 0, gapsErrors = 0, gapsOrder = [];
+function normalizeText(str) {
+  return str.toLowerCase().trim().replace(/’/g, "'").replace(/\s+/g, " ");
+}
+function renderGaps() {
+  const c = document.getElementById("gapsContainer");
+  c.innerHTML = "";
+  gapsSolved = 0; gapsErrors = 0;
+  document.getElementById("gapsProgress").textContent = "0 / 10 completed";
+  gapsOrder = shuffleArray(gapsData);
+
+  gapsOrder.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "exercise-card";
+    card.id = `gap-card-${idx}`;
+    card.innerHTML = `
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="bg-[#D9EEF4] text-[#0B2E59] text-xs font-extrabold px-2.5 py-1 rounded-full">Sentence ${idx + 1} of ${gapsOrder.length}</span>
+        <div class="flex items-center gap-2">
+          <button onclick="document.getElementById('gap-hint-${idx}').classList.toggle('hidden')" class="bg-[#FFC329]/30 hover:bg-[#FFC329]/60 text-[#0B2E59] text-xs font-bold px-2.5 py-1 rounded-full cursor-pointer">💡 Hint</button>
+          <button id="gap-audio-${idx}" onclick="speakText(${JSON.stringify(item.full).replace(/"/g, '&quot;')})" class="hidden bg-[#15B7B4] text-white text-xs font-bold px-3 py-1 rounded-full cursor-pointer">🔊 Listen</button>
+        </div>
+      </div>
+      <div class="text-base font-semibold text-[#0B2E59] leading-relaxed">
+        ${item.before}
+        <input type="text" id="gap-input-${idx}" class="gap-input mx-1 w-40 sm:w-48 text-sm" placeholder="type here..." autocomplete="off" />
+        ${item.after}
+      </div>
+      <p id="gap-hint-${idx}" class="hidden text-xs text-slate-600 bg-[#F8F6EF] border border-slate-200 rounded-lg px-3 py-1.5 mt-2">
+        💡 ${item.hint}
+      </p>
+    `;
+    c.appendChild(card);
+
+    const inp = document.getElementById(`gap-input-${idx}`);
+    let lastWrongVal = "";
+    const check = (isBlur) => {
+      if (inp.disabled) return;
+      const val = normalizeText(inp.value);
+      if (!val) return;
+      const ok = item.answers.some(a => normalizeText(a) === val);
+      if (ok) {
+        inp.classList.remove("is-wrong");
+        inp.classList.add("is-correct");
+        inp.disabled = true;
+        card.classList.add("correct");
+        document.getElementById(`gap-audio-${idx}`).classList.remove("hidden");
+        playSound("success");
+        gapsSolved++;
+        document.getElementById("gapsProgress").textContent = `${gapsSolved} / ${gapsOrder.length} completed`;
+        if (gapsSolved === gapsOrder.length) {
+          showCongrats("Fill in the Gaps Complete!", gapsOrder.length, gapsErrors, "grammar", "Present Perfect Gaps (A2+)");
+        }
+      } else if (isBlur && val !== lastWrongVal) {
+        lastWrongVal = val;
+        inp.classList.add("is-wrong");
+        playSound("error");
+        gapsErrors++;
+      }
+    };
+    inp.addEventListener("input", () => check(false));
+    inp.addEventListener("blur", () => check(true));
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") check(true); });
+  });
+}
+function resetGaps() { renderGaps(); }
+
+/* ============================
+   TAB 4: SPOT THE MISTAKE
+   ============================ */
+let spotSolved = 0, spotErrors = 0, spotOrder = [];
+function renderSpot() {
+  const c = document.getElementById("spotContainer");
+  c.innerHTML = "";
+  spotSolved = 0; spotErrors = 0;
+  document.getElementById("spotProgress").textContent = "0 / 10 completed";
+  spotOrder = shuffleArray(spotData);
+
+  spotOrder.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "exercise-card";
+    card.id = `spot-card-${idx}`;
+    const words = item.sentence.split(" ");
+    card.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="bg-[#D9EEF4] text-[#0B2E59] text-xs font-extrabold px-2.5 py-1 rounded-full">Sentence ${idx + 1} of ${spotOrder.length}</span>
+        <div class="flex items-center gap-2">
+          <button onclick="document.getElementById('spot-hint-${idx}').classList.toggle('hidden')" class="bg-[#FFC329]/30 hover:bg-[#FFC329]/60 text-[#0B2E59] text-xs font-bold px-2.5 py-1 rounded-full cursor-pointer">💡 Hint</button>
+          <button id="spot-audio-${idx}" onclick="speakText(${JSON.stringify(item.full).replace(/"/g, '&quot;')})" class="hidden bg-[#15B7B4] text-white text-xs font-bold px-3 py-1 rounded-full cursor-pointer">🔊 Listen Correct</button>
+        </div>
+      </div>
+      <div id="spot-words-${idx}" class="flex flex-wrap gap-1 my-1"></div>
+      <p id="spot-hint-${idx}" class="hidden text-xs text-slate-600 bg-[#F8F6EF] border border-slate-200 rounded-lg px-3 py-1.5 mt-2">
+        💡 ${item.hint}
+      </p>
+      <div id="spot-type-wrap-${idx}" class="hidden mt-3 flex flex-wrap items-center gap-2 bg-sky-50 border border-sky-200 rounded-xl px-3 py-2.5">
+        <span class="text-xs font-bold text-[#0B2E59]">Type the correction (or <strong>-</strong> to remove):</span>
+        <input type="text" id="spot-input-${idx}" class="gap-input w-44 sm:w-56 text-sm" placeholder="correct word (or -)" autocomplete="off" />
+      </div>
+      <div id="spot-fix-${idx}" class="hidden mt-3 text-sm bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 text-emerald-900">
+        ✅ <strong>Correction:</strong> ${item.correction}<br/>
+        <span class="italic text-xs">Correct sentence: "${item.full}"</span>
+      </div>
+    `;
+    c.appendChild(card);
+
+    const wrap = document.getElementById(`spot-words-${idx}`);
+    const typeWrap = document.getElementById(`spot-type-wrap-${idx}`);
+    const inp = document.getElementById(`spot-input-${idx}`);
+    let mistakeFound = false;
+    let lastWrongVal = "";
+
+    words.forEach((w, wIdx) => {
+      const chip = document.createElement("span");
+      chip.className = "word-chip text-sm";
+      chip.textContent = w;
+      chip.onclick = () => {
+        if (mistakeFound || card.classList.contains("correct")) return;
+        if (wIdx === item.mistakeIndex) {
+          mistakeFound = true;
+          chip.classList.add("mistake-found");
+          Array.from(wrap.children).forEach(ch => ch.classList.add("locked"));
+          typeWrap.classList.remove("hidden");
+          inp.focus();
+          playSound("success");
+        } else {
+          chip.classList.add("wrong-click");
+          card.classList.remove("wrong-shake");
+          void card.offsetWidth;
+          card.classList.add("wrong-shake");
+          playSound("error");
+          spotErrors++;
+          setTimeout(() => chip.classList.remove("wrong-click"), 600);
+        }
+      };
+      wrap.appendChild(chip);
+    });
+
+    const checkCorrection = (isBlur) => {
+      if (inp.disabled) return;
+      const val = normalizeText(inp.value);
+      if (!val) return;
+      const ok = item.correctionAnswers.some(a => normalizeText(a) === val);
+      if (ok) {
+        inp.classList.remove("is-wrong");
+        inp.classList.add("is-correct");
+        inp.disabled = true;
+        card.classList.add("correct");
+        typeWrap.classList.add("hidden");
+        document.getElementById(`spot-fix-${idx}`).classList.remove("hidden");
+        document.getElementById(`spot-audio-${idx}`).classList.remove("hidden");
+        playSound("success");
+        spotSolved++;
+        document.getElementById("spotProgress").textContent = `${spotSolved} / ${spotOrder.length} completed`;
+        if (spotSolved === spotOrder.length) {
+          showCongrats("Spot the Mistake Complete!", spotOrder.length, spotErrors, "grammar", "Present Perfect Errors (A2+)");
+        }
+      } else if (isBlur && val !== lastWrongVal) {
+        lastWrongVal = val;
+        inp.classList.add("is-wrong");
+        playSound("error");
+        spotErrors++;
+      }
+    };
+
+    inp.addEventListener("input", () => checkCorrection(false));
+    inp.addEventListener("blur", () => checkCorrection(true));
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") checkCorrection(true); });
+  });
+}
+function resetSpot() { renderSpot(); }
+
+/* ============================
+   TAB 5: DICTATION
+   ============================ */
+let dictSolved = 0, dictErrors = 0, dictOrder = [];
+function cleanForDictation(s) {
+  return s.toLowerCase().replace(/[.,!?;:"'’]/g, "").replace(/\s+/g, " ").trim();
+}
+function renderDictation() {
+  const c = document.getElementById("dictContainer");
+  c.innerHTML = "";
+  dictSolved = 0; dictErrors = 0;
+  document.getElementById("dictProgress").textContent = "0 / 10 completed";
+  dictOrder = shuffleArray(dictationData);
+
+  dictOrder.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "exercise-card";
+    card.id = `dict-card-${idx}`;
+    card.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="bg-[#D9EEF4] text-[#0B2E59] text-xs font-extrabold px-2.5 py-1 rounded-full">Sentence ${idx + 1} of ${dictOrder.length}</span>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="speakText(${JSON.stringify(item.text).replace(/"/g, '&quot;')})" class="bg-[#0B2E59] hover:bg-[#15B7B4] text-white text-xs font-bold px-3 py-1.5 rounded-full transition cursor-pointer">🔊 Listen</button>
+          <button onclick="document.getElementById('dict-hint-${idx}').classList.toggle('hidden')" class="bg-[#FFC329]/30 hover:bg-[#FFC329]/60 text-[#0B2E59] text-xs font-bold px-2.5 py-1.5 rounded-full cursor-pointer">💡 Hint</button>
+          <button onclick="revealNextLetter(${idx})" class="bg-[#D9EEF4] hover:bg-sky-200 text-[#0B2E59] text-xs font-bold px-2.5 py-1.5 rounded-full cursor-pointer">+1 Letter</button>
+        </div>
+      </div>
+      <input type="text" id="dict-input-${idx}" class="dictation-input w-full text-sm" placeholder="Type what you hear..." autocomplete="off" />
+      <p id="dict-hint-${idx}" class="hidden text-xs text-slate-600 bg-[#F8F6EF] border border-slate-200 rounded-lg px-3 py-1.5 mt-2">
+        💡 ${item.hint}
+      </p>
+    `;
+    c.appendChild(card);
+
+    const inp = document.getElementById(`dict-input-${idx}`);
+    let lastWrong = "";
+    const check = (isBlur) => {
+      if (inp.disabled) return;
+      const userClean = cleanForDictation(inp.value);
+      const targetClean = cleanForDictation(item.text);
+      const altClean = targetClean.replace("learnt", "learned");
+      if (!userClean) return;
+      if (userClean === targetClean || userClean === altClean) {
+        inp.value = item.text;
+        inp.classList.remove("is-wrong");
+        inp.classList.add("is-correct");
+        inp.disabled = true;
+        card.classList.add("correct");
+        playSound("success");
+        dictSolved++;
+        document.getElementById("dictProgress").textContent = `${dictSolved} / ${dictOrder.length} completed`;
+        if (dictSolved === dictOrder.length) {
+          showCongrats("Dictation Complete!", dictOrder.length, dictErrors, "listening", "Present Perfect Dictation (A2+)");
+        }
+      } else if (isBlur && userClean !== lastWrong) {
+        lastWrong = userClean;
+        inp.classList.add("is-wrong");
+        playSound("error");
+        dictErrors++;
+      }
+    };
+    inp.addEventListener("input", () => check(false));
+    inp.addEventListener("blur", () => check(true));
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") check(true); });
+  });
+}
+
+function revealNextLetter(idx) {
+  const inp = document.getElementById(`dict-input-${idx}`);
+  if (inp.disabled) return;
+  const target = dictOrder[idx].text;
+  const current = inp.value;
+  let matchLen = 0;
+  for (let i = 0; i < current.length && i < target.length; i++) {
+    if (current[i].toLowerCase() === target[i].toLowerCase()) matchLen++;
+    else break;
+  }
+  if (matchLen < target.length) {
+    inp.value = target.slice(0, matchLen + 1);
+    inp.focus();
+    inp.dispatchEvent(new Event("input"));
+  }
+}
+
+function resetDictation() { renderDictation(); }
+
+/* INIT */
+window.addEventListener("DOMContentLoaded", () => {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.getVoices();
+  }
+  renderMC();
+  renderGaps();
+  renderSpot();
+  renderDictation();
+});
+</script>
+
+<!-- Firebase Sync Integration -->
+<script type="module" src="firebase-sync.js"></script>
+</body>
+</html>
