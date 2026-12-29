@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Present Simple vs. Present Continuous (A1) – Merry Mery English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B2E59;
+      --navy-light: #16447D;
+      --turquoise: #15B7B4;
+      --turquoise-dark: #0E8E8B;
+      --yellow: #FFC329;
+      --yellow-soft: #FFF6D6;
+      --ivory: #F8F6EF;
+      --sky: #D9EEF4;
+      --sky-light: #EEF8FB;
+      --white: #FFFFFF;
+      --text: #1E293B;
+      --muted: #526277;
+      --border: #CBD5E1;
+      --success: #0F9D58;
+      --success-bg: #E6F6EC;
+      --error: #D93025;
+      --error-bg: #FDECEA;
+      --shadow: 0 8px 24px rgba(11, 46, 89, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--sky-light) 0%, var(--ivory) 42%, #FFFFFF 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, .font-head {
+      font-family: 'Fredoka', system-ui, sans-serif;
+      color: var(--navy);
+    }
+
+    /* HEADER */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy) 0%, #103F75 100%);
+      color: var(--white);
+      padding: 14px 20px;
+      box-shadow: 0 4px 16px rgba(11, 46, 89, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--turquoise);
+      background: var(--white);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--sky);
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .voice-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .voice-box select {
+      background: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .hdr-btn:hover {
+      background: var(--turquoise);
+      border-color: var(--turquoise);
+      transform: translateY(-1px);
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1120px;
+      margin: 24px auto 56px;
+      padding: 0 18px;
+    }
+
+    /* TABS */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+      background: var(--white);
+      padding: 8px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid #E2E8F0;
+    }
+
+    .tab-btn {
+      flex: 1 1 160px;
+      padding: 11px 14px;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      background: var(--sky-light);
+      color: var(--navy);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+      box-shadow: 0 4px 12px rgba(11, 46, 89, 0.2);
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* HERO BANNER */
+    .section-banner {
+      background: var(--white);
+      border-left: 6px solid var(--turquoise);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .level-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .section-banner h1, .section-banner h2 {
+      font-size: 1.55rem;
+      margin-bottom: 4px;
+    }
+
+    .section-banner p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* GRAMMAR EXPLANATION GRID */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .chart-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--navy);
+    }
+
+    .chart-box.continuous {
+      border-top-color: var(--turquoise);
+    }
+
+    .chart-box h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .signal-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .signal-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      background: var(--sky);
+      color: var(--navy);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .chart-box.continuous .signal-pill {
+      background: #E0F7F6;
+      color: var(--turquoise-dark);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .grammar-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid #E2E8F0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .gc-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--sky);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .audio-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--sky-light);
+      color: var(--navy);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .audio-circle:hover {
+      background: var(--turquoise);
+      color: var(--white);
+      transform: scale(1.06);
+    }
+
+    .gc-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .gc-pill {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      background: var(--yellow-soft);
+      color: var(--navy);
+      border: 1px solid #F6D56A;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .gc-desc {
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .gc-example {
+      background: var(--ivory);
+      border: 1px solid #E5E0D0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--navy);
+      margin-top: auto;
+    }
+
+    .gc-example .wrong {
+      color: var(--error);
+      text-decoration: line-through;
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .stative-box {
+      background: #F0FBF6;
+      border: 2px solid #8AD8B5;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+
+    .stative-box h3 {
+      color: #0E6B47;
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+    }
+
+    .stative-cats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .stative-cat {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid #C6EBD9;
+      font-size: 0.9rem;
+    }
+
+    .stative-cat strong { color: #0E6B47; }
+
+    /* AUDIO PLAYER BAR */
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--sky-light);
+      border: 1px solid #BFE0EB;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--turquoise-dark); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover { background: var(--sky); }
+
+    .audio-status {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    /* READING PASSAGE */
+    .reading-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid #E2E8F0;
+      font-size: 1.05rem;
+      line-height: 1.85;
+    }
+
+    .reading-card p { margin-bottom: 14px; }
+
+    .reading-card .signoff {
+      margin-top: 18px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* COMPREHENSION QUESTIONS */
+    .part-heading {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin: 20px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--sky);
+    }
+
+    .q-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid #E2E8F0;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .q-card.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .q-card.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .q-badge {
+      display: inline-block;
+      background: var(--sky);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      background: var(--ivory);
+      border: 2px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--turquoise);
+      background: var(--sky-light);
+    }
+
+    .opt-btn.opt-correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: var(--white);
+    }
+
+    .opt-btn.opt-wrong {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--white);
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.98rem;
+      color: var(--navy);
+      background: var(--white);
+      transition: border-color 0.2s;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--turquoise);
+    }
+
+    .text-input.is-correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #0B5D36;
+      font-weight: 700;
+    }
+
+    .text-input.is-wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .inline-gap {
+      width: 125px;
+      display: inline-block;
+      padding: 4px 10px;
+      border: 2px solid var(--turquoise);
+      border-radius: 8px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+      background: var(--white);
+    }
+
+    .inline-gap.is-correct { border-color: var(--success); background: var(--success-bg); color: #0B5D36; }
+    .inline-gap.is-wrong { border-color: var(--error); background: var(--error-bg); }
+
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mini-btn {
+      background: var(--yellow-soft);
+      color: var(--navy);
+      border: 1px solid #F0C952;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .mini-btn:hover { background: var(--yellow); }
+
+    .hint-box {
+      display: none;
+      margin-top: 8px;
+      background: var(--yellow-soft);
+      border-left: 4px solid var(--yellow);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+
+    .hint-box.show { display: block; }
+
+    .feedback-msg {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .feedback-msg.ok { color: var(--success); }
+    .feedback-msg.err { color: var(--error); }
+
+    .listen-unlocked {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .listen-unlocked.show { display: inline-flex; }
+
+    /* CONVERSATION CARDS */
+    .conv-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--yellow);
+    }
+
+    .conv-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .conv-q {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .starters {
+      background: var(--ivory);
+      border: 1px solid #E5E0D0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+
+    .starters strong { color: var(--turquoise-dark); }
+    .starters ul { margin: 6px 0 0 18px; }
+    .starters li { margin-bottom: 4px; }
+
+    /* FOOTER NAV */
+    .tab-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 2px solid #E2E8F0;
+    }
+
+    .progress-pill {
+      background: var(--sky);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* MODALS */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 46, 89, 0.55);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal-card {
+      background: var(--white);
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(11, 46, 89, 0.28);
+      position: relative;
+      text-align: center;
+    }
+
+    .modal-card.left { text-align: left; }
+
+    .modal-card h2 { font-size: 1.5rem; margin-bottom: 10px; }
+    .modal-card p { color: var(--text); margin-bottom: 12px; font-size: 0.96rem; }
+    .modal-card ul { margin: 0 0 14px 18px; font-size: 0.93rem; }
+    .modal-card li { margin-bottom: 6px; }
+
+    .stat-box {
+      background: var(--sky-light);
+      border: 2px solid var(--turquoise);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 14px 0;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: var(--navy);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1200;
+    }
+
+    @media (max-width: 680px) {
+      .reading-card { padding: 18px; font-size: 1rem; }
+      .header-controls { width: 100%; justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.style.display='none'" />
+        <div>
+          <div class="brand-title">Merry Mery English</div>
+          <div class="brand-sub">Interactive Grammar &amp; Reading • Present Simple vs. Present Continuous (A1)</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="voice-box">
+          <label for="voiceSelect">🎙️ Voice:</label>
+          <select id="voiceSelect" aria-label="Select accent and voice">
+            <option value="en-GB|female" selected>British Female (UK)</option>
+            <option value="en-GB|male">British Male (UK)</option>
+            <option value="en-US|female">American Female (US)</option>
+            <option value="en-US|male">American Male (US)</option>
+          </select>
+        </div>
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="hdr-btn">📖 Dictionary</a>
+        <button type="button" class="hdr-btn" onclick="openModal('helpModal')">❓ Help</button>
+        <a href="index.html" class="hdr-btn">🏠 Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TABS -->
+    <nav class="tabs-nav" aria-label="Lesson sections">
+      <button type="button" class="tab-btn active" data-tab="tab-explanation">1. Explanation</button>
+      <button type="button" class="tab-btn" data-tab="tab-reading">2. Reading</button>
+      <button type="button" class="tab-btn" data-tab="tab-quiz">3. Comprehension</button>
+      <button type="button" class="tab-btn" data-tab="tab-conversation">4. Conversation</button>
+    </nav>
+
+    <!-- TAB 1: EXPLANATION -->
+    <section id="tab-explanation" class="tab-panel active">
+      <div class="section-banner">
+        <div>
+          <span class="level-badge">Level A1 • Grammar Chart</span>
+          <h1>Present Simple vs. Present Continuous</h1>
+          <p>Learn the difference between habits &amp; permanent situations (<strong>Present Simple</strong>) and actions happening now or around now (<strong>Present Continuous</strong>).</p>
+        </div>
+      </div>
+
+      <!-- SIDE-BY-SIDE MEANING CHART -->
+      <div class="compare-grid">
+        <div class="chart-box">
+          <h3>
+            <span>Present Simple</span>
+            <button type="button" class="audio-circle" title="Listen to Present Simple summary" onclick="speakText('Present Simple. We use it for habits, regular actions, permanent situations, and stative verbs. Signal words include always, never, often, sometimes, every day, once a month, twice a week.')">🔊</button>
+          </h3>
+          <p>We use the <strong>Present Simple</strong> for <strong>habits</strong>, <strong>repeated actions</strong>, and <strong>permanent situations</strong> (things that are always or often true).</p>
+          <ul style="margin: 10px 0 10px 20px; font-size: 0.95rem;">
+            <li><strong>Habits:</strong> I <em>wash</em> my hair every day. He usually <em>gets up</em> very early.</li>
+            <li><strong>Facts &amp; states:</strong> I <em>have</em> one brother. He <em>lives</em> in Paris. Water <em>boils</em> at 100 degrees.</li>
+            <li><strong>I do it regularly:</strong> I <em>drink</em> tea. I <em>do</em> yoga.</li>
+          </ul>
+          <div class="signal-pill-row">
+            <span class="signal-pill">always</span>
+            <span class="signal-pill">never</span>
+            <span class="signal-pill">often</span>
+            <span class="signal-pill">sometimes</span>
+            <span class="signal-pill">every day</span>
+            <span class="signal-pill">once a month</span>
+            <span class="signal-pill">twice a week</span>
+          </div>
+        </div>
+
+        <div class="chart-box continuous">
+          <h3>
+            <span>Present Continuous</span>
+            <button type="button" class="audio-circle" title="Listen to Present Continuous summary" onclick="speakText('Present Continuous. We use it for actions in progress now, at the moment of speaking, or temporary actions happening around now. Signal words include now, at the moment, these days, this week, this month.')">🔊</button>
+          </h3>
+          <p>We use the <strong>Present Continuous</strong> for things happening <strong>now</strong> (at the moment of speaking) or <strong>temporary things around now</strong>.</p>
+          <ul style="margin: 10px 0 10px 20px; font-size: 0.95rem;">
+            <li><strong>Happening now:</strong> I can't talk. I<em>'m brushing</em> my teeth. He<em>'s having</em> a shower.</li>
+            <li><strong>Around now:</strong> I<em>'m reading</em> a new book. He <em>is training</em> hard these days.</li>
+            <li><strong>I'm doing it now:</strong> I<em>'m drinking</em> tea. I<em>'m doing</em> yoga.</li>
+          </ul>
+          <div class="signal-pill-row">
+            <span class="signal-pill">now</span>
+            <span class="signal-pill">at the moment</span>
+            <span class="signal-pill">at present</span>
+            <span class="signal-pill">today</span>
+            <span class="signal-pill">these days</span>
+            <span class="signal-pill">this week</span>
+            <span class="signal-pill">this month</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NUMBERED EXPLANATION CARDS -->
+      <div class="card-grid">
+        <div class="grammar-card">
+          <div class="gc-head">
+            <span class="gc-num">1</span>
+            <button type="button" class="audio-circle" onclick="speakText('Habits or repeated actions. Present simple. We use it for actions we repeat regularly. Example: I wash my hair every day. I never go to the library. I go to the library on Saturdays.')">🔊</button>
+          </div>
+          <div class="gc-title">Habits &amp; Repeated Actions</div>
+          <span class="gc-pill">Present Simple</span>
+          <p class="gc-desc">Use the present simple for habits or actions that you repeat regularly.</p>
+          <div class="gc-example">“I <strong>wash</strong> my hair every day. I <strong>never go</strong> to the library. I <strong>go</strong> to the library on Saturdays.”</div>
+        </div>
+
+        <div class="grammar-card">
+          <div class="gc-head">
+            <span class="gc-num">2</span>
+            <button type="button" class="audio-circle" onclick="speakText('Permanent situations and facts. Present simple. Things that are always or often true. Example: I do not drink coffee. She is very tall. I have two brothers. Water boils at 100 degrees.')">🔊</button>
+          </div>
+          <div class="gc-title">Permanent Situations &amp; Facts</div>
+          <span class="gc-pill">Present Simple</span>
+          <p class="gc-desc">Use the present simple for permanent situations or things that are always or often true.</p>
+          <div class="gc-example">“I <strong>don't drink</strong> coffee. She<strong>'s</strong> very tall. I <strong>have</strong> two brothers. Water <strong>boils</strong> at 100 degrees. I <strong>like</strong> soup.”</div>
+        </div>
+
+        <div class="grammar-card">
+          <div class="gc-head">
+            <span class="gc-num">3</span>
+            <button type="button" class="audio-circle" onclick="speakText('Adverbs and expressions of frequency. Present simple. They tell us how often something happens. Example: We usually order a pizza on Fridays. I go running twice a week.')">🔊</button>
+          </div>
+          <div class="gc-title">Frequency Expressions</div>
+          <span class="gc-pill">always / usually / twice a week</span>
+          <p class="gc-desc">Use adverbs and expressions of frequency with the present simple to talk about how often something happens.</p>
+          <div class="gc-example">“We <strong>usually order</strong> a pizza on Fridays. I <strong>go running twice a week</strong>.”</div>
+        </div>
+
+        <div class="grammar-card">
+          <div class="gc-head">
+            <span class="gc-num">4</span>
+            <button type="button" class="audio-circle" onclick="speakText('Actions happening now. Present continuous. For things happening right now, at the moment of speaking. Example: What are you doing? I am watching TV.')">🔊</button>
+          </div>
+          <div class="gc-title">Actions Happening Now</div>
+          <span class="gc-pill">am / is / are + verb-ing</span>
+          <p class="gc-desc">Use the present continuous for actions happening now, at the moment of speaking.</p>
+          <div class="gc-example">“‘What <strong>are you doing</strong>?’ ‘I<strong>'m watching</strong> TV.’”</div>
+        </div>
+
+        <div class="grammar-card">
+          <div class="gc-head">
+            <span class="gc-num">5</span>
+            <button type="button" class="audio-circle" onclick="speakText('Actions happening around now. Present continuous. For temporary things happening these days or weeks. Example: I am reading a very good book at the moment. What TV series are you watching these days?')">🔊</button>
+          </div>
+          <div class="gc-title">Temporary Actions Around Now</div>
+          <span class="gc-pill">these days / this week</span>
+          <p class="gc-desc">Not necessarily at the exact second you speak, but in progress these days or weeks.</p>
+          <div class="gc-example">“I<strong>'m reading</strong> a very good book <strong>at the moment</strong>. What TV series <strong>are you watching these days</strong>?”</div>
+        </div>
+
+        <div class="grammar-card">
+          <div class="gc-head">
+            <span class="gc-num">6</span>
+            <button type="button" class="audio-circle" onclick="speakText('Usually or now? Compare: I listen to the radio is a habit. I am listening to the radio means I am doing it now. I do not usually watch documentaries, but I am watching a documentary now.')">🔊</button>
+          </div>
+          <div class="gc-title">Usually or Now?</div>
+          <span class="gc-pill">Habit vs. Right Now</span>
+          <p class="gc-desc">Compare what you usually do with what you are doing right now.</p>
+          <div class="gc-example">“I <strong>don't usually watch</strong> documentaries, but I<strong>'m watching</strong> a documentary now.”</div>
+        </div>
+
+        <div class="grammar-card">
+          <div class="gc-head">
+            <span class="gc-num">7</span>
+            <button type="button" class="audio-circle" onclick="speakText('Temporary or permanent? I work in an office is permanent. I am working in an office is temporary. I live in Edinburgh is permanent. I am living in Edinburgh is temporary.')">🔊</button>
+          </div>
+          <div class="gc-title">Permanent vs. Temporary</div>
+          <span class="gc-pill">live vs. am living</span>
+          <p class="gc-desc">Present simple shows a permanent situation; present continuous shows a temporary one.</p>
+          <div class="gc-example">“I <strong>live</strong> in Edinburgh (permanent). I<strong>'m living</strong> in Edinburgh (temporary).”</div>
+        </div>
+
+        <div class="grammar-card">
+          <div class="gc-head">
+            <span class="gc-num">8</span>
+            <button type="button" class="audio-circle" onclick="speakText('What do you do versus What are you doing? What does Erik do asks about his job. What is Erik doing asks about what he is doing now, at the moment of speaking.')">🔊</button>
+          </div>
+          <div class="gc-title">What do you do? vs. What are you doing?</div>
+          <span class="gc-pill">Job vs. Current Action</span>
+          <p class="gc-desc">Two very similar questions with completely different meanings!</p>
+          <div class="gc-example">“What <strong>does Erik do</strong>? (= his job) • What <strong>is Erik doing</strong>? (= right now)”</div>
+        </div>
+      </div>
+
+      <!-- STATIVE VERBS -->
+      <div class="stative-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <h3>*Stative (Non-Action) Verbs — Use Present Simple Only!</h3>
+          <button type="button" class="audio-circle" onclick="speakText('Stative or non-action verbs. We use them in the present simple, not in the present continuous. Example: They have a new car. I like chocolate. Give me the money, I need it now. What happened? You look sad.')">🔊</button>
+        </div>
+        <p style="font-size:0.95rem;">Some verbs do not describe physical actions. We use them in the <strong>Present Simple</strong>, <strong>NOT</strong> in the Present Continuous:<br />
+          ✅ <em>They <strong>have</strong> a new car.</em> (<span class="wrong">They are having a new car.</span>) &nbsp;|&nbsp;
+          ✅ <em>I <strong>like</strong> chocolate.</em> (<span class="wrong">I'm liking chocolate.</span>) &nbsp;|&nbsp;
+          ✅ <em>Give me the money. I <strong>need</strong> it now.</em> &nbsp;|&nbsp;
+          ✅ <em>What happened? You <strong>look</strong> sad.</em>
+        </p>
+        <div class="stative-cats">
+          <div class="stative-cat"><strong>Senses:</strong> hear, see, smell, look, seem, sound</div>
+          <div class="stative-cat"><strong>Opinion:</strong> believe, consider, like, love, hate, prefer, think</div>
+          <div class="stative-cat"><strong>Possession:</strong> have, own, belong</div>
+          <div class="stative-cat"><strong>Also:</strong> be, need, mean, remember, want, know</div>
+        </div>
+      </div>
+
+      <div class="tab-footer">
+        <span class="progress-pill">Ready to read Alex's voice message?</span>
+        <button type="button" class="btn-primary" onclick="goToTab('tab-reading')">Next: Reading ➔</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: READING -->
+    <section id="tab-reading" class="tab-panel">
+      <div class="section-banner">
+        <div>
+          <span class="level-badge">Level A1 • Reading Passage</span>
+          <h2>Voice message 🎙️: Life at sea vs. life on land</h2>
+          <p>Read Alex's voice message to Sofi. Notice how Alex uses <strong>Present Simple</strong> for routines and <strong>Present Continuous</strong> for actions happening now and confirmed plans.</p>
+        </div>
+      </div>
+
+      <div class="audio-bar">
+        <button type="button" class="btn-primary" id="readPlayBtn" onclick="toggleReadingAudio()">Listen</button>
+        <button type="button" class="btn-secondary" onclick="stopAudio('readStatus', 'readPlayBtn')">Stop</button>
+        <span class="audio-status" id="readStatus">Ready to play</span>
+      </div>
+
+      <article class="reading-card" id="readingPassage">
+        <p><strong>Hi Sofi! 👋</strong></p>
+        <p>How are you? I'm sending you a voice message because I have a little break now. Right now, I'm on the ship. I'm sitting near the pool, and I'm drinking a coffee. The sea is very blue today!</p>
+        <p>You always ask me about my job. Well, I'm a DJ, and I work on a cruise ship and in a club in my city. The two places are very different.</p>
+        <p>On the ship, I usually get up at 10 o'clock. I have breakfast with my team, and then I check my music. In the afternoon, I play a set near the pool. The guests dance, swim and take photos. At night, I greet the guests at the door of the party. I don't travel to work because my cabin is downstairs!</p>
+        <p>On land, my routine is not the same. I live in a small apartment. I get up at 9, walk my dog and cook lunch. On Fridays and Saturdays, I take the bus to the club. I set up my equipment at 10 p.m., and I play from midnight to 3 a.m. I usually go home very tired.</p>
+        <p>But today is a special day. We are travelling to Brazil! At the moment, my friend Leo is setting up the speakers, and two girls are preparing the tables. Some guests are sunbathing, and a man is singing next to me. He sings very badly! 😂</p>
+        <p>Tonight, I'm playing a set at the big party. I'm mixing Latin music and pop. On Monday, I'm flying home, and on Tuesday, I'm having dinner with my family.</p>
+        <p>And you? Are you working today? Do you work on Saturdays? What are you doing right now?</p>
+        <p>Oh, Leo is calling me. I have to go. Send me a message!</p>
+        <p class="signoff">Big kiss,<br />Alex</p>
+      </article>
+
+      <div class="tab-footer">
+        <button type="button" class="btn-secondary" onclick="goToTab('tab-explanation')">← Explanation</button>
+        <button type="button" class="btn-primary" onclick="goToTab('tab-quiz')">Next: Comprehension ➔</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: COMPREHENSION QUIZ -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="section-banner">
+        <div>
+          <span class="level-badge">Level A1 • Reading Comprehension</span>
+          <h2>Comprehension Questions</h2>
+          <p>Answer all 8 questions based on Alex's voice message. Your answers are checked automatically—no "Check" button needed!</p>
+        </div>
+        <span class="progress-pill" id="quizProgress">0 / 8 completed</span>
+      </div>
+
+      <h3 class="part-heading">A. Choose the correct option (a, b or c).</h3>
+      <div id="mcContainer"></div>
+
+      <h3 class="part-heading">B. Answer the questions.</h3>
+      <div id="openContainer"></div>
+
+      <div class="tab-footer">
+        <button type="button" class="btn-secondary" onclick="resetQuiz()">🔄 Reset &amp; Shuffle</button>
+        <button type="button" class="btn-primary" onclick="goToTab('tab-conversation')">Next: Conversation ➔</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: CONVERSATION -->
+    <section id="tab-conversation" class="tab-panel">
+      <div class="section-banner">
+        <div>
+          <span class="level-badge">Level A1 • Speaking Practice</span>
+          <h2>Conversation Questions</h2>
+          <p>Discuss these 5 questions with your partner or teacher. Click the speaker icon to listen, and use the suggested starters if you need help!</p>
+        </div>
+      </div>
+
+      <div id="convContainer"></div>
+
+      <div class="tab-footer">
+        <button type="button" class="btn-secondary" onclick="goToTab('tab-quiz')">← Back to Comprehension</button>
+        <button type="button" class="btn-primary" onclick="goToTab('tab-explanation')">Back to Explanation</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- HELP MODAL -->
+  <div class="modal-overlay" id="helpModal" onclick="if(event.target===this) closeModal('helpModal')">
+    <div class="modal-card left">
+      <h2>❓ How to use this lesson</h2>
+      <ul>
+        <li><strong>🎙️ Voice selector:</strong> Choose British or American (female or male) voice in the top-right bar for every audio button.</li>
+        <li><strong>1. Explanation:</strong> Read the side-by-side chart and numbered cards comparing Present Simple and Present Continuous. Click 🔊 to hear examples.</li>
+        <li><strong>2. Reading:</strong> Listen to Alex's voice message using Play/Pause and Stop.</li>
+        <li><strong>3. Comprehension:</strong> Select an option or type your answer. Feedback is immediate—no Check button! Use <strong>💡 Hint</strong> if you get stuck.</li>
+        <li><strong>4. Conversation:</strong> Practice speaking with the 5 questions and suggested sentence starters.</li>
+      </ul>
+      <div style="text-align:right;margin-top:10px;">
+        <button type="button" class="btn-primary" onclick="closeModal('helpModal')">Got it!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONGRATS MODAL -->
+  <div class="modal-overlay" id="congratsModal" onclick="if(event.target===this) closeModal('congratsModal')">
+    <div class="modal-card">
+      <div style="font-size:2.8rem;margin-bottom:6px;">🎉</div>
+      <h2>Congratulations!</h2>
+      <p>You completed all 8 Reading Comprehension questions about Alex's voice message!</p>
+      <div class="stat-box" id="congratsStats">100% Accuracy!</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+        <button type="button" class="btn-secondary" onclick="closeModal('congratsModal')">Review Answers</button>
+        <button type="button" class="btn-primary" onclick="closeModal('congratsModal'); goToTab('tab-conversation');">Next: Conversation ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- SPEECH SYNTHESIS ----------
+    let speechQueue = [];
+    let isReadingPlaying = false;
+    let isReadingPaused = false;
+
+    function getSelectedVoice() {
+      const val = document.getElementById('voiceSelect').value;
+      const [lang, gender] = val.split('|');
+      const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+      let matches = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(lang.toLowerCase()));
+      if (!matches.length) matches = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+
+      const femaleHints = ['female', 'libby', 'sonia', 'hazel', 'susan', 'kate', 'serena', 'samantha', 'zira', 'aria', 'jenny', 'natasha', 'victoria', 'moira', 'fiona'];
+      const maleHints = ['male', 'ryan', 'george', 'oliver', 'daniel', 'arthur', 'david', 'mark', 'guy', 'alex', 'fred', 'thomas'];
+      const hints = gender === 'female' ? femaleHints : maleHints;
+
+      const preferred = matches.find(v => hints.some(h => v.name.toLowerCase().includes(h)));
+      return { voice: preferred || matches[0] || null, lang, gender };
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      isReadingPlaying = false;
+      isReadingPaused = false;
+      updateReadUI('Ready to play', 'Listen');
+
+      const { voice, lang, gender } = getSelectedVoice();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      if (voice) utter.voice = voice;
+      utter.pitch = gender === 'female' ? 1.05 : 0.92;
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function updateReadUI(statusText, btnText) {
+      const st = document.getElementById('readStatus');
+      const btn = document.getElementById('readPlayBtn');
+      if (st) st.textContent = statusText;
+      if (btn) btn.textContent = btnText;
+    }
+
+    function toggleReadingAudio() {
+      if (!('speechSynthesis' in window)) return;
+      if (isReadingPlaying && !isReadingPaused) {
+        window.speechSynthesis.pause();
+        isReadingPaused = true;
+        updateReadUI('Paused', 'Resume');
+        return;
+      }
+      if (isReadingPlaying && isReadingPaused) {
+        window.speechSynthesis.resume();
+        isReadingPaused = false;
+        updateReadUI('Reading passage aloud...', 'Pause');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const el = document.getElementById('readingPassage');
+      const fullText = el ? el.innerText : '';
+      const { voice, lang, gender } = getSelectedVoice();
+      const utter = new SpeechSynthesisUtterance(fullText);
+      utter.lang = lang;
+      if (voice) utter.voice = voice;
+      utter.pitch = gender === 'female' ? 1.05 : 0.92;
+      utter.rate = 0.92;
+      utter.onend = () => {
+        isReadingPlaying = false;
+        isReadingPaused = false;
+        updateReadUI('Finished playing', 'Listen');
+      };
+      utter.onerror = () => {
+        isReadingPlaying = false;
+        isReadingPaused = false;
+        updateReadUI('Ready to play', 'Listen');
+      };
+      isReadingPlaying = true;
+      isReadingPaused = false;
+      updateReadUI('Reading passage aloud...', 'Pause');
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopAudio(statusId, btnId) {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      isReadingPlaying = false;
+      isReadingPaused = false;
+      if (statusId) document.getElementById(statusId).textContent = 'Ready to play';
+      if (btnId) document.getElementById(btnId).textContent = 'Listen';
+    }
+
+    // ---------- SOUND EFFECTS (WEB AUDIO) ----------
+    let audioCtx;
+    function playSound(type) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.14);
+          gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.28);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+          osc.frequency.linearRampToValueAtTime(160, audioCtx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.2);
+        }
+      } catch (e) {}
+    }
+
+    // ---------- TABS & MODALS ----------
+    function goToTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => goToTab(btn.dataset.tab));
+    });
+
+    function openModal(id) { document.getElementById(id).classList.add('show'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+    // ---------- QUIZ DATA ----------
+    const mcQuestions = [
+      {
+        id: 'q1',
+        num: 1,
+        question: 'What is Alex doing right now?',
+        options: [
+          { key: 'a', text: 'a) Playing a set near the pool.' },
+          { key: 'b', text: 'b) Drinking a coffee near the pool.' },
+          { key: 'c', text: 'c) Setting up the speakers.' }
+        ],
+        correct: 'b',
+        hint: 'Check the very first paragraph: "Right now, I\'m on the ship. I\'m sitting near the pool, and..."',
+        audioText: 'Right now, Alex is drinking a coffee near the pool.'
+      },
+      {
+        id: 'q2',
+        num: 2,
+        question: 'In the sentence "Tonight, I\'m playing a set at the big party", the Present Continuous shows:',
+        options: [
+          { key: 'a', text: 'a) an action happening at this moment.' },
+          { key: 'b', text: 'b) a confirmed plan.' },
+          { key: 'c', text: 'c) a daily routine.' }
+        ],
+        correct: 'b',
+        hint: '"Tonight" is in the future—it is already arranged and planned!',
+        audioText: 'In "Tonight, I am playing a set at the big party", the Present Continuous shows a confirmed plan.'
+      },
+      {
+        id: 'q3',
+        num: 3,
+        question: 'Which sentence is about a routine?',
+        options: [
+          { key: 'a', text: 'a) I\'m sitting near the pool.' },
+          { key: 'b', text: 'b) We are travelling to Brazil.' },
+          { key: 'c', text: 'c) In the afternoon, I play a set near the pool.' }
+        ],
+        correct: 'c',
+        hint: 'Look for the sentence in the Present Simple (not "-ing").',
+        audioText: 'In the afternoon, I play a set near the pool. That is a routine.'
+      }
+    ];
+
+    const openQuestions = [
+      {
+        id: 'q4',
+        num: 4,
+        type: 'text',
+        question: 'Why doesn\'t Alex travel to work on the ship?',
+        placeholder: 'Type your answer...',
+        hint: 'Look at the end of paragraph 3: where is Alex\'s cabin?',
+        keywords: [['cabin', 'downstairs']],
+        sampleAnswer: 'Because Alex\'s cabin is downstairs.'
+      },
+      {
+        id: 'q5',
+        num: 5,
+        type: 'text',
+        question: 'On land, what does Alex do after getting up? Write two activities.',
+        placeholder: 'Example: Alex ... and ...',
+        hint: 'Read paragraph 4: "I get up at 9, ... and ... lunch."',
+        keywords: [['dog'], ['lunch', 'cook']],
+        sampleAnswer: 'Alex walks the dog and cooks lunch.'
+      },
+      {
+        id: 'q6',
+        num: 6,
+        type: 'text',
+        question: 'How many hours does Alex play at the club on Friday nights?',
+        placeholder: 'Example: Three hours',
+        hint: 'Alex plays from midnight (12 a.m.) to 3 a.m. Count the hours!',
+        keywords: [['3', 'three']],
+        sampleAnswer: 'Three hours (from midnight to 3 a.m.).'
+      },
+      {
+        id: 'q7',
+        num: 7,
+        type: 'text',
+        question: 'What are Leo and the two girls doing at the moment?',
+        placeholder: 'Type what Leo and the two girls are doing...',
+        hint: 'Check paragraph 5: "At the moment, my friend Leo is ... and two girls are ..."',
+        keywords: [['speaker'], ['table']],
+        sampleAnswer: 'Leo is setting up the speakers, and the two girls are preparing the tables.'
+      },
+      {
+        id: 'q8',
+        num: 8,
+        type: 'dual-gap',
+        question: 'Complete with the correct form:',
+        before: 'On the ship, Alex usually ',
+        mid: ' (get) up at 10 o\'clock, but right now Alex ',
+        after: ' (sit) near the pool.',
+        ans1: ['gets'],
+        ans2: ['is sitting', '\'s sitting', 's sitting'],
+        hint: '"usually" → Present Simple (he/she + -s). "right now" → Present Continuous (is + verb-ing).',
+        sampleAnswer: 'On the ship, Alex usually gets up at 10 o\'clock, but right now Alex is sitting near the pool.'
+      }
+    ];
+
+    const convQuestions = [
+      {
+        num: 1,
+        question: 'What is your normal morning routine? What time do you usually get up?',
+        starters: [
+          'I usually get up at ... o\'clock.',
+          'First, I ... and then I ...',
+          'I always / never drink ... in the morning.'
+        ]
+      },
+      {
+        num: 2,
+        question: 'What are you doing right now, and what is happening around you?',
+        starters: [
+          'Right now, I\'m practising English and sitting at ...',
+          'At the moment, my family / partner is ...',
+          'I\'m drinking ... while I study.'
+        ]
+      },
+      {
+        num: 3,
+        question: 'Are you reading a good book, watching a series, or learning something new these days?',
+        starters: [
+          'Yes, these days I\'m watching ...',
+          'At the moment, I\'m reading ...',
+          'No, I\'m not watching any series right now, but I usually watch ...'
+        ]
+      },
+      {
+        num: 4,
+        question: 'Do you prefer a routine like Alex\'s life on land or an exciting life on a cruise ship? Why?',
+        starters: [
+          'I prefer life on land because I like ...',
+          'I prefer life on a cruise ship because I love ...',
+          'I don\'t usually travel for work, so ...'
+        ]
+      },
+      {
+        num: 5,
+        question: 'What are you doing this weekend? Do you have any confirmed plans?',
+        starters: [
+          'On Saturday, I\'m visiting / meeting ...',
+          'On Sunday, I\'m having lunch with ...',
+          'I don\'t have big plans, so I\'m just relaxing at home.'
+        ]
+      }
+    ];
+
+    // ---------- STATE ----------
+    let solvedSet = new Set();
+    let totalMistakes = 0;
+    let totalQuestions = mcQuestions.length + openQuestions.length;
+    let congratsShown = false;
+
+    function normalize(str) {
+      return (str || '').toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9'\s]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    function updateProgress() {
+      const pill = document.getElementById('quizProgress');
+      if (pill) pill.textContent = solvedSet.size + ' / ' + totalQuestions + ' completed';
+      if (solvedSet.size === totalQuestions && !congratsShown) {
+        congratsShown = true;
+        const pct = Math.max(40, Math.round((totalQuestions / (totalQuestions + totalMistakes)) * 100));
+        const statsEl = document.getElementById('congratsStats');
+        if (totalMistakes === 0) {
+          statsEl.textContent = '100% Flawless First Try! (0 mistakes)';
+        } else {
+          statsEl.textContent = pct + '% Accuracy (' + totalMistakes + ' mistake' + (totalMistakes === 1 ? '' : 's') + ')';
+        }
+        setTimeout(() => {
+          openModal('congratsModal');
+          launchConfetti();
+        }, 350);
+        if (window.MMESync && typeof window.MMESync.saveSkill === 'function') {
+          try {
+            window.MMESync.saveSkill('present_simple_vs_continuous_a1', 'grammar', pct, 'Reading & Grammar');
+          } catch (e) {}
+        }
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderQuiz(doShuffle = false) {
+      const mcBox = document.getElementById('mcContainer');
+      const openBox = document.getElementById('openContainer');
+      mcBox.innerHTML = '';
+      openBox.innerHTML = '';
+
+      mcQuestions.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.id = 'card-' + q.id;
+        const opts = doShuffle ? shuffleArray(q.options) : q.options;
+
+        const optsHtml = opts.map(o =>
+          `<button type="button" class="opt-btn" data-qid="${q.id}" data-key="${o.key}">${o.text}</button>`
+        ).join('');
+
+        card.innerHTML = `
+          <span class="q-badge">Question ${idx + 1} of ${totalQuestions}</span>
+          <div class="q-text">${q.question}</div>
+          <div class="options-list">${optsHtml}</div>
+          <div class="q-actions">
+            <button type="button" class="mini-btn" onclick="toggleHint('hint-${q.id}')">💡 Hint</button>
+            <button type="button" class="mini-btn listen-unlocked" id="listen-${q.id}" onclick="speakText('${q.audioText.replace(/'/g, "\\'")}')">🔊 Listen</button>
+          </div>
+          <div class="hint-box" id="hint-${q.id}">${q.hint}</div>
+          <div class="feedback-msg" id="fb-${q.id}"></div>
+        `;
+        mcBox.appendChild(card);
+
+        card.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => handleMC(q, btn, card));
+        });
+      });
+
+      openQuestions.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.id = 'card-' + q.id;
+
+        if (q.type === 'text') {
+          card.innerHTML = `
+            <span class="q-badge">Question ${mcQuestions.length + idx + 1} of ${totalQuestions}</span>
+            <div class="q-text">${q.question}</div>
+            <input type="text" class="text-input" id="in-${q.id}" placeholder="${q.placeholder}" autocomplete="off" />
+            <div class="q-actions">
+              <button type="button" class="mini-btn" onclick="toggleHint('hint-${q.id}')">💡 Hint</button>
+              <button type="button" class="mini-btn" onclick="showSample('${q.id}')">Show model answer</button>
+              <button type="button" class="mini-btn listen-unlocked" id="listen-${q.id}" onclick="speakText('${q.sampleAnswer.replace(/'/g, "\\'")}')">🔊 Listen</button>
+            </div>
+            <div class="hint-box" id="hint-${q.id}">${q.hint}</div>
+            <div class="feedback-msg" id="fb-${q.id}"></div>
+          `;
+          openBox.appendChild(card);
+          const input = document.getElementById('in-' + q.id);
+          input.addEventListener('input', () => checkOpenText(q, false));
+          input.addEventListener('blur', () => checkOpenText(q, true));
+        } else {
+          card.innerHTML = `
+            <span class="q-badge">Question ${mcQuestions.length + idx + 1} of ${totalQuestions}</span>
+            <div class="q-text">${q.question}</div>
+            <p style="font-size:1.02rem;line-height:2.1;">
+              ${q.before}
+              <input type="text" class="inline-gap" id="in-${q.id}-1" placeholder="verb" autocomplete="off" />
+              ${q.mid}
+              <input type="text" class="inline-gap" id="in-${q.id}-2" placeholder="be + -ing" autocomplete="off" />
+              ${q.after}
+            </p>
+            <div class="q-actions">
+              <button type="button" class="mini-btn" onclick="toggleHint('hint-${q.id}')">💡 Hint</button>
+              <button type="button" class="mini-btn listen-unlocked" id="listen-${q.id}" onclick="speakText('${q.sampleAnswer.replace(/'/g, "\\'")}')">🔊 Listen</button>
+            </div>
+            <div class="hint-box" id="hint-${q.id}">${q.hint}</div>
+            <div class="feedback-msg" id="fb-${q.id}"></div>
+          `;
+          openBox.appendChild(card);
+          const g1 = document.getElementById('in-' + q.id + '-1');
+          const g2 = document.getElementById('in-' + q.id + '-2');
+          [g1, g2].forEach(el => {
+            el.addEventListener('input', () => checkDualGap(q, false));
+            el.addEventListener('blur', () => checkDualGap(q, true));
+          });
+        }
+      });
+
+      updateProgress();
+    }
+
+    function handleMC(q, btn, card) {
+      if (solvedSet.has(q.id)) return;
+      const fb = document.getElementById('fb-' + q.id);
+      if (btn.dataset.key === q.correct) {
+        btn.classList.add('opt-correct');
+        card.classList.remove('wrong');
+        card.classList.add('correct');
+        card.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+        fb.textContent = '✅ Correct!';
+        fb.className = 'feedback-msg ok';
+        document.getElementById('listen-' + q.id).classList.add('show');
+        solvedSet.add(q.id);
+        playSound('success');
+        updateProgress();
+      } else {
+        totalMistakes++;
+        btn.classList.add('opt-wrong');
+        btn.disabled = true;
+        card.classList.add('wrong');
+        fb.textContent = '❌ Not quite. Try another option or click Hint!';
+        fb.className = 'feedback-msg err';
+        playSound('error');
+      }
+    }
+
+    function checkOpenText(q, showError) {
+      if (solvedSet.has(q.id)) return;
+      const input = document.getElementById('in-' + q.id);
+      const val = normalize(input.value);
+      const fb = document.getElementById('fb-' + q.id);
+      const card = document.getElementById('card-' + q.id);
+      if (!val) {
+        input.classList.remove('is-wrong');
+        fb.textContent = '';
+        return;
+      }
+      const matched = q.keywords.every(group => group.some(kw => val.includes(kw)));
+      if (matched) {
+        input.classList.remove('is-wrong');
+        input.classList.add('is-correct');
+        input.disabled = true;
+        card.classList.remove('wrong');
+        card.classList.add('correct');
+        fb.textContent = '✅ Great answer! Model: ' + q.sampleAnswer;
+        fb.className = 'feedback-msg ok';
+        document.getElementById('listen-' + q.id).classList.add('show');
+        solvedSet.add(q.id);
+        playSound('success');
+        updateProgress();
+      } else if (showError) {
+        totalMistakes++;
+        input.classList.add('is-wrong');
+        fb.textContent = '❌ Keep trying! Check the text or click Hint.';
+        fb.className = 'feedback-msg err';
+        playSound('error');
+      }
+    }
+
+    function checkDualGap(q, showError) {
+      if (solvedSet.has(q.id)) return;
+      const g1 = document.getElementById('in-' + q.id + '-1');
+      const g2 = document.getElementById('in-' + q.id + '-2');
+      const v1 = normalize(g1.value);
+      const v2 = normalize(g2.value);
+      const ok1 = q.ans1.includes(v1);
+      const ok2 = q.ans2.includes(v2);
+      const fb = document.getElementById('fb-' + q.id);
+      const card = document.getElementById('card-' + q.id);
+
+      if (ok1) { g1.classList.remove('is-wrong'); g1.classList.add('is-correct'); g1.disabled = true; }
+      else if (showError && v1) { g1.classList.add('is-wrong'); }
+
+      if (ok2) { g2.classList.remove('is-wrong'); g2.classList.add('is-correct'); g2.disabled = true; }
+      else if (showError && v2) { g2.classList.add('is-wrong'); }
+
+      if (ok1 && ok2) {
+        card.classList.remove('wrong');
+        card.classList.add('correct');
+        fb.textContent = '✅ Perfect! "' + q.sampleAnswer + '"';
+        fb.className = 'feedback-msg ok';
+        document.getElementById('listen-' + q.id).classList.add('show');
+        solvedSet.add(q.id);
+        playSound('success');
+        updateProgress();
+      } else if (showError && ((v1 && !ok1) || (v2 && !ok2))) {
+        totalMistakes++;
+        fb.textContent = '❌ Check the verb form and try again!';
+        fb.className = 'feedback-msg err';
+        playSound('error');
+      }
+    }
+
+    function showSample(qid) {
+      const q = openQuestions.find(item => item.id === qid);
+      if (!q) return;
+      const fb = document.getElementById('fb-' + qid);
+      fb.textContent = '💡 Model answer: ' + q.sampleAnswer;
+      fb.className = 'feedback-msg ok';
+    }
+
+    function toggleHint(id) {
+      document.getElementById(id).classList.toggle('show');
+    }
+
+    function resetQuiz() {
+      solvedSet.clear();
+      totalMistakes = 0;
+      congratsShown = false;
+      renderQuiz(true);
+    }
+
+    function renderConversation() {
+      const box = document.getElementById('convContainer');
+      box.innerHTML = convQuestions.map(c => `
+        <div class="conv-card">
+          <div class="conv-header">
+            <span class="q-badge">Question ${c.num} of ${convQuestions.length}</span>
+            <button type="button" class="audio-circle" title="Listen to question" onclick="speakText('${c.question.replace(/'/g, "\\'")}')">🔊</button>
+          </div>
+          <div class="conv-q">${c.question}</div>
+          <div class="starters">
+            <strong>💡 Useful suggestions:</strong>
+            <ul>
+              ${c.starters.map(s => `<li>${s}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---------- CONFETTI ----------
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#0B2E59', '#15B7B4', '#FFC329', '#0F9D58', '#FF6B6B'];
+      const pieces = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.4,
+        w: 7 + Math.random() * 6,
+        h: 5 + Math.random() * 5,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vx: -2 + Math.random() * 4,
+        vy: 3 + Math.random() * 4,
+        rot: Math.random() * Math.PI * 2,
+        vrot: -0.15 + Math.random() * 0.3
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 180) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    // INIT
+    if (window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
+    renderQuiz(false);
+    renderConversation();
+  </script>
+  <script type="module" src="firebase-sync.js"></script>
+</body>
+</html>
