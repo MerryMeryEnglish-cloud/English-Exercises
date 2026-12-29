@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Docente | Merry Mery English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B2E59;
+      --navy-dark: #072040;
+      --turquoise: #15B7B4;
+      --turquoise-dark: #0F9391;
+      --yellow: #FFC329;
+      --ivory: #F8F6EF;
+      --sky: #D9EEF4;
+      --white: #FFFFFF;
+      --text: #1F2D3D;
+      --muted: #5B6B7D;
+      --border: #E2E8F0;
+      --success: #16A34A;
+      --danger: #DC2626;
+      --shadow: 0 10px 26px rgba(11, 46, 89, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--sky) 0%, var(--ivory) 320px, var(--ivory) 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .brand-font { font-family: 'Fredoka', system-ui, sans-serif; }
+
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 24px;
+      box-shadow: 0 4px 16px rgba(11, 46, 89, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 2.5px solid var(--turquoise); background: var(--white); object-fit: cover;
+    }
+    .brand-title { font-family: 'Fredoka', sans-serif; font-size: 1.35rem; font-weight: 700; line-height: 1.1; }
+    .brand-sub { font-size: 0.82rem; color: var(--sky); font-weight: 600; }
+
+    .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border-radius: 10px; padding: 8px 15px; font-family: inherit;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer; text-decoration: none;
+      border: none; transition: all 0.15s ease;
+    }
+    .btn-turquoise { background: var(--turquoise); color: var(--white); }
+    .btn-turquoise:hover { background: var(--turquoise-dark); }
+    .btn-outline { background: rgba(255,255,255,0.14); color: var(--white); border: 1px solid rgba(255,255,255,0.3); }
+    .btn-outline:hover { background: var(--white); color: var(--navy); }
+    .btn-danger { background: #fee2e2; color: #991b1b; }
+    .btn-danger:hover { background: var(--danger); color: var(--white); }
+
+    .container {
+      max-width: 1180px;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+    }
+
+    .gate-card {
+      max-width: 460px;
+      margin: 60px auto;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 36px 32px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--sky);
+    }
+    .gate-card h2 { color: var(--navy); margin-bottom: 10px; }
+    .gate-card p { color: var(--muted); margin-bottom: 20px; font-size: 0.95rem; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--turquoise);
+    }
+    .stat-label { font-size: 0.8rem; text-transform: uppercase; font-weight: 800; color: var(--muted); letter-spacing: 0.5px; }
+    .stat-value { font-family: 'Fredoka', sans-serif; font-size: 2rem; color: var(--navy); margin-top: 4px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      max-width: 400px;
+      padding: 10px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--white);
+    }
+    .search-input:focus { outline: none; border-color: var(--turquoise); }
+
+    .table-card {
+      background: var(--white);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      border: 1px solid rgba(11, 46, 89, 0.08);
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); }
+    th {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    .badge-avg {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: var(--sky);
+      color: var(--navy);
+    }
+    .badge-good { background: #dcfce7; color: #166534; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+
+    .detail-panel {
+      display: none;
+      margin-top: 22px;
+      background: var(--white);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--turquoise);
+    }
+    .detail-panel.open { display: block; }
+    .detail-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 10px; margin-bottom: 16px;
+      padding-bottom: 12px; border-bottom: 2px solid var(--sky);
+    }
+    .ex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .ex-item {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .ex-item-title { font-family: 'Fredoka', sans-serif; color: var(--navy); font-size: 0.98rem; margin-bottom: 6px; word-break: break-word; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .skill-pill {
+      font-size: 0.76rem; font-weight: 700;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 999px; padding: 2px 9px; color: var(--navy);
+    }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="logo.png" alt="Merry Mery English" onerror="this.style.display='none'" />
+        <div>
+          <div class="brand-title">Merry Mery English</div>
+          <div class="brand-sub">Panel de Progreso de Alumnos</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-turquoise" type="button" id="btn-refresh" style="display:none;">↻ Actualizar</button>
+        <a class="btn btn-outline" href="index.html">🏠 Volver al Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Acceso restringido si no está logueada como admin -->
+    <section id="access-denied" class="gate-card" style="display:none;">
+      <h2>Acceso restringido</h2>
+      <p>Este panel es exclusivo para la cuenta administradora (<strong>mdcarmesto@gmail.com</strong>). Iniciá sesión en el portal principal con ese email para ver el progreso de tus alumnos.</p>
+      <a href="index.html" class="btn btn-turquoise">Ir a iniciar sesión</a>
+    </section>
+
+    <!-- Panel principal -->
+    <section id="admin-content" style="display:none;">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Alumnos registrados</div>
+          <div class="stat-value" id="stat-students">0</div>
+        </div>
+        <div class="stat-card" style="border-left-color: var(--navy);">
+          <div class="stat-label">Ejercicios completados (total)</div>
+          <div class="stat-value" id="stat-exercises">0</div>
+        </div>
+        <div class="stat-card" style="border-left-color: var(--yellow);">
+          <div class="stat-label">Promedio general</div>
+          <div class="stat-value" id="stat-avg">—</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="search-box" class="search-input" placeholder="Buscar alumno por nombre o email..." />
+        <span class="muted" id="last-updated">Cargando datos...</span>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Alumno</th>
+              <th>Email</th>
+              <th>Ejercicios</th>
+              <th>Promedio</th>
+              <th>Última actividad</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="students-tbody">
+            <tr><td colspan="6" style="text-align:center; padding:28px;">Cargando alumnos desde Firebase...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="detail-panel" id="detail-panel">
+        <div class="detail-header">
+          <div>
+            <h3 id="detail-name" style="color:var(--navy); font-size:1.35rem;">Alumno</h3>
+            <div class="muted" id="detail-email"></div>
+          </div>
+          <button class="btn btn-outline" style="color:var(--navy); border-color:var(--navy);" type="button" onclick="document.getElementById('detail-panel').classList.remove('open')">Cerrar detalle</button>
+        </div>
+        <div class="ex-grid" id="detail-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // IMPORTANTE: Usá las MISMAS credenciales reales que en tu firebase-sync.js
+    const firebaseConfig = {
+      apiKey: "TU_API_KEY",
+      authDomain: "TU_PROYECTO.firebaseapp.com",
+      projectId: "TU_PROYECTO",
+      storageBucket: "TU_PROYECTO.appspot.com",
+      messagingSenderId: "TU_SENDER_ID",
+      appId: "TU_APP_ID"
+    };
+
+    const ADMIN_EMAIL = "mdcarmesto@gmail.com";
+    const SESSION_KEY = "mme_student_session_v1";
+
+    function getSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    const session = getSession();
+    const deniedEl = document.getElementById("access-denied");
+    const contentEl = document.getElementById("admin-content");
+    const refreshBtn = document.getElementById("btn-refresh");
+
+    if (!session || (session.email || "").toLowerCase().trim() !== ADMIN_EMAIL) {
+      deniedEl.style.display = "block";
+    } else {
+      contentEl.style.display = "block";
+      refreshBtn.style.display = "inline-flex";
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      let allStudents = [];
+
+      function calcStudentStats(scoresObj) {
+        const scores = scoresObj || {};
+        const entries = Object.entries(scores);
+        let nums = [];
+        entries.forEach(([exId, data]) => {
+          if (!data || typeof data !== "object") return;
+          Object.entries(data).forEach(([k, v]) => {
+            if (typeof v === "number") nums.push(v);
+          });
+        });
+        const avg = nums.length ? Math.round(nums.reduce((a, b) => a + b, 0) / nums.length) : null;
+        return { count: entries.length, avg };
+      }
+
+      function formatDate(ts) {
+        if (!ts) return "—";
+        try {
+          const d = ts.toDate ? ts.toDate() : new Date(ts);
+          if (isNaN(d.getTime())) return "—";
+          return d.toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", year: "numeric" });
+        } catch (e) {
+          return "—";
+        }
+      }
+
+      function renderTable(filterText = "") {
+        const tbody = document.getElementById("students-tbody");
+        const q = filterText.toLowerCase().trim();
+        const filtered = allStudents.filter(s =>
+          (s.name || "").toLowerCase().includes(q) ||
+          (s.email || "").toLowerCase().includes(q)
+        );
+
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px;" class="muted">No se encontraron alumnos.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((s, idx) => {
+          const st = calcStudentStats(s.scores);
+          const avgClass = st.avg === null ? "" : (st.avg >= 80 ? "badge-good" : "badge-warn");
+          const avgLabel = st.avg === null ? "Sin notas" : `${st.avg}%`;
+          return `
+            <tr>
+              <td><strong>${s.name || "Sin nombre"}</strong></td>
+              <td>${s.email || "—"}</td>
+              <td>${st.count}</td>
+              <td><span class="badge-avg ${avgClass}">${avgLabel}</span></td>
+              <td>${formatDate(s.lastActive)}</td>
+              <td><button class="btn btn-turquoise" style="padding:6px 12px; font-size:0.82rem;" type="button" data-email="${s.email}">Ver detalle</button></td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll("button[data-email]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const st = allStudents.find(x => x.email === btn.dataset.email);
+            if (st) showDetail(st);
+          });
+        });
+      }
+
+      function showDetail(student) {
+        document.getElementById("detail-name").textContent = student.name || "Sin nombre";
+        document.getElementById("detail-email").textContent = student.email || "";
+        const grid = document.getElementById("detail-grid");
+        const scores = student.scores || {};
+        const entries = Object.entries(scores);
+
+        if (!entries.length) {
+          grid.innerHTML = `<p class="muted">Este alumno todavía no completó ningún ejercicio.</p>`;
+        } else {
+          grid.innerHTML = entries.map(([exId, data]) => {
+            const skillPills = Object.entries(data || {})
+              .filter(([k, v]) => typeof v === "number")
+              .map(([k, v]) => `<span class="skill-pill">${k}: ${v}%</span>`)
+              .join("");
+
+            const tabsHtml = (data && data.tabs)
+              ? `<div class="muted" style="margin-top:8px;">Solapas: ${Object.entries(data.tabs).map(([t, v]) => `${t} (${v}%)`).join(" · ")}</div>`
+              : "";
+
+            return `
+              <div class="ex-item">
+                <div class="ex-item-title">${exId.replace(/[-_]/g, " ")}</div>
+                <div class="pill-row">${skillPills || '<span class="muted">Sin puntajes</span>'}</div>
+                ${tabsHtml}
+              </div>
+            `;
+          }).join("");
+        }
+
+        const panel = document.getElementById("detail-panel");
+        panel.classList.add("open");
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      async function loadStudents() {
+        const updatedEl = document.getElementById("last-updated");
+        updatedEl.textContent = "Actualizando...";
+        try {
+          const snap = await getDocs(collection(db, "students"));
+          allStudents = [];
+          snap.forEach(docSnap => allStudents.push(docSnap.data()));
+
+          allStudents.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+
+          let totalEx = 0;
+          let allAvgs = [];
+          allStudents.forEach(s => {
+            const st = calcStudentStats(s.scores);
+            totalEx += st.count;
+            if (st.avg !== null) allAvgs.push(st.avg);
+          });
+
+          document.getElementById("stat-students").textContent = allStudents.length;
+          document.getElementById("stat-exercises").textContent = totalEx;
+          document.getElementById("stat-avg").textContent = allAvgs.length
+            ? Math.round(allAvgs.reduce((a, b) => a + b, 0) / allAvgs.length) + "%"
+            : "—";
+
+          updatedEl.textContent = "Actualizado: " + new Date().toLocaleTimeString("es-AR", {
