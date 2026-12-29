@@ -287,14 +287,13 @@
       getDocs
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // IMPORTANTE: Usá las MISMAS credenciales reales que en tu firebase-sync.js
     const firebaseConfig = {
-      apiKey: "TU_API_KEY",
-      authDomain: "TU_PROYECTO.firebaseapp.com",
-      projectId: "TU_PROYECTO",
-      storageBucket: "TU_PROYECTO.appspot.com",
-      messagingSenderId: "TU_SENDER_ID",
-      appId: "TU_APP_ID"
+      apiKey: "AIzaSyDsdz-K8h112uGHxD07WML710DKyjlDPEY",
+      authDomain: "merry-mery-english.firebaseapp.com",
+      projectId: "merry-mery-english",
+      storageBucket: "merry-mery-english.firebasestorage.app",
+      messagingSenderId: "715913401967",
+      appId: "1:715913401967:web:d784ab7d29e7efb1ca9f9a"
     };
 
     const ADMIN_EMAIL = "mdcarmesto@gmail.com";
@@ -362,7 +361,7 @@
           return;
         }
 
-        tbody.innerHTML = filtered.map((s, idx) => {
+        tbody.innerHTML = filtered.map((s) => {
           const st = calcStudentStats(s.scores);
           const avgClass = st.avg === null ? "" : (st.avg >= 80 ? "badge-good" : "badge-warn");
           const avgLabel = st.avg === null ? "Sin notas" : `${st.avg}%`;
@@ -445,4 +444,20 @@
             ? Math.round(allAvgs.reduce((a, b) => a + b, 0) / allAvgs.length) + "%"
             : "—";
 
-          updatedEl.textContent = "Actualizado: " + new Date().toLocaleTimeString("es-AR", {
+          updatedEl.textContent = "Actualizado: " + new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+          renderTable(document.getElementById("search-box").value);
+        } catch (err) {
+          console.error("[admin] Error al leer students:", err);
+          updatedEl.textContent = "Error al conectar con Firebase";
+          document.getElementById("students-tbody").innerHTML =
+            `<tr><td colspan="6" style="text-align:center; padding:24px; color:#dc2626;">No se pudo leer la colección "students". Revisá la conexión a Firebase.</td></tr>`;
+        }
+      }
+
+      document.getElementById("search-box").addEventListener("input", (e) => renderTable(e.target.value));
+      refreshBtn.addEventListener("click", loadStudents);
+      loadStudents();
+    }
+  </script>
+</body>
+</html>
