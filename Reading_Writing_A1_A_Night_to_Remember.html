@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Mery English • A1 Reading & Writing: A Night to Remember</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B2E59;
+      --turquoise: #15B7B4;
+      --turquoise-dark: #0e8f8d;
+      --yellow: #FFC329;
+      --ivory: #F8F6EF;
+      --sky: #D9EEF4;
+      --white: #FFFFFF;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --shadow: 0 8px 24px rgba(11, 46, 89, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Nunito Sans', sans-serif;
+      background: linear-gradient(180deg, var(--sky) 0%, var(--ivory) 32%, var(--ivory) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .mme-header {
+      background: linear-gradient(135deg, var(--navy) 0%, #12427d 100%);
+      color: var(--white);
+      padding: 14px 24px;
+      box-shadow: 0 4px 16px rgba(11, 46, 89, 0.22);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 3px solid var(--turquoise);
+      background: var(--white);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.1;
+      letter-spacing: 0.2px;
+    }
+    .brand-subtitle {
+      font-size: 0.88rem;
+      color: var(--sky);
+      margin: 3px 0 0;
+      font-weight: 600;
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-left: auto;
+    }
+    .voice-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .voice-box select {
+      background: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .hdr-btn:hover {
+      background: var(--turquoise);
+      border-color: var(--turquoise);
+      color: var(--white);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 24px auto 48px;
+      padding: 0 18px;
+    }
+
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      flex: 1 1 200px;
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--sky);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(11, 46, 89, 0.05);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .tab-btn:hover { border-color: var(--turquoise); transform: translateY(-1px); }
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+      box-shadow: 0 6px 18px rgba(11, 46, 89, 0.2);
+    }
+    .tab-badge {
+      background: var(--yellow);
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: 'Nunito Sans', sans-serif;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.28s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(21, 183, 180, 0.18);
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 1.55rem;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-subtitle {
+      color: var(--text-muted);
+      margin: 0 0 18px;
+      font-size: 0.96rem;
+    }
+    .level-chip {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--navy);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-left: auto;
+    }
+
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--sky);
+      border: 1px solid rgba(11, 46, 89, 0.12);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+    .btn-primary {
+      background: var(--turquoise);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--turquoise-dark); transform: translateY(-1px); }
+    .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+    .btn-navy:hover { opacity: 0.92; }
+    .btn-outline {
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn-outline:hover { background: var(--sky); }
+    .audio-status { font-size: 0.86rem; font-weight: 700; color: var(--navy); margin-left: auto; }
+
+    .reading-body {
+      background: var(--ivory);
+      border: 1px solid rgba(11, 46, 89, 0.1);
+      border-radius: 14px;
+      padding: 22px 26px;
+      font-size: 1.07rem;
+      line-height: 1.82;
+      color: #1e293b;
+    }
+    .reading-body p { margin: 0 0 15px; }
+    .reading-body p:last-child { margin-bottom: 0; }
+    .vocab-word {
+      background: rgba(21, 183, 180, 0.18);
+      border-bottom: 2px dashed var(--turquoise-dark);
+      color: var(--navy);
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .vocab-word:hover { background: var(--yellow); }
+
+    .vocab-popup-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 46, 89, 0.45);
+      z-index: 300;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .vocab-popup-backdrop.show { display: flex; }
+    .vocab-popup {
+      background: var(--white);
+      border-radius: 18px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px 24px;
+      box-shadow: 0 20px 50px rgba(11, 46, 89, 0.25);
+      border-top: 6px solid var(--turquoise);
+      position: relative;
+    }
+    .popup-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: var(--sky);
+      border: none;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .popup-word { font-family: 'Fredoka', sans-serif; font-size: 1.4rem; color: var(--navy); margin: 0 0 6px; }
+    .popup-pos {
+      display: inline-block;
+      background: var(--sky);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .popup-example {
+      background: var(--ivory);
+      border-left: 4px solid var(--yellow);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-style: italic;
+      margin: 12px 0;
+      font-size: 0.94rem;
+    }
+
+    .progress-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--sky);
+      padding: 10px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.92rem;
+    }
+    .q-card {
+      background: var(--ivory);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s ease;
+    }
+    .q-card.correct { border-color: var(--success); background: #f0fdf4; }
+    .q-card.wrong { border-color: var(--error); background: #fef2f2; }
+    .q-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .q-text { font-family: 'Fredoka', sans-serif; font-size: 1.08rem; color: var(--navy); margin: 0 0 12px; }
+    .options-list { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left;
+      background: var(--white);
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--turquoise); background: #f0fdfa; }
+    .opt-btn.selected-correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+    .opt-btn.selected-wrong { background: var(--error-bg); border-color: var(--error); color: #7f1d1d; animation: shake 0.3s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .grammar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .g-card {
+      background: var(--white);
+      border: 1.5px solid var(--sky);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 14px rgba(11, 46, 89, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .g-card-header { display: flex; align-items: center; justify-content: space-between; }
+    .g-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--yellow);
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .audio-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--sky);
+      color: var(--navy);
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+    .audio-circle:hover { background: var(--turquoise); color: var(--white); }
+    .g-title { font-family: 'Fredoka', sans-serif; font-size: 1.15rem; color: var(--navy); margin: 0; }
+    .g-pill {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      font-size: 0.84rem;
+      background: var(--ivory);
+      color: var(--turquoise-dark);
+      border: 1px solid rgba(21, 183, 180, 0.4);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .g-desc { font-size: 0.92rem; color: var(--text-muted); margin: 0; line-height: 1.5; }
+    .g-example {
+      background: var(--sky);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--navy);
+      border-left: 4px solid var(--turquoise);
+      margin-top: auto;
+    }
+    .g-example strong { font-style: normal; color: var(--navy); }
+
+    .writing-task-box {
+      background: linear-gradient(135deg, var(--sky) 0%, #eaf6fa 100%);
+      border-left: 6px solid var(--turquoise);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .writing-task-box h3 { font-family: 'Fredoka', sans-serif; color: var(--navy); margin: 0 0 6px; font-size: 1.12rem; }
+    .chip-group-label { font-family: 'Fredoka', sans-serif; font-size: 0.95rem; color: var(--navy); margin: 14px 0 8px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .suggest-chip {
+      background: var(--ivory);
+      color: var(--navy);
+      border: 1.5px solid var(--turquoise);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .suggest-chip:hover { background: var(--turquoise); color: var(--white); }
+    .suggest-chip.phrase { border-color: var(--navy); background: #eef4fa; }
+    .suggest-chip.phrase:hover { background: var(--navy); color: var(--white); }
+    .writing-area {
+      width: 100%;
+      min-height: 200px;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      resize: vertical;
+      margin-top: 12px;
+      background: var(--white);
+      color: var(--text-main);
+    }
+    .writing-area:focus {
+      outline: none;
+      border-color: var(--turquoise);
+      box-shadow: 0 0 0 4px rgba(21, 183, 180, 0.15);
+    }
+    .writing-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .writing-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .copy-toast {
+      display: none;
+      background: var(--success-bg);
+      color: #14532d;
+      border: 1px solid var(--success);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .copy-toast.show { display: block; }
+    .gemini-preview {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      margin-top: 14px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .tab-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--sky);
+    }
+
+    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 500; }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 46, 89, 0.55);
+      z-index: 400;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      background: var(--white);
+      border-radius: 20px;
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(11, 46, 89, 0.3);
+      border-top: 8px solid var(--yellow);
+    }
+    .modal-box h2 { font-family: 'Fredoka', sans-serif; color: var(--navy); margin: 8px 0; font-size: 1.65rem; }
+    .score-pill {
+      display: inline-block;
+      background: var(--success-bg);
+      color: #14532d;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin: 10px 0 16px;
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <header class="mme-header">
+    <div class="header-inner">
+      <div class="brand-left">
+        <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%230B2E59%22/><text x=%2250%22 y=%2260%22 font-family=%22Arial%22 font-size=%2238%22 font-weight=%22bold%22 fill=%22%23FFC329%22 text-anchor=%22middle%22>MME</text></svg>'" />
+        <div>
+          <h1 class="brand-title">Merry Mery English</h1>
+          <p class="brand-subtitle">Interactive Reading & Writing • Past Simple & Was/Were (A1)</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="voice-box">
+          <span>🎙️ Voice:</span>
+          <select id="voice-select" aria-label="Select voice accent">
+            <option value="uk-f" selected>British Female (UK)</option>
+            <option value="uk-m">British Male (UK)</option>
+            <option value="us-f">American Female (US)</option>
+            <option value="us-m">American Male (US)</option>
+          </select>
+        </div>
+        <a href="https://dictionary.cambridge.org/dictionary/english-spanish/" target="_blank" rel="noopener noreferrer" class="hdr-btn">📖 Dictionary</a>
+        <button class="hdr-btn" onclick="openHelpModal()">❓ Help</button>
+        <a href="index.html" class="hdr-btn">🏠 Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs-nav" aria-label="Exercise tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-reading', this)">
+        📖 1. Reading Text <span class="tab-badge">A1</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-questions', this)">
+        ✅ 2. Questions <span class="tab-badge">8 Items</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-grammar', this)">
+        🧩 3. Structure Guide <span class="tab-badge">Past</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-writing', this)">
+        ✍️ 4. Writing & AI <span class="tab-badge">Gemini</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: READING -->
+    <section id="tab-reading" class="tab-panel active">
+      <div class="card">
+        <h2 class="section-title">A Night to Remember <span class="level-chip">CEFR A1</span></h2>
+        <p class="section-subtitle">Read the text carefully. Click any highlighted word to see its definition, category, and an example.</p>
+
+        <div class="audio-bar">
+          <button class="btn-primary" id="btn-read-play" onclick="toggleReadingAudio()">🔊 Listen</button>
+          <button class="btn-outline" onclick="stopAudio()">⏹ Stop</button>
+          <span class="audio-status" id="reading-audio-status">Ready to play</span>
+        </div>
+
+        <div class="reading-body" id="reading-text">
+          <p>My name is Laura. I am thirty-four years old, and I am a <span class="vocab-word" onclick="showVocab('sound technician')">sound technician</span>. Before this job, I was a waitress in a small café in Córdoba. The work was not bad, but the hours were long. I started at seven o’clock in the morning, and I finished at four in the afternoon. I didn’t love it. My dream was to work with music.</p>
+          <p>In 2023, my friend Martin called me. He worked for a music festival, and he needed an assistant. I said yes immediately!</p>
+          <p>My first <span class="vocab-word" onclick="showVocab('gig')">gig</span> was on Saturday, 14th October. I arrived at the park at ten in the morning. The weather was cold and cloudy. We carried boxes, checked the microphones and cleaned the <span class="vocab-word" onclick="showVocab('stage')">stage</span>. At one o’clock, I ate a sandwich with the team. They were very friendly, but I was nervous.</p>
+          <p>The show didn’t start on time. The singer’s flight was <span class="vocab-word" onclick="showVocab('delayed')">delayed</span>, and he wasn’t at the park at eight o’clock. The <span class="vocab-word" onclick="showVocab('crowd')">crowd</span> was angry. There were about two thousand people, and they wanted music. Then Martin had an idea. He asked a young local band to play. They were not famous, but they were <span class="vocab-word" onclick="showVocab('brilliant')">brilliant</span>! People danced and sang with them.</p>
+          <p>The singer finally arrived at half past nine. He was very tired, but he didn’t cancel the concert. He played for two hours. At the end, the crowd was happy, and the <span class="vocab-word" onclick="showVocab('organisers')">organisers</span> were happy too.</p>
+          <p>I got home at three in the morning. My feet hurt and I was <span class="vocab-word" onclick="showVocab('exhausted')">exhausted</span>, but I didn’t want to sleep. I remembered the lights, the noise and the smiles. That night, I decided to study sound. Now I work at many festivals, and I love my job. Was it easy? No, it wasn’t. Was it a good decision? Yes, it was!</p>
+        </div>
+
+        <div class="tab-footer">
+          <span style="color:var(--text-muted);font-weight:600;font-size:0.9rem;">Tip: Notice <strong>was/were</strong>, <strong>-ed verbs</strong>, and <strong>didn’t</strong>.</span>
+          <button class="btn-navy" onclick="goToTab('tab-questions')">Next: Comprehension Questions ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: COMPREHENSION QUESTIONS -->
+    <section id="tab-questions" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">Reading Comprehension <span class="level-chip">Multiple Choice</span></h2>
+        <p class="section-subtitle">Select the correct answer (<strong>a</strong>, <strong>b</strong>, or <strong>c</strong>). Answers are checked immediately.</p>
+
+        <div class="progress-strip">
+          <span id="quiz-progress">Progress: 0 / 8 answered</span>
+          <span id="quiz-errors">Mistakes: 0</span>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div class="tab-footer">
+          <button class="btn-outline" onclick="resetQuiz()">🔄 Reset & Shuffle</button>
+          <button class="btn-navy" onclick="goToTab('tab-grammar')">Next: Structure Guide ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GRAMMAR / STRUCTURE GUIDE -->
+    <section id="tab-grammar" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">Structure & Key Vocabulary <span class="level-chip">Past Simple & To Be</span></h2>
+        <p class="section-subtitle">These are the key grammatical structures and vocabulary used in <em>A Night to Remember</em>. Click 🔊 on any card to listen.</p>
+
+        <div class="grammar-grid" id="grammar-grid"></div>
+
+        <div class="tab-footer">
+          <button class="btn-outline" onclick="goToTab('tab-questions')">← Back to Questions</button>
+          <button class="btn-navy" onclick="goToTab('tab-writing')">Next: Writing & AI Feedback ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: WRITING & GEMINI FEEDBACK -->
+    <section id="tab-writing" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">Writing Practice & Gemini Feedback <span class="level-chip">A1 Writing</span></h2>
+        <p class="section-subtitle">Write about your own experience, click suggestions to add words or phrases, and copy your text with the ready-made Gemini prompt for instant teacher-style feedback.</p>
+
+        <div class="writing-task-box">
+          <h3>📝 Task: My Last Show or Previous Job</h3>
+          <p style="margin:0;font-size:0.95rem;">Write a short text (<strong>60–120 words</strong>) telling the story of <strong>your last concert/show (gig)</strong> OR <strong>a previous job experience</strong>. Include:</p>
+          <ul style="margin:8px 0 0 18px;font-size:0.92rem;line-height:1.6;">
+            <li><strong>When and where</strong> it was (date, time, place).</li>
+            <li>How you felt and what it was like using <strong>was / were / wasn’t / weren’t</strong>.</li>
+            <li>At least <strong>3 regular or irregular past verbs</strong> (e.g., <em>started, arrived, worked, ate, went, had</em>).</li>
+            <li>At least <strong>1 negative sentence</strong> with <strong>didn’t</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="chip-group-label">🏷️ Suggested Vocabulary (Click to insert):</div>
+        <div class="chip-row" id="vocab-chips"></div>
+
+        <div class="chip-group-label">💬 Useful Sentence Starters (Click to insert):</div>
+        <div class="chip-row" id="phrase-chips"></div>
+
+        <textarea id="student-writing" class="writing-area" placeholder="Start writing your story here... Example: Last year, my first gig was in..."></textarea>
+        <div class="writing-meta">
+          <span id="word-count">Words: 0</span>
+          <span>Goal: 60–120 words</span>
+        </div>
+
+        <div class="writing-actions">
+          <button class="btn-primary" onclick="copyForGemini()">📋 Copy Text + Gemini Prompt</button>
+          <button class="btn-outline" onclick="copyPlainText()">📄 Copy My Text Only</button>
+          <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="btn-navy">✨ Open Gemini</a>
+          <button class="btn-outline" onclick="clearWriting()">🗑️ Clear</button>
+        </div>
+
+        <div id="copy-toast" class="copy-toast"></div>
+
+        <div class="chip-group-label" style="margin-top:18px;">👀 Preview of the prompt that will be copied to Gemini:</div>
+        <div class="gemini-preview" id="gemini-preview"></div>
+
+        <div class="tab-footer">
+          <button class="btn-outline" onclick="goToTab('tab-grammar')">← Back to Structure Guide</button>
+          <span style="color:var(--text-muted);font-weight:700;font-size:0.88rem;">Small steps, big progress! ✨</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VOCABULARY POPUP -->
+  <div class="vocab-popup-backdrop" id="vocab-backdrop" onclick="if(event.target===this) closeVocab()">
+    <div class="vocab-popup">
+      <button class="popup-close" onclick="closeVocab()">×</button>
+      <h3 class="popup-word" id="popup-word"></h3>
+      <span class="popup-pos" id="popup-pos"></span>
+      <p id="popup-def" style="margin:0;font-size:0.96rem;line-height:1.5;"></p>
+      <div class="popup-example" id="popup-ex"></div>
+      <button class="btn-primary" id="popup-listen-btn" style="width:100%;justify-content:center;">🔊 Listen Word & Example</button>
+    </div>
+  </div>
+
+  <!-- HELP MODAL -->
+  <div class="modal-backdrop" id="help-modal" onclick="if(event.target===this) closeHelpModal()">
+    <div class="modal-box" style="border-top-color:var(--turquoise);text-align:left;">
+      <h2 style="text-align:center;">❓ How to use this activity</h2>
+      <ul style="font-size:0.94rem;line-height:1.6;padding-left:18px;">
+        <li><strong>Voice Selector:</strong> Choose UK/US voice in the top bar. Default is <em>British Female (UK)</em>.</li>
+        <li><strong>Tab 1 (Reading):</strong> Click highlighted words for definitions and listen to the full passage.</li>
+        <li><strong>Tab 2 (Questions):</strong> Click an option to get instant feedback with sound.</li>
+        <li><strong>Tab 3 (Structure Guide):</strong> Study <em>was/were</em> and <em>Past Simple</em> rules with audio examples.</li>
+        <li><strong>Tab 4 (Writing & AI):</strong> Write your story, tap suggestions to help you, copy with the Gemini prompt, and paste it into Gemini for personalised feedback.</li>
+      </ul>
+      <div style="text-align:center;margin-top:16px;">
+        <button class="btn-navy" onclick="closeHelpModal()">Got it!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONGRATS MODAL -->
+  <div class="modal-backdrop" id="congrats-modal">
+    <div class="modal-box">
+      <div style="font-size:2.6rem;">🎉</div>
+      <h2>Well done!</h2>
+      <p style="margin:0;color:var(--text-muted);">You completed the Reading Comprehension quiz.</p>
+      <div class="score-pill" id="final-score-pill">100% Accuracy</div>
+      <p id="final-score-detail" style="font-size:0.92rem;color:var(--text-muted);margin:0 0 18px;"></p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-outline" onclick="closeCongrats()">Review Answers</button>
+        <button class="btn-navy" onclick="closeCongrats(); goToTab('tab-grammar');">Go to Structure Guide ➔</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const synth = window.speechSynthesis;
+    let isReadingPaused = false;
+
+    function getSelectedVoice() {
+      const pref = document.getElementById('voice-select').value;
+      const voices = synth.getVoices();
+      const wantLang = pref.startsWith('uk') ? 'en-GB' : 'en-US';
+      const wantFemale = pref.endsWith('-f');
+
+      let candidates = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(wantLang.toLowerCase()));
+      if (candidates.length === 0) {
+        candidates = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+      }
+      if (wantFemale) {
+        const female = candidates.find(v => /female|libby|sonia|serena|martha|hazel|susan|kate|aria|zira|samantha/i.test(v.name));
+        if (female) return { voice: female, lang: wantLang, pitch: 1.05 };
+      } else {
+        const male = candidates.find(v => /male|ryan|george|daniel|oliver|thomas|david|mark|alex/i.test(v.name));
+        if (male) return { voice: male, lang: wantLang, pitch: 0.92 };
+      }
+      return { voice: candidates[0] || null, lang: wantLang, pitch: wantFemale ? 1.05 : 0.92 };
+    }
+
+    function speakText(text, onEnd) {
+      if (!('speechSynthesis' in window)) return;
+      synth.cancel();
+      isReadingPaused = false;
+      const utter = new SpeechSynthesisUtterance(text);
+      const chosen = getSelectedVoice();
+      if (chosen.voice) utter.voice = chosen.voice;
+      utter.lang = chosen.lang;
+      utter.pitch = chosen.pitch;
+      utter.rate = 0.95;
+      if (onEnd) utter.onend = onEnd;
+      synth.speak(utter);
+    }
+
+    function stopAudio() {
+      if ('speechSynthesis' in window) synth.cancel();
+      isReadingPaused = false;
+      const status = document.getElementById('reading-audio-status');
+      const btn = document.getElementById('btn-read-play');
+      if (status) status.textContent = 'Ready to play';
+      if (btn) btn.textContent = '🔊 Listen';
+    }
+
+    function toggleReadingAudio() {
+      const status = document.getElementById('reading-audio-status');
+      const btn = document.getElementById('btn-read-play');
+      if (synth.speaking && !synth.paused) {
+        synth.pause();
+        isReadingPaused = true;
+        status.textContent = 'Paused';
+        btn.textContent = '▶ Resume';
+      } else if (synth.paused && isReadingPaused) {
+        synth.resume();
+        isReadingPaused = false;
+        status.textContent = 'Reading passage aloud...';
+        btn.textContent = '⏸ Pause';
+      } else {
+        const fullText = document.getElementById('reading-text').innerText;
+        status.textContent = 'Reading passage aloud...';
+        btn.textContent = '⏸ Pause';
+        speakText(fullText, () => {
+          status.textContent = 'Finished playing';
+          btn.textContent = '🔊 Listen';
+        });
+      }
+    }
+
+    function playSound(type) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.25);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(160, ctx.currentTime + 0.18);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.22);
+        }
+      } catch (e) {}
+    }
+
+    function switchTab(tabId, btnEl) {
+      stopAudio();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      if (btnEl) btnEl.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToTab(tabId) {
+      const idx = { 'tab-reading': 0, 'tab-questions': 1, 'tab-grammar': 2, 'tab-writing': 3 }[tabId];
+      const btns = document.querySelectorAll('.tab-btn');
+      switchTab(tabId, btns[idx]);
+    }
+
+    const VOCAB_DATA = {
+      'sound technician': {
+        pos: 'noun phrase',
+        def: 'A person who controls microphones, speakers and audio equipment at a concert or festival.',
+        ex: 'Laura is a sound technician and works at many music festivals.'
+      },
+      'gig': {
+        pos: 'noun (informal)',
+        def: 'A live musical performance or concert, especially pop, rock or jazz.',
+        ex: 'My first gig was on Saturday, 14th October.'
+      },
+      'stage': {
+        pos: 'noun',
+        def: 'The raised platform in a theatre, park or hall where musicians perform.',
+        ex: 'We checked the microphones and cleaned the stage.'
+      },
+      'delayed': {
+        pos: 'adjective / past participle',
+        def: 'Late or happening later than planned.',
+        ex: 'The singer\u2019s flight was delayed, so the show started late.'
+      },
+      'crowd': {
+        pos: 'noun',
+        def: 'A large group of people together in one place (for example, at a concert).',
+        ex: 'The crowd was happy at the end of the concert.'
+      },
+      'brilliant': {
+        pos: 'adjective (British English)',
+        def: 'Excellent, fantastic or very good.',
+        ex: 'The young local band was brilliant!'
+      },
+      'organisers': {
+        pos: 'noun (plural, UK spelling)',
+        def: 'The people who plan and manage an event or festival.',
+        ex: 'The organisers were very happy with the show.'
+      },
+      'exhausted': {
+        pos: 'adjective',
+        def: 'Extremely tired, with no energy left.',
+        ex: 'My feet hurt and I was exhausted when I got home.'
+      }
+    };
+
+    function showVocab(key) {
+      const item = VOCAB_DATA[key];
+      if (!item) return;
+      document.getElementById('popup-word').textContent = key;
+      document.getElementById('popup-pos').textContent = item.pos;
+      document.getElementById('popup-def').textContent = item.def;
+      document.getElementById('popup-ex').textContent = item.ex;
+      document.getElementById('popup-listen-btn').onclick = () => speakText(key + '. ' + item.ex);
+      document.getElementById('vocab-backdrop').classList.add('show');
+    }
+
+    function closeVocab() { document.getElementById('vocab-backdrop').classList.remove('show'); }
+
+    const QUESTIONS = [
+      {
+        q: 'What did Laura think about her job at the café?',
+        opts: [
+          'a) It was terrible because the people were unfriendly.',
+          'b) It was not bad, but it wasn\u2019t her dream.',
+          'c) It was perfect because she finished early.'
+        ],
+        ans: 1
+      },
+      {
+        q: 'How long was Laura\u2019s working day at the café?',
+        opts: ['a) Seven hours.', 'b) Eight hours.', 'c) Nine hours.'],
+        ans: 2
+      },
+      {
+        q: 'Why did Martin call Laura?',
+        opts: [
+          'a) He needed help with his work at a festival.',
+          'b) He wanted a new singer for a local band.',
+          'c) He had a free ticket for a music festival.'
+        ],
+        ans: 0
+      },
+      {
+        q: 'What did Laura do before lunch on 14th October?',
+        opts: [
+          'a) She met the singer and carried his bags.',
+          'b) She played music with a young local band.',
+          'c) She helped to prepare the stage and the equipment.'
+        ],
+        ans: 2
+      },
+      {
+        q: 'Why didn\u2019t the show start on time?',
+        opts: [
+          'a) The weather was too bad for a concert.',
+          'b) The singer had a problem with his flight.',
+          'c) The team had a problem with the microphones.'
+        ],
+        ans: 1
+      },
+      {
+        q: 'How did the crowd react to the local band?',
+        opts: [
+          'a) They enjoyed the music and joined in.',
+          'b) They got angry and left the park.',
+          'c) They waited quietly for the famous singer.'
+        ],
+        ans: 0
+      },
+      {
+        q: 'What happened after the singer arrived?',
+        opts: [
+          'a) He cancelled the concert because he was tired.',
+          'b) He played for one hour and then went home.',
+          'c) He gave a concert that ended after eleven o\u2019clock.'
+        ],
+        ans: 2
+      },
+      {
+        q: 'How did Laura feel when she got home?',
+        opts: [
+          'a) Tired, but too excited to sleep.',
+          'b) Sad, because the night was a disaster.',
+          'c) Relaxed, and ready to go to bed.'
+        ],
+        ans: 0
+      }
+    ];
+
+    let quizOrder = [];
+    let answeredCount = 0;
+    let mistakes = 0;
+    let quizFinished = false;
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+      quizOrder.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.id = 'q-card-' + idx;
+        card.innerHTML =
+          '<span class="q-badge">Question ' + (idx + 1) + ' of ' + quizOrder.length + '</span>' +
+          '<p class="q-text">' + item.q + '</p>' +
+          '<div class="options-list">' +
+          item.opts.map((opt, oi) =>
+            '<button class="opt-btn" onclick="checkOption(' + idx + ', ' + oi + ', this)">' + opt + '</button>'
+          ).join('') +
+          '</div>';
+        container.appendChild(card);
+      });
+      updateQuizStatus();
+    }
+
+    function checkOption(qIdx, optIdx, btn) {
+      const card = document.getElementById('q-card-' + qIdx);
+      if (card.dataset.done === 'true') return;
+      const item = quizOrder[qIdx];
+      if (optIdx === item.ans) {
+        btn.classList.add('selected-correct');
+        card.classList.remove('wrong');
+        card.classList.add('correct');
+        card.dataset.done = 'true';
+        card.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+        answeredCount++;
+        playSound('success');
+        updateQuizStatus();
+        if (answeredCount === quizOrder.length && !quizFinished) {
+          quizFinished = true;
+          setTimeout(showCongrats, 350);
+        }
+      } else {
+        btn.classList.add('selected-wrong');
+        btn.disabled = true;
+        card.classList.add('wrong');
+        mistakes++;
+        playSound('error');
+        updateQuizStatus();
+      }
+    }
+
+    function updateQuizStatus() {
+      document.getElementById('quiz-progress').textContent = 'Progress: ' + answeredCount + ' / ' + quizOrder.length + ' answered';
+      document.getElementById('quiz-errors').textContent = 'Mistakes: ' + mistakes;
+    }
+
+    function resetQuiz() {
+      answeredCount = 0;
+      mistakes = 0;
+      quizFinished = false;
+      quizOrder = shuffle(QUESTIONS);
+      renderQuiz();
+    }
+
+    const GRAMMAR_CARDS = [
+      {
+        num: 1,
+        title: 'Past of To Be (Singular)',
+        pill: 'I / He / She / It + was / wasn\u2019t',
+        desc: 'Use was (affirmative) or wasn\u2019t (negative) to describe jobs, feelings, weather, or places in the past.',
+        ex: 'Before this job, I <strong>was</strong> a waitress. He <strong>wasn\u2019t</strong> at the park at eight o\u2019clock.',
+        plainEx: 'Before this job, I was a waitress. He was not at the park at eight o\u2019clock.'
+      },
+      {
+        num: 2,
+        title: 'Past of To Be (Plural)',
+        pill: 'You / We / They + were / weren\u2019t',
+        desc: 'Use were or weren\u2019t for plural subjects, and "There were" to talk about how many people were there.',
+        ex: 'They <strong>were</strong> brilliant! <strong>There were</strong> about two thousand people.',
+        plainEx: 'They were brilliant! There were about two thousand people.'
+      },
+      {
+        num: 3,
+        title: 'Regular Verbs (-ed)',
+        pill: 'Verb + -ed / -ied',
+        desc: 'For most verbs in the past simple, add -ed (or -ied after consonant + y) to describe finished actions.',
+        ex: 'I <strong>started</strong> at seven. We <strong>carried</strong> boxes and <strong>cleaned</strong> the stage.',
+        plainEx: 'I started at seven. We carried boxes and cleaned the stage.'
+      },
+      {
+        num: 4,
+        title: 'Irregular Past Verbs',
+        pill: 'eat → ate | get → got | have → had',
+        desc: 'Key irregular verbs change form completely in the past. Memorise the most common ones for anecdotes.',
+        ex: 'I <strong>ate</strong> a sandwich, Martin <strong>had</strong> an idea, and people <strong>sang</strong>.',
+        plainEx: 'I ate a sandwich, Martin had an idea, and people sang.'
+      },
+      {
+        num: 5,
+        title: 'Negatives with didn\u2019t',
+        pill: 'didn\u2019t + base verb',
+        desc: 'Use didn\u2019t + the base verb (no -ed!) to say something did not happen in the past.',
+        ex: 'The show <strong>didn\u2019t start</strong> on time. I <strong>didn\u2019t want</strong> to sleep.',
+        plainEx: 'The show did not start on time. I did not want to sleep.'
+      },
+      {
+        num: 6,
+        title: 'Questions (Did / Was / Were)',
+        pill: 'Was it...? / Did you...?',
+        desc: 'Start yes/no questions with Was/Were for descriptions, or Did + subject + base verb for actions.',
+        ex: '<strong>Was</strong> it easy? No, it <strong>wasn\u2019t</strong>. <strong>Was</strong> it a good decision? Yes, it <strong>was</strong>!',
+        plainEx: 'Was it easy? No, it was not. Was it a good decision? Yes, it was!'
+      }
+    ];
+
+    function renderGrammarCards() {
+      const grid = document.getElementById('grammar-grid');
+      grid.innerHTML = GRAMMAR_CARDS.map((c, i) =>
+        '<article class="g-card">' +
+          '<div class="g-card-header">' +
+            '<span class="g-num">' + c.num + '</span>' +
+            '<button class="audio-circle" title="Listen" onclick="speakGrammar(' + i + ')">🔊</button>' +
+          '</div>' +
+          '<h3 class="g-title">' + c.title + '</h3>' +
+          '<span class="g-pill">' + c.pill + '</span>' +
+          '<p class="g-desc">' + c.desc + '</p>' +
+          '<div class="g-example">' + c.ex + '</div>' +
+        '</article>'
+      ).join('');
+    }
+
+    function speakGrammar(i) {
+      const c = GRAMMAR_CARDS[i];
+      speakText(c.title + '. ' + c.desc + ' Example: ' + c.plainEx);
+    }
+
+    const SUGGESTED_VOCAB = [
+      'gig', 'crowd', 'delayed', 'brilliant', 'festival', 'stage',
+      'exhausted', 'nervous', 'friendly', 'organisers', 'lights', 'last year'
+    ];
+    const SUGGESTED_PHRASES = [
+      'Before this job, I was...',
+      'My last gig was on...',
+      'I started at... and finished at...',
+      'The show didn\u2019t start on time because...',
+      'The crowd was...',
+      'There were about... people.',
+      'At the end, I was exhausted, but...',
+      'Was it a good experience? Yes, it was!'
+    ];
+
+    function renderChips() {
+      const vRow = document.getElementById('vocab-chips');
+      vRow.innerHTML = SUGGESTED_VOCAB.map(w =>
+        '<button type="button" class="suggest-chip" onclick="insertText(\'' + w.replace(/'/g, "\\'") + '\')">+ ' + w + '</button>'
+      ).join('');
+
+      const pRow = document.getElementById('phrase-chips');
+      pRow.innerHTML = SUGGESTED_PHRASES.map(p =>
+        '<button type="button" class="suggest-chip phrase" onclick="insertText(\'' + p.replace(/'/g, "\\'") + '\')">' + p + '</button>'
+      ).join('');
+    }
+
+    function insertText(snippet) {
+      const area = document.getElementById('student-writing');
+      const current = area.value;
+      const needsSpace = current.length > 0 && !current.endsWith(' ') && !current.endsWith('\n');
+      area.value = current + (needsSpace ? ' ' : '') + snippet + ' ';
+      area.focus();
+      updateWritingMeta();
+    }
+
+    function buildGeminiPrompt() {
+      const text = document.getElementById('student-writing').value.trim() || '[Aquí irá tu texto en inglés]';
+      const sep = '\x22\x22\x22';
+      return 'Actúa como un profesor de inglés británico (en-GB) muy amable de "Merry Mery English".\n' +
+        'Corrige y dame feedback sobre este texto de nivel A1 sobre "mi último show/concierto o experiencia laboral anterior":\n\n' +
+        sep + '\n' + text + '\n' + sep + '\n\n' +
+        'Por favor, evalúa específicamente:\n' +
+        '1. **Temática:** ¿Cuenta bien cómo fue su último show o experiencia laboral (fecha, horario, lugar, anécdota)?\n' +
+        '2. **Estructura gramatical:** Revisa el uso de **was / were / wasn\u2019t / weren\u2019t**, **verbos regulares (-ed)**, **verbos irregulares clave** y **did / didn\u2019t + verbo base**.\n' +
+        '3. **Vocabulario sugerido:** Revisa si incluyó palabras de la unidad (ej. *gig, crowd, delayed, brilliant, stage, exhausted*) y sugiere 2 mejoras naturales en inglés británico.\n' +
+        '4. **Versión corregida:** Muéstrame una versión mejorada y natural de nivel A1.';
+    }
+
+    function updateWritingMeta() {
+      const text = document.getElementById('student-writing').value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      document.getElementById('word-count').textContent = 'Words: ' + words;
+      document.getElementById('gemini-preview').textContent = buildGeminiPrompt();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('copy-toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+    }
+
+    function copyForGemini() {
+      const text = document.getElementById('student-writing').value.trim();
+      if (!text) {
+        showToast('⚠️ Write your text first before copying the prompt.');
+        return;
+      }
+      const prompt = buildGeminiPrompt();
+      navigator.clipboard.writeText(prompt).then(() => {
+        showToast('✅ Text + Gemini prompt copied! Now click "Open Gemini" and paste (Ctrl+V).');
+      }).catch(() => {
+        showToast('⚠️ Could not copy automatically. Select the text in the preview box and press Ctrl+C.');
+      });
+    }
+
+    function copyPlainText() {
+      const text = document.getElementById('student-writing').value.trim();
+      if (!text) {
+        showToast('⚠️ There is no text to copy yet.');
+        return;
+      }
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('✅ Your writing text has been copied!');
+      });
+    }
+
+    function clearWriting() {
+      document.getElementById('student-writing').value = '';
+      updateWritingMeta();
+    }
+
+    function openHelpModal() { document.getElementById('help-modal').classList.add('show'); }
+    function closeHelpModal() { document.getElementById('help-modal').classList.remove('show'); }
+
+    function showCongrats() {
+      const total = quizOrder.length;
+      const attempts = total + mistakes;
+      const pct = Math.round((total / attempts) * 100);
+      document.getElementById('final-score-pill').textContent = pct === 100 ? '100% Flawless First Try!' : pct + '% Accuracy';
+      document.getElementById('final-score-detail').textContent = mistakes === 0
+        ? 'You got all 8 questions right with 0 mistakes.'
+        : 'You completed all 8 questions with ' + mistakes + ' correction(s).';
+      document.getElementById('congrats-modal').classList.add('show');
+      launchConfetti();
+      if (window.MMESync && typeof window.MMESync.saveSkill === 'function') {
+        window.MMESync.saveSkill('a1-night-to-remember', 'reading', pct, 'A1 Reading & Writing');
+      }
+    }
+    function closeCongrats() { document.getElementById('congrats-modal').classList.remove('show'); }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#0B2E59', '#15B7B4', '#FFC329', '#16a34a', '#D9EEF4'];
+      const pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        r: Math.random() * 6 + 4,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 3 + 2.5,
+        vx: Math.random() * 2 - 1
+      }));
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          ctx.fillStyle = p.c;
+          ctx.fillRect(p.x, p.y, p.r, p.r * 0.6);
+        });
+        frame++;
+        if (frame < 160) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    document.getElementById('student-writing').addEventListener('input', updateWritingMeta);
+    resetQuiz();
+    renderGrammarCards();
+    renderChips();
+    updateWritingMeta();
+  </script>
+  <script type="module" src="firebase-sync.js"></script>
+</body>
+</html>
