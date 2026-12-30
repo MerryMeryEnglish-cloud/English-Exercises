@@ -75,6 +75,8 @@
     .btn-turquoise:hover { background: var(--turquoise-dark); }
     .btn-outline { background: rgba(255,255,255,0.14); color: var(--white); border: 1px solid rgba(255,255,255,0.3); }
     .btn-outline:hover { background: var(--white); color: var(--navy); }
+    .btn-danger { background: #fee2e2; color: #991b1b; }
+    .btn-danger:hover { background: var(--danger); color: var(--white); }
 
     .container {
       max-width: 1180px;
@@ -94,17 +96,6 @@
     }
     .gate-card h2 { color: var(--navy); margin-bottom: 10px; }
     .gate-card p { color: var(--muted); margin-bottom: 20px; font-size: 0.95rem; }
-    .gate-input {
-      width: 100%;
-      padding: 12px 14px;
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      margin-bottom: 12px;
-    }
-    .gate-input:focus { outline: none; border-color: var(--turquoise); }
-    .gate-error { color: var(--danger); font-size: 0.86rem; font-weight: 700; margin-top: 8px; }
 
     .stats-row {
       display: grid;
@@ -206,6 +197,23 @@
       background: var(--white); border: 1px solid var(--border);
       border-radius: 999px; padding: 2px 9px; color: var(--navy);
     }
+    .feedback-box {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #e6f7f6;
+      border-left: 3px solid var(--turquoise);
+      color: var(--navy);
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .feedback-tab-list {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
     .muted { color: var(--muted); font-size: 0.85rem; }
   </style>
 </head>
@@ -228,15 +236,11 @@
   </header>
 
   <main class="container">
-    <!-- Login directo del panel docente -->
+    <!-- Acceso restringido si no está logueada como admin -->
     <section id="access-denied" class="gate-card" style="display:none;">
-      <h2>Acceso Docente</h2>
-      <p>Ingresá tu email de administradora para ver el progreso de tus alumnos:</p>
-      <form id="admin-login-form">
-        <input type="email" id="admin-email-input" class="gate-input" placeholder="mdcarmesto@gmail.com" required />
-        <button type="submit" class="btn btn-turquoise" style="width:100%; justify-content:center; padding:12px;">Entrar al Panel</button>
-        <div class="gate-error" id="admin-login-error"></div>
-      </form>
+      <h2>Acceso restringido</h2>
+      <p>Este panel es exclusivo para la cuenta administradora (<strong>mdcarmesto@gmail.com</strong>). Iniciá sesión en el portal principal con ese email para ver el progreso de tus alumnos.</p>
+      <a href="index.html" class="btn btn-turquoise">Ir a iniciar sesión</a>
     </section>
 
     <!-- Panel principal -->
@@ -312,14 +316,6 @@
     const ADMIN_EMAIL = "mdcarmesto@gmail.com";
     const SESSION_KEY = "mme_student_session_v1";
 
-    const deniedEl = document.getElementById("access-denied");
-    const contentEl = document.getElementById("admin-content");
-    const refreshBtn = document.getElementById("btn-refresh");
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    let allStudents = [];
-
     function getSession() {
       try {
         const raw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
@@ -329,166 +325,165 @@
       }
     }
 
-    function calcStudentStats(scoresObj) {
-      const scores = scoresObj || {};
-      const entries = Object.entries(scores);
-      let nums = [];
-      entries.forEach(([exId, data]) => {
-        if (!data || typeof data !== "object") return;
-        Object.entries(data).forEach(([k, v]) => {
-          if (typeof v === "number") nums.push(v);
-        });
-      });
-      const avg = nums.length ? Math.round(nums.reduce((a, b) => a + b, 0) / nums.length) : null;
-      return { count: entries.length, avg };
-    }
+    const session = getSession();
+    const deniedEl = document.getElementById("access-denied");
+    const contentEl = document.getElementById("admin-content");
+    const refreshBtn = document.getElementById("btn-refresh");
 
-    function formatDate(ts) {
-      if (!ts) return "—";
-      try {
-        const d = ts.toDate ? ts.toDate() : new Date(ts);
-        if (isNaN(d.getTime())) return "—";
-        return d.toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", year: "numeric" });
-      } catch (e) {
-        return "—";
-      }
-    }
-
-    function renderTable(filterText = "") {
-      const tbody = document.getElementById("students-tbody");
-      const q = filterText.toLowerCase().trim();
-      const filtered = allStudents.filter(s =>
-        (s.name || "").toLowerCase().includes(q) ||
-        (s.email || "").toLowerCase().includes(q)
-      );
-
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px;" class="muted">No se encontraron alumnos.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map((s) => {
-        const st = calcStudentStats(s.scores);
-        const avgClass = st.avg === null ? "" : (st.avg >= 80 ? "badge-good" : "badge-warn");
-        const avgLabel = st.avg === null ? "Sin notas" : `${st.avg}%`;
-        return `
-          <tr>
-            <td><strong>${s.name || "Sin nombre"}</strong></td>
-            <td>${s.email || "—"}</td>
-            <td>${st.count}</td>
-            <td><span class="badge-avg ${avgClass}">${avgLabel}</span></td>
-            <td>${formatDate(s.lastActive)}</td>
-            <td><button class="btn btn-turquoise" style="padding:6px 12px; font-size:0.82rem;" type="button" data-email="${s.email}">Ver detalle</button></td>
-          </tr>
-        `;
-      }).join("");
-
-      tbody.querySelectorAll("button[data-email]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const st = allStudents.find(x => x.email === btn.dataset.email);
-          if (st) showDetail(st);
-        });
-      });
-    }
-
-    function showDetail(student) {
-      document.getElementById("detail-name").textContent = student.name || "Sin nombre";
-      document.getElementById("detail-email").textContent = student.email || "";
-      const grid = document.getElementById("detail-grid");
-      const scores = student.scores || {};
-      const entries = Object.entries(scores);
-
-      if (!entries.length) {
-        grid.innerHTML = `<p class="muted">Este alumno todavía no completó ningún ejercicio.</p>`;
-      } else {
-        grid.innerHTML = entries.map(([exId, data]) => {
-          const skillPills = Object.entries(data || {})
-            .filter(([k, v]) => typeof v === "number")
-            .map(([k, v]) => `<span class="skill-pill">${k}: ${v}%</span>`)
-            .join("");
-
-          const tabsHtml = (data && data.tabs)
-            ? `<div class="muted" style="margin-top:8px;">Solapas: ${Object.entries(data.tabs).map(([t, v]) => `${t} (${v}%)`).join(" · ")}</div>`
-            : "";
-
-          return `
-            <div class="ex-item">
-              <div class="ex-item-title">${exId.replace(/[-_]/g, " ")}</div>
-              <div class="pill-row">${skillPills || '<span class="muted">Sin puntajes</span>'}</div>
-              ${tabsHtml}
-            </div>
-          `;
-        }).join("");
-      }
-
-      const panel = document.getElementById("detail-panel");
-      panel.classList.add("open");
-      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    async function loadStudents() {
-      const updatedEl = document.getElementById("last-updated");
-      updatedEl.textContent = "Actualizando...";
-      try {
-        const snap = await getDocs(collection(db, "students"));
-        allStudents = [];
-        snap.forEach(docSnap => allStudents.push(docSnap.data()));
-
-        allStudents.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
-
-        let totalEx = 0;
-        let allAvgs = [];
-        allStudents.forEach(s => {
-          const st = calcStudentStats(s.scores);
-          totalEx += st.count;
-          if (st.avg !== null) allAvgs.push(st.avg);
-        });
-
-        document.getElementById("stat-students").textContent = allStudents.length;
-        document.getElementById("stat-exercises").textContent = totalEx;
-        document.getElementById("stat-avg").textContent = allAvgs.length
-          ? Math.round(allAvgs.reduce((a, b) => a + b, 0) / allAvgs.length) + "%"
-          : "—";
-
-        updatedEl.textContent = "Actualizado: " + new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
-        renderTable(document.getElementById("search-box").value);
-      } catch (err) {
-        console.error("[admin] Error al leer students:", err);
-        updatedEl.textContent = "Error al conectar con Firebase";
-        document.getElementById("students-tbody").innerHTML =
-          `<tr><td colspan="6" style="text-align:center; padding:24px; color:#dc2626;">No se pudo leer la colección "students". Revisá la conexión a Firebase.</td></tr>`;
-      }
-    }
-
-    function openPanel() {
-      deniedEl.style.display = "none";
+    if (!session || (session.email || "").toLowerCase().trim() !== ADMIN_EMAIL) {
+      deniedEl.style.display = "block";
+    } else {
       contentEl.style.display = "block";
       refreshBtn.style.display = "inline-flex";
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      let allStudents = [];
+
+      function calcStudentStats(scoresObj) {
+        const scores = scoresObj || {};
+        const entries = Object.entries(scores);
+        let nums = [];
+        entries.forEach(([exId, data]) => {
+          if (!data || typeof data !== "object") return;
+          Object.entries(data).forEach(([k, v]) => {
+            if (typeof v === "number") nums.push(v);
+          });
+        });
+        const avg = nums.length ? Math.round(nums.reduce((a, b) => a + b, 0) / nums.length) : null;
+        return { count: entries.length, avg };
+      }
+
+      function formatDate(ts) {
+        if (!ts) return "—";
+        try {
+          const d = ts.toDate ? ts.toDate() : new Date(ts);
+          if (isNaN(d.getTime())) return "—";
+          return d.toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", year: "numeric" });
+        } catch (e) {
+          return "—";
+        }
+      }
+
+      function renderTable(filterText = "") {
+        const tbody = document.getElementById("students-tbody");
+        const q = filterText.toLowerCase().trim();
+        const filtered = allStudents.filter(s =>
+          (s.name || "").toLowerCase().includes(q) ||
+          (s.email || "").toLowerCase().includes(q)
+        );
+
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px;" class="muted">No se encontraron alumnos.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((s) => {
+          const st = calcStudentStats(s.scores);
+          const avgClass = st.avg === null ? "" : (st.avg >= 80 ? "badge-good" : "badge-warn");
+          const avgLabel = st.avg === null ? "Sin notas" : `${st.avg}%`;
+          return `
+            <tr>
+              <td><strong>${s.name || "Sin nombre"}</strong></td>
+              <td>${s.email || "—"}</td>
+              <td>${st.count}</td>
+              <td><span class="badge-avg ${avgClass}">${avgLabel}</span></td>
+              <td>${formatDate(s.lastActive)}</td>
+              <td><button class="btn btn-turquoise" style="padding:6px 12px; font-size:0.82rem;" type="button" data-email="${s.email}">Ver detalle</button></td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll("button[data-email]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const st = allStudents.find(x => x.email === btn.dataset.email);
+            if (st) showDetail(st);
+          });
+        });
+      }
+
+      function showDetail(student) {
+        document.getElementById("detail-name").textContent = student.name || "Sin nombre";
+        document.getElementById("detail-email").textContent = student.email || "";
+        const grid = document.getElementById("detail-grid");
+        const scores = student.scores || {};
+        const entries = Object.entries(scores);
+
+        if (!entries.length) {
+          grid.innerHTML = `<p class="muted">Este alumno todavía no completó ningún ejercicio.</p>`;
+        } else {
+          grid.innerHTML = entries.map(([exId, data]) => {
+            const skillPills = Object.entries(data || {})
+              .filter(([k, v]) => typeof v === "number")
+              .map(([k, v]) => `<span class="skill-pill">${k}: ${v}%</span>`)
+              .join("");
+
+            const tabsHtml = (data && data.tabs)
+              ? `<div class="muted" style="margin-top:8px;">Solapas: ${Object.entries(data.tabs).map(([t, v]) => `${t} (${v}%)`).join(" · ")}</div>`
+              : "";
+
+            const tabsFbHtml = (data && data.tabsFeedback && Object.keys(data.tabsFeedback).length)
+              ? `<div class="feedback-tab-list">${Object.entries(data.tabsFeedback).map(([t, msg]) => `<div><strong>${t}:</strong> ${msg}</div>`).join("")}</div>`
+              : "";
+
+            const lastFbHtml = (data && data.lastFeedback && !tabsFbHtml)
+              ? `<div class="feedback-box">🏆 ${data.lastFeedback}</div>`
+              : (tabsFbHtml ? `<div class="feedback-box">🏆 Resultado / Felicitación:${tabsFbHtml}</div>` : "");
+
+            return `
+              <div class="ex-item">
+                <div class="ex-item-title">${exId.replace(/[-_]/g, " ")}</div>
+                <div class="pill-row">${skillPills || '<span class="muted">Sin puntajes</span>'}</div>
+                ${tabsHtml}
+                ${lastFbHtml}
+              </div>
+            `;
+          }).join("");
+        }
+
+        const panel = document.getElementById("detail-panel");
+        panel.classList.add("open");
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      async function loadStudents() {
+        const updatedEl = document.getElementById("last-updated");
+        updatedEl.textContent = "Actualizando...";
+        try {
+          const snap = await getDocs(collection(db, "students"));
+          allStudents = [];
+          snap.forEach(docSnap => allStudents.push(docSnap.data()));
+
+          allStudents.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+
+          let totalEx = 0;
+          let allAvgs = [];
+          allStudents.forEach(s => {
+            const st = calcStudentStats(s.scores);
+            totalEx += st.count;
+            if (st.avg !== null) allAvgs.push(st.avg);
+          });
+
+          document.getElementById("stat-students").textContent = allStudents.length;
+          document.getElementById("stat-exercises").textContent = totalEx;
+          document.getElementById("stat-avg").textContent = allAvgs.length
+            ? Math.round(allAvgs.reduce((a, b) => a + b, 0) / allAvgs.length) + "%"
+            : "—";
+
+          updatedEl.textContent = "Actualizado: " + new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+          renderTable(document.getElementById("search-box").value);
+        } catch (err) {
+          console.error("[admin] Error al leer students:", err);
+          updatedEl.textContent = "Error al conectar con Firebase";
+          document.getElementById("students-tbody").innerHTML =
+            `<tr><td colspan="6" style="text-align:center; padding:24px; color:#dc2626;">No se pudo leer la colección "students". Revisá la conexión a Firebase.</td></tr>`;
+        }
+      }
+
+      document.getElementById("search-box").addEventListener("input", (e) => renderTable(e.target.value));
+      refreshBtn.addEventListener("click", loadStudents);
       loadStudents();
     }
-
-    const session = getSession();
-    if (session && (session.email || "").toLowerCase().trim() === ADMIN_EMAIL) {
-      openPanel();
-    } else {
-      deniedEl.style.display = "block";
-    }
-
-    document.getElementById("admin-login-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const email = (document.getElementById("admin-email-input").value || "").toLowerCase().trim();
-      const errEl = document.getElementById("admin-login-error");
-      if (email === ADMIN_EMAIL) {
-        localStorage.setItem(SESSION_KEY, JSON.stringify({ name: "Maru", email: ADMIN_EMAIL, loggedAt: new Date().toISOString() }));
-        errEl.textContent = "";
-        openPanel();
-      } else {
-        errEl.textContent = "Ese email no tiene permisos de administradora.";
-      }
-    });
-
-    document.getElementById("search-box").addEventListener("input", (e) => renderTable(e.target.value));
-    refreshBtn.addEventListener("click", loadStudents);
   </script>
 </body>
 </html>
