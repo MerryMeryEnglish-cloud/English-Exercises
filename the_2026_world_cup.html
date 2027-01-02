@@ -1,159 +1,147 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Merry Mery English – The 2026 World Cup: Reading Comprehension</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #f4f7f9;
-      --bg-card: #ffffff;
-      --bg-soft: #eef4f7;
-      --primary: #145369;
-      --primary-dark: #0d3948;
-      --primary-light: #e3f0f5;
-      --accent: #d97706;
-      --accent-soft: #fef3c7;
-      --success: #15803d;
+      --navy: #0B2E59;
+      --turquoise: #15B7B4;
+      --turquoise-dark: #0f8e8c;
+      --yellow: #FFC329;
+      --ivory: #F8F6EF;
+      --sky: #D9EEF4;
+      --card-bg: #FFFFFF;
+      --text: #1e293b;
+      --muted: #52657a;
+      --success: #16a34a;
       --success-bg: #dcfce7;
-      --success-border: #86efac;
-      --error: #b91c1c;
+      --error: #dc2626;
       --error-bg: #fee2e2;
-      --error-border: #fca5a5;
-      --text-main: #1e293b;
-      --text-muted: #475569;
-      --border: #cbd5e1;
-      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 18px;
+      --border: #d7e5ec;
+      --shadow: 0 6px 20px rgba(11, 46, 89, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
+      margin: 0;
+      font-family: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--sky) 0%, var(--ivory) 260px, var(--ivory) 100%);
+      color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
     }
 
-    /* Header */
-    .site-header {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-      color: #ffffff;
-      padding: 16px 24px;
-      box-shadow: var(--shadow-md);
-      position: sticky;
-      top: 0;
-      z-index: 90;
+    h1, h2, h3, .brand-title, .tab-btn {
+      font-family: 'Fredoka', 'Nunito Sans', sans-serif;
     }
 
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy) 0%, #103f78 100%);
+      color: #fff;
+      padding: 14px 24px;
+      box-shadow: 0 4px 16px rgba(11, 46, 89, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
     .header-inner {
-      max-width: 1160px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
-
-    .brand-box {
+    .brand-block {
       display: flex;
       align-items: center;
       gap: 14px;
     }
-
     .logo-img {
-      width: 52px;
-      height: 52px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      background-color: #ffffff;
+      border: 2.5px solid var(--turquoise);
+      background: #fff;
       flex-shrink: 0;
     }
-
     .brand-title {
       font-size: 1.35rem;
       font-weight: 700;
+      margin: 0;
+      line-height: 1.15;
       letter-spacing: 0.2px;
-      line-height: 1.2;
     }
-
-    .brand-subtitle {
-      font-size: 0.88rem;
-      color: #dbeafe;
-      margin-top: 2px;
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--sky);
+      margin: 2px 0 0;
     }
-
     .header-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: flex-end;
       gap: 10px;
+      margin-left: auto;
     }
-
-    .voice-group {
+    .voice-box {
       display: flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.14);
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px;
       padding: 6px 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .voice-group label {
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      color: #f1f5f9;
     }
-
-    select.voice-select {
-      background: #ffffff;
-      color: var(--text-main);
+    .voice-box select {
+      background: #fff;
+      color: var(--navy);
       border: none;
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 5px 8px;
-      font-size: 0.85rem;
+      font-family: inherit;
       font-weight: 600;
+      font-size: 0.85rem;
       cursor: pointer;
     }
-
-    .nav-btn {
+    .hdr-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 13px;
-      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      font-size: 0.86rem;
-      font-weight: 600;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
       text-decoration: none;
-      transition: background 0.2s ease, transform 0.15s ease;
+      transition: background 0.18s ease, transform 0.12s ease;
     }
-
-    .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
+    .hdr-btn:hover {
+      background: var(--turquoise);
+      border-color: var(--turquoise);
       transform: translateY(-1px);
     }
 
-    /* Main Container */
-    .main-container {
-      max-width: 1120px;
-      margin: 26px auto 50px;
-      padding: 0 20px;
+    /* Main container */
+    .container {
+      max-width: 1040px;
+      margin: 24px auto 48px;
+      padding: 0 18px;
     }
 
     /* Tabs */
@@ -161,1830 +149,1239 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 22px;
-      background: var(--bg-card);
-      padding: 10px;
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 8px;
+      border-radius: 16px;
       border: 1px solid var(--border);
+      box-shadow: var(--shadow);
     }
-
     .tab-btn {
       flex: 1 1 auto;
-      min-width: 170px;
-      padding: 11px 16px;
+      min-width: 140px;
       border: none;
-      border-radius: var(--radius-sm);
       background: transparent;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      font-weight: 700;
+      color: var(--navy);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
-      text-align: center;
     }
-
     .tab-btn:hover {
-      background: var(--bg-soft);
-      color: var(--primary);
+      background: var(--sky);
     }
-
     .tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      box-shadow: var(--shadow-sm);
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(11, 46, 89, 0.2);
     }
 
     .tab-panel {
       display: none;
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
     }
-
     .tab-panel.active {
       display: block;
       animation: fadeIn 0.25s ease;
     }
-
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Cards & Banners */
-    .card {
-      background: var(--bg-card);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border);
-      margin-bottom: 22px;
-    }
-
-    .instruction-banner {
-      background: var(--primary-light);
-      border-left: 5px solid var(--primary);
+    /* Banners & Controls */
+    .info-banner {
+      background: var(--sky);
+      border-left: 5px solid var(--turquoise);
       padding: 14px 18px;
-      border-radius: var(--radius-sm);
+      border-radius: 12px;
       margin-bottom: 20px;
-      color: var(--primary-dark);
       font-size: 0.96rem;
+      color: var(--navy);
     }
-
     .audio-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
-      background: var(--bg-soft);
-      padding: 14px 18px;
-      border-radius: var(--radius-md);
+      gap: 10px;
+      background: var(--ivory);
       border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 14px;
       margin-bottom: 22px;
     }
-
-    .btn-audio {
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 9px 16px;
+      gap: 6px;
       border: none;
-      border-radius: var(--radius-sm);
-      font-size: 0.9rem;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
     }
-
-    .btn-play {
-      background: var(--primary);
-      color: #ffffff;
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--turquoise); color: #fff; }
+    .btn-primary:hover { background: var(--turquoise-dark); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-yellow { background: var(--yellow); color: var(--navy); }
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
     }
-
-    .btn-play:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-stop {
-      background: #e2e8f0;
-      color: var(--text-main);
-    }
-
-    .btn-stop:hover {
-      background: #cbd5e1;
-    }
-
+    .btn-outline:hover { background: var(--sky); }
     .audio-status {
       font-size: 0.88rem;
+      color: var(--muted);
       font-weight: 600;
-      color: var(--text-muted);
-      margin-left: auto;
+      margin-left: 4px;
     }
 
-    /* Reading Passage & Feature Image */
-    .article-header {
-      margin-bottom: 20px;
-      border-bottom: 2px solid var(--bg-soft);
-      padding-bottom: 14px;
-    }
-
-    .article-kicker {
+    /* Article */
+    .article-badge {
       display: inline-block;
-      background: var(--accent-soft);
-      color: #92400e;
-      font-size: 0.8rem;
+      background: var(--yellow);
+      color: var(--navy);
       font-weight: 700;
+      font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 8px;
     }
-
     .article-title {
-      font-size: 1.85rem;
-      color: var(--primary-dark);
-      line-height: 1.25;
+      font-size: 2rem;
+      color: var(--navy);
+      margin: 0 0 4px;
+      line-height: 1.2;
     }
-
     .article-subtitle {
-      font-size: 1.1rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-top: 4px;
+      font-size: 1.12rem;
+      color: var(--turquoise-dark);
+      font-weight: 700;
+      margin: 0 0 18px;
     }
-
-    .feature-figure {
-      margin: 0 0 22px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+    .hero-figure {
+      margin: 0 0 24px;
+      text-align: center;
+      background: var(--ivory);
+      border-radius: 16px;
       overflow: hidden;
+      border: 1px solid var(--border);
     }
-
-    .feature-img {
-      display: block;
+    .hero-figure img {
       width: 100%;
-      max-height: 460px;
+      max-height: 380px;
       object-fit: cover;
+      display: block;
     }
-
-    .feature-caption {
-      padding: 10px 16px;
-      font-size: 0.86rem;
-      color: var(--text-muted);
+    .hero-figure figcaption {
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
       font-style: italic;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
     }
-
-    .passage-p {
-      font-size: 1.04rem;
-      margin-bottom: 16px;
-      text-align: left;
+    .article-body p {
+      font-size: 1.05rem;
+      margin: 0 0 16px;
+      color: var(--text);
     }
-
     .vocab-term {
-      background-color: #e0f2fe;
+      background: #e0f2fe;
       color: #0369a1;
-      font-weight: 600;
-      padding: 1px 6px;
+      border-bottom: 2px dashed var(--turquoise);
+      padding: 1px 5px;
       border-radius: 5px;
-      border-bottom: 2px solid #0284c7;
+      font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease;
     }
-
     .vocab-term:hover {
-      background-color: #bae6fd;
+      background: var(--turquoise);
+      color: #fff;
     }
 
-    /* Vocabulary Grid & Popup Card Styling */
+    /* Key Vocab Cards */
+    .section-heading {
+      color: var(--navy);
+      font-size: 1.35rem;
+      margin: 28px 0 14px;
+    }
     .vocab-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
     }
-
-    @media (max-width: 900px) {
-      .vocab-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 600px) {
-      .vocab-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .vocab-card {
-      background: var(--bg-card);
+      background: var(--ivory);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px;
+      border-radius: 16px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-      box-shadow: var(--shadow-sm);
     }
-
-    .vocab-word {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--primary);
-      line-height: 1.25;
+    .vocab-card h4 {
+      margin: 0 0 6px;
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
     }
-
-    .pos-badge {
+    .pos-pill {
       display: inline-block;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      font-size: 0.82rem;
+      background: var(--sky);
+      color: var(--turquoise-dark);
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 4px 12px;
+      padding: 2px 9px;
       border-radius: 999px;
-      margin-top: 6px;
+      margin-bottom: 8px;
     }
-
-    .vocab-def {
-      font-size: 0.98rem;
-      color: var(--text-main);
-    }
-
-    .vocab-example {
-      background: var(--bg-soft);
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      font-style: italic;
-      font-size: 0.95rem;
-      color: #334155;
-      border-left: 4px solid var(--primary);
-    }
-
-    .btn-mini-audio {
-      align-self: flex-start;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      border: 1px solid #bae6fd;
-      padding: 7px 13px;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .btn-mini-audio:hover {
-      background: #bae6fd;
-    }
-
-    /* Popup Vocab Card inside Modal */
-    .popup-vocab-card {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-top: 4px;
-    }
-
-    .popup-vocab-card .vocab-word {
-      font-size: 1.55rem;
-    }
-
-    .popup-vocab-card .vocab-def {
-      font-size: 1.04rem;
-    }
-
-    .popup-vocab-card .vocab-example {
-      font-size: 1rem;
-      padding: 14px 16px;
-    }
-
-    .popup-vocab-card .btn-mini-audio {
-      padding: 9px 16px;
+    .vocab-card p {
+      margin: 0 0 10px;
       font-size: 0.92rem;
-      margin-top: 2px;
     }
-
-    /* Comprehension Quiz */
-    .question-card {
-      background: var(--bg-card);
+    .vocab-example {
+      background: #fff;
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .item-badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-light);
-      padding: 3px 10px;
-      border-radius: 999px;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+      font-style: italic;
+      color: var(--muted);
       margin-bottom: 10px;
     }
 
-    .question-top-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+    /* Quiz */
+    .q-card {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
     }
-
-    .question-text {
-      font-size: 1.04rem;
+    .q-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--text-main);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
     }
-
-    .options-list {
-      display: flex;
-      flex-direction: column;
+    .q-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 12px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 9px;
     }
-
-    .option-btn {
+    .opt-btn {
       text-align: left;
-      padding: 11px 15px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--text-main);
-      font-size: 0.95rem;
-      font-weight: 500;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text);
       cursor: pointer;
       transition: all 0.15s ease;
     }
-
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: var(--bg-soft);
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--turquoise);
+      background: var(--sky);
     }
-
-    .option-btn.correct {
+    .opt-btn.correct {
       background: var(--success-bg);
       border-color: var(--success);
-      color: var(--success);
+      color: #14532d;
       font-weight: 700;
     }
-
-    .option-btn.wrong {
+    .opt-btn.wrong {
       background: var(--error-bg);
       border-color: var(--error);
-      color: var(--error);
-      font-weight: 700;
-      animation: shake 0.3s ease;
+      color: #7f1d1d;
     }
 
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
-    }
-
-    /* Sticky Word Bank & Drag and Drop */
-    .sticky-wordbank {
+    /* Sticky Word Bank Gap Fill */
+    .sticky-bank {
       position: sticky;
       top: 86px;
-      z-index: 40;
-      background: #ffffff;
-      border: 2px solid var(--primary);
-      border-radius: var(--radius-md);
+      z-index: 20;
+      background: rgba(217, 238, 244, 0.96);
+      backdrop-filter: blur(6px);
+      border: 2px solid var(--turquoise);
+      border-radius: 16px;
       padding: 14px 16px;
       margin-bottom: 20px;
-      box-shadow: var(--shadow-md);
+      box-shadow: 0 8px 18px rgba(11, 46, 89, 0.1);
     }
-
-    .wordbank-title {
-      font-size: 0.88rem;
+    .bank-title {
+      font-size: 0.86rem;
       font-weight: 700;
-      color: var(--primary-dark);
-      margin-bottom: 10px;
+      color: var(--navy);
+      margin: 0 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
-
-    .wordbank-chips {
+    .chips-wrap {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
-
-    .word-chip {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      border: 1.5px solid #7dd3fc;
-      padding: 6px 12px;
+    .chip {
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
       border-radius: 999px;
-      font-size: 0.88rem;
+      padding: 6px 14px;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: grab;
       user-select: none;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: all 0.15s ease;
     }
-
-    .word-chip:hover {
-      background: #bae6fd;
-      transform: translateY(-1px);
+    .chip:hover:not(.used) {
+      background: var(--yellow);
+      border-color: var(--navy);
     }
-
-    .word-chip.used {
-      opacity: 0.42;
+    .chip.used {
+      opacity: 0.35;
       text-decoration: line-through;
+      cursor: default;
     }
-
+    .gap-item {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      font-size: 1.02rem;
+    }
     .gap-input {
       display: inline-block;
-      min-width: 145px;
+      min-width: 150px;
       padding: 5px 10px;
       margin: 0 4px;
-      border: 2px solid #94a3b8;
-      border-radius: 7px;
-      font-size: 0.96rem;
+      border: 2px dashed var(--turquoise);
+      border-radius: 8px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.98rem;
       font-weight: 700;
-      color: var(--primary-dark);
-      background: #ffffff;
-      transition: all 0.2s ease;
+      color: var(--navy);
+      text-align: center;
+      outline: none;
+      transition: all 0.15s ease;
     }
-
-    .gap-input.drag-over {
-      border-color: var(--accent);
-      background: var(--accent-soft);
+    .gap-input.active-target {
+      border-style: solid;
+      box-shadow: 0 0 0 3px rgba(21, 183, 180, 0.25);
     }
-
-    .gap-input.is-correct {
-      border-color: var(--success);
+    .gap-input.correct {
       background: var(--success-bg);
-      color: var(--success);
+      border: 2px solid var(--success);
+      color: #14532d;
     }
-
-    .gap-input.is-wrong {
-      border-color: var(--error);
+    .gap-input.wrong {
       background: var(--error-bg);
-      color: var(--error);
-      animation: shake 0.3s ease;
-    }
-
-    .helper-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .btn-hint, .btn-letter {
-      padding: 5px 11px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text-main);
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-hint:hover, .btn-letter:hover {
-      background: #e2e8f0;
-    }
-
-    .hint-box {
-      margin-top: 8px;
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--accent-soft);
-      color: #78350f;
-      font-size: 0.88rem;
-      font-weight: 600;
-      display: none;
-    }
-
-    .hint-box.visible {
-      display: block;
+      border: 2px solid var(--error);
+      color: #7f1d1d;
     }
 
     /* Dictation */
-    .dictation-input {
+    .dict-card {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .dict-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .dict-input {
       width: 100%;
       padding: 11px 14px;
-      border: 2px solid #94a3b8;
-      border-radius: var(--radius-sm);
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--text-main);
-      margin-top: 8px;
-      transition: all 0.2s ease;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
     }
-
-    .dictation-input.is-correct {
-      border-color: var(--success);
+    .dict-input:focus { border-color: var(--turquoise); }
+    .dict-input.correct {
       background: var(--success-bg);
-      color: var(--success);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 700;
     }
-
-    .dictation-input.is-wrong {
-      border-color: var(--error);
+    .dict-input.wrong {
       background: var(--error-bg);
-      color: var(--error);
+      border-color: var(--error);
+    }
+    .hint-text {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--navy);
+      background: #fef9c3;
+      border-left: 4px solid var(--yellow);
+      padding: 6px 10px;
+      border-radius: 6px;
+      display: none;
     }
 
-    /* Let's Talk Discussion */
+    /* Discussion */
     .talk-card {
-      background: var(--bg-soft);
+      background: var(--ivory);
       border: 1px solid var(--border);
-      border-left: 5px solid var(--accent);
-      border-radius: var(--radius-md);
-      padding: 18px;
+      border-radius: 16px;
+      padding: 18px 20px;
       margin-bottom: 14px;
     }
-
-    .talk-q {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-main);
+    .talk-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
       margin-bottom: 10px;
     }
-
     .talk-notes {
       width: 100%;
-      min-height: 76px;
-      padding: 10px 12px;
+      min-height: 70px;
       border: 1.5px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: 10px;
+      padding: 10px 12px;
       font-family: inherit;
-      font-size: 0.94rem;
-      background: #ffffff;
+      font-size: 0.95rem;
       resize: vertical;
     }
 
-    /* Footer Navigation */
-    .exercise-footer {
+    /* Footer nav inside tab */
+    .tab-footer {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      align-items: center;
+      gap: 12px;
       margin-top: 26px;
       padding-top: 18px;
-      border-top: 2px solid var(--bg-soft);
-    }
-
-    .btn-reset {
-      padding: 10px 18px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid #94a3b8;
-      background: #ffffff;
-      color: var(--text-main);
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn-reset:hover {
-      background: #f1f5f9;
-    }
-
-    .btn-next {
-      padding: 11px 22px;
-      border-radius: var(--radius-sm);
-      border: none;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 0.94rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn-next:hover {
-      background: var(--primary-dark);
+      border-top: 1px solid var(--border);
     }
 
     /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.62);
+      background: rgba(11, 46, 89, 0.52);
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 200;
-      padding: 18px;
+      padding: 16px;
+      z-index: 100;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
+    .modal-backdrop.open { display: flex; }
     .modal-box {
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      max-width: 520px;
+      background: #fff;
+      border-radius: 20px;
+      max-width: 500px;
       width: 100%;
       padding: 26px;
-      box-shadow: var(--shadow-md);
       position: relative;
-      max-height: 88vh;
-      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(11, 46, 89, 0.28);
+      border: 2px solid var(--turquoise);
     }
-
-    .modal-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin-bottom: 12px;
-    }
-
     .modal-close {
       position: absolute;
-      top: 16px;
-      right: 18px;
-      background: var(--bg-soft);
+      top: 14px;
+      right: 16px;
+      background: var(--ivory);
       border: none;
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      font-size: 1.1rem;
+      font-size: 1rem;
       font-weight: 700;
+      color: var(--navy);
       cursor: pointer;
-      color: var(--text-main);
     }
+    .modal-close:hover { background: var(--sky); }
 
-    .modal-close:hover {
-      background: #e2e8f0;
-    }
-
-    .modal-body p {
-      margin-bottom: 10px;
-      font-size: 0.96rem;
-    }
-
-    .modal-body ul {
-      margin: 10px 0 14px 20px;
-      font-size: 0.95rem;
-    }
-
-    .modal-body li {
-      margin-bottom: 6px;
-    }
-
-    .congrats-metric {
-      background: var(--success-bg);
-      border: 1.5px solid var(--success-border);
-      color: var(--success);
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      font-weight: 700;
-      margin: 14px 0 18px;
-    }
-
-    #confettiCanvas {
+    #confetti-canvas {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      z-index: 250;
-      display: none;
+      z-index: 150;
     }
 
-    #confettiCanvas.active {
-      display: block;
+    @media (max-width: 720px) {
+      .header-controls { justify-content: flex-start; margin-left: 0; }
+      .tab-panel { padding: 18px; }
+      .article-title { font-size: 1.55rem; }
     }
   </style>
 </head>
 <body>
-  <canvas id="confettiCanvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
 
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand-box">
-        <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.style.display='none';" />
+      <div class="brand-block">
+        <img src="logo.png" alt="Merry Mery English Logo" class="logo-img" onerror="this.style.display='none'" />
         <div>
-          <div class="brand-title">Merry Mery English</div>
-          <div class="brand-subtitle">Interactive Learning • Reading &amp; Culture Series</div>
+          <h1 class="brand-title">Merry Mery English</h1>
+          <p class="brand-sub">Interactive Learning • Reading &amp; Culture Series</p>
         </div>
       </div>
 
       <div class="header-controls">
-        <div class="voice-group">
+        <div class="voice-box">
           <label for="voiceSelect">Voice:</label>
-          <select id="voiceSelect" class="voice-select" aria-label="Select pronunciation voice">
-            <option value="en-GB|female" selected>British Female</option>
-            <option value="en-GB|male">British Male</option>
-            <option value="en-US|female">American Female</option>
-            <option value="en-US|male">American Male</option>
+          <select id="voiceSelect" aria-label="Select voice">
+            <option value="en-GB-female" selected>British Female (UK)</option>
+            <option value="en-GB-male">British Male (UK)</option>
+            <option value="en-US-female">American Female (US)</option>
+            <option value="en-US-male">American Male (US)</option>
           </select>
         </div>
-
-        <button type="button" class="nav-btn" id="openDictBtn">📖 Dictionary</button>
-        <button type="button" class="nav-btn" id="openHelpBtn">❓ Help</button>
-        <a href="index.html" class="nav-btn">🏠 Home</a>
+        <button class="hdr-btn" id="openDictBtn" type="button">📖 Dictionary</button>
+        <button class="hdr-btn" id="openHelpBtn" type="button">❓ Help</button>
+        <a class="hdr-btn" href="index.html">🏠 Home</a>
       </div>
     </div>
   </header>
 
-  <main class="main-container">
-    <nav class="tabs-bar" role="tablist" aria-label="Reading comprehension sections">
-      <button type="button" class="tab-btn active" data-tab="tab-reading" role="tab">1. Reading &amp; Vocabulary</button>
-      <button type="button" class="tab-btn" data-tab="tab-comprehension" role="tab">2. Comprehension Quiz</button>
-      <button type="button" class="tab-btn" data-tab="tab-gapfill" role="tab">3. Context Gap-Fill</button>
-      <button type="button" class="tab-btn" data-tab="tab-dictation" role="tab">4. Listening Dictation</button>
-      <button type="button" class="tab-btn" data-tab="tab-talk" role="tab">5. Let&apos;s Talk</button>
+  <main class="container">
+    <nav class="tabs-bar" aria-label="Exercise sections">
+      <button class="tab-btn active" data-tab="reading" type="button">1. Reading &amp; Vocabulary</button>
+      <button class="tab-btn" data-tab="quiz" type="button">2. Comprehension Quiz</button>
+      <button class="tab-btn" data-tab="gapfill" type="button">3. Context Gap-Fill</button>
+      <button class="tab-btn" data-tab="dictation" type="button">4. Listening Dictation</button>
+      <button class="tab-btn" data-tab="talk" type="button">5. Let's Talk</button>
     </nav>
 
     <!-- TAB 1: READING & VOCABULARY -->
-    <section id="tab-reading" class="tab-panel active" role="tabpanel">
-      <div class="card">
-        <div class="instruction-banner">
-          Read the article about the 2026 men&apos;s World Cup. Click any highlighted <strong>blue vocabulary term</strong> in the text to open its definition card, or use the audio player below to listen to the entire passage.
-        </div>
-
-        <div class="audio-bar">
-          <button type="button" class="btn-audio btn-play" id="readingPlayBtn">▶ Listen</button>
-          <button type="button" class="btn-audio btn-stop" id="readingStopBtn">■ Stop</button>
-          <span class="audio-status" id="readingStatus">Ready to play</span>
-        </div>
-
-        <div class="article-header">
-          <span class="article-kicker">Football &amp; Global Sport</span>
-          <h1 class="article-title">The 2026 World Cup</h1>
-          <div class="article-subtitle">A Summer to Remember</div>
-        </div>
-
-        <figure class="feature-figure">
-          <img src="futbol_argentina.png" alt="Argentina national football squad illustration" class="feature-img" />
-          <figcaption class="feature-caption">Image reinterpreted from a photograph by Bryan Berlin / WikiPortraits, CC BY-SA 4.0.</figcaption>
-        </figure>
-
-        <p class="passage-p">
-          In the summer of 2026, the men&apos;s World Cup was bigger than ever before. For the first time, 48 national teams took part, and the tournament was hosted by three countries: the United States, Canada and Mexico. Some people feared that adding more teams would lead to many <span class="vocab-term" data-vocab="one-sided matches">one-sided matches</span>. Although there were some <span class="vocab-term" data-vocab="heavy defeats">heavy defeats</span>, several smaller nations proved that they deserved to be there.
-        </p>
-
-        <p class="passage-p">
-          The best example was Cape Verde, a small island country off the coast of West Africa. It was playing in its first World Cup, and its opening match was against Spain, the European champions. Very few people expected the <span class="vocab-term" data-vocab="newcomers">newcomers</span> to get anything from the game. However, they defended bravely and the match finished 0–0. It was not just luck. Cape Verde went on to draw with Uruguay and Saudi Arabia, finished second in their group and qualified for the <span class="vocab-term" data-vocab="knockout stage">knockout stage</span>.
-        </p>
-
-        <p class="passage-p">
-          Spain, meanwhile, recovered from that disappointing start. As the tournament progressed, they became extremely difficult to beat. Their success was not only based on attacking talent. Their defence was <span class="vocab-term" data-vocab="outstanding">outstanding</span>: in eight matches, they <span class="vocab-term" data-vocab="conceded">conceded</span> just one goal, against Belgium in the quarter-finals.
-        </p>
-
-        <p class="passage-p">
-          The final took place on 19 July at MetLife Stadium, near New York. Spain faced Argentina, the <span class="vocab-term" data-vocab="defending champions">defending champions</span>, led by Lionel Messi. Spain kept <span class="vocab-term" data-vocab="possession">possession</span> of the ball for long periods, so Messi&apos;s teammates found it hard to pass to him. Neither side managed to score in normal time. Argentina&apos;s situation became even more complicated when Enzo Fernández was <span class="vocab-term" data-vocab="sent off">sent off</span>, leaving them with only ten players.
-        </p>
-
-        <p class="passage-p">
-          The decisive moment arrived in the 106th minute, during <span class="vocab-term" data-vocab="extra time">extra time</span>. Pedro Porro sent a cross towards the far post, Nico Williams headed the ball down, and Ferran Torres struck it into the net with his left foot. The goal gave Spain a 1–0 victory and their second World Cup title, 16 years after their first one in 2010.
-        </p>
-
-        <p class="passage-p">
-          There were individual prizes too. Spain&apos;s midfielder Rodri won the Golden Ball for the best player of the tournament, while his teammate Unai Simón was named the best goalkeeper. Another Spaniard, defender Pau Cubarsí, received the award for the best young player. France&apos;s Kylian Mbappé finished as the <span class="vocab-term" data-vocab="top scorer">top scorer</span> with ten goals. His team, however, ended in fourth place after losing an incredible match against England 6–4. Bukayo Saka scored three of England&apos;s goals.
-        </p>
-
-        <p class="passage-p">
-          For many footballers, the tournament offered a valuable lesson. Famous names can attract attention, but organisation, patience and teamwork often make the difference. Cape Verde showed that an <span class="vocab-term" data-vocab="underdog">underdog</span> can compete with a giant, and Spain showed that a strong defence can be just as important as a brilliant attack.
-        </p>
+    <section id="tab-reading" class="tab-panel active">
+      <div class="info-banner">
+        Read the article about the 2026 men's World Cup. Click any highlighted <strong>blue vocabulary term</strong> in the text to open its definition card, or use the audio player below to listen to the entire passage.
       </div>
 
-      <div class="card">
-        <h2 style="color: var(--primary-dark); margin-bottom: 16px;">Key Vocabulary Cards</h2>
-        <div class="vocab-grid" id="vocabGrid"></div>
+      <div class="audio-bar">
+        <button class="btn btn-primary" id="readPlayBtn" type="button">▶ Listen</button>
+        <button class="btn btn-outline" id="readStopBtn" type="button">■ Stop</button>
+        <span class="audio-status" id="readStatus">Ready to play</span>
+      </div>
 
-        <div class="exercise-footer">
-          <button type="button" class="btn-reset" onclick="stopSpeech()">■ Stop Audio</button>
-          <button type="button" class="btn-next" onclick="switchTab('tab-comprehension')">Next Exercise ➔</button>
-        </div>
+      <span class="article-badge">Football &amp; Global Sport</span>
+      <h2 class="article-title">The 2026 World Cup</h2>
+      <p class="article-subtitle">A Summer to Remember</p>
+
+      <figure class="hero-figure">
+        <img src="argentina_squad.jpg" alt="Argentina national football squad illustration" onerror="this.parentElement.style.display='none'" />
+        <figcaption>Image reinterpreted from a photograph by Bryan Berlin / WikiPortraits, CC BY-SA 4.0.</figcaption>
+      </figure>
+
+      <article class="article-body" id="readingArticle">
+        <p>In the summer of 2026, the men's World Cup was bigger than ever before. For the first time, 48 national teams took part, and the tournament was hosted by three countries: the United States, Canada and Mexico. Some people feared that adding more teams would lead to many <span class="vocab-term" data-term="one-sided">one-sided</span> matches. Although there were some <span class="vocab-term" data-term="heavy defeats">heavy defeats</span>, several smaller nations proved that they deserved to be there.</p>
+
+        <p>The best example was Cape Verde, a small island country off the coast of West Africa. It was playing in its first World Cup, and its opening match was against Spain, the European champions. Very few people expected the <span class="vocab-term" data-term="newcomers">newcomers</span> to get anything from the game. However, they defended bravely and the match finished 0–0. It was not just luck. Cape Verde went on to draw with Uruguay and Saudi Arabia, finished second in their group and qualified for the <span class="vocab-term" data-term="knockout stage">knockout stage</span>.</p>
+
+        <p>Spain, meanwhile, recovered from that disappointing start. As the tournament progressed, they became extremely difficult to beat. Their success was not only based on attacking talent. Their defence was <span class="vocab-term" data-term="outstanding">outstanding</span>: in eight matches, they <span class="vocab-term" data-term="conceded">conceded</span> just one goal, against Belgium in the quarter-finals.</p>
+
+        <p>The final took place on 19 July at MetLife Stadium, near New York. Spain faced Argentina, the defending champions, led by Lionel Messi. Spain kept <span class="vocab-term" data-term="possession">possession</span> of the ball for long periods, so Messi's teammates found it hard to pass to him. Neither side managed to score in normal time. Argentina's situation became even more complicated when Enzo Fernández was <span class="vocab-term" data-term="sent off">sent off</span>, leaving them with only ten players.</p>
+
+        <p>The <span class="vocab-term" data-term="decisive">decisive</span> moment arrived in the 106th minute, during <span class="vocab-term" data-term="extra time">extra time</span>. Pedro Porro sent a cross towards the far post, Nico Williams headed the ball down, and Ferran Torres struck it into the net with his left foot. The goal gave Spain a 1–0 victory and their second World Cup title, 16 years after their first one in 2010.</p>
+
+        <p>There were individual prizes too. Spain's midfielder Rodri won the Golden Ball for the best player of the tournament, while his teammate Unai Simón was named the best goalkeeper. Another Spaniard, defender Pau Cubarsí, received the award for the best young player. France's Kylian Mbappé finished as the top scorer with ten goals. His team, however, ended in fourth place after losing an incredible match against England 6–4. Bukayo Saka scored three of England's goals.</p>
+
+        <p>For many footballers, the tournament offered a valuable lesson. Famous names can attract attention, but organisation, patience and teamwork often make the difference. Cape Verde showed that an <span class="vocab-term" data-term="underdog">underdog</span> can compete with a giant, and Spain showed that a strong defence can be just as important as a brilliant attack.</p>
+      </article>
+
+      <h3 class="section-heading">Key Vocabulary Cards</h3>
+      <div class="vocab-grid" id="vocabCardsGrid"></div>
+
+      <div class="tab-footer">
+        <button class="btn btn-outline" id="stopAllBtn1" type="button">■ Stop Audio</button>
+        <button class="btn btn-navy" data-goto="quiz" type="button">Next Exercise ➔</button>
       </div>
     </section>
 
     <!-- TAB 2: COMPREHENSION QUIZ -->
-    <section id="tab-comprehension" class="tab-panel" role="tabpanel">
-      <div class="card">
-        <div class="instruction-banner">
-          Choose the best option for each comprehension question. Answers are checked <strong>immediately</strong> when you click an option.
-        </div>
-
-        <div id="quizContainer"></div>
-
-        <div class="exercise-footer">
-          <button type="button" class="btn-reset" id="resetQuizBtn">🔄 Reset &amp; Shuffle</button>
-          <button type="button" class="btn-next" onclick="switchTab('tab-gapfill')">Next Exercise ➔</button>
-        </div>
+    <section id="tab-quiz" class="tab-panel">
+      <div class="info-banner">
+        Choose the best option for each comprehension question. Answers are checked <strong>immediately</strong> when you click an option.
+      </div>
+      <div id="quizContainer"></div>
+      <div class="tab-footer">
+        <button class="btn btn-yellow" id="resetQuizBtn" type="button">🔄 Reset &amp; Shuffle</button>
+        <button class="btn btn-navy" data-goto="gapfill" type="button">Next Exercise ➔</button>
       </div>
     </section>
 
     <!-- TAB 3: CONTEXT GAP-FILL -->
-    <section id="tab-gapfill" class="tab-panel" role="tabpanel">
-      <div class="card">
-        <div class="instruction-banner">
-          Complete each sentence using a word or phrase from the <strong>sticky word bank</strong>. Drag a chip into a blank, or click a blank and click a chip. Verification is <strong>automatic</strong>.
-        </div>
-
-        <div class="sticky-wordbank">
-          <div class="wordbank-title">Word Bank (Drag or Click to Fill)</div>
-          <div class="wordbank-chips" id="wordbankChips"></div>
-        </div>
-
-        <div id="gapfillContainer"></div>
-
-        <div class="exercise-footer">
-          <button type="button" class="btn-reset" id="resetGapfillBtn">🔄 Reset &amp; Shuffle</button>
-          <button type="button" class="btn-next" onclick="switchTab('tab-dictation')">Next Exercise ➔</button>
-        </div>
+    <section id="tab-gapfill" class="tab-panel">
+      <div class="info-banner">
+        Complete each sentence using a word or phrase from the <strong>sticky word bank</strong>. Drag a chip into a blank, or click a blank and click a chip. Verification is <strong>automatic</strong>.
+      </div>
+      <div class="sticky-bank">
+        <p class="bank-title">Word Bank (Drag or Click to Fill)</p>
+        <div class="chips-wrap" id="wordBank"></div>
+      </div>
+      <div id="gapFillContainer"></div>
+      <div class="tab-footer">
+        <button class="btn btn-yellow" id="resetGapBtn" type="button">🔄 Reset &amp; Shuffle</button>
+        <button class="btn btn-navy" data-goto="dictation" type="button">Next Exercise ➔</button>
       </div>
     </section>
 
     <!-- TAB 4: LISTENING DICTATION -->
-    <section id="tab-dictation" class="tab-panel" role="tabpanel">
-      <div class="card">
-        <div class="instruction-banner">
-          Listen to each new sentence and type what you hear. Use <strong>💡 Hint</strong> for a clue or <strong>+1 Letter</strong> to reveal the next character. Answers check <strong>automatically</strong>.
-        </div>
-
-        <div id="dictationContainer"></div>
-
-        <div class="exercise-footer">
-          <button type="button" class="btn-reset" id="resetDictationBtn">🔄 Reset &amp; Shuffle</button>
-          <button type="button" class="btn-next" onclick="switchTab('tab-talk')">Next: Let&apos;s Talk ➔</button>
-        </div>
+    <section id="tab-dictation" class="tab-panel">
+      <div class="info-banner">
+        Listen to each new sentence and type what you hear. Use <strong>💡 Hint</strong> for a clue or <strong>+1 Letter</strong> to reveal the next character. Answers check <strong>automatically</strong>.
+      </div>
+      <div id="dictationContainer"></div>
+      <div class="tab-footer">
+        <button class="btn btn-yellow" id="resetDictBtn" type="button">🔄 Reset &amp; Shuffle</button>
+        <button class="btn btn-navy" data-goto="talk" type="button">Next: Let's Talk ➔</button>
       </div>
     </section>
 
     <!-- TAB 5: LET'S TALK -->
-    <section id="tab-talk" class="tab-panel" role="tabpanel">
-      <div class="card">
-        <div class="instruction-banner">
-          Use these conversation prompts to speak or jot down your thoughts in English. Click <strong>🔊 Listen</strong> to hear any question read aloud.
-        </div>
-
-        <div id="talkContainer"></div>
-
-        <div class="exercise-footer">
-          <button type="button" class="btn-reset" id="resetTalkBtn">🔄 Reset Notes</button>
-          <button type="button" class="btn-next" onclick="switchTab('tab-reading')">Back to Reading ➔</button>
-        </div>
+    <section id="tab-talk" class="tab-panel">
+      <div class="info-banner">
+        Use these conversation prompts to speak or jot down your thoughts in English. Click <strong>🔊 Listen</strong> to hear any question read aloud.
+      </div>
+      <div id="talkContainer"></div>
+      <div class="tab-footer">
+        <button class="btn btn-outline" id="resetTalkBtn" type="button">🔄 Reset Notes</button>
+        <button class="btn btn-navy" data-goto="reading" type="button">Back to Reading ➔</button>
       </div>
     </section>
   </main>
 
-  <!-- VOCAB POPUP MODAL -->
-  <div class="modal-backdrop" id="vocabPopupModal" role="dialog" aria-modal="true" aria-labelledby="vocabPopupWord">
+  <!-- Vocab Popup Modal -->
+  <div class="modal-backdrop" id="vocabModal">
     <div class="modal-box">
-      <button type="button" class="modal-close" data-close="vocabPopupModal">✕</button>
-      <div class="popup-vocab-card">
-        <div>
-          <div class="vocab-word" id="vocabPopupWord">heavy defeats</div>
-          <span class="pos-badge" id="vocabPopupPos">noun phrase</span>
-        </div>
-        <p class="vocab-def" id="vocabPopupDef">Losses by a large margin of goals.</p>
-        <div class="vocab-example" id="vocabPopupExample">"A few teams suffered heavy defeats in the opening round."</div>
-        <button type="button" class="btn-mini-audio" id="vocabPopupAudioBtn">🔊 Listen Word &amp; Example</button>
+      <button class="modal-close" data-close="vocabModal" type="button">✕</button>
+      <h3 id="vmWord" style="margin:0 0 6px;color:var(--navy);font-size:1.4rem;">heavy defeats</h3>
+      <span id="vmPos" class="pos-pill">noun phrase</span>
+      <p id="vmDef" style="font-size:1rem;margin:8px 0 12px;"></p>
+      <div id="vmEx" class="vocab-example" style="font-size:0.95rem;"></div>
+      <button class="btn btn-primary" id="vmListenBtn" type="button">🔊 Listen Word &amp; Example</button>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div class="modal-backdrop" id="helpModal">
+    <div class="modal-box">
+      <button class="modal-close" data-close="helpModal" type="button">✕</button>
+      <h3 style="margin:0 0 12px;color:var(--navy);">How to Use This Interactive Sheet</h3>
+      <p style="margin-top:0;">This interactive worksheet accompanies <strong>The 2026 World Cup: A Summer to Remember</strong>.</p>
+      <ul style="padding-left:18px;font-size:0.94rem;">
+        <li><strong>Highlighted Words:</strong> Click any highlighted word or phrase in the reading passage to open a pop-up card with its part of speech, definition, example sentence, and audio button.</li>
+        <li><strong>Voice Selector:</strong> Choose between <em>British Female</em>, <em>British Male</em>, <em>American Female</em>, and <em>American Male</em> in the top bar for all audio playback.</li>
+        <li><strong>Instant Verification:</strong> There is no check button. Multiple-choice options, gap-fill blanks, and dictation sentences validate immediately with sound feedback.</li>
+        <li><strong>Active Recall Helpers:</strong> In Listening Dictation, click <strong>💡 Hint</strong> for a clue or <strong>+1 Letter</strong> to reveal the next letter when stuck.</li>
+        <li><strong>Completion Celebration:</strong> Finishing every item in an exercise unlocks a celebration modal with confetti and your accuracy metric.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Dictionary Modal -->
+  <div class="modal-backdrop" id="dictModal">
+    <div class="modal-box">
+      <button class="modal-close" data-close="dictModal" type="button">✕</button>
+      <h3 style="margin:0 0 10px;color:var(--navy);">Cambridge Dictionary Quick Lookup</h3>
+      <p style="font-size:0.92rem;color:var(--muted);margin-top:0;">Look up any English word or phrase in the Cambridge English–Spanish Learner's Dictionary.</p>
+      <div style="display:flex;gap:8px;">
+        <input id="dictSearchInput" type="text" placeholder="Type a word (e.g. underdog)..." style="flex:1;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-family:inherit;font-size:0.95rem;" />
+        <button class="btn btn-primary" id="dictSearchBtn" type="button">Search</button>
       </div>
     </div>
   </div>
 
-  <!-- HELP MODAL -->
-  <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
-    <div class="modal-box">
-      <button type="button" class="modal-close" data-close="helpModal">✕</button>
-      <h2 class="modal-title" id="helpModalTitle">How to Use This Interactive Sheet</h2>
-      <div class="modal-body">
-        <p>This interactive worksheet accompanies <strong>The 2026 World Cup: A Summer to Remember</strong>.</p>
-        <ul>
-          <li><strong>Highlighted Words:</strong> Click any highlighted word or phrase in the reading passage to open a pop-up card with its part of speech, definition, example sentence, and audio button.</li>
-          <li><strong>Voice Selector:</strong> Choose between <em>British Female</em>, <em>British Male</em>, <em>American Female</em>, and <em>American Male</em> in the top bar for all audio playback.</li>
-          <li><strong>Instant Verification:</strong> There is no check button. Multiple-choice options, gap-fill blanks, and dictation sentences validate immediately with sound feedback.</li>
-          <li><strong>Active Recall Helpers:</strong> In Listening Dictation, click <strong>💡 Hint</strong> for a clue or <strong>+1 Letter</strong> to reveal the next letter when stuck.</li>
-          <li><strong>Completion Celebration:</strong> Finishing every item in an exercise unlocks a celebration modal with confetti and your accuracy metric.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <!-- DICTIONARY MODAL -->
-  <div class="modal-backdrop" id="dictModal" role="dialog" aria-modal="true" aria-labelledby="dictModalTitle">
-    <div class="modal-box">
-      <button type="button" class="modal-close" data-close="dictModal">✕</button>
-      <h2 class="modal-title" id="dictModalTitle">Cambridge Dictionary Quick Lookup</h2>
-      <div class="modal-body">
-        <p>Look up any English word or phrase in the Cambridge English–Spanish Learner&apos;s Dictionary.</p>
-        <div style="display:flex; gap:8px; margin-top:12px;">
-          <input type="text" id="dictQueryInput" placeholder="Type a word (e.g., underdog, possession)..." style="flex:1; padding:10px 12px; border:1.5px solid var(--border); border-radius:8px; font-size:0.95rem;" />
-          <button type="button" class="btn-audio btn-play" id="dictSearchGoBtn">Search</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CONGRATS MODAL -->
-  <div class="modal-backdrop" id="congratsModal" role="dialog" aria-modal="true" aria-labelledby="congratsTitle">
-    <div class="modal-box">
-      <button type="button" class="modal-close" data-close="congratsModal">✕</button>
-      <h2 class="modal-title" id="congratsTitle">🎉 Well Done!</h2>
-      <div class="modal-body">
-        <p id="congratsMessage">You completed the entire exercise!</p>
-        <div class="congrats-metric" id="congratsMetric">Accuracy: 100%</div>
-        <button type="button" class="btn-audio btn-play" data-close="congratsModal">Continue Learning</button>
-      </div>
+  <!-- Completion Modal -->
+  <div class="modal-backdrop" id="completeModal">
+    <div class="modal-box" style="text-align:center;">
+      <button class="modal-close" data-close="completeModal" type="button">✕</button>
+      <h2 style="margin:0 0 8px;color:var(--navy);">🎉 Well Done!</h2>
+      <p id="completeMsg" style="font-size:1.05rem;margin:0 0 10px;">You completed the entire exercise!</p>
+      <p id="completeAccuracy" style="font-size:1.25rem;font-weight:700;color:var(--turquoise-dark);margin:0 0 18px;">Accuracy: 100%</p>
+      <button class="btn btn-primary" data-close="completeModal" type="button">Continue Learning</button>
     </div>
   </div>
 
   <script>
-    /* ================= VOCABULARY DATA ================= */
+    /* =========================
+       DATA
+    ========================= */
     const VOCAB_DATA = [
-      {
-        word: 'one-sided matches',
-        pos: 'noun phrase',
-        def: 'Games in which one team is much stronger than the other and wins easily.',
-        example: 'Expanding the tournament did not turn every fixture into one-sided matches.'
-      },
-      {
-        word: 'heavy defeats',
-        pos: 'noun phrase',
-        def: 'Losses by a large margin of goals.',
-        example: 'A few teams suffered heavy defeats in the opening round.'
-      },
-      {
-        word: 'newcomers',
-        pos: 'noun (plural)',
-        def: 'Teams or players taking part in a competition for the first time.',
-        example: 'Nobody expected the newcomers to take points from the European champions.'
-      },
-      {
-        word: 'knockout stage',
-        pos: 'noun phrase',
-        def: 'The elimination phase of a tournament where losing teams go home.',
-        example: 'Cape Verde reached the knockout stage after finishing second in their group.'
-      },
-      {
-        word: 'outstanding',
-        pos: 'adjective',
-        def: 'Exceptionally good or impressive.',
-        example: 'Spain produced an outstanding defensive performance throughout the tournament.'
-      },
-      {
-        word: 'conceded',
-        pos: 'verb (past)',
-        def: 'Allowed an opponent to score a goal or point.',
-        example: 'Spain conceded only one goal across eight matches.'
-      },
-      {
-        word: 'defending champions',
-        pos: 'noun phrase',
-        def: 'The holders of the title from the previous edition of a competition.',
-        example: 'Argentina entered the final as the defending champions.'
-      },
-      {
-        word: 'possession',
-        pos: 'noun',
-        def: 'Control of the ball by a team during a match.',
-        example: 'Keeping possession helped Spain control the tempo of the final.'
-      },
-      {
-        word: 'sent off',
-        pos: 'phrasal verb',
-        def: 'Ordered to leave the field by the referee after receiving a red card.',
-        example: 'A player was sent off, leaving the team a man down.'
-      },
-      {
-        word: 'extra time',
-        pos: 'noun phrase',
-        def: 'Additional playing time added when a match is tied after normal time.',
-        example: 'The winning goal was scored in extra time.'
-      },
-      {
-        word: 'top scorer',
-        pos: 'noun phrase',
-        def: 'The player who scores the most goals in a tournament or league.',
-        example: 'Kylian Mbappé ended the competition as top scorer with ten goals.'
-      },
-      {
-        word: 'underdog',
-        pos: 'noun',
-        def: 'A competitor or team thought to have little chance of winning.',
-        example: 'The underdog surprised the stadium with a disciplined display.'
-      }
+      { term: "one-sided", pos: "adjective", def: "Very uneven, where one team is much stronger than the other.", example: "Fans worried that expanding the tournament would create one-sided matches." },
+      { term: "heavy defeats", pos: "noun phrase", def: "Losses by a large margin of goals.", example: "A few teams suffered heavy defeats in the opening round." },
+      { term: "newcomers", pos: "noun (plural)", def: "Teams or players taking part in a competition for the first time.", example: "Very few people expected the newcomers to draw against Spain." },
+      { term: "knockout stage", pos: "noun phrase", def: "The phase of a tournament where the losing team is immediately eliminated.", example: "Cape Verde finished second in their group and qualified for the knockout stage." },
+      { term: "outstanding", pos: "adjective", def: "Exceptionally good and impressive.", example: "Spain had an outstanding defence throughout the whole tournament." },
+      { term: "conceded", pos: "verb (past)", def: "Allowed the opposing team to score a goal.", example: "They conceded only one goal in eight matches." },
+      { term: "possession", pos: "noun", def: "Control of the ball by a team during a match.", example: "Spain kept possession of the ball for long periods of the final." },
+      { term: "sent off", pos: "phrasal verb (passive)", def: "Ordered to leave the pitch by the referee after a serious foul or red card.", example: "Enzo Fernández was sent off, leaving Argentina with ten players." },
+      { term: "decisive", pos: "adjective", def: "Having a major impact on the final result.", example: "The decisive moment came in the 106th minute." },
+      { term: "extra time", pos: "noun phrase", def: "Additional minutes played when a knockout match is tied after normal time.", example: "Ferran Torres scored the winner during extra time." },
+      { term: "underdog", pos: "noun", def: "A competitor thought to have very little chance of winning.", example: "Cape Verde proved that an underdog can compete with a giant." }
     ];
 
-    /* ================= SPEECH & AUDIO FEEDBACK ================= */
-    const SpeechSynth = window.speechSynthesis;
-    let currentUtterance = null;
-    let isPausedState = false;
-    let activeSpeechTarget = null;
+    const QUIZ_DATA = [
+      { q: "How many national teams took part in the 2026 men's World Cup?", options: ["32 teams", "48 teams", "36 teams", "64 teams"], answer: 1 },
+      { q: "Which three countries hosted the 2026 World Cup?", options: ["Spain, Portugal and Morocco", "Argentina, Uruguay and Paraguay", "The United States, Canada and Mexico", "England, France and Germany"], answer: 2 },
+      { q: "What was the score in Cape Verde's opening match against Spain?", options: ["0–0", "1–0 to Spain", "2–1 to Cape Verde", "1–1"], answer: 0 },
+      { q: "How many goals did Spain concede in their eight matches?", options: ["None", "One goal", "Two goals", "Three goals"], answer: 1 },
+      { q: "Who scored the winning goal for Spain in the 106th minute of the final?", options: ["Nico Williams", "Pedro Porro", "Rodri", "Ferran Torres"], answer: 3 },
+      { q: "Which player finished as the top scorer of the tournament with ten goals?", options: ["Lionel Messi", "Bukayo Saka", "Kylian Mbappé", "Ferran Torres"], answer: 2 }
+    ];
 
-    function getSelectedVoiceConfig() {
-      const val = document.getElementById('voiceSelect').value || 'en-GB|female';
-      const [lang, gender] = val.split('|');
-      return { lang, gender };
-    }
+    const GAP_DATA = [
+      { before: "For the first time, 48 teams took part, and some fans feared many", after: "matches.", answer: "one-sided" },
+      { before: "Cape Verde were", after: "playing in their very first World Cup.", answer: "newcomers" },
+      { before: "After drawing with Spain, Uruguay and Saudi Arabia, they reached the", after: ".", answer: "knockout stage" },
+      { before: "Spain's defence was", after: ", allowing very few chances.", answer: "outstanding" },
+      { before: "In eight matches, Spain", after: "just one goal, against Belgium.", answer: "conceded" },
+      { before: "During the final, Spain kept", after: "of the ball for long periods.", answer: "possession" },
+      { before: "The", after: "moment arrived in the 106th minute of extra time.", answer: "decisive" },
+      { before: "Cape Verde showed that an", after: "can compete with a football giant.", answer: "underdog" }
+    ];
 
-    function pickBestVoice(lang, gender) {
-      if (!SpeechSynth) return null;
-      const voices = SpeechSynth.getVoices() || [];
-      const langVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(lang.toLowerCase()));
-      const pool = langVoices.length ? langVoices : voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+    const DICTATION_DATA = [
+      { text: "Spain won their second World Cup title.", hint: "Who won? How many titles? (7 words)" },
+      { text: "Cape Verde defended bravely against Spain.", hint: "Subject: small island nation. Verb in past + adverb. (6 words)" },
+      { text: "The final took place in July.", hint: "When was the final played? (6 words)" },
+      { text: "Rodri won the Golden Ball award.", hint: "Individual prize for the best player. (6 words)" },
+      { text: "Teamwork often makes the biggest difference.", hint: "Lesson from the final paragraph. (6 words)" }
+    ];
 
-      const femaleHints = ['female', 'kate', 'serena', 'samantha', 'victoria', 'moira', 'fiona', 'google uk english female', 'google us english'];
-      const maleHints = ['male', 'daniel', 'oliver', 'arthur', 'george', 'alex', 'fred', 'google uk english male'];
-      const hints = gender === 'female' ? femaleHints : maleHints;
+    const TALK_DATA = [
+      "What surprised you most about the 2026 World Cup?",
+      "Do you think having 48 teams in the World Cup is a good idea? Why or why not?",
+      "Why do you think Cape Verde managed to draw with Spain, Uruguay and Saudi Arabia?",
+      "In football, what matters more to you: a brilliant attack or a strong defence?",
+      "Which individual award winner from the article impressed you the most?"
+    ];
 
-      for (const hint of hints) {
-        const match = pool.find(v => v.name.toLowerCase().includes(hint));
-        if (match) return match;
-      }
-      return pool[0] || null;
-    }
-
-    function stopSpeech() {
-      if (SpeechSynth) {
-        SpeechSynth.cancel();
-      }
-      isPausedState = false;
-      activeSpeechTarget = null;
-      const playBtn = document.getElementById('readingPlayBtn');
-      const statusEl = document.getElementById('readingStatus');
-      if (playBtn) playBtn.textContent = '▶ Listen';
-      if (statusEl) statusEl.textContent = 'Ready to play';
-    }
-
-    function speakText(text, options = {}) {
-      if (!SpeechSynth) return;
-      const { lang, gender } = getSelectedVoiceConfig();
-      const rate = options.rate || 0.96;
-      const pitch = options.pitch || (gender === 'female' ? 1.08 : 0.92);
-
-      if (options.trackReading) {
-        if (activeSpeechTarget === 'reading' && SpeechSynth.speaking && !isPausedState) {
-          SpeechSynth.pause();
-          isPausedState = true;
-          document.getElementById('readingPlayBtn').textContent = '▶ Resume';
-          document.getElementById('readingStatus').textContent = 'Paused';
-          return;
-        }
-        if (activeSpeechTarget === 'reading' && isPausedState) {
-          SpeechSynth.resume();
-          isPausedState = false;
-          document.getElementById('readingPlayBtn').textContent = '⏸ Pause';
-          document.getElementById('readingStatus').textContent = 'Reading passage aloud...';
-          return;
-        }
-      }
-
-      SpeechSynth.cancel();
-      isPausedState = false;
-
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = lang;
-      utter.rate = rate;
-      utter.pitch = pitch;
-      const chosen = pickBestVoice(lang, gender);
-      if (chosen) utter.voice = chosen;
-
-      if (options.trackReading) {
-        activeSpeechTarget = 'reading';
-        document.getElementById('readingPlayBtn').textContent = '⏸ Pause';
-        document.getElementById('readingStatus').textContent = 'Reading passage aloud...';
-        utter.onend = () => {
-          activeSpeechTarget = null;
-          isPausedState = false;
-          document.getElementById('readingPlayBtn').textContent = '▶ Listen';
-          document.getElementById('readingStatus').textContent = 'Finished reading';
-        };
-        utter.onerror = () => stopSpeech();
-      }
-
-      currentUtterance = utter;
-      SpeechSynth.speak(utter);
-    }
-
-    if (SpeechSynth && SpeechSynth.onvoiceschanged !== undefined) {
-      SpeechSynth.onvoiceschanged = () => {};
-    }
-
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    let audioCtxInstance = null;
+    /* =========================
+       STATE & AUDIO HELPERS
+    ========================= */
+    const state = {
+      quiz: { done: 0, errors: 0, attempts: 1, solved: new Set() },
+      gapfill: { done: 0, errors: 0, attempts: 1, solved: new Set() },
+      dictation: { done: 0, errors: 0, attempts: 1, solved: new Set() }
+    };
+    const lastSignature = {};
 
     function playSound(type) {
       try {
-        if (!audioCtxInstance) audioCtxInstance = new AudioCtx();
-        if (audioCtxInstance.state === 'suspended') audioCtxInstance.resume();
-        const now = audioCtxInstance.currentTime;
-        const osc = audioCtxInstance.createOscillator();
-        const gain = audioCtxInstance.createGain();
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
         osc.connect(gain);
-        gain.connect(audioCtxInstance.destination);
-
-        if (type === 'success') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(523.25, now);
-          osc.frequency.setValueAtTime(659.25, now + 0.09);
-          osc.frequency.setValueAtTime(783.99, now + 0.18);
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-          osc.start(now);
-          osc.stop(now + 0.36);
+        gain.connect(ctx.destination);
+        if (type === "success") {
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.25);
         } else {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(220, now);
-          osc.frequency.setValueAtTime(165, now + 0.11);
-          gain.gain.setValueAtTime(0.15, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-          osc.start(now);
-          osc.stop(now + 0.26);
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.setValueAtTime(175, ctx.currentTime + 0.1);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.22);
         }
       } catch (e) {}
     }
 
-    /* ================= TABS & MODALS ================= */
+    function pickVoice(choice) {
+      const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+      const lang = choice.startsWith("en-GB") ? "en-GB" : "en-US";
+      const isMale = choice.endsWith("male") && !choice.endsWith("female");
+      const langVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(lang.toLowerCase()));
+      const pool = langVoices.length ? langVoices : voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+      const match = pool.find(v => {
+        const n = v.name.toLowerCase();
+        return isMale ? (n.includes("male") || n.includes("daniel") || n.includes("george") || n.includes("david") || n.includes("mark")) : (n.includes("female") || n.includes("kate") || n.includes("serena") || n.includes("hazel") || n.includes("zira") || n.includes("libby"));
+      });
+      return { voice: match || pool[0] || null, lang, pitch: isMale ? 0.92 : 1.05 };
+    }
+
+    function speakText(text, onEnd) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const choice = document.getElementById("voiceSelect").value;
+      const { voice, lang, pitch } = pickVoice(choice);
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      utter.pitch = pitch;
+      utter.rate = 0.96;
+      if (voice) utter.voice = voice;
+      if (onEnd) utter.onend = onEnd;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      const rs = document.getElementById("readStatus");
+      if (rs) rs.textContent = "Ready to play";
+      const rp = document.getElementById("readPlayBtn");
+      if (rp) rp.textContent = "▶ Listen";
+    }
+
+    /* =========================
+       TABS & MODALS
+    ========================= */
     function switchTab(tabId) {
-      stopSpeech();
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabId);
-      });
-      document.querySelectorAll('.tab-panel').forEach(panel => {
-        panel.classList.toggle('active', panel.id === tabId);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    document.querySelectorAll("[data-goto]").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.goto));
     });
 
-    document.getElementById('readingPlayBtn').addEventListener('click', () => {
-      const paragraphs = Array.from(document.querySelectorAll('#tab-reading .passage-p'))
-        .map(p => p.textContent.trim())
-        .join(' ');
-      const fullText = 'The 2026 World Cup. A Summer to Remember. ' + paragraphs;
-      speakText(fullText, { trackReading: true });
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(bg => {
+      bg.addEventListener("click", e => { if (e.target === bg) bg.classList.remove("open"); });
     });
 
-    document.getElementById('readingStopBtn').addEventListener('click', stopSpeech);
-
-    let activePopupVocab = null;
-
-    function openVocabPopup(termKey) {
-      const entry = VOCAB_DATA.find(v => v.word.toLowerCase() === (termKey || '').toLowerCase());
-      if (!entry) return;
-      activePopupVocab = entry;
-      document.getElementById('vocabPopupWord').textContent = entry.word;
-      document.getElementById('vocabPopupPos').textContent = entry.pos;
-      document.getElementById('vocabPopupDef').textContent = entry.def;
-      document.getElementById('vocabPopupExample').textContent = `"${entry.example}"`;
-      openModal('vocabPopupModal');
-    }
-
-    document.getElementById('vocabPopupAudioBtn').addEventListener('click', () => {
-      if (activePopupVocab) {
-        speakText(`${activePopupVocab.word}. ${activePopupVocab.example}`);
-      }
+    document.getElementById("openHelpBtn").addEventListener("click", () => openModal("helpModal"));
+    document.getElementById("openDictBtn").addEventListener("click", () => openModal("dictModal"));
+    document.getElementById("dictSearchBtn").addEventListener("click", () => {
+      const w = document.getElementById("dictSearchInput").value.trim();
+      const url = w ? "https://dictionary.cambridge.org/dictionary/english-spanish/" + encodeURIComponent(w.toLowerCase()) : "https://dictionary.cambridge.org/dictionary/english-spanish/";
+      window.open(url, "_blank", "noopener,noreferrer");
     });
 
-    document.querySelectorAll('.vocab-term').forEach(el => {
-      el.addEventListener('click', () => {
-        openVocabPopup(el.dataset.vocab || el.textContent.trim());
-      });
-    });
-
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-      if (id === 'congratsModal') stopConfetti();
-      if (id === 'vocabPopupModal') stopSpeech();
-    }
-
-    document.getElementById('openHelpBtn').addEventListener('click', () => openModal('helpModal'));
-    document.getElementById('openDictBtn').addEventListener('click', () => openModal('dictModal'));
-
-    document.querySelectorAll('[data-close]').forEach(btn => {
-      btn.addEventListener('click', () => closeModal(btn.dataset.close));
-    });
-
-    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-      backdrop.addEventListener('click', e => {
-        if (e.target === backdrop) closeModal(backdrop.id);
-      });
-    });
-
-    document.getElementById('dictSearchGoBtn').addEventListener('click', () => {
-      const q = document.getElementById('dictQueryInput').value.trim();
-      const base = 'https://dictionary.cambridge.org/dictionary/english-spanish/';
-      const url = q ? base + encodeURIComponent(q.toLowerCase().replace(/\s+/g, '-')) : base;
-      window.open(url, '_blank', 'noopener,noreferrer');
-    });
-
-    /* ================= CONFETTI & CELEBRATION ================= */
-    let confettiFrameId = null;
-    let confettiParticles = [];
-
+    /* =========================
+       CONFETTI & FIREBASE REPORT
+    ========================= */
     function launchConfetti() {
-      const canvas = document.getElementById('confettiCanvas');
-      const ctx = canvas.getContext('2d');
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      canvas.classList.add('active');
-
-      const colors = ['#145369', '#d97706', '#15803d', '#0284c7', '#e11d48', '#eab308'];
-      confettiParticles = Array.from({ length: 120 }, () => ({
+      const colors = ["#15B7B4", "#FFC329", "#0B2E59", "#38bdf8", "#22c55e"];
+      const pieces = Array.from({ length: 110 }, () => ({
         x: Math.random() * canvas.width,
-        y: Math.random() * -canvas.height,
-        w: 7 + Math.random() * 7,
-        h: 4 + Math.random() * 6,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        vy: 2.5 + Math.random() * 4,
-        vx: -1.5 + Math.random() * 3,
-        rot: Math.random() * Math.PI * 2,
-        vRot: -0.08 + Math.random() * 0.16
+        y: Math.random() * -canvas.height * 0.5,
+        r: Math.random() * 6 + 4,
+        d: Math.random() * 4 + 2,
+        c: colors[Math.floor(Math.random() * colors.length)]
       }));
-
+      let frame = 0;
       function draw() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        confettiParticles.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.rot += p.vRot;
-          if (p.y > canvas.height) {
-            p.y = -15;
-            p.x = Math.random() * canvas.width;
-          }
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          ctx.restore();
+        pieces.forEach(p => {
+          ctx.fillStyle = p.c;
+          ctx.fillRect(p.x, p.y, p.r, p.r * 0.6);
+          p.y += p.d;
+          p.x += Math.sin(frame * 0.05 + p.d) * 1.2;
         });
-        confettiFrameId = requestAnimationFrame(draw);
+        frame++;
+        if (frame < 130) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
       draw();
     }
 
-    function stopConfetti() {
-      if (confettiFrameId) cancelAnimationFrame(confettiFrameId);
-      const canvas = document.getElementById('confettiCanvas');
-      canvas.classList.remove('active');
-    }
-
-    function triggerCelebration(exerciseName, totalItems, mistakesCount) {
-      const attempts = totalItems + mistakesCount;
-      const pct = Math.max(1, Math.round((totalItems / attempts) * 100));
-      document.getElementById('congratsTitle').textContent = '🎉 Congratulations!';
-      document.getElementById('congratsMessage').textContent =
-        `You completed every item in ${exerciseName}!`;
-      document.getElementById('congratsMetric').textContent =
-        mistakesCount === 0
-          ? 'Accuracy: 100% • Flawless First Try with 0 mistakes!'
-          : `Accuracy: ${pct}% • Completed ${totalItems}/${totalItems} items with ${mistakesCount} ${mistakesCount === 1 ? 'mistake' : 'mistakes'}.`;
-      openModal('congratsModal');
-      launchConfetti();
-    }
-
-    function shuffleArray(arr) {
-      const copy = arr.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+    function reportProgress(tabKey, skillId, tabLabel, total) {
+      const st = state[tabKey];
+      const done = st.solved.size;
+      const errors = st.errors;
+      const attempts = st.attempts;
+      const acc = (done + errors) === 0 ? 0 : Math.max(0, Math.round((done / (done + errors)) * 100));
+      let message = "";
+      if (done === total) {
+        message = errors === 0
+          ? "100% Flawless First Try! (" + done + "/" + total + ", 0 errors)"
+          : "Exercise Completed! " + tabLabel + ": " + acc + "% accuracy (" + errors + " errors).";
       }
-      return copy;
+      const sig = done + "|" + errors + "|" + attempts + "|" + acc;
+      if (lastSignature[tabKey] !== sig) {
+        lastSignature[tabKey] = sig;
+        if (window.MMESync && typeof window.MMESync.saveSkill === "function") {
+          window.MMESync.saveSkill("the_2026_world_cup", skillId, acc, tabLabel, { mistakes: errors, total, attempts, message });
+        }
+      }
+      if (done === total) {
+        document.getElementById("completeMsg").textContent = message;
+        document.getElementById("completeAccuracy").textContent = "Accuracy: " + acc + "%";
+        openModal("completeModal");
+        launchConfetti();
+      }
     }
 
-    /* ================= VOCABULARY CARDS ================= */
-    function renderVocabGrid() {
-      const grid = document.getElementById('vocabGrid');
-      grid.innerHTML = '';
+    /* =========================
+       TAB 1: READING & VOCAB
+    ========================= */
+    const readPlayBtn = document.getElementById("readPlayBtn");
+    const readStopBtn = document.getElementById("readStopBtn");
+    const readStatus = document.getElementById("readStatus");
+
+    readPlayBtn.addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return;
+      if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        window.speechSynthesis.pause();
+        readStatus.textContent = "Paused";
+        readPlayBtn.textContent = "▶ Resume";
+        return;
+      }
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        readStatus.textContent = "Reading passage aloud...";
+        readPlayBtn.textContent = "⏸ Pause";
+        return;
+      }
+      const text = document.getElementById("readingArticle").innerText;
+      readStatus.textContent = "Reading passage aloud...";
+      readPlayBtn.textContent = "⏸ Pause";
+      speakText(text, () => {
+        readStatus.textContent = "Ready to play";
+        readPlayBtn.textContent = "▶ Listen";
+      });
+    });
+    readStopBtn.addEventListener("click", stopSpeech);
+    document.getElementById("stopAllBtn1").addEventListener("click", stopSpeech);
+
+    function openVocabPopup(termName) {
+      const item = VOCAB_DATA.find(v => v.term === termName);
+      if (!item) return;
+      document.getElementById("vmWord").textContent = item.term;
+      document.getElementById("vmPos").textContent = item.pos;
+      document.getElementById("vmDef").textContent = item.def;
+      document.getElementById("vmEx").textContent = "\"" + item.example + "\"";
+      document.getElementById("vmListenBtn").onclick = () => speakText(item.term + ". " + item.example);
+      openModal("vocabModal");
+    }
+
+    document.querySelectorAll(".vocab-term").forEach(el => {
+      el.addEventListener("click", () => openVocabPopup(el.dataset.term));
+    });
+
+    function renderVocabCards() {
+      const grid = document.getElementById("vocabCardsGrid");
+      grid.innerHTML = "";
       VOCAB_DATA.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'vocab-card';
-        card.innerHTML = `
-          <div>
-            <div class="vocab-word">${item.word}</div>
-            <span class="pos-badge">${item.pos}</span>
-          </div>
-          <p class="vocab-def">${item.def}</p>
-          <div class="vocab-example">"${item.example}"</div>
-          <button type="button" class="btn-mini-audio">🔊 Listen Word &amp; Example</button>
-        `;
-        card.querySelector('.btn-mini-audio').addEventListener('click', () => {
-          speakText(`${item.word}. ${item.example}`);
-        });
+        const card = document.createElement("div");
+        card.className = "vocab-card";
+        card.innerHTML =
+          "<div><h4>" + item.term + "</h4>" +
+          "<span class='pos-pill'>" + item.pos + "</span>" +
+          "<p>" + item.def + "</p>" +
+          "<div class='vocab-example'>\"" + item.example + "\"</div></div>" +
+          "<button class='btn btn-primary' type='button'>🔊 Listen</button>";
+        card.querySelector("button").addEventListener("click", () => speakText(item.term + ". " + item.example));
         grid.appendChild(card);
       });
     }
 
-    /* ================= COMPREHENSION QUIZ ================= */
-    const QUIZ_DATA = [
-      {
-        q: 'How many national teams competed in the 2026 men&apos;s World Cup, and which countries hosted it?',
-        options: [
-          '48 teams hosted by the United States, Canada and Mexico',
-          '32 teams hosted by the United States and Mexico',
-          '48 teams hosted by Canada, Mexico and Brazil'
-        ],
-        correct: '48 teams hosted by the United States, Canada and Mexico'
-      },
-      {
-        q: 'What happened in Cape Verde&apos;s opening match against Spain?',
-        options: [
-          'Cape Verde lost narrowly in extra time',
-          'It finished in a 0–0 draw after Cape Verde defended bravely',
-          'Spain won comfortably by three goals'
-        ],
-        correct: 'It finished in a 0–0 draw after Cape Verde defended bravely'
-      },
-      {
-        q: 'How did Cape Verde advance to the knockout stage?',
-        options: [
-          'By winning all three group matches',
-          'By drawing with Uruguay and Saudi Arabia and finishing second in their group',
-          'By receiving a wildcard invitation from the hosts'
-        ],
-        correct: 'By drawing with Uruguay and Saudi Arabia and finishing second in their group'
-      },
-      {
-        q: 'How many goals did Spain concede across eight matches in the tournament?',
-        options: [
-          'Four goals',
-          'One goal, against Belgium in the quarter-finals',
-          'Zero goals in the entire tournament'
-        ],
-        correct: 'One goal, against Belgium in the quarter-finals'
-      },
-      {
-        q: 'Where and when was the 2026 World Cup final played?',
-        options: [
-          'On 19 July at MetLife Stadium, near New York',
-          'On 19 July at Azteca Stadium, in Mexico City',
-          'On 26 July at MetLife Stadium, near New York'
-        ],
-        correct: 'On 19 July at MetLife Stadium, near New York'
-      },
-      {
-        q: 'What made Argentina&apos;s situation even harder during the final?',
-        options: [
-          'Lionel Messi left the pitch in the first half',
-          'Enzo Fernández was sent off, leaving Argentina with ten players',
-          'Argentina had to play without a goalkeeper'
-        ],
-        correct: 'Enzo Fernández was sent off, leaving Argentina with ten players'
-      },
-      {
-        q: 'Who scored the winning goal for Spain in the 106th minute, and how was it created?',
-        options: [
-          'Ferran Torres scored with his left foot after Pedro Porro crossed and Nico Williams headed down',
-          'Nico Williams scored a penalty after Rodri was fouled',
-          'Rodri scored from outside the box in normal time'
-        ],
-        correct: 'Ferran Torres scored with his left foot after Pedro Porro crossed and Nico Williams headed down'
-      },
-      {
-        q: 'Which individual awards were won by Spanish players mentioned in the text?',
-        options: [
-          'Rodri (Golden Ball), Unai Simón (best goalkeeper), and Pau Cubarsí (best young player)',
-          'Rodri (top scorer), Ferran Torres (Golden Ball), and Unai Simón (best young player)',
-          'Pau Cubarsí (Golden Ball), Rodri (best goalkeeper), and Nico Williams (top scorer)'
-        ],
-        correct: 'Rodri (Golden Ball), Unai Simón (best goalkeeper), and Pau Cubarsí (best young player)'
-      },
-      {
-        q: 'Who finished as top scorer, and what happened in the fourth-place match?',
-        options: [
-          'Bukayo Saka with ten goals; England beat Argentina 6–4',
-          'Kylian Mbappé with ten goals; England defeated France 6–4 with three goals from Bukayo Saka',
-          'Kylian Mbappé with eight goals; France beat England 6–4'
-        ],
-        correct: 'Kylian Mbappé with ten goals; England defeated France 6–4 with three goals from Bukayo Saka'
-      },
-      {
-        q: 'What overall lesson does the final paragraph highlight?',
-        options: [
-          'Only famous stars win major international trophies',
-          'Organisation, patience and teamwork often make the difference alongside strong defence',
-          'Attacking talent is the only factor that matters in modern football'
-        ],
-        correct: 'Organisation, patience and teamwork often make the difference alongside strong defence'
+    /* =========================
+       TAB 2: QUIZ
+    ========================= */
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
       }
-    ];
-
-    let quizMistakes = 0;
-    let quizSolvedSet = new Set();
-
-    function renderQuiz(shuffle = false) {
-      quizMistakes = 0;
-      quizSolvedSet = new Set();
-      const container = document.getElementById('quizContainer');
-      container.innerHTML = '';
-      const list = shuffle ? shuffleArray(QUIZ_DATA) : QUIZ_DATA;
-
-      list.forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = 'question-card';
-        const opts = shuffle ? shuffleArray(item.options) : item.options;
-        const plainQ = item.q.replace(/&apos;/g, "'");
-
-        card.innerHTML = `
-          <span class="item-badge">Question ${idx + 1} of ${list.length}</span>
-          <div class="question-top-row">
-            <div class="question-text">${item.q}</div>
-            <button type="button" class="btn-mini-audio" aria-label="Listen to question">🔊 Listen</button>
-          </div>
-          <div class="options-list"></div>
-        `;
-
-        card.querySelector('.btn-mini-audio').addEventListener('click', () => {
-          speakText(plainQ);
-        });
-
-        const optBox = card.querySelector('.options-list');
-        let solved = false;
-
-        opts.forEach(optText => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'option-btn';
-          btn.textContent = optText;
-          btn.addEventListener('click', () => {
-            if (solved) return;
-            if (optText === item.correct) {
-              btn.classList.add('correct');
-              solved = true;
-              quizSolvedSet.add(idx);
-              optBox.querySelectorAll('.option-btn').forEach(b => (b.disabled = true));
-              playSound('success');
-              if (quizSolvedSet.size === list.length) {
-                setTimeout(() => triggerCelebration('Comprehension Quiz', list.length, quizMistakes), 350);
-              }
-            } else {
-              btn.classList.add('wrong');
-              btn.disabled = true;
-              quizMistakes++;
-              playSound('error');
-            }
-          });
-          optBox.appendChild(btn);
-        });
-
-        container.appendChild(card);
-      });
+      return a;
     }
 
-    document.getElementById('resetQuizBtn').addEventListener('click', () => renderQuiz(true));
+    function renderQuiz() {
+      const box = document.getElementById("quizContainer");
+      box.innerHTML = "";
+      const items = shuffle(QUIZ_DATA);
+      items.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.innerHTML = "<span class='q-badge'>Question " + (idx + 1) + " of " + items.length + "</span>" +
+          "<p class='q-text'>" + item.q + "</p><div class='options-grid'></div>";
+        const grid = card.querySelector(".options-grid");
+        item.options.forEach((opt, oIdx) => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          btn.type = "button";
+          btn.textContent = opt;
+          btn.addEventListener("click", () => {
+            if (state.quiz.solved.has(idx)) return;
+            if (oIdx === item.answer) {
+              btn.classList.add("correct");
+              playSound("success");
+              grid.querySelectorAll("button").forEach(b => b.disabled = true);
+              state.quiz.solved.add(idx);
+            } else {
+              btn.classList.add("wrong");
+              btn.disabled = true;
+              playSound("error");
+              state.quiz.errors++;
+            }
+            reportProgress("quiz", "reading", "Comprehension Quiz", items.length);
+          });
+          grid.appendChild(btn);
+        });
+        box.appendChild(card);
+      });
+    }
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+      state.quiz.solved.clear();
+      state.quiz.errors = 0;
+      state.quiz.attempts++;
+      renderQuiz();
+    });
 
-    /* ================= CONTEXT GAP-FILL (STICKY WORD BANK) ================= */
-    const GAPFILL_DATA = [
-      {
-        before: 'Some teams suffered ',
-        after: ' in the opening matches of the tournament.',
-        answer: 'heavy defeats',
-        hint: 'Noun phrase meaning losses by a large margin of goals.'
-      },
-      {
-        before: 'Cape Verde earned a 0–0 draw against the European champions and reached the ',
-        after: '.',
-        answer: 'knockout stage',
-        hint: 'Two-word football term for the elimination rounds after the group phase.'
-      },
-      {
-        before: 'Spain&apos;s defence was ',
-        after: ', allowing just one goal across eight matches.',
-        answer: 'outstanding',
-        hint: 'Adjective starting with "o" meaning remarkably good.'
-      },
-      {
-        before: 'Spain kept ',
-        after: ' of the ball for long stretches during the final.',
-        answer: 'possession',
-        hint: 'Noun starting with "p" referring to controlling the ball.'
-      },
-      {
-        before: 'Argentina went down to ten players after Enzo Fernández was ',
-        after: '.',
-        answer: 'sent off',
-        hint: 'Two-word phrasal verb meaning ordered off the pitch by the referee.'
-      },
-      {
-        before: 'Ferran Torres scored the winning goal in ',
-        after: ' in the 106th minute.',
-        answer: 'extra time',
-        hint: 'Additional period played when a match is level after 90 minutes.'
-      },
-      {
-        before: 'Kylian Mbappé finished as ',
-        after: ' with ten goals in the tournament.',
-        answer: 'top scorer',
-        hint: 'Compound noun for the player with the highest goal tally.'
-      },
-      {
-        before: 'Cape Verde proved that an ',
-        after: ' can stand up to a major football nation.',
-        answer: 'underdog',
-        hint: 'Single noun for a team not expected to win.'
-      }
-    ];
-
+    /* =========================
+       TAB 3: GAP-FILL (STICKY WORD BANK)
+    ========================= */
     let activeGapInput = null;
-    let gapMistakes = 0;
-    let gapSolvedCount = 0;
-
-    function renderGapfill(shuffle = false) {
-      gapMistakes = 0;
-      gapSolvedCount = 0;
+    function renderGapFill() {
+      const bank = document.getElementById("wordBank");
+      const box = document.getElementById("gapFillContainer");
+      bank.innerHTML = "";
+      box.innerHTML = "";
       activeGapInput = null;
 
-      const list = shuffle ? shuffleArray(GAPFILL_DATA) : GAPFILL_DATA;
-      const bankWords = shuffleArray(list.map(d => d.answer));
+      const items = shuffle(GAP_DATA);
+      const words = shuffle(items.map(i => i.answer));
 
-      const chipsContainer = document.getElementById('wordbankChips');
-      chipsContainer.innerHTML = '';
-
-      bankWords.forEach(word => {
-        const chip = document.createElement('span');
-        chip.className = 'word-chip';
-        chip.textContent = word;
+      words.forEach((w, wIdx) => {
+        const chip = document.createElement("span");
+        chip.className = "chip";
         chip.draggable = true;
-        chip.dataset.word = word;
-
-        chip.addEventListener('dragstart', e => {
-          e.dataTransfer.setData('text/plain', word);
+        chip.textContent = w;
+        chip.dataset.word = w;
+        chip.dataset.idx = wIdx;
+        chip.addEventListener("dragstart", e => {
+          if (chip.classList.contains("used")) return e.preventDefault();
+          e.dataTransfer.setData("text/plain", JSON.stringify({ word: w, idx: wIdx }));
         });
-
-        chip.addEventListener('click', () => {
-          if (activeGapInput && !activeGapInput.disabled) {
-            activeGapInput.value = word;
-            validateGapInput(activeGapInput, list.length);
-          }
+        chip.addEventListener("click", () => {
+          if (chip.classList.contains("used") || !activeGapInput || activeGapInput.disabled) return;
+          fillGap(activeGapInput, w, chip);
         });
-
-        chipsContainer.appendChild(chip);
+        bank.appendChild(chip);
       });
 
-      const container = document.getElementById('gapfillContainer');
-      container.innerHTML = '';
+      items.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "gap-item";
+        const badge = document.createElement("span");
+        badge.className = "q-badge";
+        badge.style.marginRight = "8px";
+        badge.textContent = "Sentence " + (idx + 1) + " of " + items.length;
+        row.appendChild(badge);
 
-      list.forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = 'question-card';
-        const spokenSentence = `${item.before.replace(/&apos;/g, "'")} ${item.answer} ${item.after.replace(/&apos;/g, "'")}`;
+        row.appendChild(document.createTextNode(item.before + " "));
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "gap-input";
+        input.dataset.answer = item.answer;
+        input.dataset.idx = idx;
+        input.setAttribute("aria-label", "Blank " + (idx + 1));
 
-        card.innerHTML = `
-          <span class="item-badge">Sentence ${idx + 1} of ${list.length}</span>
-          <div class="question-top-row">
-            <div class="question-text" style="font-weight:500;">
-              <span>${item.before}</span>
-              <input type="text" class="gap-input" aria-label="Blank ${idx + 1}" placeholder="Type or drop..." data-answer="${item.answer}" />
-              <span>${item.after}</span>
-            </div>
-            <button type="button" class="btn-mini-audio">🔊 Listen</button>
-          </div>
-          <div class="helper-actions">
-            <button type="button" class="btn-hint">💡 Hint</button>
-          </div>
-          <div class="hint-box">${item.hint}</div>
-        `;
-
-        const input = card.querySelector('.gap-input');
-        const hintBox = card.querySelector('.hint-box');
-
-        input.addEventListener('focus', () => {
+        input.addEventListener("focus", () => {
+          document.querySelectorAll(".gap-input").forEach(i => i.classList.remove("active-target"));
+          input.classList.add("active-target");
           activeGapInput = input;
         });
-
-        input.addEventListener('dragover', e => {
+        input.addEventListener("dragover", e => e.preventDefault());
+        input.addEventListener("drop", e => {
           e.preventDefault();
-          if (!input.disabled) input.classList.add('drag-over');
-        });
-
-        input.addEventListener('dragleave', () => {
-          input.classList.remove('drag-over');
-        });
-
-        input.addEventListener('drop', e => {
-          e.preventDefault();
-          input.classList.remove('drag-over');
           if (input.disabled) return;
-          const dropped = e.dataTransfer.getData('text/plain');
-          if (dropped) {
-            input.value = dropped;
-            validateGapInput(input, list.length);
-          }
+          try {
+            const payload = JSON.parse(e.dataTransfer.getData("text/plain"));
+            const chipEl = bank.querySelector(".chip[data-idx='" + payload.idx + "']");
+            fillGap(input, payload.word, chipEl);
+          } catch (err) {}
+        });
+        input.addEventListener("blur", () => {
+          if (input.disabled || !input.value.trim()) return;
+          checkGap(input, null, items.length);
         });
 
-        input.addEventListener('input', () => validateGapInput(input, list.length));
-        input.addEventListener('blur', () => {
-          if (input.value.trim() && !input.disabled) {
-            validateGapInput(input, list.length, true);
-          }
-        });
-
-        card.querySelector('.btn-mini-audio').addEventListener('click', () => speakText(spokenSentence));
-        card.querySelector('.btn-hint').addEventListener('click', () => hintBox.classList.toggle('visible'));
-
-        container.appendChild(card);
+        row.appendChild(input);
+        row.appendChild(document.createTextNode(" " + item.after));
+        box.appendChild(row);
       });
     }
 
-    function syncWordbankUsedState() {
-      const usedValues = Array.from(document.querySelectorAll('.gap-input.is-correct'))
-        .map(inp => inp.dataset.answer.toLowerCase());
-      document.querySelectorAll('.word-chip').forEach(chip => {
-        const w = chip.dataset.word.toLowerCase();
-        chip.classList.toggle('used', usedValues.includes(w));
-      });
+    function fillGap(input, word, chipEl) {
+      input.value = word;
+      checkGap(input, chipEl, GAP_DATA.length);
     }
 
-    function validateGapInput(input, totalCount, fromBlur = false) {
-      if (input.disabled) return;
-      const expected = input.dataset.answer.toLowerCase().trim();
-      const val = input.value.toLowerCase().trim();
-
-      if (val === expected) {
-        input.classList.remove('is-wrong', 'drag-over');
-        input.classList.add('is-correct');
+    function checkGap(input, chipEl, total) {
+      const idx = Number(input.dataset.idx);
+      const ans = input.dataset.answer.toLowerCase();
+      const val = input.value.trim().toLowerCase();
+      if (val === ans) {
+        input.classList.remove("wrong", "active-target");
+        input.classList.add("correct");
         input.disabled = true;
-        gapSolvedCount++;
-        syncWordbankUsedState();
-        playSound('success');
-        if (gapSolvedCount === totalCount) {
-          setTimeout(() => triggerCelebration('Context Gap-Fill', totalCount, gapMistakes), 350);
+        if (chipEl) chipEl.classList.add("used");
+        else {
+          const matchChip = Array.from(document.querySelectorAll("#wordBank .chip:not(.used)")).find(c => c.dataset.word.toLowerCase() === ans);
+          if (matchChip) matchChip.classList.add("used");
         }
-      } else if (val.length >= expected.length || fromBlur) {
-        input.classList.add('is-wrong');
-        gapMistakes++;
-        playSound('error');
+        state.gapfill.solved.add(idx);
+        playSound("success");
       } else {
-        input.classList.remove('is-wrong');
+        input.classList.add("wrong");
+        state.gapfill.errors++;
+        playSound("error");
       }
+      reportProgress("gapfill", "vocabulary", "Context Gap-Fill", total);
     }
 
-    document.getElementById('resetGapfillBtn').addEventListener('click', () => renderGapfill(true));
+    document.getElementById("resetGapBtn").addEventListener("click", () => {
+      state.gapfill.solved.clear();
+      state.gapfill.errors = 0;
+      state.gapfill.attempts++;
+      renderGapFill();
+    });
 
-    /* ================= LISTENING DICTATION ================= */
-    const DICTATION_DATA = [
-      {
-        sentence: 'Forty-eight teams played in the 2026 World Cup.',
-        hint: 'Starts with "Forty-eight teams" and ends with "World Cup."'
-      },
-      {
-        sentence: 'Cape Verde drew their opening match against Spain.',
-        hint: 'Past tense of draw ("drew") + "their opening match against Spain."'
-      },
-      {
-        sentence: 'Spain had an outstanding defensive record.',
-        hint: 'Adjective meaning very impressive ("outstanding") before "defensive record."'
-      },
-      {
-        sentence: 'The final took place near New York.',
-        hint: '"took place" means happened, followed by "near New York."'
-      },
-      {
-        sentence: 'Argentina finished the final with ten players.',
-        hint: 'Starts with "Argentina finished the final" and ends with "ten players."'
-      },
-      {
-        sentence: 'Ferran Torres scored in extra time.',
-        hint: 'Short sentence: player name + "scored in extra time."'
-      },
-      {
-        sentence: 'Rodri won the Golden Ball award.',
-        hint: 'Midfielder name + "won the Golden Ball award."'
-      },
-      {
-        sentence: 'Good teamwork often makes the difference.',
-        hint: 'From the final lesson: "Good teamwork often makes the difference."'
-      }
-    ];
-
-    let dictMistakes = 0;
-    let dictSolvedCount = 0;
-
-    function normalizeDictText(str) {
-      return str
-        .toLowerCase()
-        .replace(/[.,!?;:"'-]/g, '')
-        .replace(/\s+/g, ' ')
-        .trim();
+    /* =========================
+       TAB 4: DICTATION
+    ========================= */
+    function normalise(str) {
+      return str.toLowerCase().replace(/[^a-z0-9\s]/g, "").replace(/\s+/g, " ").trim();
     }
 
-    function renderDictation(shuffle = false) {
-      dictMistakes = 0;
-      dictSolvedCount = 0;
-      const container = document.getElementById('dictationContainer');
-      container.innerHTML = '';
-      const list = shuffle ? shuffleArray(DICTATION_DATA) : DICTATION_DATA;
+    function renderDictation() {
+      const box = document.getElementById("dictationContainer");
+      box.innerHTML = "";
+      const items = shuffle(DICTATION_DATA);
+      items.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "dict-card";
+        card.innerHTML =
+          "<span class='q-badge'>Sentence " + (idx + 1) + " of " + items.length + "</span>" +
+          "<div class='dict-controls'>" +
+            "<button class='btn btn-primary listen-btn' type='button'>🔊 Listen</button>" +
+            "<button class='btn btn-yellow hint-btn' type='button'>💡 Hint</button>" +
+            "<button class='btn btn-outline plus-btn' type='button'>+1 Letter</button>" +
+          "</div>" +
+          "<input class='dict-input' type='text' placeholder='Type what you hear...' />" +
+          "<div class='hint-text'>" + item.hint + "</div>";
 
-      list.forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = 'question-card';
-        card.innerHTML = `
-          <span class="item-badge">Sentence ${idx + 1} of ${list.length}</span>
-          <div class="question-top-row">
-            <div class="question-text" style="font-size:0.96rem; color:var(--text-muted);">Listen carefully and type the full sentence:</div>
-            <button type="button" class="btn-mini-audio">🔊 Listen</button>
-          </div>
-          <input type="text" class="dictation-input" placeholder="Type what you hear..." aria-label="Dictation sentence ${idx + 1}" />
-          <div class="helper-actions">
-            <button type="button" class="btn-hint">💡 Hint</button>
-            <button type="button" class="btn-letter">+1 Letter</button>
-          </div>
-          <div class="hint-box">${item.hint}</div>
-        `;
-
-        const input = card.querySelector('.dictation-input');
-        const hintBox = card.querySelector('.hint-box');
-        let checkedWrongForCurrentText = false;
-
-        card.querySelector('.btn-mini-audio').addEventListener('click', () => {
-          speakText(item.sentence, { rate: 0.9 });
+        const input = card.querySelector(".dict-input");
+        const hintEl = card.querySelector(".hint-text");
+        card.querySelector(".listen-btn").addEventListener("click", () => speakText(item.text));
+        card.querySelector(".hint-btn").addEventListener("click", () => {
+          hintEl.style.display = hintEl.style.display === "block" ? "none" : "block";
         });
-
-        card.querySelector('.btn-hint').addEventListener('click', () => {
-          hintBox.classList.toggle('visible');
-        });
-
-        card.querySelector('.btn-letter').addEventListener('click', () => {
+        card.querySelector(".plus-btn").addEventListener("click", () => {
           if (input.disabled) return;
-          const target = item.sentence;
-          const current = input.value;
-          let nextLen = current.length + 1;
-          if (nextLen > target.length) nextLen = target.length;
-          input.value = target.slice(0, nextLen);
-          checkDictInput();
+          const nextLen = input.value.length + 1;
+          input.value = item.text.slice(0, nextLen);
+          input.focus();
+          if (normalise(input.value) === normalise(item.text)) validateDict(input, item.text, idx, items.length);
         });
-
-        function checkDictInput(fromBlur = false) {
-          if (input.disabled) return;
-          const normTyped = normalizeDictText(input.value);
-          const normTarget = normalizeDictText(item.sentence);
-
-          if (normTyped === normTarget) {
-            input.value = item.sentence;
-            input.classList.remove('is-wrong');
-            input.classList.add('is-correct');
-            input.disabled = true;
-            dictSolvedCount++;
-            playSound('success');
-            if (dictSolvedCount === list.length) {
-              setTimeout(() => triggerCelebration('Listening Dictation', list.length, dictMistakes), 350);
-            }
-          } else if (fromBlur && normTyped.length > 0) {
-            input.classList.add('is-wrong');
-            if (!checkedWrongForCurrentText) {
-              dictMistakes++;
-              checkedWrongForCurrentText = true;
-            }
-            playSound('error');
-          } else {
-            input.classList.remove('is-wrong');
-            checkedWrongForCurrentText = false;
+        input.addEventListener("input", () => {
+          if (normalise(input.value) === normalise(item.text)) validateDict(input, item.text, idx, items.length);
+        });
+        input.addEventListener("blur", () => {
+          if (input.disabled || !input.value.trim()) return;
+          if (normalise(input.value) !== normalise(item.text)) {
+            input.classList.add("wrong");
+            state.dictation.errors++;
+            playSound("error");
+            reportProgress("dictation", "listening", "Listening Dictation", items.length);
           }
-        }
-
-        input.addEventListener('input', () => checkDictInput(false));
-        input.addEventListener('blur', () => checkDictInput(true));
-
-        container.appendChild(card);
+        });
+        box.appendChild(card);
       });
     }
 
-    document.getElementById('resetDictationBtn').addEventListener('click', () => renderDictation(true));
-
-    /* ================= LET'S TALK ================= */
-    const TALK_QUESTIONS = [
-      'As a footballer, which team&apos;s story do you find most inspiring? Why?',
-      'Cape Verde surprised many people. Have you ever played against a much stronger team? What happened?',
-      'In your opinion, which is more important for winning a tournament: a strong defence or a brilliant attack? Why?',
-      'Imagine your team has to play with only ten players, as Argentina did in the final. What would you do to help your teammates?',
-      'The text says that teamwork often makes the difference. What makes someone a good teammate, and which of those qualities do you have?'
-    ];
-
-    function renderTalkSection() {
-      const container = document.getElementById('talkContainer');
-      container.innerHTML = '';
-      TALK_QUESTIONS.forEach((q, idx) => {
-        const plain = q.replace(/&apos;/g, "'");
-        const card = document.createElement('div');
-        card.className = 'talk-card';
-        card.innerHTML = `
-          <div class="question-top-row">
-            <div class="talk-q">${idx + 1}. ${q}</div>
-            <button type="button" class="btn-mini-audio">🔊 Listen</button>
-          </div>
-          <textarea class="talk-notes" placeholder="Write key points or vocabulary you want to use in your answer..."></textarea>
-        `;
-        card.querySelector('.btn-mini-audio').addEventListener('click', () => speakText(plain));
-        container.appendChild(card);
-      });
+    function validateDict(input, target, idx, total) {
+      if (state.dictation.solved.has(idx)) return;
+      input.value = target;
+      input.classList.remove("wrong");
+      input.classList.add("correct");
+      input.disabled = true;
+      state.dictation.solved.add(idx);
+      playSound("success");
+      reportProgress("dictation", "listening", "Listening Dictation", total);
     }
 
-    document.getElementById('resetTalkBtn').addEventListener('click', renderTalkSection);
+    document.getElementById("resetDictBtn").addEventListener("click", () => {
+      state.dictation.solved.clear();
+      state.dictation.errors = 0;
+      state.dictation.attempts++;
+      renderDictation();
+    });
 
-    /* ================= INITIALIZE ALL SECTIONS ================= */
-    renderVocabGrid();
-    renderQuiz(false);
-    renderGapfill(false);
-    renderDictation(false);
-    renderTalkSection();
+    /* =========================
+       TAB 5: LET'S TALK
+    ========================= */
+    function renderTalk() {
+      const box = document.getElementById("talkContainer");
+      box.innerHTML = "";
+      TALK_DATA.forEach((prompt, idx) => {
+        const card = document.createElement("div");
+        card.className = "talk-card";
+        card.innerHTML =
+          "<div class='talk-top'>" +
+            "<div><span class='q-badge'>Question " + (idx + 1) + " of " + TALK_DATA.length + "</span>" +
+            "<p style='margin:6px 0 0;font-weight:700;color:var(--navy);'>" + prompt + "</p></div>" +
+            "<button class='btn btn-primary' type='button'>🔊 Listen</button>" +
+          "</div>" +
+          "<textarea class='talk-notes' placeholder='Jot down a few ideas or keywords before speaking...'></textarea>";
+        card.querySelector("button").addEventListener("click", () => speakText(prompt));
+        box.appendChild(card);
+      });
+    }
+    document.getElementById("resetTalkBtn").addEventListener("click", () => {
+      document.querySelectorAll(".talk-notes").forEach(t => t.value = "");
+    });
+
+    /* Init */
+    renderVocabCards();
+    renderQuiz();
+    renderGapFill();
+    renderDictation();
+    renderTalk();
   </script>
+
+  <script type="module" src="firebase-sync.js"></script>
 </body>
 </html>
