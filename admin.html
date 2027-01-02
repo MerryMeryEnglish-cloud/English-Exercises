@@ -181,7 +181,7 @@
     }
     .ex-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 14px;
     }
     .ex-item {
@@ -189,32 +189,83 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .ex-item-title { font-family: 'Fredoka', sans-serif; color: var(--navy); font-size: 0.98rem; margin-bottom: 6px; word-break: break-word; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .ex-item-title { font-family: 'Fredoka', sans-serif; color: var(--navy); font-size: 0.98rem; word-break: break-word; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .skill-pill {
       font-size: 0.76rem; font-weight: 700;
       background: var(--white); border: 1px solid var(--border);
       border-radius: 999px; padding: 2px 9px; color: var(--navy);
     }
+    .tab-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .tab-detail-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+    .tab-detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .tab-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .tag-repeat {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .tag-errors {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .tag-clean {
+      background: #dcfce7;
+      color: #166534;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .tag-first {
+      background: var(--sky);
+      color: var(--navy);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
     .feedback-box {
-      margin-top: 10px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       border-radius: 8px;
       background: #e6f7f6;
       border-left: 3px solid var(--turquoise);
       color: var(--navy);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       line-height: 1.35;
     }
-    .feedback-tab-list {
-      margin-top: 6px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-    .muted { color: var(--muted); font-size: 0.85rem; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
   </style>
 </head>
 <body>
@@ -365,6 +416,14 @@
         }
       }
 
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
       function renderTable(filterText = "") {
         const tbody = document.getElementById("students-tbody");
         const q = filterText.toLowerCase().trim();
@@ -384,12 +443,12 @@
           const avgLabel = st.avg === null ? "Sin notas" : `${st.avg}%`;
           return `
             <tr>
-              <td><strong>${s.name || "Sin nombre"}</strong></td>
-              <td>${s.email || "—"}</td>
+              <td><strong>${escapeHtml(s.name || "Sin nombre")}</strong></td>
+              <td>${escapeHtml(s.email || "—")}</td>
               <td>${st.count}</td>
               <td><span class="badge-avg ${avgClass}">${avgLabel}</span></td>
               <td>${formatDate(s.lastActive)}</td>
-              <td><button class="btn btn-turquoise" style="padding:6px 12px; font-size:0.82rem;" type="button" data-email="${s.email}">Ver detalle</button></td>
+              <td><button class="btn btn-turquoise" style="padding:6px 12px; font-size:0.82rem;" type="button" data-email="${escapeHtml(s.email)}">Ver detalle</button></td>
             </tr>
           `;
         }).join("");
@@ -415,27 +474,64 @@
           grid.innerHTML = entries.map(([exId, data]) => {
             const skillPills = Object.entries(data || {})
               .filter(([k, v]) => typeof v === "number")
-              .map(([k, v]) => `<span class="skill-pill">${k}: ${v}%</span>`)
+              .map(([k, v]) => `<span class="skill-pill">${escapeHtml(k)}: ${v}%</span>`)
               .join("");
 
-            const tabsHtml = (data && data.tabs)
-              ? `<div class="muted" style="margin-top:8px;">Solapas: ${Object.entries(data.tabs).map(([t, v]) => `${t} (${v}%)`).join(" · ")}</div>`
-              : "";
+            // Renderizado detallado por solapa (si existe tabsDetail o tabs)
+            const tabsObj = (data && data.tabs) || {};
+            const tabsDetailObj = (data && data.tabsDetail) || {};
+            const tabsFbObj = (data && data.tabsFeedback) || {};
+            const allTabNames = Array.from(new Set([
+              ...Object.keys(tabsObj),
+              ...Object.keys(tabsDetailObj),
+              ...Object.keys(tabsFbObj)
+            ]));
 
-            const tabsFbHtml = (data && data.tabsFeedback && Object.keys(data.tabsFeedback).length)
-              ? `<div class="feedback-tab-list">${Object.entries(data.tabsFeedback).map(([t, msg]) => `<div><strong>${t}:</strong> ${msg}</div>`).join("")}</div>`
-              : "";
+            let tabsHtml = "";
+            if (allTabNames.length) {
+              tabsHtml = `<div class="tab-detail-list">` + allTabNames.map(tName => {
+                const det = tabsDetailObj[tName] || null;
+                const best = det && det.best !== undefined ? det.best : tabsObj[tName];
+                const first = det && det.first !== undefined ? det.first : null;
+                const attempts = det && det.attempts ? det.attempts : null;
+                const mistakes = det && det.mistakes !== null && det.mistakes !== undefined ? det.mistakes : null;
+                const msg = (det && det.message) || tabsFbObj[tName] || "";
 
-            const lastFbHtml = (data && data.lastFeedback && !tabsFbHtml)
-              ? `<div class="feedback-box">🏆 ${data.lastFeedback}</div>`
-              : (tabsFbHtml ? `<div class="feedback-box">🏆 Resultado / Felicitación:${tabsFbHtml}</div>` : "");
+                const tags = [];
+                if (first !== null && best !== undefined && first !== best) {
+                  tags.push(`<span class="tag-first">1.º intento: ${first}%</span>`);
+                }
+                if (mistakes !== null) {
+                  tags.push(
+                    mistakes === 0
+                      ? `<span class="tag-clean">0 errores</span>`
+                      : `<span class="tag-errors">${mistakes} ${mistakes === 1 ? "error" : "errores"}</span>`
+                  );
+                }
+                if (attempts !== null && attempts > 1) {
+                  tags.push(`<span class="tag-repeat">🔁 Repitió ${attempts} veces</span>`);
+                }
+
+                return `
+                  <div class="tab-detail-card">
+                    <div class="tab-detail-header">
+                      <span>${escapeHtml(tName)}</span>
+                      <span>${best !== undefined ? best + "%" : "—"}</span>
+                    </div>
+                    ${tags.length ? `<div class="tab-meta">${tags.join("")}</div>` : ""}
+                    ${msg ? `<div class="feedback-box">🏆 ${escapeHtml(msg)}</div>` : ""}
+                  </div>
+                `;
+              }).join("") + `</div>`;
+            } else if (data && data.lastFeedback) {
+              tabsHtml = `<div class="feedback-box">🏆 ${escapeHtml(data.lastFeedback)}</div>`;
+            }
 
             return `
               <div class="ex-item">
-                <div class="ex-item-title">${exId.replace(/[-_]/g, " ")}</div>
+                <div class="ex-item-title">${escapeHtml(exId.replace(/[-_]/g, " "))}</div>
                 <div class="pill-row">${skillPills || '<span class="muted">Sin puntajes</span>'}</div>
                 ${tabsHtml}
-                ${lastFbHtml}
               </div>
             `;
           }).join("");

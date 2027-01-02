@@ -1,4 +1,4 @@
-// firebase-sync.js - Merry Mery English (Progreso por solapa, habilidad y feedback)
+// firebase-sync.js - Merry Mery English (Progreso por solapa, habilidad, intentos, errores y feedback)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getFirestore,
@@ -57,7 +57,12 @@ async function pullScoresFromCloud() {
   }
 }
 
-// Guarda una solapa o habilidad puntual + resultado/mensaje de felicitación opcional
+/**
+ * Guarda una solapa o habilidad puntual + detalle real de desempeño.
+ * Compatible con llamadas viejas y nuevas:
+ * - Vieja: saveSkill(exerciseId, skillName, percent, tabName, feedbackString)
+ * - Nueva: saveSkill(exerciseId, skillName, percent, tabName, { message, mistakes, total, attempts })
+ */
 async function saveSkill(exerciseId, skillName, percent, tabName = "", feedback = "") {
   const skill = skillName.toLowerCase().trim();
   if (!exerciseId || !VALID_SKILLS.includes(skill)) {
@@ -67,36 +72,81 @@ async function saveSkill(exerciseId, skillName, percent, tabName = "", feedback 
 
   const score = Math.max(0, Math.min(100, Math.round(Number(percent) || 0)));
 
+  // Normaliza el feedback (puede ser texto simple u objeto con errores/intentos)
+  let fbText = "";
+  let mistakes = null;
+  let total = null;
+  let explicitAttempts = null;
+
+  if (feedback && typeof feedback === "object") {
+    fbText = (feedback.message || feedback.text || "").toString().trim();
+    if (feedback.mistakes !== undefined && feedback.mistakes !== null) {
+      mistakes = Math.max(0, Math.round(Number(feedback.mistakes) || 0));
+    }
+    if (feedback.total !== undefined && feedback.total !== null) {
+      total = Math.max(0, Math.round(Number(feedback.total) || 0));
+    }
+    if (feedback.attempts !== undefined && feedback.attempts !== null) {
+      explicitAttempts = Math.max(1, Math.round(Number(feedback.attempts) || 1));
+    }
+  } else if (typeof feedback === "string") {
+    fbText = feedback.trim();
+  }
+
   let allScores = {};
   try {
     allScores = JSON.parse(localStorage.getItem(SCORES_KEY) || "{}");
   } catch (e) {}
 
   if (!allScores[exerciseId]) allScores[exerciseId] = {};
+
+  // Mejor puntaje para la habilidad (mantiene compatibilidad con el portal de alumnos)
   const prev = allScores[exerciseId][skill];
   allScores[exerciseId][skill] = typeof prev === "number" ? Math.max(prev, score) : score;
 
+  const nowIso = new Date().toISOString();
+
+  // Registro detallado por solapa (intentos, primer resultado, errores, mensaje de felicitación)
   if (tabName) {
     if (!allScores[exerciseId].tabs) allScores[exerciseId].tabs = {};
-    allScores[exerciseId].tabs[tabName] = score;
-  }
+    if (!allScores[exerciseId].tabsDetail) allScores[exerciseId].tabsDetail = {};
 
-  // Guarda el mensaje de felicitación / resultado real si viene desde el ejercicio
-  if (feedback) {
-    const fbText = typeof feedback === "string"
-      ? feedback.trim()
-      : (feedback.message || feedback.text || JSON.stringify(feedback));
+    const prevTabScore = allScores[exerciseId].tabs[tabName];
+    allScores[exerciseId].tabs[tabName] = typeof prevTabScore === "number"
+      ? Math.max(prevTabScore, score)
+      : score;
+
+    const prevDetail = allScores[exerciseId].tabsDetail[tabName] || {};
+    const nextAttempts = explicitAttempts !== null
+      ? Math.max(explicitAttempts, (prevDetail.attempts || 0))
+      : (prevDetail.attempts || 0) + 1;
+
+    const detail = {
+      best: Math.max(prevDetail.best || 0, score),
+      last: score,
+      first: prevDetail.first !== undefined ? prevDetail.first : score,
+      attempts: nextAttempts,
+      mistakes: mistakes !== null ? mistakes : (prevDetail.mistakes !== undefined ? prevDetail.mistakes : null),
+      total: total !== null ? total : (prevDetail.total !== undefined ? prevDetail.total : null),
+      message: fbText || prevDetail.message || "",
+      repeatedToImprove: nextAttempts > 1,
+      updatedAt: nowIso
+    };
+
+    allScores[exerciseId].tabsDetail[tabName] = detail;
 
     if (fbText) {
-      allScores[exerciseId].lastFeedback = fbText;
-      if (tabName) {
-        if (!allScores[exerciseId].tabsFeedback) allScores[exerciseId].tabsFeedback = {};
-        allScores[exerciseId].tabsFeedback[tabName] = fbText;
-      }
+      if (!allScores[exerciseId].tabsFeedback) allScores[exerciseId].tabsFeedback = {};
+      allScores[exerciseId].tabsFeedback[tabName] = fbText;
     }
   }
 
-  allScores[exerciseId].updatedAt = new Date().toISOString();
+  // Guarda también el último mensaje de felicitación general del ejercicio
+  if (fbText) {
+    allScores[exerciseId].lastFeedback = fbText;
+  }
+
+  allScores[exerciseId].updatedAt = nowIso;
   localStorage.setItem(SCORES_KEY, JSON.stringify(allScores));
 
   const session = getSession();
